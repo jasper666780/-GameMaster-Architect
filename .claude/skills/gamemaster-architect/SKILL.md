@@ -1,6 +1,6 @@
 ---
 name: gamemaster-architect
-description: Engine-agnostic game development and Claude Code skill creation. Use when the user wants to design, plan, build, debug, polish or verify a video game in any engine or language (Godot, Unity, Unreal, Pygame, web/JS, etc.), or wants to create, structure, test, review, troubleshoot or improve a Claude Code skill (SKILL.md), including fixing a skill that does not trigger when it should. Not for general programming unrelated to games or skills.
+description: Engine-agnostic game development and Claude Code skill creation. Use when the user wants to design, plan, build, debug, polish or verify a video game in any engine or language (Godot, Unity, Unreal, Pygame, web/JS, etc.), including writing prompts for AI 3D model and texture tools such as Tripo AI and reviewing the results, or wants to create a new Claude Code skill for any purpose (e.g. a skill that writes changelogs from git history, reviews code or automates a repeated workflow), or structure, test, review, troubleshoot or improve an existing skill (SKILL.md), including one that does not trigger when it should. Not for general programming unrelated to games or skills.
 ---
 
 # GameMaster-Architect
@@ -42,6 +42,8 @@ Workflow:
 
 For detailed steps, checklists and a design document template, read `references/game-design.md`.
 
+**AI asset specialists (optional):** only when the game needs 3D models or textures/materials from external AI tools (e.g. Tripo AI), read `references/specialists/orchestrator.md`. It routes to `references/specialists/3d-models.md` (prompts: `references/specialists/prompts/tripo-prompts.md`) and `references/specialists/textures-materials.md` (prompts: `references/specialists/prompts/texture-prompts.md`), with `templates/asset-handoff-template.md` between them. Treat every tool as a prompt workflow unless a working integration is verified; never claim an asset was generated unless it was; get approval before connecting services, installing anything or requesting credentials.
+
 ## Function B: Skill creation
 
 Workflow:
@@ -54,6 +56,6 @@ Workflow:
 For detailed steps, test commands, troubleshooting and a SKILL.md starter, read `references/skill-authoring.md`.
 
 ## Out of scope
-- Creating art, music or audio assets (planning and specifying them is fine).
+- Creating art, music or audio assets directly (planning them, writing prompts for external AI tools and reviewing the results is fine).
 - Publishing or store deployment.
 - Non-skill Claude Code extensions (hooks, MCP servers, plugins).

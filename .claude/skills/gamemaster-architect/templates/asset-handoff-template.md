@@ -52,5 +52,59 @@
 | Channel packing for engine | e.g. glTF metallic-roughness, ORM, Unity mask/smoothness |
 | Consistency references | Other assets this must match |
 
+## Optional sections
+
+Fill only the sections the asset needs; delete the rest. Engine targets: `references/specialists/engine-compatibility.md`.
+
+### Rig and Animation
+
+| Field | Value |
+|---|---|
+| Rig source / skeleton type | e.g. Meshy auto-rig, humanoid |
+| Rest pose | A-pose / T-pose |
+| Clip list (name, loop or one-shot, in place or root motion, length) | |
+| Frame rate | |
+| Event frames (footsteps, hit frame, effect on/off) | |
+
+### Audio
+
+| Field | Value |
+|---|---|
+| Sound IDs and events | |
+| Format, sample rate, channels | |
+| Loop / variations / 2D or 3D | |
+| License checked with provider? | Yes / No (verify) |
+
+### Environment
+
+| Field | Value |
+|---|---|
+| Grid unit and piece size | |
+| Player metrics used | |
+| Placement / instance count | |
+| Collision and navigation needs | |
+
+### UI
+
+| Field | Value |
+|---|---|
+| Screen / element | |
+| Display size and scaling mode | |
+| 9-slice margins | |
+| Input and focus notes | |
+
+### VFX
+
+| Field | Value |
+|---|---|
+| Effect and layers | |
+| Trigger and timing | |
+| Blend mode / texture size / flipbook grid | |
+| Performance budget | |
+
+## Compatibility Check
+
+Result of `engine-compatibility.md` §7: list each item as OK, mismatch (with fix) or unknown.
+
 ## Open Questions
 -

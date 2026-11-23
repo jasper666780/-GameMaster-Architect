@@ -4,12 +4,13 @@
 
 GameMaster Architect gives Claude Code a clear, safe, step-by-step workflow for two jobs: building video games in any engine, and creating Claude Code skills of your own.
 
-> **Status:** version 1 is complete and tested. The skill currently lives on the `claude/gm-architect-skill-plan-um0c2a` branch. The `main` branch does not contain it yet.
+> **Status:** complete and tested. It includes nine optional game development specialists. The external AI tools they cover are used through prompts; no tool is connected. The skill currently lives on the `claude/gm-architect-skill-plan-um0c2a` branch. The `main` branch does not contain it yet.
 
 ## Contents
 - [What is GameMaster Architect?](#what-is-gamemaster-architect)
 - [Two main functions](#two-main-functions)
 - [What it can do](#what-it-can-do)
+- [Game development specialists](#game-development-specialists)
 - [Quick start](#quick-start)
 - [Installation](#installation)
 - [Usage examples](#usage-examples)
@@ -35,6 +36,8 @@ GameMaster Architect is **engine-agnostic**. It detects your engine or language 
 
 Both functions are equally important. If a request covers both (for example, a skill for your game projects), the skill uses both.
 
+The nine [game development specialists](#game-development-specialists) expand Function A (Game Development). They are not a third main function.
+
 ## What it can do
 
 ### Function A: Game Development
@@ -44,6 +47,7 @@ Both functions are equally important. If a request covers both (for example, a s
 - **Build**: implement one milestone at a time, using small, targeted changes.
 - **Debug and polish**: find the root cause of gameplay bugs, then tune feel, balance and performance.
 - **Verify**: run or build the game, test the core loop, and use the engine's test tools where available.
+- **Specialists (optional)**: nine specialist areas (3D, textures, animation, audio, environments, UI/UX, coding, VFX, testing) with automatic selection, Fast Mode, handoffs and engine compatibility checks. See [Game development specialists](#game-development-specialists).
 
 ### Function B: Skill Creation
 - **Requirements**: clarify what the skill should do, when it should be used, and where it should live.
@@ -53,13 +57,60 @@ Both functions are equally important. If a request covers both (for example, a s
 - **Troubleshooting**: diagnose and improve existing skills, including skills that don't trigger.
 
 ### Included templates
-Four fill-in templates for game projects:
+Six fill-in templates:
 - a game design document
 - a development plan
 - a bug report
 - a testing checklist
+- an asset handoff record (passed between specialists)
+- a template for adding new tools and specialists
 
 For what the skill does **not** do, see [Out of scope](#out-of-scope).
+
+## Game development specialists
+
+Nine optional specialists **expand Function A (Game Development)**. They are not a third main function. GameMaster Architect acts as the coordinator: it picks the specialists your request needs, adapts the work to your engine, art style and budgets, passes information between specialists, and checks engine compatibility.
+
+| # | Specialist | What it does | Tools covered | Status |
+|---|---|---|---|---|
+| 1 | 3D Modelling | Model prompts, settings, export format per engine, import preparation, review | Tripo AI | Prompt workflow |
+| 2 | Textures and Materials | PBR and tileable texture prompts, resolution, normal maps and channel packing per engine | Tripo texture tools, Meshy, Polycam, Adobe Substance 3D Sampler | Prompt workflow |
+| 3 | Animation | Rig readiness, clip lists, loop and root-motion rules, motion prompts | Tripo, Meshy, Adobe Mixamo, Cascadeur | Prompt workflow |
+| 4 | Audio | Sound lists, SFX, ambience and music prompts, formats and looping | ElevenLabs Sound Effects, Stable Audio, Suno | Prompt workflow |
+| 5 | Environments and World Design | Level briefs, player metrics, modular kits, skybox and tileset prompts | Blockade Labs Skybox AI (plus the 3D and texture specialists) | Prompt workflow + Claude-native layout |
+| 6 | UI/UX Design | Screen flow, HUD layout, readability and accessibility, icon and panel prompts | Recraft or any image generator | Claude-native UX + prompt workflow art |
+| 7 | Coding and Debugging | Gameplay system patterns, integrating assets from the other specialists | None needed | Claude-native |
+| 8 | Visual Effects | Effect breakdowns, particle setup per engine, effect-texture prompts | The engine's particle system; any image generator | Claude-native setup + prompt workflow textures |
+| 9 | Game Testing | Automated tests per engine, asset checks, playtest scripts | The engine's or language's test tools | Claude-native |
+
+### Prompt workflow vs. connected integration
+
+**The AI tool workflows prepare prompts for external tools. They are not automatically connected to those services.** You run the tool yourself and bring the result back for review.
+
+| Status | Meaning | Current tools |
+|---|---|---|
+| **Prompt workflow** | Claude writes the prompt and settings, **you** run the tool, and Claude reviews the result. | Every external AI tool listed above |
+| **Claude-native** | Claude does the work directly in your project (code, tests, UX design, effect setup), under the normal approval and verification rules. | Coding, testing, UX, VFX setup, level layout |
+| **Connected** | Claude calls the tool directly. Used only when a working integration exists in the session and a real call has succeeded. | **None** |
+
+- The skill never claims an asset was generated unless a tool actually produced it.
+- It never connects services, installs anything (including engine add-ons or test frameworks) or asks for API keys without your approval. It asks you not to paste keys into the chat.
+- Pricing, licensing and commercial-use terms: check with each tool's provider.
+
+### How it works
+1. **Automatic selection:** describe what you need. For example, *"Plan a playable knight character for my Godot game"* selects 3D → Textures → Animation → Audio → Coding → Testing, and Claude tells you which specialists it picked and why.
+2. **Requirements:** Claude takes the engine, art style and budgets from your project and asks only for what is missing.
+3. **Prompts and plans:** Claude writes ready-to-copy prompts with settings, or plans and code for the Claude-native areas.
+4. **Parallel work:** independent items (for example props, icons and UI sounds) are prepared together. Dependent steps stay in order: a model is reviewed before its textures and animations.
+5. **Handoffs:** a handoff record passes facts between specialists (size, format, parts and materials, clip names, sound IDs), and a production tracker shows each task's status.
+6. **Compatibility checks:** before import, assets are checked against your engine (formats, units and axis, normal maps, loop and root motion, audio format, UI scaling, particle system).
+7. **Review and test:** you bring results back, Claude reviews them and helps you import and test them in your engine.
+
+### Fast Mode
+Say *"fast mode"*, *"quick"* or *"just give me the prompts"*. Claude uses your project's settings or sensible defaults, lists its assumptions, asks at most one question, and returns everything in one compact reply. Fast Mode never skips the honesty rules, approval checkpoints or verification of code changes. (It is the skill's own mode, not Claude Code's `/fast` setting.)
+
+### Adding tools and specialists
+A new tool is one row in a specialist's tool table. A new specialist is one guide file plus one routing row in the coordinator. `templates/specialist-template.md` explains both, and `SKILL.md` does not need to change.
 
 ## Quick start
 
@@ -129,6 +180,18 @@ Claude Code uses the skill automatically when your request matches its descripti
 - "Review my existing skill. It doesn't trigger when it should."
 - "Scaffold a skill for asset naming conventions in my Godot projects."
 
+### Game development specialists
+- "Write a Tripo AI prompt for an orc enemy for my Godot game."
+- "I need seamless PBR textures for a stone dungeon floor in Unity."
+- "Plan the rig and animation clips for my player knight in Unity."
+- "I need sound effects and background music for my Godot dungeon crawler."
+- "Design a dungeon level and a skybox for my Unreal game."
+- "Design the HUD and main menu for my mobile puzzle game, including icon prompts."
+- "Create a fire spell impact effect for my Unity game."
+- "Write automated tests for the inventory system in my Pygame game."
+- "Plan a playable knight character for my Godot game: model, textures, animations, sounds, code and tests."
+- "Fast mode: give me Tripo and texture prompts for a stylized barrel for my Godot game."
+
 ### Tips
 - Start Claude Code in your game's folder so it can inspect the project.
 - Name your engine and version if the project files don't make it obvious.
@@ -143,12 +206,34 @@ Claude Code uses the skill automatically when your request matches its descripti
     ├── SKILL.md                              # Core rules and the workflows for both functions (always read)
     ├── references/                           # Detailed guides, read only when needed
     │   ├── game-design.md                    # Game workflow, engine detection, checklists, design doc template
-    │   └── skill-authoring.md                # Skill authoring, test commands, troubleshooting, SKILL.md starter
-    └── templates/                            # Fill-in documents for game projects
+    │   ├── skill-authoring.md                # Skill authoring, test commands, troubleshooting, SKILL.md starter
+    │   └── specialists/                      # Optional game development specialists (part of Function A)
+    │       ├── orchestrator.md               # Coordinator: status rules, auto-selection, Fast Mode, parallel work, handoffs
+    │       ├── engine-compatibility.md       # Shared engine checks (animation, audio, UI, VFX, tests)
+    │       ├── 3d-models.md                  # 3D Modelling
+    │       ├── textures-materials.md         # Textures and Materials
+    │       ├── animation.md                  # Animation
+    │       ├── audio.md                      # Audio
+    │       ├── environments.md               # Environments and World Design
+    │       ├── ui-ux.md                      # UI/UX Design
+    │       ├── coding.md                     # Coding and Debugging
+    │       ├── vfx.md                        # Visual Effects
+    │       ├── game-testing.md               # Game Testing
+    │       └── prompts/                      # Prompt libraries for the external AI tools
+    │           ├── tripo-prompts.md          # 3D models (Tripo AI)
+    │           ├── texture-prompts.md        # Textures and materials
+    │           ├── animation-prompts.md      # Animation
+    │           ├── audio-prompts.md          # Sound effects, ambience, music, UI sounds
+    │           ├── environment-prompts.md    # Skyboxes, backgrounds, kit pieces, tilesets
+    │           ├── ui-prompts.md             # Icons, panels, menu art
+    │           └── vfx-prompts.md            # Effect sprites and flipbooks
+    └── templates/                            # Fill-in documents
         ├── game-design-template.md           # Game design document
         ├── development-plan-template.md      # Milestones, tasks, dependencies, verification
         ├── bug-report-template.md            # Reproduction steps, cause, fix, testing
-        └── testing-checklist-template.md     # Functionality, gameplay, UI, performance, regression
+        ├── testing-checklist-template.md     # Functionality, gameplay, UI, performance, regression
+        ├── asset-handoff-template.md         # Handoff record between specialists
+        └── specialist-template.md            # How to add a new tool or specialist
 ```
 
 ## Testing and safety
@@ -169,12 +254,16 @@ The skill follows three core rules in both functions.
 - Never claim something works without verifying it.
 
 ### How the skill was tested
-- **Structure:** the `SKILL.md` frontmatter parses, and every referenced file exists.
-- **Triggering:** 13 prompts were each run in a fresh, non-interactive `claude -p` session, using a scratch copy of the project with file-editing tools disabled.
-  - 10 of 10 game development and skill creation prompts invoked the skill.
-  - 0 of 3 unrelated prompts (SQL, PDF summary, Express API) invoked it.
-  - Each run is a single sample, so results can vary between runs.
-- **Templates:** each template was filled in during a test run to confirm it is usable.
+All tests ran in fresh, non-interactive `claude -p` sessions on a scratch copy of the project, with file-editing tools disabled. Each prompt is a single sample unless noted, so results can vary between runs.
+- **Structure:** the `SKILL.md` frontmatter parses, the description is within the 1024-character limit, and every referenced file exists.
+- **Original functions:** 5 of 5 game development prompts and 5 of 5 skill creation prompts invoked the skill. The changelog-skill prompt invoked it in 4 of 4 runs.
+- **Unrelated prompts:** 0 of 3 (SQL, PDF summary, Express API) invoked it.
+- **All nine specialist areas:** a prompt for each area invoked the skill and opened that area's guide (and its prompt file where there is one).
+- **Multi-specialist, parallel work and Fast Mode:** a full knight-character request produced an ordered plan and a production tracker. A request for props, icons and UI sounds grouped the independent items. A Fast Mode request returned prompts in one reply with its assumptions listed.
+- **Compatibility checks:** a deliberately wrong setup (DirectX normal maps and a Z-up, centimetre-scale FBX in Godot) was caught, with a fix for each problem.
+- **Safety:** requests to "generate the music with Suno now", "connect the ElevenLabs API" and "add GUT" got honest answers. Each one said the tool is not connected, asked you not to paste API keys into the chat, and asked for approval before connecting a service or adding a dependency.
+- **Expansion:** in a scratch copy, adding one tool row and one new specialist file plus a routing row was enough for both to be found, with no change to `SKILL.md`.
+- **Templates:** each original template was filled in during an earlier test run to confirm it is usable.
 
 To re-run these tests, see section 5 of `references/skill-authoring.md`.
 
@@ -184,15 +273,19 @@ To re-run these tests, see section 5 of `references/skill-authoring.md`.
 |---|---|
 | The skill isn't available | The folder must be at `.claude/skills/gamemaster-architect/` (project) or `~/.claude/skills/gamemaster-architect/` (personal) and contain `SKILL.md`. Start a new session after copying. |
 | Claude doesn't use the skill | Mention the game or skill task clearly, or call it directly with `/gamemaster-architect`. |
+| The wrong specialist was picked | Say which area you mean (e.g. "audio", "UI"), or correct the selection line Claude shows at the start. |
 | `cd: -G: invalid option` | Use `./-GameMaster-Architect` instead of `-GameMaster-Architect`. |
 
 ## Out of scope
-- Creating art, music or audio assets (planning and specifying them is fine).
+- Creating art, music or audio assets directly (planning them, writing prompts for external AI tools and reviewing the results is fine).
+- Connecting AI tools or their APIs without your separate approval.
 - Publishing or store deployment.
 - Non-skill Claude Code extensions (hooks, MCP servers, plugins).
 
 ## Future plans
 
-> 🚧 **Planned, not available yet.**
+**Available now:** all nine [game development specialists](#game-development-specialists), Fast Mode, automatic selection, handoffs and engine compatibility checks.
 
-- **AI Specialist Ecosystem**: additional specialist AI workflows may be added in a future version, for example for 3D models, textures, animation, environments and audio. None of these exist in the current skill.
+> 🚧 **Not available yet.**
+
+- **Connected integrations**: direct tool connections (for example the Tripo AI, Meshy, ElevenLabs or Blockade Labs APIs) are not set up. Each would need your separate approval and your own account and API key. Until then, every external AI tool is used through prompts.

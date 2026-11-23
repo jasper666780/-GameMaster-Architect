@@ -123,3 +123,5 @@ Checklist:
 ## 8. Handoff to the texture specialist
 
 When the model is accepted (or the user wants both planned together), fill in `templates/asset-handoff-template.md`, then continue with `references/specialists/textures-materials.md`. Record only checked facts; mark the rest **Unknown**.
+
+Characters and creatures then go to `references/specialists/animation.md` (rig-ready pose, scale, poly count). Before engine import, run the checks in `references/specialists/engine-compatibility.md` §7.

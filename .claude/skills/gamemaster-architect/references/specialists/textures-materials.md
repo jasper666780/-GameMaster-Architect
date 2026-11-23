@@ -114,3 +114,5 @@ When the user returns textures or describes them, report each item as OK, proble
 | Visible tiling pattern | Ask for "even distribution, no unique features"; vary with decals or blend two materials in the engine. |
 | Blurry at gameplay distance | Raise resolution or texel density; check compression settings. |
 | Style mismatch | Reuse the exact style words and palette from approved assets. |
+
+**Handoffs:** receives from 3D models or environments (handoff record); hands to animation (characters), coding (import settings) and testing. Before engine import, run the checks in `references/specialists/engine-compatibility.md` §7.

@@ -1,6 +1,6 @@
 # AI Specialist Coordinator
 
-Use this guide in Function A when a game task needs one or more of the nine specialist areas below. GameMaster Architect is the coordinator: it selects the specialists, writes and adapts the prompts, passes information between specialists, checks engine compatibility, and reviews what comes back. The core rules in `SKILL.md` apply throughout.
+Use this guide in Function A when a game task needs one or more of the nine specialist areas below. GameMaster Architect is the coordinator: it selects the specialists, writes and adapts the prompts, passes information between specialists, checks engine compatibility, and reviews what comes back. The core rules in `SKILL.md` apply throughout. When independent specialist subagents are available, work is delegated to them as described in §11.
 
 ## Contents
 1. Integration status and honesty rules
@@ -13,6 +13,7 @@ Use this guide in Function A when a game task needs one or more of the nine spec
 8. Reviewing returned assets
 9. Reporting
 10. Adding tools and specialists
+11. Delegating to specialist agents
 
 ---
 
@@ -33,6 +34,7 @@ Rules:
 - Do not install anything, connect services or APIs, or ask for credentials or API keys without the user's explicit permission. Never write credentials into files. If the user asks to connect a tool or offers a key: tell them not to paste keys into the chat, explain that connecting is a separate step (what it involves, costs/credits to verify), and wait for their explicit approval before writing any integration code or calling the API. Continue with the prompt workflow until then.
 - State pricing, credits, licensing and commercial-use terms as "verify with the provider". Do not present them as fact.
 - Tool features change. If a feature named in a specialist file is not where the user expects it, say so and adapt.
+- Which tools have an official API, and the step-by-step procedure for connecting one with approval: `integrations.md`.
 
 ## 2. Specialists and automatic selection
 
@@ -98,12 +100,14 @@ In Fast Mode:
 
 Fast Mode never skips: the honesty rules (§1), approval checkpoints for risky code changes, verification of code changes, or the statement that nothing has been generated yet.
 
+With specialist agents installed, also follow `references/agents/coordinator.md` §12.
+
 ## 6. Coordination: order, parallel work and handoffs
 
 **Dependency order** (run dependent steps in this order):
 design/requirements → environment layout → 3D models → textures → animation → VFX and UI art → audio → coding/integration → testing.
 
-**Production tracker.** For work involving more than one specialist, keep a short table and update it as results arrive:
+**Production tracker.** For work involving more than one specialist, keep a short table and update it as results arrive (when delegating to agents, use `templates/production-tracker-template.md` in `production/tracker.md`):
 
 | Task | Specialist | Depends on | Can run in parallel with | Status (planned / prompt ready / waiting for user / received / reviewed / integrated / tested) |
 |---|---|---|---|---|
@@ -142,3 +146,7 @@ At each step, tell the user:
 ## 10. Adding tools and specialists
 
 Follow `templates/specialist-template.md`: a new tool is one row in the specialist's tool table; a new area is one guide (plus optional prompt file) and one row in §2. `SKILL.md` does not need to change.
+
+## 11. Delegating to specialist agents
+
+If the `Agent` tool lists a matching `gm-<area>` specialist agent, read `references/agents/coordinator.md` and delegate that area's tasks to it: briefs, handoffs and the tracker live in the game project's `production/` folder, independent tasks run in parallel waves, and dependent tasks wait for reviewed handoffs. Areas without an agent stay with the workflow in this guide, unchanged. Everything above (routing, honesty rules, dependency order, compatibility checks, review and reporting) still applies to delegated work.

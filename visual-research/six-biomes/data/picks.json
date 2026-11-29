@@ -1,0 +1,642 @@
+{
+ "whispering-woods": [
+  [
+   1,
+   "A round forest diorama with puffy yellow-green canopies: the soft, toy-like tree silhouettes and warm sunlight for the biome's welcoming first impression."
+  ],
+  [
+   3,
+   "A faceted forest clearing with a friendly blue creature: shows how angular rocks and trees can stay cute, with a hint of 'someone lives here'."
+  ],
+  [
+   22,
+   "An island of dense pine forest under a single green peak: a model for the biome's overall map shape, with a clear landmark to steer by."
+  ],
+  [
+   29,
+   "A floating forest island with glowing violet crystals: the mystery layer, magic quietly showing through the cheerful greenery."
+  ],
+  [
+   17,
+   "A wide clearing of simple lollipop and cone trees: the readable, uncluttered ground-level layout for exploration."
+  ],
+  [
+   27,
+   "A cut-away forest block with a winding blue river: stylised flat-shaded water and a clean colour split between grass, soil and water."
+  ]
+ ],
+ "whispering-woods/little-acorn-village": [
+  [
+   3,
+   "A compact hillside village of steep orange roofs: inspires a tightly clustered village silhouette with a few tall landmark buildings."
+  ],
+  [
+   18,
+   "A round green island village wrapped around a river: the cosy, circular village plan and lush edges."
+  ],
+  [
+   26,
+   "A single crooked yellow-roofed cottage on a floating island: the whimsical, slightly lopsided house shapes that suit acorn-sized homes."
+  ]
+ ],
+ "whispering-woods/mushroom-hollow": [
+  [
+   21,
+   "A red-spotted mushroom house with round windows and a ladder: the hero building of the hollow."
+  ],
+  [
+   16,
+   "A floating flowerbed island with a mushroom cottage and giant blooms: oversized flowers framing tiny homes."
+  ],
+  [
+   29,
+   "A faceted pink glowing mushroom: night-time bioluminescence as the hollow's gentle mystery."
+  ]
+ ],
+ "whispering-woods/crystal-waterfalls": [
+  [
+   21,
+   "A clean low-poly waterfall pouring off a pale cliff into a pool: the core waterfall shape and flat stylised water."
+  ],
+  [
+   15,
+   "A floating island with waterfalls spilling off every side: a vertical, layered landmark to climb."
+  ],
+  [
+   4,
+   "Clusters of rainbow faceted crystals: the colour accents growing behind and beside the falls."
+  ]
+ ],
+ "whispering-woods/forgotten-temple": [
+  [
+   15,
+   "Overgrown stepped temple ruins on a grassy hill, wrapped in vines and pink flowers: the main temple landmark."
+  ],
+  [
+   4,
+   "A lonely stone archway on a floating island under trees: a quiet, mysterious gateway moment."
+  ],
+  [
+   13,
+   "Broken white columns on a neat green base: simple, readable ruin pieces for scattering through the woods."
+  ]
+ ],
+ "whispering-woods/breezy-meadow": [
+  [
+   10,
+   "A white-sailed windmill on a square meadow block: the meadow's landmark and the source of its breeze."
+  ],
+  [
+   1,
+   "Oversized flat-shaded flowers and mushrooms: bold flower shapes and primary colours for the grass."
+  ],
+  [
+   26,
+   "A small windmill on a floating rock: an option for drifting meadow islands linked by wind."
+  ]
+ ],
+ "whispering-woods/the-hollow-tree": [
+  [
+   6,
+   "A red-roofed tree house perched on one trunk: a home built into a single great tree."
+  ],
+  [
+   16,
+   "A huge broad-canopied tree on its own round island: the scale and canopy shape of the Hollow Tree itself."
+  ],
+  [
+   17,
+   "A tree house island inside a glass globe: a hint that the tree hides something preserved or protected."
+  ]
+ ],
+ "lost-wilds": [
+  [
+   11,
+   "Rounded little dinosaurs, faceted palms and a speckled egg: friendly prehistoric creatures that read as cute, never scary."
+  ],
+  [
+   27,
+   "A flat-shaded stegosaurus with bright orange plates: big, simple creature silhouettes as moving landmarks."
+  ],
+  [
+   53,
+   "A ring-shaped volcano island in a turquoise sea: the biome's central smoking landmark, visible from everywhere."
+  ],
+  [
+   45,
+   "A small floating volcano with a beach rim and a dark plume: a hint of danger and mystery inside the bright palette."
+  ],
+  [
+   8,
+   "A cartoon jungle shore with chunky palms and a ship: saturated tropical colours and soft, toy-like water."
+  ]
+ ],
+ "lost-wilds/giant-fern-valley": [
+  [
+   18,
+   "A faceted sabretooth on a bright green hill: Ice-Age-style megafauna rendered in a few bold polygons."
+  ],
+  [
+   23,
+   "A single flat-shaded fern frond: scale this up to tree size for the valley's signature plant."
+  ],
+  [
+   14,
+   "Lily pads and pink lotus flowers in simple shapes: colour accents for the valley's ponds and streams."
+  ]
+ ],
+ "lost-wilds/ancient-nesting-grounds": [
+  [
+   35,
+   "A teal faceted dinosaur egg: the collectible or quest object at the heart of the nesting grounds."
+  ],
+  [
+   9,
+   "A low-poly nest of twigs with speckled eggs: the basic nest shape, to be blown up to giant scale."
+  ],
+  [
+   24,
+   "A rocky volcano islet with a hut and glowing lava cracks: warm volcanic ground that keeps eggs warm."
+  ]
+ ],
+ "lost-wilds/the-vine-bridges": [
+  [
+   28,
+   "A simple orange-plank hanging bridge: bright, readable bridge pieces for chains of vine crossings."
+  ],
+  [
+   24,
+   "A long bamboo-coloured rope bridge on posts: a span to stretch between giant trees or cliffs."
+  ],
+  [
+   4,
+   "A sagging rope bridge with railings: the wobble and dip that make crossings feel adventurous."
+  ]
+ ],
+ "lost-wilds/sunken-ruins": [
+  [
+   25,
+   "A faceted underwater cave with corals and drifting light: the colours and mood of a submerged area."
+  ],
+  [
+   16,
+   "A cube of water full of low-poly coral and fish: a cut-away way to show a sunken space from above."
+  ],
+  [
+   35,
+   "A giant tortoise carrying a crystal-studded island: ancient wonder and mystery for the ruins' guardian."
+  ]
+ ],
+ "lost-wilds/the-sleeping-giant-tree": [
+  [
+   1,
+   "A tree whose canopy is a few large faceted green blobs: the giant tree's canopy language."
+  ],
+  [
+   22,
+   "A baobab with a thick trunk and a flat crown: an ancient, sleeping shape with real presence."
+  ],
+  [
+   29,
+   "A dark tree floating with roots exposed: the eerie, mysterious side of the giant tree at night."
+  ]
+ ],
+ "lost-wilds/the-hidden-lagoon": [
+  [
+   0,
+   "A palm island in clear turquoise water with fish shadows: the lagoon's clarity and shallow-water colours."
+  ],
+  [
+   18,
+   "A stilt hut and palm on a small square of beach: a cosy hideaway building for the lagoon."
+  ],
+  [
+   23,
+   "A floating island with a lake pouring off its edge: a secret lagoon hidden high above the jungle."
+  ]
+ ],
+ "frozen-hours": [
+  [
+   3,
+   "A ring of snow-capped cone pines around a frozen pond: the biome's soft white-and-teal palette and rounded snow shapes."
+  ],
+  [
+   9,
+   "A red snowcat on a pastel snow block: cheerful machinery and candy colours against white, so winter feels playful."
+  ],
+  [
+   5,
+   "Snowmen, logs and fat snowy pines on deep blue: night-time Frozen Hours with friendly characters in the cold."
+  ],
+  [
+   25,
+   "A small floating island of snow, ice and dark pines: whimsical drifting islands that hint at time standing still."
+  ],
+  [
+   "frozen-hours/frozen-lake:29",
+   "A round snowy island village with a lighthouse and paths: a complete, inviting winter hub as a whole-biome target."
+  ]
+ ],
+ "frozen-hours/snowflake-village": [
+  [
+   4,
+   "A snowy village block with timber houses and an icy stream: the layout and density of Snowflake Village."
+  ],
+  [
+   10,
+   "A cabin with glowing yellow windows on a round snow base: the warm-light-in-the-cold mood of the village homes."
+  ],
+  [
+   17,
+   "A tiny house and trees sealed inside a snow globe: the 'frozen moment in time' idea behind the Frozen Hours."
+  ]
+ ],
+ "frozen-hours/frozen-lake": [
+  [
+   0,
+   "A big blue lake in a snowy bowl ringed by pines and red cabins: the lake's scale and its shoreline."
+  ],
+  [
+   1,
+   "A cabin perched on a disc of ice: the idea of small shelters built out on the frozen surface."
+  ],
+  [
+   28,
+   "A broken stone arch frozen over a pale blue river: an ancient structure locked in the ice, a quiet mystery."
+  ]
+ ],
+ "frozen-hours/crystal-ice-caves": [
+  [
+   28,
+   "A dark faceted mine cave lit by glowing blue crystals and rails: the cave's lighting and crystal colour scheme."
+  ],
+  [
+   10,
+   "A simple angular rock mound with a cave mouth: the readable entrance silhouette for the ice caves."
+  ],
+  [
+   12,
+   "A single glowing blue diamond crystal: the floating crystal motif, used as a guide light or collectible."
+  ]
+ ],
+ "frozen-hours/the-windy-peaks": [
+  [
+   3,
+   "Sharp faceted grey peaks with snow caps: the main mountain silhouettes, built from a few large triangles."
+  ],
+  [
+   24,
+   "A cabin on a pillar of rock with pink snowfields and pines: dramatic, airy cliffs for wind-swept platforming."
+  ],
+  [
+   17,
+   "A single crisp white faceted peak against blue: a clean summit landmark for the top of the climb."
+  ]
+ ],
+ "frozen-hours/the-forgotten-observatory": [
+  [
+   42,
+   "A plain low-poly observatory dome: the basic dome shape, to be weathered, snowed over and opened to the stars."
+  ],
+  [
+   22,
+   "A low-poly model of an astronomical instrument building with curved stairs and arcs: abstract stargazing architecture for the observatory's grounds."
+  ],
+  [
+   18,
+   "A chunky cartoon telescope on a tripod: the friendly, toy-like scale of the observatory's instruments."
+  ]
+ ],
+ "frozen-hours/the-frozen-forest": [
+  [
+   13,
+   "Tall white-capped pines beside a frozen river and a small cabin: the quiet depth of a snow forest."
+  ],
+  [
+   21,
+   "A whole frozen forest inside a glass dome: the mystery of time standing still among the trees."
+  ],
+  [
+   22,
+   "Snow-heavy pines on clean white drifts: simple, repeatable tree shapes for dense groves."
+  ]
+ ],
+ "forgotten-sands": [
+  [
+   5,
+   "A sunny stylised temple courtyard with a stepped pyramid and a turquoise pool: the biome's warm sandstone, gold and teal palette."
+  ],
+  [
+   11,
+   "Pastel desert flats with camels, red mesas and a little oasis: a calm, wide-open sense of travel across the sands."
+  ],
+  [
+   26,
+   "A small pyramid with palm trees on a sand island: the compact, cute take on ancient monuments."
+  ],
+  [
+   6,
+   "Tall faceted sandstone cliffs around a sandy path: canyon walls built from a few chunky planes."
+  ],
+  [
+   0,
+   "A floating chunk of desert with cacti, a road and a camper: playful, lived-in details that keep the desert friendly."
+  ]
+ ],
+ "forgotten-sands/golden-dunes": [
+  [
+   19,
+   "Smooth peach dunes with a lone obelisk and a buried stone: the empty dunes, with one hint that something lies beneath."
+  ],
+  [
+   18,
+   "A cheerful yellow camel carrying striped saddlebags: a friendly travel companion or trader in the dunes."
+  ],
+  [
+   10,
+   "A night desert with small pyramids, a palm and a big moon: the mysterious night version of the dunes."
+  ]
+ ],
+ "forgotten-sands/sunstone-oasis": [
+  [
+   21,
+   "A tiny oasis diorama with palms, cacti and a pool: the green, sheltered heart of the oasis."
+  ],
+  [
+   22,
+   "A floating orange heart-shaped rock with a waterfall under a sun: the 'sunstone' idea, a glowing warm rock that feeds the water."
+  ],
+  [
+   2,
+   "A bright faceted palm tree: the oasis's signature tree, simple and readable."
+  ]
+ ],
+ "forgotten-sands/buried-city": [
+  [
+   11,
+   "A low-poly desert city on a block, packed with domes, walls and a tower: the city layout before the sand took it."
+  ],
+  [
+   "lost-wilds/sunken-ruins:14",
+   "A flat-shaded temple gateway half-swallowed by sand dunes: exactly how the Buried City should peek out of the sand."
+  ],
+  [
+   "forgotten-sands:10",
+   "Simple cube-shaped mud houses with stairs and courtyards: modular buildings for excavated streets."
+  ]
+ ],
+ "forgotten-sands/the-glass-canyon": [
+  [
+   0,
+   "A magenta faceted canyon with a natural arch, turquoise water and a skull: bold, unexpected colour for a memorable canyon."
+  ],
+  [
+   4,
+   "A layered low-poly canyon with pines on the rim: the canyon's depth and stratified walls."
+  ],
+  [
+   15,
+   "Glowing cyan crystals breaking out of dark rock: the 'glass' of the Glass Canyon, crystal veins in the stone."
+  ]
+ ],
+ "forgotten-sands/ancient-clockwork-temple": [
+  [
+   24,
+   "A slim brass steampunk tower ringed with gears: a mechanical spire for the temple's centre. Closest available: no single clockwork temple was found."
+  ],
+  [
+   15,
+   "Glowing brass gear rings: the moving machinery visible inside the temple's walls."
+  ],
+  [
+   63,
+   "A sandstone pyramid with carved blocks: the ancient shell the clockwork hides inside."
+  ]
+ ],
+ "forgotten-sands/the-underground-kingdom": [
+  [
+   3,
+   "An orange rock arch over a mine with rails and pine trees: the welcoming entrance into the underground kingdom."
+  ],
+  [
+   11,
+   "A timber-framed mine door set in grey boulders: a simple, readable doorway into the depths."
+  ],
+  [
+   20,
+   "A low-poly stone mine building on a small base: the type of structure that would line underground streets."
+  ]
+ ],
+ "broken-future": [
+  [
+   63,
+   "A bright solarpunk street of rounded buildings, gardens and wind turbines: the hopeful, overgrown future that sets the biome's tone."
+  ],
+  [
+   23,
+   "A floating city block of pastel buildings and roads among clouds: a tidy, toy-like future city before it broke."
+  ],
+  [
+   42,
+   "Three soft pastel robots with antennae: the cute machine inhabitants who still look after the city."
+  ],
+  [
+   45,
+   "A lone grey robot on salmon pink: the quiet loneliness of a city its people have left, the biome's mystery."
+  ],
+  [
+   13,
+   "A row of candy-coloured city buildings: a palette and building-block kit for street fronts."
+  ]
+ ],
+ "broken-future/overgrown-city": [
+  [
+   22,
+   "Flooded rail tracks under an orange wall, dotted with lily pads: water and plants reclaiming city infrastructure."
+  ],
+  [
+   48,
+   "An old computer sprouting mushrooms and sticky notes: cute, small-scale overgrowth on technology."
+  ],
+  [
+   44,
+   "A simple abandoned house with poles and fallen wires: modest ruins that stay soft and readable."
+  ]
+ ],
+ "broken-future/skybridge-district": [
+  [
+   17,
+   "Clean white towers with airships threading between them: the vertical, airy skyline of the district."
+  ],
+  [
+   13,
+   "Pastel futuristic towers on tiles: modular tower pieces in a friendly colour range."
+  ],
+  [
+   20,
+   "A whole city sealed in a glass globe: the district as a preserved, suspended world."
+  ]
+ ],
+ "broken-future/abandoned-transit-station": [
+  [
+   14,
+   "A small low-poly station with a red roof, tracks and trees: the station's cheerful, compact layout."
+  ],
+  [
+   8,
+   "A monorail car on concrete pillars: the elevated transit line that links the districts."
+  ],
+  [
+   12,
+   "A rusted train wrapped in moss and vines: an abandoned carriage being reclaimed by nature."
+  ]
+ ],
+ "broken-future/the-energy-gardens": [
+  [
+   46,
+   "A faceted purple flower glowing gold at its centre: the garden's living light source."
+  ],
+  [
+   40,
+   "A plant growing in a glass capsule: machines that nurture plants, the heart of the gardens."
+  ],
+  [
+   2,
+   "A greenhouse shrine overgrown with moss under a gold dome: a cared-for, almost sacred garden structure."
+  ]
+ ],
+ "broken-future/broken-time-tower": [
+  [
+   1,
+   "A lattice tower topped by a faceted pink sphere: the tower's strange, glowing crown."
+  ],
+  [
+   6,
+   "A cracked stone tower rising from cone pines: the broken silhouette, visible from afar."
+  ],
+  [
+   12,
+   "A tall timber clock tower: the clock face and the time motif at the tower's heart."
+  ]
+ ],
+ "broken-future/the-research-archives": [
+  [
+   28,
+   "A cut-away two-storey library with reading tables and stairs: the archive's layout and warm lighting."
+  ],
+  [
+   17,
+   "A corner room lined with colourful bookshelves on a tiled floor: a compact, explorable archive room."
+  ],
+  [
+   18,
+   "A bookcase of bright, simple books: colour-coded record shelves for puzzles."
+  ]
+ ],
+ "hidden-laboratory": [
+  [
+   8,
+   "A cut-away low-poly lab room with benches, screens and a hazard sign: the lab's room scale, layout and clean white-and-teal palette."
+  ],
+  [
+   22,
+   "A tiny power plant with cooling towers on a green island: the lab's hidden machinery presented as a cute, toy-like diorama."
+  ],
+  [
+   19,
+   "A faceted geodesic dome with a glowing door: the lab's above-ground disguise, a small dome in the wilderness."
+  ],
+  [
+   49,
+   "A rounded white capsule-shaped barrel with a teal stripe: the soft, friendly shape language for lab equipment."
+  ],
+  [
+   24,
+   "A lime-green lab bench lined with flasks and bottles: playful colour on science props so the lab never feels sterile."
+  ]
+ ],
+ "hidden-laboratory/forgotten-entrance": [
+  [
+   9,
+   "A rounded sci-fi double door with lilac windows: the sealed lab door that the player discovers. Closest available: few stylised lab entrances exist."
+  ],
+  [
+   27,
+   "A small door frame set into faceted rock: an entrance hidden in a hillside."
+  ],
+  [
+   13,
+   "A chunky sci-fi gate with glowing side panels: a heavier, older gate deeper inside the entrance."
+  ]
+ ],
+ "hidden-laboratory/experiment-chambers": [
+  [
+   24,
+   "A teal lab with a screen, specimen shelves and a cute green creature: experiments that feel curious rather than scary."
+  ],
+  [
+   22,
+   "Coloured flasks bubbling on a rack: bright chemistry props for chamber puzzles."
+  ],
+  [
+   14,
+   "A purple flask over a burner on a stand: a simple, readable experiment station."
+  ]
+ ],
+ "hidden-laboratory/the-observation-wing": [
+  [
+   23,
+   "A cut-away sci-fi bedroom lit by screens and teal lights: a lived-in observation post with monitors. Closest available: few low-poly observation rooms exist."
+  ],
+  [
+   8,
+   "A bright white domed room with tall windows and a patterned floor: the wing's calm viewing gallery."
+  ],
+  [
+   17,
+   "A chunky orange-and-grey control terminal: the console the observers once used."
+  ]
+ ],
+ "hidden-laboratory/the-corrupted-storage": [
+  [
+   9,
+   "A crate glowing with neon pink and blue energy: stored items leaking strange energy, the 'corruption'."
+  ],
+  [
+   39,
+   "A white crystal glowing in a gold cradle on a stone base: the source of the corruption, beautiful rather than menacing."
+  ],
+  [
+   15,
+   "A pile of simple toon cardboard boxes: ordinary storage clutter for corruption to spread over."
+  ]
+ ],
+ "hidden-laboratory/the-underground-facility": [
+  [
+   17,
+   "White facility modules linked by tubes over teal water: the underground complex's modular layout."
+  ],
+  [
+   26,
+   "A white-and-teal tower with arched windows: a tall shaft or core structure inside the facility."
+  ],
+  [
+   12,
+   "Colourful gas tanks and barrels: industrial props in a cheerful, readable palette."
+  ]
+ ],
+ "hidden-laboratory/the-original-experiment-room": [
+  [
+   15,
+   "A stepped stone portal flanked by glowing pink crystals: the original experiment, an ancient-looking gateway."
+  ],
+  [
+   12,
+   "A glowing blue portal on a glittering sandy plinth: the experiment still running, light spilling into the room."
+  ],
+  [
+   34,
+   "An hourglass-shaped capsule of glowing blue liquid marked with hazard symbols: time and science fused, the core of the original experiment."
+  ]
+ ]
+}

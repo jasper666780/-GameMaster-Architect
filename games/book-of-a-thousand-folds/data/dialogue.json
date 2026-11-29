@@ -1,0 +1,67 @@
+{
+  "notes": "Dialogue per NPC id. Keys are quest states: available, active, ready, done, plus 'idle' for NPCs with no quest and 'deliver' for letter recipients. Each entry is a list of lines; a line may have choices, and a choice may 'start' the quest or show 'lore'.",
+  "quill": {
+    "available": [
+      {"text": "Oh! Oh, you unfolded! Hello! I'm Quill, apprentice librarian of the Book. Well, of Page One, mostly."},
+      {"text": "Something is wrong. The wind tore the meadow's fold-notes loose, and without them its creases are fading. Look how flat the grass is going."},
+      {"text": "Could you gather five fold-notes for me? They glow a little. You can't miss them. Probably.", "choices": [
+        {"text": "Of course I'll help.", "start": true, "reply": "Wonderful! Walk with the stick or WASD, jump with Space. You can climb low ledges by pushing against them."},
+        {"text": "What is this place?", "lore": "book-intro", "reply": "You're on Page One of the Book of a Thousand Folds. Every page is a whole world. Five hundred of them! Now, the notes?", "start": true}]}],
+    "active": [{"text": "Five notes, please! They're scattered all over the meadow. One blew up onto the east hill, I'm sure of it."}],
+    "ready": [{"text": "You found them all! Listen, the meadow is rustling again. Thank you, Pip. Is that your name? It feels like your name."},
+              {"text": "The red ribbon at the far end of the page is the exit. When you're ready, step onto it and the page will turn. Don't be scared. Hold on!"}],
+    "done": [{"text": "Go on! The next page is waiting. I'll catch up, librarians know the shortcuts between pages."}]
+  },
+  "ash": {
+    "available": [
+      {"text": "Hm. A new fold. Small one."},
+      {"text": "The trees are forgetting. Some lie flat already. I hid the crane pattern in the three eldest. They whisper when you're near."},
+      {"text": "Find them. Bring the pattern back. Then you will glide.", "choices": [
+        {"text": "I'll find them.", "start": true, "reply": "Good. Listen for the whispering. Gold leaves."},
+        {"text": "Why hide it?", "lore": "crane", "reply": "The crane was the first fold ever made. It holds every shape. Such a thing should be hidden. Go.", "start": true}]}],
+    "active": [{"text": "Three elder trees. Gold leaves. They whisper."}],
+    "ready": [{"text": "You have it. Here. Fold like this, corner to corner, then petal, then pull the wings. Press Q to fold, R to choose."},
+              {"text": "Up the stumps to the ridge, then jump and hold to glide across. The page turns from the ledge."}],
+    "done": [{"text": "Fly well, small crane."}]
+  },
+  "pella": {
+    "available": [
+      {"text": "Ahoy! Careful, little sheet, that river will turn you to pulp! Paper and deep water? Never friends."},
+      {"text": "I've lost my three lanterns along this bank. Bring 'em back and I'll fold you a boat. Best boats on the page!", "choices": [
+        {"text": "Deal!", "start": true, "reply": "Ha! Red lanterns, all on this side of the river."},
+        {"text": "Can't I swim?", "reply": "Swim? You're PAPER! Lanterns, then boat. That's how it works.", "start": true}]}],
+    "active": [{"text": "Three red lanterns. This bank. Go go go!"}],
+    "ready": [{"text": "My lanterns! Right, watch: fold in half, fold the hat, open the hull. There's your Boat. A boat floats, so go to the water and fold!"},
+              {"text": "The exit's on the far bank. And there's something shiny on the reed island, if you're curious."}],
+    "done": [{"text": "♪ Ohhh the river is wiiide... ♪ Sorry. Off you go!"}]
+  },
+  "hob": {
+    "available": [
+      {"text": "Oh dear, oh dear. My satchel came unglued and I've only three letters left in one piece!"},
+      {"text": "Would you deliver them? Mira the baker, Tobin at his stall, and Wren at the workshop.", "choices": [
+        {"text": "I'll deliver them.", "start": true, "reply": "Bless your creases! Wren's letter is about her frog design. She'll be thrilled."},
+        {"text": "Why can't you go?", "reply": "Because if I stop sorting, I'll forget who lives where. That's how the Unfolding gets you.", "start": true}]}],
+    "active": [{"text": "Mira, Tobin and Wren. Talk to each of them and give them their letter."}],
+    "ready": [{"text": "All delivered! The village remembers itself. And Wren gave you something, I hear? Try it at the East Gate rampart."}],
+    "done": [{"text": "Safe travels! If you see a letter blowing about on another page, it's probably mine."}]
+  },
+  "mira": {"deliver": [{"text": "A letter for me? From my sister on Page Twelve! Bless you, dear. Have a folded bun. It's paper, but it's the thought."}],
+           "idle": [{"text": "Bread's folding nicely today. If you want the best view in the village, climb on my roof. From the barrels, if you can jump high enough."}]},
+  "tobin": {"deliver": [{"text": "Ah, a letter. A rumour from Page Thirty-Three, a station where they race paper planes. Interesting."}],
+            "idle": [{"text": "Fold-notes, rumours, the odd crease. I trade in all of it. Come back when you've seen more pages, eh?"}]},
+  "wren": {"deliver": [{"text": "MY LETTER! The frog design passed review! Here, you have it, you deserve it! Waterbomb base, fold the legs, pleat the spring!"}],
+           "idle": [{"text": "Hold jump less, jump more! No, wait. Frogs jump high. That's the whole idea. Try the rampart!"}]},
+  "lin": {
+    "available": [
+      {"text": "Mm-hm-hmm... oh! A visitor. Have you seen three little butterflies? They're new, still learning their folds, and they've lost their way."},
+      {"text": "They like high petals. If you can jump like a frog, you'll find them.", "choices": [
+        {"text": "I'll look for them.", "start": true, "reply": "Thank you. Mm-hm-hmm..."}]}],
+    "active": [{"text": "Three little ones. Up on the tall flowers, I think."}],
+    "ready": [{"text": "They're home! Look at them. The Great Rose will open for you now. Leap up the petal stairs."}],
+    "done": [{"text": "The next pages are wilder. Go gently."}]
+  },
+  "lore": {
+    "book-intro": "The Book of a Thousand Folds: 500 pages, each a world.",
+    "crane": "The first fold ever made was a crane. It holds every shape."
+  }
+}

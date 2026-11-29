@@ -1,0 +1,5412 @@
+{
+ "chapter": 3,
+ "title": "The Paper Seas",
+ "theme": "Oceans, islands and underwater worlds.",
+ "pages": [
+  {
+   "page": 101,
+   "name": "The Folded Ocean",
+   "chapter": 3,
+   "brief": "An endless blue-paper sea.",
+   "description": "An endless blue-paper sea. Challenging and large, Folded Ocean is seen in the golden hour, built from marbled, vellum, washi paper in cornflower blue and pearl white.",
+   "layout": "ocean",
+   "tone": "challenging",
+   "size": "large",
+   "timeOfDay": "golden hour",
+   "terrain": "open-sea, rafts, waves; water as layered blue tissue strips",
+   "landmarks": [
+    "Folded Ocean: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of marbled paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "cornflower blue",
+     "pearl white",
+     "coral",
+     "teal"
+    ],
+    "types": [
+     "marbled",
+     "vellum",
+     "washi"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Linwren",
+     "role": "lighthouse keeper",
+     "personality": "shy",
+     "story": "Linwren the lighthouse keeper is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Ashvel",
+     "role": "diver",
+     "personality": "nervous",
+     "story": "Ashvel knows a secret of Folded Ocean but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "crab",
+    "seahorse",
+    "turtle"
+   ],
+   "activities": [
+    "Sail the open paper sea",
+    "Ride paper waves"
+   ],
+   "quests": [
+    {
+     "id": "p101-main",
+     "title": "Restore Folded Ocean",
+     "giver": "Linwren",
+     "kind": "collect",
+     "summary": "Help Linwren restore the creases of Folded Ocean."
+    },
+    {
+     "id": "p101-side",
+     "title": "Ashvel's request",
+     "giver": "Ashvel",
+     "kind": "reach",
+     "summary": "A small favour for Ashvel the diver."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Antique stamp of Folded Ocean"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p101-main"
+    ],
+    "opens": [
+     102
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 141,
+    "instruments": [
+     "wave-rustle sheets",
+     "shell chimes of card"
+    ],
+    "mood": "challenging",
+    "ambience": "paper rustle with crab calls"
+   },
+   "visualIdentity": "Golden hour over Folded Ocean: cornflower blue marbled open sea, long amber shadows from each fold, framed by rafts.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 102,
+   "name": "The Thousand-Island Sea",
+   "chapter": 3,
+   "brief": "Hundreds of tiny paper islands.",
+   "description": "Hundreds of tiny paper islands. Playful and small, Thousand-Island Sea is seen in the morning, built from washi, tracing, tissue paper in teal and pearl white.",
+   "layout": "islands",
+   "tone": "playful",
+   "size": "small",
+   "timeOfDay": "morning",
+   "terrain": "island-chain, sea, shallows; water as layered ocean-blue tissue strips",
+   "landmarks": [
+    "Thousand-Island Sea: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of washi paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "teal",
+     "pearl white",
+     "ocean blue",
+     "coral"
+    ],
+    "types": [
+     "washi",
+     "tracing",
+     "tissue"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Quillo",
+     "role": "pirate",
+     "personality": "curious",
+     "story": "Quillo the pirate is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Sorarue",
+     "role": "cartographer",
+     "personality": "proud",
+     "story": "Sorarue knows a secret of Thousand-Island Sea but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "gull",
+    "whale",
+    "jellyfish"
+   ],
+   "activities": [
+    "Island-hop by boat",
+    "Chart each island for the cartographer"
+   ],
+   "quests": [
+    {
+     "id": "p102-main",
+     "title": "Restore Thousand-Island Sea",
+     "giver": "Quillo",
+     "kind": "use-fold",
+     "summary": "Help Quillo restore the creases of Thousand-Island Sea."
+    },
+    {
+     "id": "p102-side",
+     "title": "Sorarue's request",
+     "giver": "Sorarue",
+     "kind": "reach",
+     "summary": "A small favour for Sorarue the cartographer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Pressed pattern card of Thousand-Island Sea"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p102-main"
+    ],
+    "opens": [
+     103
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 105,
+    "instruments": [
+     "sea-shanty concertina",
+     "bubble-pop pipes"
+    ],
+    "mood": "playful",
+    "ambience": "soft creasing with gull calls"
+   },
+   "visualIdentity": "Morning over Thousand-Island Sea: teal washi island chain, clear light on crisp creases, framed by sea.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 103,
+   "name": "The Coral Paper Kingdom",
+   "chapter": 3,
+   "brief": "Layered coral structures.",
+   "description": "Layered coral structures. Cosy and small, Coral Paper Kingdom is seen in the golden hour, built from vellum, tracing, washi paper in scarlet and sand.",
+   "layout": "underwater",
+   "tone": "cosy",
+   "size": "small",
+   "timeOfDay": "golden hour",
+   "terrain": "seabed, reef, bubbles; water as layered blue tissue strips",
+   "landmarks": [
+    "Coral Paper Kingdom: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of vellum paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "scarlet",
+     "sand",
+     "pearl white",
+     "coral"
+    ],
+    "types": [
+     "vellum",
+     "tracing",
+     "washi"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Fentem",
+     "role": "lighthouse keeper",
+     "personality": "wise",
+     "story": "Fentem the lighthouse keeper is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Tembri",
+     "role": "shipwright",
+     "personality": "nervous",
+     "story": "Tembri knows a secret of Coral Paper Kingdom but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "crab",
+    "octopus",
+    "whale"
+   ],
+   "activities": [
+    "Dive for lost items",
+    "Follow currents through the reef"
+   ],
+   "quests": [
+    {
+     "id": "p103-main",
+     "title": "Restore Coral Paper Kingdom",
+     "giver": "Fentem",
+     "kind": "use-fold",
+     "summary": "Help Fentem restore the creases of Coral Paper Kingdom."
+    },
+    {
+     "id": "p103-side",
+     "title": "Tembri's request",
+     "giver": "Tembri",
+     "kind": "deliver",
+     "summary": "A small favour for Tembri the shipwright."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Tiny bookmark of Coral Paper Kingdom"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p103-main"
+    ],
+    "opens": [
+     104
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 64,
+    "instruments": [
+     "wave-rustle sheets",
+     "shell chimes of card"
+    ],
+    "mood": "cosy",
+    "ambience": "distant page-turns with crab calls"
+   },
+   "visualIdentity": "Golden hour over Coral Paper Kingdom: scarlet vellum seabed, long amber shadows from each fold, framed by reef.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 104,
+   "name": "The Lighthouse Archipelago",
+   "chapter": 3,
+   "brief": "Islands linked by lighthouses.",
+   "description": "Islands linked by lighthouses. Epic and large, Lighthouse Archipelago is seen under an overcast sky, built from marbled, tracing, tissue paper in sand and pearl white.",
+   "layout": "islands",
+   "tone": "epic",
+   "size": "large",
+   "timeOfDay": "overcast",
+   "terrain": "island-chain, sea, shallows; water as layered blue tissue strips",
+   "landmarks": [
+    "Lighthouse Archipelago: the page's centrepiece, folded at grand scale",
+    "a pop-up well of marbled paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "sand",
+     "pearl white",
+     "teal",
+     "coral"
+    ],
+    "types": [
+     "marbled",
+     "tracing",
+     "tissue"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Ellgin",
+     "role": "merchant",
+     "personality": "curious",
+     "story": "Ellgin the merchant is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Fennim",
+     "role": "pirate",
+     "personality": "patient",
+     "story": "Fennim knows a secret of Lighthouse Archipelago but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "jellyfish",
+    "whale",
+    "fish"
+   ],
+   "activities": [
+    "Island-hop by boat",
+    "Chart each island for the cartographer"
+   ],
+   "quests": [
+    {
+     "id": "p104-main",
+     "title": "Restore Lighthouse Archipelago",
+     "giver": "Ellgin",
+     "kind": "talk",
+     "summary": "Help Ellgin restore the creases of Lighthouse Archipelago."
+    },
+    {
+     "id": "p104-side",
+     "title": "Fennim's request",
+     "giver": "Fennim",
+     "kind": "talk",
+     "summary": "A small favour for Fennim the pirate."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Antique charm of Lighthouse Archipelago"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p104-main"
+    ],
+    "opens": [
+     105
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 124,
+    "instruments": [
+     "sea-shanty concertina",
+     "wave-rustle sheets"
+    ],
+    "mood": "epic",
+    "ambience": "soft creasing with jellyfish calls"
+   },
+   "visualIdentity": "Overcast over Lighthouse Archipelago: sand marbled island chain, soft grey light with no harsh shadows, framed by sea.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 105,
+   "name": "The Paper Pirate Cove",
+   "chapter": 3,
+   "brief": "A pirate settlement.",
+   "description": "A pirate settlement. Festive and small, Paper Pirate Cove is seen in the afternoon, built from vellum, tracing, marbled paper in ocean blue and teal.",
+   "layout": "ocean",
+   "tone": "festive",
+   "size": "small",
+   "timeOfDay": "afternoon",
+   "terrain": "open-sea, rafts, waves; water as layered ocean-blue tissue strips",
+   "landmarks": [
+    "Paper Pirate Cove: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of vellum paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "ocean blue",
+     "teal",
+     "sand",
+     "pearl white"
+    ],
+    "types": [
+     "vellum",
+     "tracing",
+     "marbled"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Basab",
+     "role": "lighthouse keeper",
+     "personality": "forgetful",
+     "story": "Basab the lighthouse keeper is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Itofen",
+     "role": "cartographer",
+     "personality": "patient",
+     "story": "Itofen knows a secret of Paper Pirate Cove but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "jellyfish",
+    "octopus",
+    "gull"
+   ],
+   "activities": [
+    "Sail the open paper sea",
+    "Ride paper waves"
+   ],
+   "quests": [
+    {
+     "id": "p105-main",
+     "title": "Restore Paper Pirate Cove",
+     "giver": "Basab",
+     "kind": "reach",
+     "summary": "Help Basab restore the creases of Paper Pirate Cove."
+    },
+    {
+     "id": "p105-side",
+     "title": "Itofen's request",
+     "giver": "Itofen",
+     "kind": "talk",
+     "summary": "A small favour for Itofen the cartographer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Antique ribbon of Paper Pirate Cove"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p105-main"
+    ],
+    "opens": [
+     106
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 107,
+    "instruments": [
+     "bubble-pop pipes",
+     "shell chimes of card"
+    ],
+    "mood": "festive",
+    "ambience": "distant page-turns with jellyfish calls"
+   },
+   "visualIdentity": "Afternoon over Paper Pirate Cove: ocean blue vellum open sea, warm side-light on every fold, framed by rafts.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 106,
+   "name": "The Sunken Storybook",
+   "chapter": 3,
+   "brief": "A submerged giant book.",
+   "description": "A submerged giant book. Eerie and enormous, Sunken Storybook is seen in a storm, built from tracing, washi, tissue paper in teal and sand.",
+   "layout": "underwater",
+   "tone": "eerie",
+   "size": "enormous",
+   "timeOfDay": "storm",
+   "terrain": "seabed, reef, bubbles; water as layered ocean-blue tissue strips",
+   "landmarks": [
+    "Sunken Storybook: the page's centrepiece, folded at towering scale",
+    "a pop-up beacon of tracing paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "teal",
+     "sand",
+     "coral",
+     "ocean blue"
+    ],
+    "types": [
+     "tracing",
+     "washi",
+     "tissue"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Pellmi",
+     "role": "shipwright",
+     "personality": "brave",
+     "story": "Pellmi the shipwright is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Ellash",
+     "role": "sailor",
+     "personality": "mischievous",
+     "story": "Ellash knows a secret of Sunken Storybook but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "seahorse",
+    "ray",
+    "turtle"
+   ],
+   "activities": [
+    "Dive for lost items",
+    "Follow currents through the reef"
+   ],
+   "quests": [
+    {
+     "id": "p106-main",
+     "title": "Restore Sunken Storybook",
+     "giver": "Pellmi",
+     "kind": "deliver",
+     "summary": "Help Pellmi restore the creases of Sunken Storybook."
+    },
+    {
+     "id": "p106-side",
+     "title": "Ellash's request",
+     "giver": "Ellash",
+     "kind": "talk",
+     "summary": "A small favour for Ellash the sailor."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Tiny ribbon of Sunken Storybook"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p106-main"
+    ],
+    "opens": [
+     107
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 95,
+    "instruments": [
+     "shell chimes of card",
+     "sea-shanty concertina"
+    ],
+    "mood": "eerie",
+    "ambience": "soft creasing with seahorse calls"
+   },
+   "visualIdentity": "Storm over Sunken Storybook: teal tracing seabed, flickering paper lightning, framed by reef.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 107,
+   "name": "The Seahorse Gardens",
+   "chapter": 3,
+   "brief": "Gardens filled with paper seahorses.",
+   "description": "Gardens filled with paper seahorses. Playful and large, Seahorse Gardens is seen at noon, built from washi, vellum, marbled paper in sand and coral.",
+   "layout": "garden",
+   "tone": "playful",
+   "size": "large",
+   "timeOfDay": "noon",
+   "terrain": "beds, paths, giant-flowers; water as layered ocean-blue tissue strips",
+   "landmarks": [
+    "Seahorse Gardens: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of washi paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "sand",
+     "coral",
+     "teal",
+     "ocean blue"
+    ],
+    "types": [
+     "washi",
+     "vellum",
+     "marbled"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Brizan",
+     "role": "sailor",
+     "personality": "grumpy but kind",
+     "story": "Brizan the sailor is losing a song to the Unfolding."
+    },
+    {
+     "name": "Itowren",
+     "role": "pirate",
+     "personality": "chatty",
+     "story": "Itowren knows a secret of Seahorse Gardens but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "seahorse",
+    "dolphin",
+    "crab"
+   ],
+   "activities": [
+    "Tend the giant paper flowers",
+    "Petal-platforming"
+   ],
+   "quests": [
+    {
+     "id": "p107-main",
+     "title": "Restore Seahorse Gardens",
+     "giver": "Brizan",
+     "kind": "use-fold",
+     "summary": "Help Brizan restore the creases of Seahorse Gardens."
+    },
+    {
+     "id": "p107-side",
+     "title": "Itowren's request",
+     "giver": "Itowren",
+     "kind": "collect",
+     "summary": "A small favour for Itowren the pirate."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Pressed charm of Seahorse Gardens"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p107-main"
+    ],
+    "opens": [
+     108
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 86,
+    "instruments": [
+     "shell chimes of card",
+     "bubble-pop pipes"
+    ],
+    "mood": "playful",
+    "ambience": "fluttering sheets with seahorse calls"
+   },
+   "visualIdentity": "Noon over Seahorse Gardens: sand washi beds, flat bright light and short cut-paper shadows, framed by paths.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 108,
+   "name": "The Great Whale Passage",
+   "chapter": 3,
+   "brief": "A route through giant whale-shaped cliffs.",
+   "description": "A route through giant whale-shaped cliffs. Peaceful and enormous, Great Whale Passage is seen at night, built from tracing, tissue, washi paper in pearl white and teal.",
+   "layout": "cliffs",
+   "tone": "peaceful",
+   "size": "enormous",
+   "timeOfDay": "night",
+   "terrain": "terraces, cliff-drop, ledges",
+   "landmarks": [
+    "Great Whale Passage: the page's centrepiece, folded at towering scale",
+    "a pop-up statue of tracing paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "pearl white",
+     "teal",
+     "sand",
+     "coral"
+    ],
+    "types": [
+     "tracing",
+     "tissue",
+     "washi"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Wrennim",
+     "role": "sailor",
+     "personality": "curious",
+     "story": "Wrennim the sailor is losing a song to the Unfolding."
+    },
+    {
+     "name": "Itosora",
+     "role": "cartographer",
+     "personality": "nervous",
+     "story": "Itosora knows a secret of Great Whale Passage but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "whale",
+    "gull",
+    "octopus"
+   ],
+   "activities": [
+    "Scale the ledges",
+    "Leap from cliff to cliff"
+   ],
+   "quests": [
+    {
+     "id": "p108-main",
+     "title": "Restore Great Whale Passage",
+     "giver": "Wrennim",
+     "kind": "collect",
+     "summary": "Help Wrennim restore the creases of Great Whale Passage."
+    },
+    {
+     "id": "p108-side",
+     "title": "Itosora's request",
+     "giver": "Itosora",
+     "kind": "collect",
+     "summary": "A small favour for Itosora the cartographer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Printed seal of Great Whale Passage"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p108-main"
+    ],
+    "opens": [
+     109
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 64,
+    "instruments": [
+     "shell chimes of card",
+     "bubble-pop pipes"
+    ],
+    "mood": "peaceful",
+    "ambience": "distant page-turns with whale calls"
+   },
+   "visualIdentity": "Night over Great Whale Passage: pearl white tracing terraces, lantern-lit paper glowing from inside, framed by cliff drop.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 109,
+   "name": "The Paper Jellyfish Deep",
+   "chapter": 3,
+   "brief": "A glowing underwater world.",
+   "description": "A glowing underwater world. Playful and small, Paper Jellyfish Deep is seen in the afternoon, built from vellum, washi, tissue paper in lantern amber and ocean blue.",
+   "layout": "underwater",
+   "tone": "playful",
+   "size": "small",
+   "timeOfDay": "afternoon",
+   "terrain": "seabed, reef, bubbles; water as layered ocean-blue tissue strips",
+   "landmarks": [
+    "Paper Jellyfish Deep: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of vellum paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "lantern amber",
+     "ocean blue",
+     "sand",
+     "teal"
+    ],
+    "types": [
+     "vellum",
+     "washi",
+     "tissue"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Sorami",
+     "role": "fisher",
+     "personality": "grumpy but kind",
+     "story": "Sorami the fisher is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Daxtem",
+     "role": "shipwright",
+     "personality": "nervous",
+     "story": "Daxtem knows a secret of Paper Jellyfish Deep but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "fish",
+    "dolphin",
+    "crab"
+   ],
+   "activities": [
+    "Dive for lost items",
+    "Follow currents through the reef"
+   ],
+   "quests": [
+    {
+     "id": "p109-main",
+     "title": "Restore Paper Jellyfish Deep",
+     "giver": "Sorami",
+     "kind": "reach",
+     "summary": "Help Sorami restore the creases of Paper Jellyfish Deep."
+    },
+    {
+     "id": "p109-side",
+     "title": "Daxtem's request",
+     "giver": "Daxtem",
+     "kind": "collect",
+     "summary": "A small favour for Daxtem the shipwright."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Antique pattern card of Paper Jellyfish Deep"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p109-main"
+    ],
+    "opens": [
+     110
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 90,
+    "instruments": [
+     "bubble-pop pipes",
+     "sea-shanty concertina"
+    ],
+    "mood": "playful",
+    "ambience": "distant page-turns with fish calls"
+   },
+   "visualIdentity": "Afternoon over Paper Jellyfish Deep: lantern amber vellum seabed, warm side-light on every fold, framed by reef.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 110,
+   "name": "The Pearl Palace",
+   "chapter": 3,
+   "brief": "A palace made of layered paper shells.",
+   "description": "A palace made of layered paper shells. Playful and small, Pearl Palace is seen under an overcast sky, built from vellum, tissue, marbled paper in scarlet and coral.",
+   "layout": "temple",
+   "tone": "playful",
+   "size": "small",
+   "timeOfDay": "overcast",
+   "terrain": "stepped-temple, courtyard, pillars",
+   "landmarks": [
+    "Pearl Palace: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of vellum paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "scarlet",
+     "coral",
+     "ocean blue",
+     "pearl white"
+    ],
+    "types": [
+     "vellum",
+     "tissue",
+     "marbled"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Raoak",
+     "role": "lighthouse keeper",
+     "personality": "cheerful",
+     "story": "Raoak the lighthouse keeper is losing a song to the Unfolding."
+    },
+    {
+     "name": "Fenzan",
+     "role": "shipwright",
+     "personality": "chatty",
+     "story": "Fenzan knows a secret of Pearl Palace but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "turtle",
+    "jellyfish",
+    "gull"
+   ],
+   "activities": [
+    "Solve the temple seals",
+    "Climb the stepped faces"
+   ],
+   "quests": [
+    {
+     "id": "p110-main",
+     "title": "Restore Pearl Palace",
+     "giver": "Raoak",
+     "kind": "talk",
+     "summary": "Help Raoak restore the creases of Pearl Palace."
+    },
+    {
+     "id": "p110-side",
+     "title": "Fenzan's request",
+     "giver": "Fenzan",
+     "kind": "collect",
+     "summary": "A small favour for Fenzan the shipwright."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Antique pattern card of Pearl Palace"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p110-main"
+    ],
+    "opens": [
+     111
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 93,
+    "instruments": [
+     "sea-shanty concertina",
+     "shell chimes of card"
+    ],
+    "mood": "playful",
+    "ambience": "paper rustle with turtle calls"
+   },
+   "visualIdentity": "Overcast over Pearl Palace: scarlet vellum stepped temple, soft grey light with no harsh shadows, framed by courtyard.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 111,
+   "name": "The Lost Shipyard",
+   "chapter": 3,
+   "brief": "An abandoned paper shipbuilding town.",
+   "description": "An abandoned paper shipbuilding town. Mysterious and medium, Lost Shipyard is seen at night, built from tissue, washi, marbled paper in coral and ocean blue.",
+   "layout": "city",
+   "tone": "mysterious",
+   "size": "medium",
+   "timeOfDay": "night",
+   "terrain": "grid-streets, blocks, plaza, rooftops",
+   "landmarks": [
+    "Lost Shipyard: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of tissue paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "coral",
+     "ocean blue",
+     "sand",
+     "teal"
+    ],
+    "types": [
+     "tissue",
+     "washi",
+     "marbled"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Ginori",
+     "role": "diver",
+     "personality": "brave",
+     "story": "Ginori the diver is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Quilmar",
+     "role": "fisher",
+     "personality": "mischievous",
+     "story": "Quilmar knows a secret of Lost Shipyard but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "turtle",
+    "whale",
+    "ray"
+   ],
+   "activities": [
+    "Help residents across districts",
+    "Rooftop route"
+   ],
+   "quests": [
+    {
+     "id": "p111-main",
+     "title": "Restore Lost Shipyard",
+     "giver": "Ginori",
+     "kind": "talk",
+     "summary": "Help Ginori restore the creases of Lost Shipyard."
+    },
+    {
+     "id": "p111-side",
+     "title": "Quilmar's request",
+     "giver": "Quilmar",
+     "kind": "deliver",
+     "summary": "A small favour for Quilmar the fisher."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Pressed charm of Lost Shipyard"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "swan"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p111-main"
+    ],
+    "opens": [
+     112
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 97,
+    "instruments": [
+     "wave-rustle sheets",
+     "bubble-pop pipes"
+    ],
+    "mood": "mysterious",
+    "ambience": "soft creasing with turtle calls"
+   },
+   "visualIdentity": "Night over Lost Shipyard: coral tissue grid streets, lantern-lit paper glowing from inside, framed by blocks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 112,
+   "name": "The Floating Market",
+   "chapter": 3,
+   "brief": "A market of drifting paper boats.",
+   "description": "A market of drifting paper boats. Festive and small, Floating Market is seen in the afternoon, built from marbled, vellum, washi paper in coral and pearl white.",
+   "layout": "ocean",
+   "tone": "festive",
+   "size": "small",
+   "timeOfDay": "afternoon",
+   "terrain": "open-sea, rafts, waves; water as layered ocean-blue tissue strips",
+   "landmarks": [
+    "Floating Market: the page's centrepiece, folded at grand scale",
+    "a pop-up well of marbled paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "coral",
+     "pearl white",
+     "teal",
+     "ocean blue"
+    ],
+    "types": [
+     "marbled",
+     "vellum",
+     "washi"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Holloell",
+     "role": "merchant",
+     "personality": "brave",
+     "story": "Holloell the merchant is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Daxpell",
+     "role": "cartographer",
+     "personality": "chatty",
+     "story": "Daxpell knows a secret of Floating Market but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "fish",
+    "seahorse",
+    "gull"
+   ],
+   "activities": [
+    "Sail the open paper sea",
+    "Ride paper waves"
+   ],
+   "quests": [
+    {
+     "id": "p112-main",
+     "title": "Restore Floating Market",
+     "giver": "Holloell",
+     "kind": "talk",
+     "summary": "Help Holloell restore the creases of Floating Market."
+    },
+    {
+     "id": "p112-side",
+     "title": "Daxpell's request",
+     "giver": "Daxpell",
+     "kind": "talk",
+     "summary": "A small favour for Daxpell the cartographer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Pressed stamp of Floating Market"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p112-main"
+    ],
+    "opens": [
+     113
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 114,
+    "instruments": [
+     "shell chimes of card",
+     "bubble-pop pipes"
+    ],
+    "mood": "festive",
+    "ambience": "distant page-turns with fish calls"
+   },
+   "visualIdentity": "Afternoon over Floating Market: coral marbled open sea, warm side-light on every fold, framed by rafts.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 113,
+   "name": "The Stormy Paper Sea",
+   "chapter": 3,
+   "brief": "A world of giant paper waves.",
+   "description": "A world of giant paper waves. Challenging and large, Stormy Paper Sea is seen under an aurora, built from tissue, marbled, tracing paper in ocean blue and coral.",
+   "layout": "ocean",
+   "tone": "challenging",
+   "size": "large",
+   "timeOfDay": "aurora",
+   "terrain": "open-sea, rafts, waves; water as layered ocean-blue tissue strips",
+   "landmarks": [
+    "Stormy Paper Sea: the page's centrepiece, folded at grand scale",
+    "a pop-up well of tissue paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "ocean blue",
+     "coral",
+     "pearl white",
+     "teal"
+    ],
+    "types": [
+     "tissue",
+     "marbled",
+     "tracing"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Tessoak",
+     "role": "merchant",
+     "personality": "shy",
+     "story": "Tessoak the merchant is losing a song to the Unfolding."
+    },
+    {
+     "name": "Sorapip",
+     "role": "diver",
+     "personality": "gentle",
+     "story": "Sorapip knows a secret of Stormy Paper Sea but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "seahorse",
+    "fish",
+    "whale"
+   ],
+   "activities": [
+    "Sail the open paper sea",
+    "Ride paper waves"
+   ],
+   "quests": [
+    {
+     "id": "p113-main",
+     "title": "Restore Stormy Paper Sea",
+     "giver": "Tessoak",
+     "kind": "talk",
+     "summary": "Help Tessoak restore the creases of Stormy Paper Sea."
+    },
+    {
+     "id": "p113-side",
+     "title": "Sorapip's request",
+     "giver": "Sorapip",
+     "kind": "talk",
+     "summary": "A small favour for Sorapip the diver."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Sparkling charm of Stormy Paper Sea"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish",
+    "kite"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p113-main"
+    ],
+    "opens": [
+     114
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 120,
+    "instruments": [
+     "bubble-pop pipes",
+     "sea-shanty concertina"
+    ],
+    "mood": "challenging",
+    "ambience": "distant page-turns with seahorse calls"
+   },
+   "visualIdentity": "Aurora over Stormy Paper Sea: ocean blue tissue open sea, ribbons of tissue aurora, framed by rafts.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 114,
+   "name": "The Turtleback Islands",
+   "chapter": 3,
+   "brief": "Islands shaped like turtles.",
+   "description": "Islands shaped like turtles. Eerie and medium, Turtleback Islands is seen by starlight, built from tracing, vellum, marbled paper in coral and sand.",
+   "layout": "islands",
+   "tone": "eerie",
+   "size": "medium",
+   "timeOfDay": "starlight",
+   "terrain": "island-chain, sea, shallows; water as layered ocean-blue tissue strips",
+   "landmarks": [
+    "Turtleback Islands: the page's centrepiece, folded at grand scale",
+    "a pop-up well of tracing paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "coral",
+     "sand",
+     "ocean blue",
+     "teal"
+    ],
+    "types": [
+     "tracing",
+     "vellum",
+     "marbled"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Baquil",
+     "role": "cartographer",
+     "personality": "wise",
+     "story": "Baquil the cartographer is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Piprue",
+     "role": "shipwright",
+     "personality": "nervous",
+     "story": "Piprue knows a secret of Turtleback Islands but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "turtle",
+    "fish",
+    "dolphin"
+   ],
+   "activities": [
+    "Island-hop by boat",
+    "Chart each island for the cartographer"
+   ],
+   "quests": [
+    {
+     "id": "p114-main",
+     "title": "Restore Turtleback Islands",
+     "giver": "Baquil",
+     "kind": "deliver",
+     "summary": "Help Baquil restore the creases of Turtleback Islands."
+    },
+    {
+     "id": "p114-side",
+     "title": "Piprue's request",
+     "giver": "Piprue",
+     "kind": "talk",
+     "summary": "A small favour for Piprue the shipwright."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Antique stamp of Turtleback Islands"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p114-main"
+    ],
+    "opens": [
+     115
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 110,
+    "instruments": [
+     "wave-rustle sheets",
+     "sea-shanty concertina"
+    ],
+    "mood": "eerie",
+    "ambience": "soft creasing with turtle calls"
+   },
+   "visualIdentity": "Starlight over Turtleback Islands: coral tracing island chain, pin-pricked star sheets overhead, framed by sea.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 115,
+   "name": "The Underwater City",
+   "chapter": 3,
+   "brief": "A complete paper ocean civilization.",
+   "description": "A complete paper ocean civilization. Epic and small, Underwater City is seen at noon, built from tracing, tissue, vellum paper in coral and sand.",
+   "layout": "underwater",
+   "tone": "epic",
+   "size": "small",
+   "timeOfDay": "noon",
+   "terrain": "seabed, reef, bubbles; water as layered ocean-blue tissue strips",
+   "landmarks": [
+    "Underwater City: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of tracing paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "coral",
+     "sand",
+     "ocean blue",
+     "teal"
+    ],
+    "types": [
+     "tracing",
+     "tissue",
+     "vellum"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Saboak",
+     "role": "shipwright",
+     "personality": "curious",
+     "story": "Saboak the shipwright is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Itotob",
+     "role": "cartographer",
+     "personality": "proud",
+     "story": "Itotob knows a secret of Underwater City but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "whale",
+    "gull",
+    "ray"
+   ],
+   "activities": [
+    "Dive for lost items",
+    "Follow currents through the reef"
+   ],
+   "quests": [
+    {
+     "id": "p115-main",
+     "title": "Restore Underwater City",
+     "giver": "Saboak",
+     "kind": "talk",
+     "summary": "Help Saboak restore the creases of Underwater City."
+    },
+    {
+     "id": "p115-side",
+     "title": "Itotob's request",
+     "giver": "Itotob",
+     "kind": "deliver",
+     "summary": "A small favour for Itotob the cartographer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Tiny stamp of Underwater City"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p115-main"
+    ],
+    "opens": [
+     116
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 129,
+    "instruments": [
+     "sea-shanty concertina",
+     "shell chimes of card"
+    ],
+    "mood": "epic",
+    "ambience": "paper rustle with whale calls"
+   },
+   "visualIdentity": "Noon over Underwater City: coral tracing seabed, flat bright light and short cut-paper shadows, framed by reef.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 116,
+   "name": "The Mermaid Fold Lagoon",
+   "chapter": 3,
+   "brief": "A lagoon inhabited by paper merfolk.",
+   "description": "A lagoon inhabited by paper merfolk. Mysterious and small, Mermaid Fold Lagoon is seen in the mist, built from tissue, vellum, marbled paper in teal and pearl white.",
+   "layout": "ocean",
+   "tone": "mysterious",
+   "size": "small",
+   "timeOfDay": "mist",
+   "terrain": "open-sea, rafts, waves; water as layered ocean-blue tissue strips",
+   "landmarks": [
+    "Mermaid Fold Lagoon: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of tissue paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "teal",
+     "pearl white",
+     "ocean blue",
+     "sand"
+    ],
+    "types": [
+     "tissue",
+     "vellum",
+     "marbled"
+    ],
+    "pattern": "pinstripe"
+   },
+   "npcs": [
+    {
+     "name": "Ashwren",
+     "role": "diver",
+     "personality": "forgetful",
+     "story": "Ashwren the diver is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Nimell",
+     "role": "merchant",
+     "personality": "patient",
+     "story": "Nimell knows a secret of Mermaid Fold Lagoon but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "jellyfish",
+    "ray",
+    "gull"
+   ],
+   "activities": [
+    "Sail the open paper sea",
+    "Ride paper waves"
+   ],
+   "quests": [
+    {
+     "id": "p116-main",
+     "title": "Restore Mermaid Fold Lagoon",
+     "giver": "Ashwren",
+     "kind": "talk",
+     "summary": "Help Ashwren restore the creases of Mermaid Fold Lagoon."
+    },
+    {
+     "id": "p116-side",
+     "title": "Nimell's request",
+     "giver": "Nimell",
+     "kind": "deliver",
+     "summary": "A small favour for Nimell the merchant."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Pressed bookmark of Mermaid Fold Lagoon"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p116-main"
+    ],
+    "opens": [
+     117
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 98,
+    "instruments": [
+     "bubble-pop pipes",
+     "shell chimes of card"
+    ],
+    "mood": "mysterious",
+    "ambience": "soft creasing with jellyfish calls"
+   },
+   "visualIdentity": "Mist over Mermaid Fold Lagoon: teal tissue open sea, tracing-paper mist layers, framed by rafts.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 117,
+   "name": "The Sunken Clock Tower",
+   "chapter": 3,
+   "brief": "A submerged clock tower.",
+   "description": "A submerged clock tower. Peaceful and large, Sunken Clock Tower is seen in the golden hour, built from vellum, tissue, tracing paper in pearl white and ocean blue.",
+   "layout": "underwater",
+   "tone": "peaceful",
+   "size": "large",
+   "timeOfDay": "golden hour",
+   "terrain": "seabed, reef, bubbles; water as layered ocean-blue tissue strips",
+   "landmarks": [
+    "Sunken Clock Tower: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of vellum paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "pearl white",
+     "ocean blue",
+     "teal",
+     "coral"
+    ],
+    "types": [
+     "vellum",
+     "tissue",
+     "tracing"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Rasora",
+     "role": "lighthouse keeper",
+     "personality": "curious",
+     "story": "Rasora the lighthouse keeper is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Fenmi",
+     "role": "shipwright",
+     "personality": "patient",
+     "story": "Fenmi knows a secret of Sunken Clock Tower but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "ray",
+    "fish",
+    "seahorse"
+   ],
+   "activities": [
+    "Dive for lost items",
+    "Follow currents through the reef"
+   ],
+   "quests": [
+    {
+     "id": "p117-main",
+     "title": "Restore Sunken Clock Tower",
+     "giver": "Rasora",
+     "kind": "deliver",
+     "summary": "Help Rasora restore the creases of Sunken Clock Tower."
+    },
+    {
+     "id": "p117-side",
+     "title": "Fenmi's request",
+     "giver": "Fenmi",
+     "kind": "reach",
+     "summary": "A small favour for Fenmi the shipwright."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Sparkling stamp of Sunken Clock Tower"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p117-main"
+    ],
+    "opens": [
+     118
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 64,
+    "instruments": [
+     "shell chimes of card",
+     "bubble-pop pipes"
+    ],
+    "mood": "peaceful",
+    "ambience": "distant page-turns with ray calls"
+   },
+   "visualIdentity": "Golden hour over Sunken Clock Tower: pearl white vellum seabed, long amber shadows from each fold, framed by reef.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 118,
+   "name": "The Sea Dragon Trench",
+   "chapter": 3,
+   "brief": "A deep-sea dragon habitat.",
+   "description": "A deep-sea dragon habitat. Challenging and medium, Sea Dragon Trench is seen at dusk, built from vellum, washi, tissue paper in coral and pearl white.",
+   "layout": "underwater",
+   "tone": "challenging",
+   "size": "medium",
+   "timeOfDay": "dusk",
+   "terrain": "seabed, reef, bubbles; water as layered ocean-blue tissue strips",
+   "landmarks": [
+    "Sea Dragon Trench: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of vellum paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "coral",
+     "pearl white",
+     "ocean blue",
+     "teal"
+    ],
+    "types": [
+     "vellum",
+     "washi",
+     "tissue"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Linsab",
+     "role": "fisher",
+     "personality": "shy",
+     "story": "Linsab the fisher is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Sorara",
+     "role": "cartographer",
+     "personality": "mischievous",
+     "story": "Sorara knows a secret of Sea Dragon Trench but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "seahorse",
+    "ray",
+    "gull"
+   ],
+   "activities": [
+    "Dive for lost items",
+    "Follow currents through the reef"
+   ],
+   "quests": [
+    {
+     "id": "p118-main",
+     "title": "Restore Sea Dragon Trench",
+     "giver": "Linsab",
+     "kind": "use-fold",
+     "summary": "Help Linsab restore the creases of Sea Dragon Trench."
+    },
+    {
+     "id": "p118-side",
+     "title": "Sorara's request",
+     "giver": "Sorara",
+     "kind": "talk",
+     "summary": "A small favour for Sorara the cartographer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Pressed charm of Sea Dragon Trench"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p118-main"
+    ],
+    "opens": [
+     119
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 121,
+    "instruments": [
+     "bubble-pop pipes",
+     "sea-shanty concertina"
+    ],
+    "mood": "challenging",
+    "ambience": "fluttering sheets with seahorse calls"
+   },
+   "visualIdentity": "Dusk over Sea Dragon Trench: coral vellum seabed, purple sky of layered sheets, framed by reef.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 119,
+   "name": "The Floating Lantern Sea",
+   "chapter": 3,
+   "brief": "A glowing night-time ocean.",
+   "description": "A glowing night-time ocean. Epic and large, Floating Lantern Sea is seen at dusk, built from tissue, tracing, marbled paper in lantern amber and coral.",
+   "layout": "ocean",
+   "tone": "epic",
+   "size": "large",
+   "timeOfDay": "dusk",
+   "terrain": "open-sea, rafts, waves; water as layered blue tissue strips",
+   "landmarks": [
+    "Floating Lantern Sea: the page's centrepiece, folded at grand scale",
+    "a pop-up well of tissue paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "lantern amber",
+     "coral",
+     "pearl white",
+     "sand"
+    ],
+    "types": [
+     "tissue",
+     "tracing",
+     "marbled"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Kaisora",
+     "role": "pirate",
+     "personality": "brave",
+     "story": "Kaisora the pirate is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Sabell",
+     "role": "fisher",
+     "personality": "gentle",
+     "story": "Sabell knows a secret of Floating Lantern Sea but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "octopus",
+    "dolphin",
+    "turtle"
+   ],
+   "activities": [
+    "Sail the open paper sea",
+    "Ride paper waves"
+   ],
+   "quests": [
+    {
+     "id": "p119-main",
+     "title": "Restore Floating Lantern Sea",
+     "giver": "Kaisora",
+     "kind": "reach",
+     "summary": "Help Kaisora restore the creases of Floating Lantern Sea."
+    },
+    {
+     "id": "p119-side",
+     "title": "Sabell's request",
+     "giver": "Sabell",
+     "kind": "collect",
+     "summary": "A small favour for Sabell the fisher."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Pressed stamp of Floating Lantern Sea"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p119-main"
+    ],
+    "opens": [
+     120
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 127,
+    "instruments": [
+     "bubble-pop pipes",
+     "wave-rustle sheets"
+    ],
+    "mood": "epic",
+    "ambience": "soft creasing with octopus calls"
+   },
+   "visualIdentity": "Dusk over Floating Lantern Sea: lantern amber tissue open sea, purple sky of layered sheets, framed by rafts.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 120,
+   "name": "The Paper Submarine Station",
+   "chapter": 3,
+   "brief": "An underwater exploration base.",
+   "description": "An underwater exploration base. Mysterious and large, Paper Submarine Station is seen at dawn, built from vellum, tracing, washi paper in sand and pearl white.",
+   "layout": "underwater",
+   "tone": "mysterious",
+   "size": "large",
+   "timeOfDay": "dawn",
+   "terrain": "seabed, reef, bubbles; water as layered blue tissue strips",
+   "landmarks": [
+    "Paper Submarine Station: the page's centrepiece, folded at grand scale",
+    "a pop-up well of vellum paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "sand",
+     "pearl white",
+     "teal",
+     "coral"
+    ],
+    "types": [
+     "vellum",
+     "tracing",
+     "washi"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Tobwren",
+     "role": "diver",
+     "personality": "wise",
+     "story": "Tobwren the diver is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Tesssora",
+     "role": "merchant",
+     "personality": "patient",
+     "story": "Tesssora knows a secret of Paper Submarine Station but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "fish",
+    "jellyfish",
+    "octopus"
+   ],
+   "activities": [
+    "Dive for lost items",
+    "Follow currents through the reef"
+   ],
+   "quests": [
+    {
+     "id": "p120-main",
+     "title": "Restore Paper Submarine Station",
+     "giver": "Tobwren",
+     "kind": "use-fold",
+     "summary": "Help Tobwren restore the creases of Paper Submarine Station."
+    },
+    {
+     "id": "p120-side",
+     "title": "Tesssora's request",
+     "giver": "Tesssora",
+     "kind": "deliver",
+     "summary": "A small favour for Tesssora the merchant."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Printed ribbon of Paper Submarine Station"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p120-main"
+    ],
+    "opens": [
+     121
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 86,
+    "instruments": [
+     "wave-rustle sheets",
+     "bubble-pop pipes"
+    ],
+    "mood": "mysterious",
+    "ambience": "fluttering sheets with fish calls"
+   },
+   "visualIdentity": "Dawn over Paper Submarine Station: sand vellum seabed, pink light through tissue clouds, framed by reef.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 121,
+   "name": "The Blue Whale Cathedral",
+   "chapter": 3,
+   "brief": "A vast whale-shaped structure.",
+   "description": "A vast whale-shaped structure. Cosy and large, Blue Whale Cathedral is seen in the morning, built from washi, marbled, tracing paper in cornflower blue and pearl white.",
+   "layout": "temple",
+   "tone": "cosy",
+   "size": "large",
+   "timeOfDay": "morning",
+   "terrain": "stepped-temple, courtyard, pillars",
+   "landmarks": [
+    "Blue Whale Cathedral: the page's centrepiece, folded at grand scale",
+    "a pop-up well of washi paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "cornflower blue",
+     "pearl white",
+     "coral",
+     "sand"
+    ],
+    "types": [
+     "washi",
+     "marbled",
+     "tracing"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Brisab",
+     "role": "sailor",
+     "personality": "cheerful",
+     "story": "Brisab the sailor is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Oridax",
+     "role": "fisher",
+     "personality": "gentle",
+     "story": "Oridax knows a secret of Blue Whale Cathedral but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "whale",
+    "octopus",
+    "gull"
+   ],
+   "activities": [
+    "Solve the temple seals",
+    "Climb the stepped faces"
+   ],
+   "quests": [
+    {
+     "id": "p121-main",
+     "title": "Restore Blue Whale Cathedral",
+     "giver": "Brisab",
+     "kind": "collect",
+     "summary": "Help Brisab restore the creases of Blue Whale Cathedral."
+    },
+    {
+     "id": "p121-side",
+     "title": "Oridax's request",
+     "giver": "Oridax",
+     "kind": "deliver",
+     "summary": "A small favour for Oridax the fisher."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Antique stamp of Blue Whale Cathedral"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p121-main"
+    ],
+    "opens": [
+     122
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 65,
+    "instruments": [
+     "shell chimes of card",
+     "wave-rustle sheets"
+    ],
+    "mood": "cosy",
+    "ambience": "distant page-turns with whale calls"
+   },
+   "visualIdentity": "Morning over Blue Whale Cathedral: cornflower blue washi stepped temple, clear light on crisp creases, framed by courtyard.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 122,
+   "name": "The Seaweed Forest",
+   "chapter": 3,
+   "brief": "A forest of folded paper plants.",
+   "description": "A forest of folded paper plants. Cosy and small, Seaweed Forest is seen at dusk, built from tracing, vellum, tissue paper in pearl white and teal.",
+   "layout": "underwater",
+   "tone": "cosy",
+   "size": "small",
+   "timeOfDay": "dusk",
+   "terrain": "seabed, reef, bubbles; water as layered blue tissue strips",
+   "landmarks": [
+    "Seaweed Forest: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of tracing paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "pearl white",
+     "teal",
+     "coral",
+     "sand"
+    ],
+    "types": [
+     "tracing",
+     "vellum",
+     "tissue"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Veloak",
+     "role": "merchant",
+     "personality": "wise",
+     "story": "Veloak the merchant is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Oakbri",
+     "role": "pirate",
+     "personality": "nervous",
+     "story": "Oakbri knows a secret of Seaweed Forest but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "gull",
+    "seahorse",
+    "turtle"
+   ],
+   "activities": [
+    "Dive for lost items",
+    "Follow currents through the reef"
+   ],
+   "quests": [
+    {
+     "id": "p122-main",
+     "title": "Restore Seaweed Forest",
+     "giver": "Veloak",
+     "kind": "talk",
+     "summary": "Help Veloak restore the creases of Seaweed Forest."
+    },
+    {
+     "id": "p122-side",
+     "title": "Oakbri's request",
+     "giver": "Oakbri",
+     "kind": "deliver",
+     "summary": "A small favour for Oakbri the pirate."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Antique ribbon of Seaweed Forest"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p122-main"
+    ],
+    "opens": [
+     123
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 84,
+    "instruments": [
+     "bubble-pop pipes",
+     "shell chimes of card"
+    ],
+    "mood": "cosy",
+    "ambience": "paper rustle with gull calls"
+   },
+   "visualIdentity": "Dusk over Seaweed Forest: pearl white tracing seabed, purple sky of layered sheets, framed by reef.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 123,
+   "name": "The Lost Treasure Reef",
+   "chapter": 3,
+   "brief": "A treasure-filled reef.",
+   "description": "A treasure-filled reef. Mysterious and large, Lost Treasure Reef is seen at dusk, built from washi, tracing, tissue paper in coral and sand.",
+   "layout": "underwater",
+   "tone": "mysterious",
+   "size": "large",
+   "timeOfDay": "dusk",
+   "terrain": "seabed, reef, bubbles; water as layered ocean-blue tissue strips",
+   "landmarks": [
+    "Lost Treasure Reef: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of washi paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "coral",
+     "sand",
+     "ocean blue",
+     "pearl white"
+    ],
+    "types": [
+     "washi",
+     "tracing",
+     "tissue"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Pellmi",
+     "role": "merchant",
+     "personality": "brave",
+     "story": "Pellmi the merchant is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Oaklo",
+     "role": "lighthouse keeper",
+     "personality": "chatty",
+     "story": "Oaklo knows a secret of Lost Treasure Reef but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "ray",
+    "turtle",
+    "crab"
+   ],
+   "activities": [
+    "Dive for lost items",
+    "Follow currents through the reef"
+   ],
+   "quests": [
+    {
+     "id": "p123-main",
+     "title": "Restore Lost Treasure Reef",
+     "giver": "Pellmi",
+     "kind": "talk",
+     "summary": "Help Pellmi restore the creases of Lost Treasure Reef."
+    },
+    {
+     "id": "p123-side",
+     "title": "Oaklo's request",
+     "giver": "Oaklo",
+     "kind": "collect",
+     "summary": "A small favour for Oaklo the lighthouse keeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Sparkling charm of Lost Treasure Reef"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p123-main"
+    ],
+    "opens": [
+     124
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 87,
+    "instruments": [
+     "bubble-pop pipes",
+     "shell chimes of card"
+    ],
+    "mood": "mysterious",
+    "ambience": "paper rustle with ray calls"
+   },
+   "visualIdentity": "Dusk over Lost Treasure Reef: coral washi seabed, purple sky of layered sheets, framed by reef.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 124,
+   "name": "The Paper Dolphin Bay",
+   "chapter": 3,
+   "brief": "A dolphin-filled bay.",
+   "description": "A dolphin-filled bay. Playful and large, Paper Dolphin Bay is seen at dawn, built from tracing, vellum, tissue paper in pearl white and coral.",
+   "layout": "ocean",
+   "tone": "playful",
+   "size": "large",
+   "timeOfDay": "dawn",
+   "terrain": "open-sea, rafts, waves; water as layered blue tissue strips",
+   "landmarks": [
+    "Paper Dolphin Bay: the page's centrepiece, folded at grand scale",
+    "a pop-up well of tracing paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "pearl white",
+     "coral",
+     "teal",
+     "sand"
+    ],
+    "types": [
+     "tracing",
+     "vellum",
+     "tissue"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Quiltem",
+     "role": "diver",
+     "personality": "forgetful",
+     "story": "Quiltem the diver is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Pelltess",
+     "role": "shipwright",
+     "personality": "gentle",
+     "story": "Pelltess knows a secret of Paper Dolphin Bay but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "dolphin",
+    "jellyfish",
+    "turtle"
+   ],
+   "activities": [
+    "Sail the open paper sea",
+    "Ride paper waves"
+   ],
+   "quests": [
+    {
+     "id": "p124-main",
+     "title": "Restore Paper Dolphin Bay",
+     "giver": "Quiltem",
+     "kind": "use-fold",
+     "summary": "Help Quiltem restore the creases of Paper Dolphin Bay."
+    },
+    {
+     "id": "p124-side",
+     "title": "Pelltess's request",
+     "giver": "Pelltess",
+     "kind": "deliver",
+     "summary": "A small favour for Pelltess the shipwright."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Pressed stamp of Paper Dolphin Bay"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p124-main"
+    ],
+    "opens": [
+     125
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 99,
+    "instruments": [
+     "shell chimes of card",
+     "wave-rustle sheets"
+    ],
+    "mood": "playful",
+    "ambience": "distant page-turns with dolphin calls"
+   },
+   "visualIdentity": "Dawn over Paper Dolphin Bay: pearl white tracing open sea, pink light through tissue clouds, framed by rafts.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 125,
+   "name": "The Shipwreck Maze",
+   "chapter": 3,
+   "brief": "A maze of sunken ships.",
+   "description": "A maze of sunken ships. Festive and large, Shipwreck Maze is seen at dawn, built from washi, vellum, tracing paper in coral and sand.",
+   "layout": "maze",
+   "tone": "festive",
+   "size": "large",
+   "timeOfDay": "dawn",
+   "terrain": "maze-walls, centre-goal",
+   "landmarks": [
+    "Shipwreck Maze: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of washi paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "coral",
+     "sand",
+     "ocean blue",
+     "teal"
+    ],
+    "types": [
+     "washi",
+     "vellum",
+     "tracing"
+    ],
+    "pattern": "pinstripe"
+   },
+   "npcs": [
+    {
+     "name": "Wrenvel",
+     "role": "shipwright",
+     "personality": "curious",
+     "story": "Wrenvel the shipwright is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Velsora",
+     "role": "fisher",
+     "personality": "mischievous",
+     "story": "Velsora knows a secret of Shipwreck Maze but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "fish",
+    "gull",
+    "crab"
+   ],
+   "activities": [
+    "Find the centre of Shipwreck Maze",
+    "Fold-pattern doors that open in sequence"
+   ],
+   "quests": [
+    {
+     "id": "p125-main",
+     "title": "Restore Shipwreck Maze",
+     "giver": "Wrenvel",
+     "kind": "use-fold",
+     "summary": "Help Wrenvel restore the creases of Shipwreck Maze."
+    },
+    {
+     "id": "p125-side",
+     "title": "Velsora's request",
+     "giver": "Velsora",
+     "kind": "talk",
+     "summary": "A small favour for Velsora the fisher."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Printed seal of Shipwreck Maze"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p125-main"
+    ],
+    "opens": [
+     126
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 95,
+    "instruments": [
+     "shell chimes of card",
+     "bubble-pop pipes"
+    ],
+    "mood": "festive",
+    "ambience": "paper rustle with fish calls"
+   },
+   "visualIdentity": "Dawn over Shipwreck Maze: coral washi maze walls, pink light through tissue clouds, framed by centre goal.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 126,
+   "name": "The Giant Crab Fortress",
+   "chapter": 3,
+   "brief": "A fortress guarded by paper crabs.",
+   "description": "A fortress guarded by paper crabs. Festive and large, Giant Crab Fortress is seen under an overcast sky, built from vellum, tracing, tissue paper in teal and coral.",
+   "layout": "temple",
+   "tone": "festive",
+   "size": "large",
+   "timeOfDay": "overcast",
+   "terrain": "stepped-temple, courtyard, pillars",
+   "landmarks": [
+    "Giant Crab Fortress: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of vellum paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "teal",
+     "coral",
+     "pearl white",
+     "ocean blue"
+    ],
+    "types": [
+     "vellum",
+     "tracing",
+     "tissue"
+    ],
+    "pattern": "pinstripe"
+   },
+   "npcs": [
+    {
+     "name": "Velpell",
+     "role": "diver",
+     "personality": "brave",
+     "story": "Velpell the diver is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Oripell",
+     "role": "lighthouse keeper",
+     "personality": "proud",
+     "story": "Oripell knows a secret of Giant Crab Fortress but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "crab",
+    "seahorse",
+    "fish"
+   ],
+   "activities": [
+    "Solve the temple seals",
+    "Climb the stepped faces"
+   ],
+   "quests": [
+    {
+     "id": "p126-main",
+     "title": "Restore Giant Crab Fortress",
+     "giver": "Velpell",
+     "kind": "reach",
+     "summary": "Help Velpell restore the creases of Giant Crab Fortress."
+    },
+    {
+     "id": "p126-side",
+     "title": "Oripell's request",
+     "giver": "Oripell",
+     "kind": "talk",
+     "summary": "A small favour for Oripell the lighthouse keeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Tiny ribbon of Giant Crab Fortress"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p126-main"
+    ],
+    "opens": [
+     127
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 99,
+    "instruments": [
+     "wave-rustle sheets",
+     "sea-shanty concertina"
+    ],
+    "mood": "festive",
+    "ambience": "distant page-turns with crab calls"
+   },
+   "visualIdentity": "Overcast over Giant Crab Fortress: teal vellum stepped temple, soft grey light with no harsh shadows, framed by courtyard.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 127,
+   "name": "The Moonlit Coast",
+   "chapter": 3,
+   "brief": "A silver-paper shoreline.",
+   "description": "A silver-paper shoreline. Festive and small, Moonlit Coast is seen at night, built from washi, vellum, tracing paper in silver and pearl white.",
+   "layout": "ocean",
+   "tone": "festive",
+   "size": "small",
+   "timeOfDay": "night",
+   "terrain": "open-sea, rafts, waves; water as layered ocean-blue tissue strips",
+   "landmarks": [
+    "Moonlit Coast: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of washi paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "silver",
+     "pearl white",
+     "teal",
+     "ocean blue"
+    ],
+    "types": [
+     "washi",
+     "vellum",
+     "tracing"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Ruequil",
+     "role": "shipwright",
+     "personality": "curious",
+     "story": "Ruequil the shipwright is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Fenlin",
+     "role": "diver",
+     "personality": "nervous",
+     "story": "Fenlin knows a secret of Moonlit Coast but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "crab",
+    "gull",
+    "whale"
+   ],
+   "activities": [
+    "Sail the open paper sea",
+    "Ride paper waves"
+   ],
+   "quests": [
+    {
+     "id": "p127-main",
+     "title": "Restore Moonlit Coast",
+     "giver": "Ruequil",
+     "kind": "talk",
+     "summary": "Help Ruequil restore the creases of Moonlit Coast."
+    },
+    {
+     "id": "p127-side",
+     "title": "Fenlin's request",
+     "giver": "Fenlin",
+     "kind": "collect",
+     "summary": "A small favour for Fenlin the diver."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Sparkling bookmark of Moonlit Coast"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p127-main"
+    ],
+    "opens": [
+     128
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 103,
+    "instruments": [
+     "sea-shanty concertina",
+     "bubble-pop pipes"
+    ],
+    "mood": "festive",
+    "ambience": "paper rustle with crab calls"
+   },
+   "visualIdentity": "Night over Moonlit Coast: silver washi open sea, lantern-lit paper glowing from inside, framed by rafts.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 128,
+   "name": "The Frozen Sea",
+   "chapter": 3,
+   "brief": "An ocean covered in folded ice.",
+   "description": "An ocean covered in folded ice. Mysterious and medium, Frozen Sea is seen in the mist, built from tracing, marbled, tissue paper in scarlet and sand.",
+   "layout": "glacier",
+   "tone": "mysterious",
+   "size": "medium",
+   "timeOfDay": "mist",
+   "terrain": "ice-shelves, crevasses, snowfields; water as layered blue tissue strips",
+   "landmarks": [
+    "Frozen Sea: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of tracing paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "scarlet",
+     "sand",
+     "teal",
+     "coral"
+    ],
+    "types": [
+     "tracing",
+     "marbled",
+     "tissue"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Brinim",
+     "role": "cartographer",
+     "personality": "wise",
+     "story": "Brinim the cartographer is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Wrenlo",
+     "role": "lighthouse keeper",
+     "personality": "chatty",
+     "story": "Wrenlo knows a secret of Frozen Sea but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "fish",
+    "gull",
+    "dolphin"
+   ],
+   "activities": [
+    "Slide across ice shelves",
+    "Cross crevasses"
+   ],
+   "quests": [
+    {
+     "id": "p128-main",
+     "title": "Restore Frozen Sea",
+     "giver": "Brinim",
+     "kind": "talk",
+     "summary": "Help Brinim restore the creases of Frozen Sea."
+    },
+    {
+     "id": "p128-side",
+     "title": "Wrenlo's request",
+     "giver": "Wrenlo",
+     "kind": "reach",
+     "summary": "A small favour for Wrenlo the lighthouse keeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 11,
+    "goldenCrease": 1,
+    "special": "Printed stamp of Frozen Sea"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "boat"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p128-main"
+    ],
+    "opens": [
+     129
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 110,
+    "instruments": [
+     "shell chimes of card",
+     "wave-rustle sheets"
+    ],
+    "mood": "mysterious",
+    "ambience": "fluttering sheets with fish calls"
+   },
+   "visualIdentity": "Mist over Frozen Sea: scarlet tracing ice shelves, tracing-paper mist layers, framed by crevasses.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 129,
+   "name": "The Coral Maze",
+   "chapter": 3,
+   "brief": "A twisting coral labyrinth.",
+   "description": "A twisting coral labyrinth. Cosy and medium, Coral Maze is seen at night, built from washi, vellum, tissue paper in coral and ocean blue.",
+   "layout": "maze",
+   "tone": "cosy",
+   "size": "medium",
+   "timeOfDay": "night",
+   "terrain": "maze-walls, centre-goal",
+   "landmarks": [
+    "Coral Maze: the page's centrepiece, folded at grand scale",
+    "a pop-up well of washi paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "coral",
+     "ocean blue",
+     "pearl white",
+     "teal"
+    ],
+    "types": [
+     "washi",
+     "vellum",
+     "tissue"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Daxdax",
+     "role": "cartographer",
+     "personality": "brave",
+     "story": "Daxdax the cartographer is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Nimra",
+     "role": "merchant",
+     "personality": "mischievous",
+     "story": "Nimra knows a secret of Coral Maze but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "octopus",
+    "jellyfish",
+    "ray"
+   ],
+   "activities": [
+    "Find the centre of Coral Maze",
+    "Fold-pattern doors that open in sequence"
+   ],
+   "quests": [
+    {
+     "id": "p129-main",
+     "title": "Restore Coral Maze",
+     "giver": "Daxdax",
+     "kind": "use-fold",
+     "summary": "Help Daxdax restore the creases of Coral Maze."
+    },
+    {
+     "id": "p129-side",
+     "title": "Nimra's request",
+     "giver": "Nimra",
+     "kind": "talk",
+     "summary": "A small favour for Nimra the merchant."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Pressed stamp of Coral Maze"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p129-main"
+    ],
+    "opens": [
+     130
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 64,
+    "instruments": [
+     "sea-shanty concertina",
+     "bubble-pop pipes"
+    ],
+    "mood": "cosy",
+    "ambience": "fluttering sheets with octopus calls"
+   },
+   "visualIdentity": "Night over Coral Maze: coral washi maze walls, lantern-lit paper glowing from inside, framed by centre goal.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 130,
+   "name": "The Sea Turtle Sanctuary",
+   "chapter": 3,
+   "brief": "A protected marine world.",
+   "description": "A protected marine world. Mysterious and medium, Sea Turtle Sanctuary is seen by starlight, built from vellum, marbled, tissue paper in coral and ocean blue.",
+   "layout": "ocean",
+   "tone": "mysterious",
+   "size": "medium",
+   "timeOfDay": "starlight",
+   "terrain": "open-sea, rafts, waves; water as layered ocean-blue tissue strips",
+   "landmarks": [
+    "Sea Turtle Sanctuary: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of vellum paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "coral",
+     "ocean blue",
+     "teal",
+     "sand"
+    ],
+    "types": [
+     "vellum",
+     "marbled",
+     "tissue"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Temrue",
+     "role": "fisher",
+     "personality": "dramatic",
+     "story": "Temrue the fisher is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Sabori",
+     "role": "pirate",
+     "personality": "mischievous",
+     "story": "Sabori knows a secret of Sea Turtle Sanctuary but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "turtle",
+    "gull",
+    "crab"
+   ],
+   "activities": [
+    "Sail the open paper sea",
+    "Ride paper waves"
+   ],
+   "quests": [
+    {
+     "id": "p130-main",
+     "title": "Restore Sea Turtle Sanctuary",
+     "giver": "Temrue",
+     "kind": "reach",
+     "summary": "Help Temrue restore the creases of Sea Turtle Sanctuary."
+    },
+    {
+     "id": "p130-side",
+     "title": "Sabori's request",
+     "giver": "Sabori",
+     "kind": "reach",
+     "summary": "A small favour for Sabori the pirate."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Printed bookmark of Sea Turtle Sanctuary"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [
+    "turtle"
+   ],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p130-main"
+    ],
+    "opens": [
+     131
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 97,
+    "instruments": [
+     "sea-shanty concertina",
+     "shell chimes of card"
+    ],
+    "mood": "mysterious",
+    "ambience": "soft creasing with turtle calls"
+   },
+   "visualIdentity": "Starlight over Sea Turtle Sanctuary: coral vellum open sea, pin-pricked star sheets overhead, framed by rafts.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 131,
+   "name": "The Floating City of Sails",
+   "chapter": 3,
+   "brief": "A city of paper sailing vessels.",
+   "description": "A city of paper sailing vessels. Epic and medium, Floating City of Sails is seen at dusk, built from marbled, vellum, tracing paper in coral and sand.",
+   "layout": "sky",
+   "tone": "epic",
+   "size": "medium",
+   "timeOfDay": "dusk",
+   "terrain": "floating-islands, cloud-steps, void",
+   "landmarks": [
+    "Floating City of Sails: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of marbled paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "coral",
+     "sand",
+     "teal",
+     "ocean blue"
+    ],
+    "types": [
+     "marbled",
+     "vellum",
+     "tracing"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Zanvel",
+     "role": "shipwright",
+     "personality": "curious",
+     "story": "Zanvel the shipwright is losing a song to the Unfolding."
+    },
+    {
+     "name": "Rabri",
+     "role": "cartographer",
+     "personality": "nervous",
+     "story": "Rabri knows a secret of Floating City of Sails but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "dolphin",
+    "jellyfish",
+    "turtle"
+   ],
+   "activities": [
+    "Glide between floating islands",
+    "Ride updrafts"
+   ],
+   "quests": [
+    {
+     "id": "p131-main",
+     "title": "Restore Floating City of Sails",
+     "giver": "Zanvel",
+     "kind": "talk",
+     "summary": "Help Zanvel restore the creases of Floating City of Sails."
+    },
+    {
+     "id": "p131-side",
+     "title": "Rabri's request",
+     "giver": "Rabri",
+     "kind": "reach",
+     "summary": "A small favour for Rabri the cartographer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Sparkling seal of Floating City of Sails"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p131-main"
+    ],
+    "opens": [
+     132
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 130,
+    "instruments": [
+     "shell chimes of card",
+     "bubble-pop pipes"
+    ],
+    "mood": "epic",
+    "ambience": "distant page-turns with dolphin calls"
+   },
+   "visualIdentity": "Dusk over Floating City of Sails: coral marbled floating islands, purple sky of layered sheets, framed by cloud steps.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 132,
+   "name": "The Ocean Observatory",
+   "chapter": 3,
+   "brief": "A giant underwater research dome.",
+   "description": "A giant underwater research dome. Cosy and enormous, Ocean Observatory is seen in the golden hour, built from marbled, washi, tissue paper in pearl white and coral.",
+   "layout": "underwater",
+   "tone": "cosy",
+   "size": "enormous",
+   "timeOfDay": "golden hour",
+   "terrain": "seabed, reef, bubbles; water as layered ocean-blue tissue strips",
+   "landmarks": [
+    "Ocean Observatory: the page's centrepiece, folded at towering scale",
+    "a pop-up well of marbled paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "pearl white",
+     "coral",
+     "sand",
+     "ocean blue"
+    ],
+    "types": [
+     "marbled",
+     "washi",
+     "tissue"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Sabsab",
+     "role": "cartographer",
+     "personality": "curious",
+     "story": "Sabsab the cartographer is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Marsora",
+     "role": "lighthouse keeper",
+     "personality": "nervous",
+     "story": "Marsora knows a secret of Ocean Observatory but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "octopus",
+    "fish",
+    "whale"
+   ],
+   "activities": [
+    "Dive for lost items",
+    "Follow currents through the reef"
+   ],
+   "quests": [
+    {
+     "id": "p132-main",
+     "title": "Restore Ocean Observatory",
+     "giver": "Sabsab",
+     "kind": "talk",
+     "summary": "Help Sabsab restore the creases of Ocean Observatory."
+    },
+    {
+     "id": "p132-side",
+     "title": "Marsora's request",
+     "giver": "Marsora",
+     "kind": "deliver",
+     "summary": "A small favour for Marsora the lighthouse keeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Pressed ribbon of Ocean Observatory"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p132-main"
+    ],
+    "opens": [
+     133
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 77,
+    "instruments": [
+     "sea-shanty concertina",
+     "wave-rustle sheets"
+    ],
+    "mood": "cosy",
+    "ambience": "paper rustle with octopus calls"
+   },
+   "visualIdentity": "Golden hour over Ocean Observatory: pearl white marbled seabed, long amber shadows from each fold, framed by reef.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 133,
+   "name": "The Deep Blue Library",
+   "chapter": 3,
+   "brief": "A submerged library.",
+   "description": "A submerged library. Epic and large, Deep Blue Library is seen under an overcast sky, built from marbled, tracing, washi paper in cornflower blue and pearl white.",
+   "layout": "underwater",
+   "tone": "epic",
+   "size": "large",
+   "timeOfDay": "overcast",
+   "terrain": "seabed, reef, bubbles; water as layered ocean-blue tissue strips",
+   "landmarks": [
+    "Deep Blue Library: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of marbled paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "cornflower blue",
+     "pearl white",
+     "ocean blue",
+     "teal"
+    ],
+    "types": [
+     "marbled",
+     "tracing",
+     "washi"
+    ],
+    "pattern": "pinstripe"
+   },
+   "npcs": [
+    {
+     "name": "Rueba",
+     "role": "diver",
+     "personality": "wise",
+     "story": "Rueba the diver is losing a song to the Unfolding."
+    },
+    {
+     "name": "Quilash",
+     "role": "shipwright",
+     "personality": "gentle",
+     "story": "Quilash knows a secret of Deep Blue Library but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "gull",
+    "turtle",
+    "ray"
+   ],
+   "activities": [
+    "Dive for lost items",
+    "Follow currents through the reef"
+   ],
+   "quests": [
+    {
+     "id": "p133-main",
+     "title": "Restore Deep Blue Library",
+     "giver": "Rueba",
+     "kind": "reach",
+     "summary": "Help Rueba restore the creases of Deep Blue Library."
+    },
+    {
+     "id": "p133-side",
+     "title": "Quilash's request",
+     "giver": "Quilash",
+     "kind": "deliver",
+     "summary": "A small favour for Quilash the shipwright."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Antique bookmark of Deep Blue Library"
+   },
+   "secrets": [
+    "A hidden fold leads to secret page 138."
+   ],
+   "secretOpens": [
+    138
+   ],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p133-main"
+    ],
+    "opens": [
+     134
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 149,
+    "instruments": [
+     "wave-rustle sheets",
+     "shell chimes of card"
+    ],
+    "mood": "epic",
+    "ambience": "distant page-turns with gull calls"
+   },
+   "visualIdentity": "Overcast over Deep Blue Library: cornflower blue marbled seabed, soft grey light with no harsh shadows, framed by reef.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 134,
+   "name": "The Whirlpool Islands",
+   "chapter": 3,
+   "brief": "Islands surrounded by spinning paper waves.",
+   "description": "Islands surrounded by spinning paper waves. Cosy and medium, Whirlpool Islands is seen at night, built from tracing, marbled, washi paper in pearl white and teal.",
+   "layout": "islands",
+   "tone": "cosy",
+   "size": "medium",
+   "timeOfDay": "night",
+   "terrain": "island-chain, sea, shallows; water as layered ocean-blue tissue strips",
+   "landmarks": [
+    "Whirlpool Islands: the page's centrepiece, folded at grand scale",
+    "a pop-up well of tracing paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "pearl white",
+     "teal",
+     "sand",
+     "ocean blue"
+    ],
+    "types": [
+     "tracing",
+     "marbled",
+     "washi"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Orivel",
+     "role": "sailor",
+     "personality": "shy",
+     "story": "Orivel the sailor is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Temdax",
+     "role": "diver",
+     "personality": "gentle",
+     "story": "Temdax knows a secret of Whirlpool Islands but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "dolphin",
+    "jellyfish",
+    "crab"
+   ],
+   "activities": [
+    "Island-hop by boat",
+    "Chart each island for the cartographer"
+   ],
+   "quests": [
+    {
+     "id": "p134-main",
+     "title": "Restore Whirlpool Islands",
+     "giver": "Orivel",
+     "kind": "collect",
+     "summary": "Help Orivel restore the creases of Whirlpool Islands."
+    },
+    {
+     "id": "p134-side",
+     "title": "Temdax's request",
+     "giver": "Temdax",
+     "kind": "collect",
+     "summary": "A small favour for Temdax the diver."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Antique seal of Whirlpool Islands"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p134-main"
+    ],
+    "opens": [
+     135
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 67,
+    "instruments": [
+     "sea-shanty concertina",
+     "wave-rustle sheets"
+    ],
+    "mood": "cosy",
+    "ambience": "distant page-turns with dolphin calls"
+   },
+   "visualIdentity": "Night over Whirlpool Islands: pearl white tracing island chain, lantern-lit paper glowing from inside, framed by sea.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 135,
+   "name": "The Rainbow Reef",
+   "chapter": 3,
+   "brief": "A colourful coral world.",
+   "description": "A colourful coral world. Challenging and large, Rainbow Reef is seen at night, built from vellum, tissue, washi paper in rainbow stripes and ocean blue.",
+   "layout": "underwater",
+   "tone": "challenging",
+   "size": "large",
+   "timeOfDay": "night",
+   "terrain": "seabed, reef, bubbles; water as layered ocean-blue tissue strips",
+   "landmarks": [
+    "Rainbow Reef: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of vellum paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "rainbow stripes",
+     "ocean blue",
+     "coral",
+     "teal"
+    ],
+    "types": [
+     "vellum",
+     "tissue",
+     "washi"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Lohollo",
+     "role": "shipwright",
+     "personality": "cheerful",
+     "story": "Lohollo the shipwright is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Kaitob",
+     "role": "sailor",
+     "personality": "gentle",
+     "story": "Kaitob knows a secret of Rainbow Reef but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "gull",
+    "crab",
+    "turtle"
+   ],
+   "activities": [
+    "Dive for lost items",
+    "Follow currents through the reef"
+   ],
+   "quests": [
+    {
+     "id": "p135-main",
+     "title": "Restore Rainbow Reef",
+     "giver": "Lohollo",
+     "kind": "reach",
+     "summary": "Help Lohollo restore the creases of Rainbow Reef."
+    },
+    {
+     "id": "p135-side",
+     "title": "Kaitob's request",
+     "giver": "Kaitob",
+     "kind": "reach",
+     "summary": "A small favour for Kaitob the sailor."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Sparkling charm of Rainbow Reef"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p135-main"
+    ],
+    "opens": [
+     136
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 120,
+    "instruments": [
+     "wave-rustle sheets",
+     "sea-shanty concertina"
+    ],
+    "mood": "challenging",
+    "ambience": "soft creasing with gull calls"
+   },
+   "visualIdentity": "Night over Rainbow Reef: rainbow stripes vellum seabed, lantern-lit paper glowing from inside, framed by reef.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 136,
+   "name": "The Paper Kraken’s Graveyard",
+   "chapter": 3,
+   "brief": "A mysterious giant-creature landscape.",
+   "description": "A mysterious giant-creature landscape. Eerie and large, Paper Kraken’s Graveyard is seen under an aurora, built from vellum, tracing, marbled paper in ocean blue and pearl white.",
+   "layout": "ocean",
+   "tone": "eerie",
+   "size": "large",
+   "timeOfDay": "aurora",
+   "terrain": "open-sea, rafts, waves; water as layered ocean-blue tissue strips",
+   "landmarks": [
+    "Paper Kraken’s Graveyard: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of vellum paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "ocean blue",
+     "pearl white",
+     "sand",
+     "coral"
+    ],
+    "types": [
+     "vellum",
+     "tracing",
+     "marbled"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Fenlin",
+     "role": "cartographer",
+     "personality": "dramatic",
+     "story": "Fenlin the cartographer is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Oakpip",
+     "role": "sailor",
+     "personality": "mischievous",
+     "story": "Oakpip knows a secret of Paper Kraken’s Graveyard but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "whale",
+    "turtle",
+    "ray"
+   ],
+   "activities": [
+    "Sail the open paper sea",
+    "Ride paper waves"
+   ],
+   "quests": [
+    {
+     "id": "p136-main",
+     "title": "Restore Paper Kraken’s Graveyard",
+     "giver": "Fenlin",
+     "kind": "collect",
+     "summary": "Help Fenlin restore the creases of Paper Kraken’s Graveyard."
+    },
+    {
+     "id": "p136-side",
+     "title": "Oakpip's request",
+     "giver": "Oakpip",
+     "kind": "reach",
+     "summary": "A small favour for Oakpip the sailor."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Tiny bookmark of Paper Kraken’s Graveyard"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p136-main"
+    ],
+    "opens": [
+     137
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 93,
+    "instruments": [
+     "sea-shanty concertina",
+     "bubble-pop pipes"
+    ],
+    "mood": "eerie",
+    "ambience": "soft creasing with whale calls"
+   },
+   "visualIdentity": "Aurora over Paper Kraken’s Graveyard: ocean blue vellum open sea, ribbons of tissue aurora, framed by rafts.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 137,
+   "name": "The Sea Glass-Free Shore",
+   "chapter": 3,
+   "brief": "A shoreline of coloured paper fragments.",
+   "description": "A shoreline of coloured paper fragments. Eerie and small, Sea Glass-Free Shore is seen under an aurora, built from vellum, marbled, tissue paper in scarlet and teal.",
+   "layout": "ocean",
+   "tone": "eerie",
+   "size": "small",
+   "timeOfDay": "aurora",
+   "terrain": "open-sea, rafts, waves; water as layered blue tissue strips",
+   "landmarks": [
+    "Sea Glass-Free Shore: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of vellum paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "scarlet",
+     "teal",
+     "sand",
+     "pearl white"
+    ],
+    "types": [
+     "vellum",
+     "marbled",
+     "tissue"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Ginba",
+     "role": "diver",
+     "personality": "cheerful",
+     "story": "Ginba the diver is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Mardax",
+     "role": "cartographer",
+     "personality": "chatty",
+     "story": "Mardax knows a secret of Sea Glass-Free Shore but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "whale",
+    "seahorse",
+    "fish"
+   ],
+   "activities": [
+    "Sail the open paper sea",
+    "Ride paper waves"
+   ],
+   "quests": [
+    {
+     "id": "p137-main",
+     "title": "Restore Sea Glass-Free Shore",
+     "giver": "Ginba",
+     "kind": "use-fold",
+     "summary": "Help Ginba restore the creases of Sea Glass-Free Shore."
+    },
+    {
+     "id": "p137-side",
+     "title": "Mardax's request",
+     "giver": "Mardax",
+     "kind": "collect",
+     "summary": "A small favour for Mardax the cartographer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 11,
+    "goldenCrease": 1,
+    "special": "Printed pattern card of Sea Glass-Free Shore"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p137-main"
+    ],
+    "opens": [
+     139
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 86,
+    "instruments": [
+     "sea-shanty concertina",
+     "wave-rustle sheets"
+    ],
+    "mood": "eerie",
+    "ambience": "soft creasing with whale calls"
+   },
+   "visualIdentity": "Aurora over Sea Glass-Free Shore: scarlet vellum open sea, ribbons of tissue aurora, framed by rafts.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 138,
+   "name": "The Hidden Underwater Tunnel",
+   "chapter": 3,
+   "brief": "A secret ocean passage.",
+   "description": "A secret ocean passage. Mysterious and large, Hidden Underwater Tunnel is seen under an aurora, built from tracing, washi, tissue paper in ocean blue and teal.",
+   "layout": "underwater",
+   "tone": "mysterious",
+   "size": "large",
+   "timeOfDay": "aurora",
+   "terrain": "seabed, reef, bubbles; water as layered ocean-blue tissue strips",
+   "landmarks": [
+    "Hidden Underwater Tunnel: the page's centrepiece, folded at grand scale",
+    "a pop-up well of tracing paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "ocean blue",
+     "teal",
+     "pearl white",
+     "coral"
+    ],
+    "types": [
+     "tracing",
+     "washi",
+     "tissue"
+    ],
+    "pattern": "pinstripe"
+   },
+   "npcs": [
+    {
+     "name": "Itopip",
+     "role": "pirate",
+     "personality": "shy",
+     "story": "Itopip the pirate is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Lolin",
+     "role": "fisher",
+     "personality": "mischievous",
+     "story": "Lolin knows a secret of Hidden Underwater Tunnel but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "fish",
+    "jellyfish",
+    "seahorse"
+   ],
+   "activities": [
+    "Dive for lost items",
+    "Follow currents through the reef"
+   ],
+   "quests": [
+    {
+     "id": "p138-main",
+     "title": "Restore Hidden Underwater Tunnel",
+     "giver": "Itopip",
+     "kind": "talk",
+     "summary": "Help Itopip restore the creases of Hidden Underwater Tunnel."
+    },
+    {
+     "id": "p138-side",
+     "title": "Lolin's request",
+     "giver": "Lolin",
+     "kind": "talk",
+     "summary": "A small favour for Lolin the fisher."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Printed pattern card of Hidden Underwater Tunnel"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p138-main"
+    ],
+    "opens": [
+     139
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 114,
+    "instruments": [
+     "bubble-pop pipes",
+     "shell chimes of card"
+    ],
+    "mood": "mysterious",
+    "ambience": "paper rustle with fish calls"
+   },
+   "visualIdentity": "Aurora over Hidden Underwater Tunnel: ocean blue tracing seabed, ribbons of tissue aurora, framed by reef.",
+   "cinematic": false,
+   "secretPage": true,
+   "secretFrom": 133,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 139,
+   "name": "The Great Wave Arena",
+   "chapter": 3,
+   "brief": "A surfing and traversal challenge.",
+   "description": "A surfing and traversal challenge. Challenging and large, Great Wave Arena is seen at dawn, built from washi, tissue, marbled paper in sand and teal.",
+   "layout": "ocean",
+   "tone": "challenging",
+   "size": "large",
+   "timeOfDay": "dawn",
+   "terrain": "open-sea, rafts, waves; water as layered ocean-blue tissue strips",
+   "landmarks": [
+    "Great Wave Arena: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of washi paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "sand",
+     "teal",
+     "ocean blue",
+     "pearl white"
+    ],
+    "types": [
+     "washi",
+     "tissue",
+     "marbled"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Quiltem",
+     "role": "lighthouse keeper",
+     "personality": "wise",
+     "story": "Quiltem the lighthouse keeper is losing a song to the Unfolding."
+    },
+    {
+     "name": "Piplo",
+     "role": "cartographer",
+     "personality": "mischievous",
+     "story": "Piplo knows a secret of Great Wave Arena but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "whale",
+    "jellyfish",
+    "octopus"
+   ],
+   "activities": [
+    "Sail the open paper sea",
+    "Ride paper waves"
+   ],
+   "quests": [
+    {
+     "id": "p139-main",
+     "title": "Restore Great Wave Arena",
+     "giver": "Quiltem",
+     "kind": "use-fold",
+     "summary": "Help Quiltem restore the creases of Great Wave Arena."
+    },
+    {
+     "id": "p139-side",
+     "title": "Piplo's request",
+     "giver": "Piplo",
+     "kind": "collect",
+     "summary": "A small favour for Piplo the cartographer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Pressed charm of Great Wave Arena"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p139-main"
+    ],
+    "opens": [
+     140
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 145,
+    "instruments": [
+     "bubble-pop pipes",
+     "wave-rustle sheets"
+    ],
+    "mood": "challenging",
+    "ambience": "distant page-turns with whale calls"
+   },
+   "visualIdentity": "Dawn over Great Wave Arena: sand washi open sea, pink light through tissue clouds, framed by rafts.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 140,
+   "name": "The Lighthouse Keeper’s Island",
+   "chapter": 3,
+   "brief": "A lonely island with a story.",
+   "description": "A lonely island with a story. Festive and small, Lighthouse Keeper’s Island is seen at noon, built from tissue, vellum, washi paper in teal and pearl white.",
+   "layout": "islands",
+   "tone": "festive",
+   "size": "small",
+   "timeOfDay": "noon",
+   "terrain": "island-chain, sea, shallows; water as layered ocean-blue tissue strips",
+   "landmarks": [
+    "Lighthouse Keeper’s Island: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of tissue paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "teal",
+     "pearl white",
+     "ocean blue",
+     "coral"
+    ],
+    "types": [
+     "tissue",
+     "vellum",
+     "washi"
+    ],
+    "pattern": "pinstripe"
+   },
+   "npcs": [
+    {
+     "name": "Miquil",
+     "role": "fisher",
+     "personality": "cheerful",
+     "story": "Miquil the fisher is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Itozan",
+     "role": "diver",
+     "personality": "proud",
+     "story": "Itozan knows a secret of Lighthouse Keeper’s Island but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "dolphin",
+    "seahorse",
+    "gull"
+   ],
+   "activities": [
+    "Island-hop by boat",
+    "Chart each island for the cartographer"
+   ],
+   "quests": [
+    {
+     "id": "p140-main",
+     "title": "Restore Lighthouse Keeper’s Island",
+     "giver": "Miquil",
+     "kind": "talk",
+     "summary": "Help Miquil restore the creases of Lighthouse Keeper’s Island."
+    },
+    {
+     "id": "p140-side",
+     "title": "Itozan's request",
+     "giver": "Itozan",
+     "kind": "reach",
+     "summary": "A small favour for Itozan the diver."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Antique pattern card of Lighthouse Keeper’s Island"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p140-main"
+    ],
+    "opens": [
+     141
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 94,
+    "instruments": [
+     "shell chimes of card",
+     "sea-shanty concertina"
+    ],
+    "mood": "festive",
+    "ambience": "distant page-turns with dolphin calls"
+   },
+   "visualIdentity": "Noon over Lighthouse Keeper’s Island: teal tissue island chain, flat bright light and short cut-paper shadows, framed by sea.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 141,
+   "name": "The Floating Forest",
+   "chapter": 3,
+   "brief": "Trees growing on paper rafts.",
+   "description": "Trees growing on paper rafts. Peaceful and medium, Floating Forest is seen at dawn, built from tracing, vellum, marbled paper in ocean blue and sand.",
+   "layout": "sky",
+   "tone": "peaceful",
+   "size": "medium",
+   "timeOfDay": "dawn",
+   "terrain": "floating-islands, cloud-steps, void",
+   "landmarks": [
+    "Floating Forest: the page's centrepiece, folded at grand scale",
+    "a pop-up well of tracing paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "ocean blue",
+     "sand",
+     "coral",
+     "pearl white"
+    ],
+    "types": [
+     "tracing",
+     "vellum",
+     "marbled"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Daxba",
+     "role": "sailor",
+     "personality": "wise",
+     "story": "Daxba the sailor is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Lodax",
+     "role": "lighthouse keeper",
+     "personality": "gentle",
+     "story": "Lodax knows a secret of Floating Forest but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "fish",
+    "whale",
+    "seahorse"
+   ],
+   "activities": [
+    "Glide between floating islands",
+    "Ride updrafts"
+   ],
+   "quests": [
+    {
+     "id": "p141-main",
+     "title": "Restore Floating Forest",
+     "giver": "Daxba",
+     "kind": "talk",
+     "summary": "Help Daxba restore the creases of Floating Forest."
+    },
+    {
+     "id": "p141-side",
+     "title": "Lodax's request",
+     "giver": "Lodax",
+     "kind": "deliver",
+     "summary": "A small favour for Lodax the lighthouse keeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 11,
+    "goldenCrease": 1,
+    "special": "Antique charm of Floating Forest"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p141-main"
+    ],
+    "opens": [
+     142
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 73,
+    "instruments": [
+     "sea-shanty concertina",
+     "shell chimes of card"
+    ],
+    "mood": "peaceful",
+    "ambience": "distant page-turns with fish calls"
+   },
+   "visualIdentity": "Dawn over Floating Forest: ocean blue tracing floating islands, pink light through tissue clouds, framed by cloud steps.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 142,
+   "name": "The Sunken Royal Fleet",
+   "chapter": 3,
+   "brief": "A fleet of lost paper ships.",
+   "description": "A fleet of lost paper ships. Eerie and medium, Sunken Royal Fleet is seen at night, built from washi, tracing, vellum paper in sand and teal.",
+   "layout": "underwater",
+   "tone": "eerie",
+   "size": "medium",
+   "timeOfDay": "night",
+   "terrain": "seabed, reef, bubbles; water as layered blue tissue strips",
+   "landmarks": [
+    "Sunken Royal Fleet: the page's centrepiece, folded at grand scale",
+    "a pop-up well of washi paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "sand",
+     "teal",
+     "pearl white",
+     "coral"
+    ],
+    "types": [
+     "washi",
+     "tracing",
+     "vellum"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Itogin",
+     "role": "merchant",
+     "personality": "dramatic",
+     "story": "Itogin the merchant is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Sabash",
+     "role": "shipwright",
+     "personality": "proud",
+     "story": "Sabash knows a secret of Sunken Royal Fleet but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "octopus",
+    "seahorse",
+    "fish"
+   ],
+   "activities": [
+    "Dive for lost items",
+    "Follow currents through the reef"
+   ],
+   "quests": [
+    {
+     "id": "p142-main",
+     "title": "Restore Sunken Royal Fleet",
+     "giver": "Itogin",
+     "kind": "collect",
+     "summary": "Help Itogin restore the creases of Sunken Royal Fleet."
+    },
+    {
+     "id": "p142-side",
+     "title": "Sabash's request",
+     "giver": "Sabash",
+     "kind": "reach",
+     "summary": "A small favour for Sabash the shipwright."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Printed seal of Sunken Royal Fleet"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p142-main"
+    ],
+    "opens": [
+     143
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 103,
+    "instruments": [
+     "bubble-pop pipes",
+     "shell chimes of card"
+    ],
+    "mood": "eerie",
+    "ambience": "paper rustle with octopus calls"
+   },
+   "visualIdentity": "Night over Sunken Royal Fleet: sand washi seabed, lantern-lit paper glowing from inside, framed by reef.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 143,
+   "name": "The Ocean’s Paper Heart",
+   "chapter": 3,
+   "brief": "A mysterious deep-sea chamber.",
+   "description": "A mysterious deep-sea chamber. Eerie and small, Ocean’s Paper Heart is seen in the golden hour, built from washi, tissue, marbled paper in pearl white and teal.",
+   "layout": "underwater",
+   "tone": "eerie",
+   "size": "small",
+   "timeOfDay": "golden hour",
+   "terrain": "seabed, reef, bubbles; water as layered blue tissue strips",
+   "landmarks": [
+    "Ocean’s Paper Heart: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of washi paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "pearl white",
+     "teal",
+     "sand",
+     "coral"
+    ],
+    "types": [
+     "washi",
+     "tissue",
+     "marbled"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Ellpell",
+     "role": "cartographer",
+     "personality": "brave",
+     "story": "Ellpell the cartographer is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Ashtob",
+     "role": "fisher",
+     "personality": "gentle",
+     "story": "Ashtob knows a secret of Ocean’s Paper Heart but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "octopus",
+    "jellyfish",
+    "turtle"
+   ],
+   "activities": [
+    "Dive for lost items",
+    "Follow currents through the reef"
+   ],
+   "quests": [
+    {
+     "id": "p143-main",
+     "title": "Restore Ocean’s Paper Heart",
+     "giver": "Ellpell",
+     "kind": "reach",
+     "summary": "Help Ellpell restore the creases of Ocean’s Paper Heart."
+    },
+    {
+     "id": "p143-side",
+     "title": "Ashtob's request",
+     "giver": "Ashtob",
+     "kind": "reach",
+     "summary": "A small favour for Ashtob the fisher."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 11,
+    "goldenCrease": 1,
+    "special": "Sparkling pattern card of Ocean’s Paper Heart"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p143-main"
+    ],
+    "opens": [
+     144
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 100,
+    "instruments": [
+     "bubble-pop pipes",
+     "shell chimes of card"
+    ],
+    "mood": "eerie",
+    "ambience": "soft creasing with octopus calls"
+   },
+   "visualIdentity": "Golden hour over Ocean’s Paper Heart: pearl white washi seabed, long amber shadows from each fold, framed by reef.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 144,
+   "name": "The Pearl Diver Village",
+   "chapter": 3,
+   "brief": "An underwater settlement.",
+   "description": "An underwater settlement. Festive and large, Pearl Diver Village is seen at dusk, built from vellum, tracing, marbled paper in pearl and pearl white.",
+   "layout": "underwater",
+   "tone": "festive",
+   "size": "large",
+   "timeOfDay": "dusk",
+   "terrain": "seabed, reef, bubbles; water as layered blue tissue strips",
+   "landmarks": [
+    "Pearl Diver Village: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of vellum paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "pearl",
+     "pearl white",
+     "teal",
+     "coral"
+    ],
+    "types": [
+     "vellum",
+     "tracing",
+     "marbled"
+    ],
+    "pattern": "pinstripe"
+   },
+   "npcs": [
+    {
+     "name": "Fengin",
+     "role": "fisher",
+     "personality": "wise",
+     "story": "Fengin the fisher is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Pellvel",
+     "role": "pirate",
+     "personality": "mischievous",
+     "story": "Pellvel knows a secret of Pearl Diver Village but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "octopus",
+    "whale",
+    "fish"
+   ],
+   "activities": [
+    "Dive for lost items",
+    "Follow currents through the reef"
+   ],
+   "quests": [
+    {
+     "id": "p144-main",
+     "title": "Restore Pearl Diver Village",
+     "giver": "Fengin",
+     "kind": "collect",
+     "summary": "Help Fengin restore the creases of Pearl Diver Village."
+    },
+    {
+     "id": "p144-side",
+     "title": "Pellvel's request",
+     "giver": "Pellvel",
+     "kind": "deliver",
+     "summary": "A small favour for Pellvel the pirate."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Pressed ribbon of Pearl Diver Village"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p144-main"
+    ],
+    "opens": [
+     145
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 86,
+    "instruments": [
+     "bubble-pop pipes",
+     "wave-rustle sheets"
+    ],
+    "mood": "festive",
+    "ambience": "soft creasing with octopus calls"
+   },
+   "visualIdentity": "Dusk over Pearl Diver Village: pearl vellum seabed, purple sky of layered sheets, framed by reef.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 145,
+   "name": "The Singing Shell Caverns",
+   "chapter": 3,
+   "brief": "Musical shell-shaped caves.",
+   "description": "Musical shell-shaped caves. Challenging and medium, Singing Shell Caverns is seen in the mist, built from washi, vellum, tissue paper in teal and pearl white.",
+   "layout": "caves",
+   "tone": "challenging",
+   "size": "medium",
+   "timeOfDay": "mist",
+   "terrain": "tunnels, chambers, roof",
+   "landmarks": [
+    "Singing Shell Caverns: the page's centrepiece, folded at grand scale",
+    "a pop-up well of washi paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "teal",
+     "pearl white",
+     "coral",
+     "ocean blue"
+    ],
+    "types": [
+     "washi",
+     "vellum",
+     "tissue"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Ashnim",
+     "role": "fisher",
+     "personality": "forgetful",
+     "story": "Ashnim the fisher is losing a song to the Unfolding."
+    },
+    {
+     "name": "Linito",
+     "role": "diver",
+     "personality": "mischievous",
+     "story": "Linito knows a secret of Singing Shell Caverns but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "seahorse",
+    "whale",
+    "gull"
+   ],
+   "activities": [
+    "Light the dark tunnels",
+    "Squeeze through narrow folds"
+   ],
+   "quests": [
+    {
+     "id": "p145-main",
+     "title": "Restore Singing Shell Caverns",
+     "giver": "Ashnim",
+     "kind": "collect",
+     "summary": "Help Ashnim restore the creases of Singing Shell Caverns."
+    },
+    {
+     "id": "p145-side",
+     "title": "Linito's request",
+     "giver": "Linito",
+     "kind": "deliver",
+     "summary": "A small favour for Linito the diver."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Sparkling stamp of Singing Shell Caverns"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p145-main"
+    ],
+    "opens": [
+     146
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 131,
+    "instruments": [
+     "wave-rustle sheets",
+     "bubble-pop pipes"
+    ],
+    "mood": "challenging",
+    "ambience": "fluttering sheets with seahorse calls"
+   },
+   "visualIdentity": "Mist over Singing Shell Caverns: teal washi tunnels, tracing-paper mist layers, framed by chambers.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 146,
+   "name": "The Great Paper Current",
+   "chapter": 3,
+   "brief": "A fast-moving water challenge.",
+   "description": "A fast-moving water challenge. Challenging and large, Great Paper Current is seen in the afternoon, built from vellum, washi, tracing paper in ocean blue and teal.",
+   "layout": "raceway",
+   "tone": "challenging",
+   "size": "large",
+   "timeOfDay": "afternoon",
+   "terrain": "loop-track, checkpoints, jumps",
+   "landmarks": [
+    "Great Paper Current: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of vellum paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "ocean blue",
+     "teal",
+     "coral",
+     "sand"
+    ],
+    "types": [
+     "vellum",
+     "washi",
+     "tracing"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Pellash",
+     "role": "pirate",
+     "personality": "curious",
+     "story": "Pellash the pirate is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Loori",
+     "role": "sailor",
+     "personality": "chatty",
+     "story": "Loori knows a secret of Great Paper Current but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "ray",
+    "whale",
+    "turtle"
+   ],
+   "activities": [
+    "Timed race against a local champion",
+    "Shortcut-hunting"
+   ],
+   "quests": [
+    {
+     "id": "p146-main",
+     "title": "Restore Great Paper Current",
+     "giver": "Pellash",
+     "kind": "collect",
+     "summary": "Help Pellash restore the creases of Great Paper Current."
+    },
+    {
+     "id": "p146-side",
+     "title": "Loori's request",
+     "giver": "Loori",
+     "kind": "talk",
+     "summary": "A small favour for Loori the sailor."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Pressed bookmark of Great Paper Current"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "crane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p146-main"
+    ],
+    "opens": [
+     147
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 130,
+    "instruments": [
+     "sea-shanty concertina",
+     "shell chimes of card"
+    ],
+    "mood": "challenging",
+    "ambience": "soft creasing with ray calls"
+   },
+   "visualIdentity": "Afternoon over Great Paper Current: ocean blue vellum loop track, warm side-light on every fold, framed by checkpoints.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 147,
+   "name": "The Island of a Thousand Boats",
+   "chapter": 3,
+   "brief": "A boat-filled island.",
+   "description": "A boat-filled island. Playful and large, Island of a Thousand Boats is seen in the mist, built from tracing, washi, vellum paper in sand and ocean blue.",
+   "layout": "islands",
+   "tone": "playful",
+   "size": "large",
+   "timeOfDay": "mist",
+   "terrain": "island-chain, sea, shallows; water as layered ocean-blue tissue strips",
+   "landmarks": [
+    "Island of a Thousand Boats: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of tracing paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "sand",
+     "ocean blue",
+     "pearl white",
+     "teal"
+    ],
+    "types": [
+     "tracing",
+     "washi",
+     "vellum"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Ginquil",
+     "role": "shipwright",
+     "personality": "grumpy but kind",
+     "story": "Ginquil the shipwright is losing a song to the Unfolding."
+    },
+    {
+     "name": "Tobpell",
+     "role": "fisher",
+     "personality": "chatty",
+     "story": "Tobpell knows a secret of Island of a Thousand Boats but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "fish",
+    "crab",
+    "jellyfish"
+   ],
+   "activities": [
+    "Island-hop by boat",
+    "Chart each island for the cartographer"
+   ],
+   "quests": [
+    {
+     "id": "p147-main",
+     "title": "Restore Island of a Thousand Boats",
+     "giver": "Ginquil",
+     "kind": "talk",
+     "summary": "Help Ginquil restore the creases of Island of a Thousand Boats."
+    },
+    {
+     "id": "p147-side",
+     "title": "Tobpell's request",
+     "giver": "Tobpell",
+     "kind": "collect",
+     "summary": "A small favour for Tobpell the fisher."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Printed seal of Island of a Thousand Boats"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p147-main"
+    ],
+    "opens": [
+     148
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 102,
+    "instruments": [
+     "wave-rustle sheets",
+     "shell chimes of card"
+    ],
+    "mood": "playful",
+    "ambience": "fluttering sheets with fish calls"
+   },
+   "visualIdentity": "Mist over Island of a Thousand Boats: sand tracing island chain, tracing-paper mist layers, framed by sea.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 148,
+   "name": "The Sea Dragon’s Nest",
+   "chapter": 3,
+   "brief": "A legendary creature’s home.",
+   "description": "A legendary creature’s home. Challenging and large, Sea Dragon’s Nest is seen under an aurora, built from washi, tissue, marbled paper in sand and coral.",
+   "layout": "ocean",
+   "tone": "challenging",
+   "size": "large",
+   "timeOfDay": "aurora",
+   "terrain": "open-sea, rafts, waves; water as layered blue tissue strips",
+   "landmarks": [
+    "Sea Dragon’s Nest: the page's centrepiece, folded at grand scale",
+    "a pop-up well of washi paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "sand",
+     "coral",
+     "pearl white",
+     "teal"
+    ],
+    "types": [
+     "washi",
+     "tissue",
+     "marbled"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Pelldax",
+     "role": "lighthouse keeper",
+     "personality": "grumpy but kind",
+     "story": "Pelldax the lighthouse keeper is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Elltob",
+     "role": "diver",
+     "personality": "mischievous",
+     "story": "Elltob knows a secret of Sea Dragon’s Nest but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "whale",
+    "crab",
+    "gull"
+   ],
+   "activities": [
+    "Sail the open paper sea",
+    "Ride paper waves"
+   ],
+   "quests": [
+    {
+     "id": "p148-main",
+     "title": "Restore Sea Dragon’s Nest",
+     "giver": "Pelldax",
+     "kind": "deliver",
+     "summary": "Help Pelldax restore the creases of Sea Dragon’s Nest."
+    },
+    {
+     "id": "p148-side",
+     "title": "Elltob's request",
+     "giver": "Elltob",
+     "kind": "collect",
+     "summary": "A small favour for Elltob the diver."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Tiny pattern card of Sea Dragon’s Nest"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p148-main"
+    ],
+    "opens": [
+     149
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 120,
+    "instruments": [
+     "shell chimes of card",
+     "sea-shanty concertina"
+    ],
+    "mood": "challenging",
+    "ambience": "fluttering sheets with whale calls"
+   },
+   "visualIdentity": "Aurora over Sea Dragon’s Nest: sand washi open sea, ribbons of tissue aurora, framed by rafts.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 149,
+   "name": "The Last Lighthouse",
+   "chapter": 3,
+   "brief": "A remote final beacon.",
+   "description": "A remote final beacon. Playful and small, Last Lighthouse is seen under an overcast sky, built from marbled, vellum, washi paper in coral and sand.",
+   "layout": "tower",
+   "tone": "playful",
+   "size": "small",
+   "timeOfDay": "overcast",
+   "terrain": "central-tower, spiral-platforms",
+   "landmarks": [
+    "Last Lighthouse: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of marbled paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "coral",
+     "sand",
+     "pearl white",
+     "ocean blue"
+    ],
+    "types": [
+     "marbled",
+     "vellum",
+     "washi"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Rueito",
+     "role": "fisher",
+     "personality": "curious",
+     "story": "Rueito the fisher is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Ellito",
+     "role": "diver",
+     "personality": "nervous",
+     "story": "Ellito knows a secret of Last Lighthouse but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "octopus",
+    "ray",
+    "dolphin"
+   ],
+   "activities": [
+    "Climb to the top",
+    "Restore the light or mechanism at the summit"
+   ],
+   "quests": [
+    {
+     "id": "p149-main",
+     "title": "Restore Last Lighthouse",
+     "giver": "Rueito",
+     "kind": "reach",
+     "summary": "Help Rueito restore the creases of Last Lighthouse."
+    },
+    {
+     "id": "p149-side",
+     "title": "Ellito's request",
+     "giver": "Ellito",
+     "kind": "talk",
+     "summary": "A small favour for Ellito the diver."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Sparkling bookmark of Last Lighthouse"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p149-main"
+    ],
+    "opens": [
+     150
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 109,
+    "instruments": [
+     "bubble-pop pipes",
+     "shell chimes of card"
+    ],
+    "mood": "playful",
+    "ambience": "paper rustle with octopus calls"
+   },
+   "visualIdentity": "Overcast over Last Lighthouse: coral marbled central tower, soft grey light with no harsh shadows, framed by spiral platforms.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 150,
+   "name": "The Ocean Page Gateway",
+   "chapter": 3,
+   "brief": "A grand ocean exit.",
+   "description": "A grand ocean exit. Epic and large, Ocean Page Gateway is seen in the afternoon, built from marbled, washi, vellum paper in teal and pearl white.",
+   "layout": "arena",
+   "tone": "epic",
+   "size": "large",
+   "timeOfDay": "afternoon",
+   "terrain": "ring, stands, centre-stage",
+   "landmarks": [
+    "Ocean Page Gateway: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of marbled paper",
+    "the page exit: a great turning page"
+   ],
+   "paper": {
+    "palette": [
+     "teal",
+     "pearl white",
+     "sand",
+     "coral"
+    ],
+    "types": [
+     "marbled",
+     "washi",
+     "vellum"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Oribri",
+     "role": "shipwright",
+     "personality": "forgetful",
+     "story": "Oribri the shipwright is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Oakpell",
+     "role": "lighthouse keeper",
+     "personality": "nervous",
+     "story": "Oakpell knows a secret of Ocean Page Gateway but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "octopus",
+    "crab",
+    "gull"
+   ],
+   "activities": [
+    "Face the page's trial",
+    "Cross the turning page"
+   ],
+   "quests": [
+    {
+     "id": "p150-main",
+     "title": "Restore Ocean Page Gateway",
+     "giver": "Oribri",
+     "kind": "use-fold",
+     "summary": "Help Oribri restore the creases of Ocean Page Gateway."
+    },
+    {
+     "id": "p150-side",
+     "title": "Oakpell's request",
+     "giver": "Oakpell",
+     "kind": "talk",
+     "summary": "A small favour for Oakpell the lighthouse keeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Pressed bookmark of Ocean Page Gateway"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "butterfly"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "major-turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p150-main"
+    ],
+    "opens": [
+     151
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 141,
+    "instruments": [
+     "sea-shanty concertina",
+     "bubble-pop pipes"
+    ],
+    "mood": "epic",
+    "ambience": "soft creasing with octopus calls"
+   },
+   "visualIdentity": "Afternoon over Ocean Page Gateway: teal marbled ring, warm side-light on every fold, framed by stands.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  }
+ ]
+}

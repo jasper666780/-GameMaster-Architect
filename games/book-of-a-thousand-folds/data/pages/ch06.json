@@ -1,0 +1,5412 @@
+{
+ "chapter": 6,
+ "title": "The Great Paper Cities",
+ "theme": "Huge settlements and civilizations.",
+ "pages": [
+  {
+   "page": 251,
+   "name": "Origami Capital",
+   "chapter": 6,
+   "brief": "A giant paper metropolis.",
+   "description": "A giant paper metropolis. Playful and large, Origami Capital is seen in the golden hour, built from chiyogami, corrugated, lined paper in lamp gold and ink navy.",
+   "layout": "caves",
+   "tone": "playful",
+   "size": "large",
+   "timeOfDay": "golden hour",
+   "terrain": "tunnels, chambers, roof",
+   "landmarks": [
+    "Origami Capital: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of chiyogami paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "lamp gold",
+     "ink navy",
+     "brick red",
+     "brass-yellow card"
+    ],
+    "types": [
+     "chiyogami",
+     "corrugated",
+     "lined"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Bawren",
+     "role": "clockmaker",
+     "personality": "wise",
+     "story": "Bawren the clockmaker is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Wrenquil",
+     "role": "chef",
+     "personality": "patient",
+     "story": "Wrenquil knows a secret of Origami Capital but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "sparrow",
+    "cat",
+    "parrot"
+   ],
+   "activities": [
+    "Light the dark tunnels",
+    "Squeeze through narrow folds"
+   ],
+   "quests": [
+    {
+     "id": "p251-main",
+     "title": "Restore Origami Capital",
+     "giver": "Bawren",
+     "kind": "talk",
+     "summary": "Help Bawren restore the creases of Origami Capital."
+    },
+    {
+     "id": "p251-side",
+     "title": "Wrenquil's request",
+     "giver": "Wrenquil",
+     "kind": "reach",
+     "summary": "A small favour for Wrenquil the chef."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Printed bookmark of Origami Capital"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p251-main"
+    ],
+    "opens": [
+     252
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 115,
+    "instruments": [
+     "typewriter-tap percussion",
+     "newspaper snare"
+    ],
+    "mood": "playful",
+    "ambience": "paper rustle with sparrow calls"
+   },
+   "visualIdentity": "Golden hour over Origami Capital: lamp gold chiyogami tunnels, long amber shadows from each fold, framed by chambers.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 252,
+   "name": "The Clockwork City",
+   "chapter": 6,
+   "brief": "A city of folded machinery.",
+   "description": "A city of folded machinery. Challenging and small, Clockwork City is seen at dusk, built from corrugated, chiyogami, newsprint paper in ink navy and lamp gold.",
+   "layout": "city",
+   "tone": "challenging",
+   "size": "small",
+   "timeOfDay": "dusk",
+   "terrain": "grid-streets, blocks, plaza, rooftops",
+   "landmarks": [
+    "Clockwork City: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of corrugated paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "ink navy",
+     "lamp gold",
+     "brass-yellow card",
+     "slate"
+    ],
+    "types": [
+     "corrugated",
+     "chiyogami",
+     "newsprint"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Soratob",
+     "role": "mayor",
+     "personality": "dramatic",
+     "story": "Soratob the mayor is losing a song to the Unfolding."
+    },
+    {
+     "name": "Ellpell",
+     "role": "chef",
+     "personality": "patient",
+     "story": "Ellpell knows a secret of Clockwork City but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "parrot",
+    "cat",
+    "rat"
+   ],
+   "activities": [
+    "Help residents across districts",
+    "Rooftop route"
+   ],
+   "quests": [
+    {
+     "id": "p252-main",
+     "title": "Restore Clockwork City",
+     "giver": "Soratob",
+     "kind": "use-fold",
+     "summary": "Help Soratob restore the creases of Clockwork City."
+    },
+    {
+     "id": "p252-side",
+     "title": "Ellpell's request",
+     "giver": "Ellpell",
+     "kind": "reach",
+     "summary": "A small favour for Ellpell the chef."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Printed bookmark of Clockwork City"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p252-main"
+    ],
+    "opens": [
+     253
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 129,
+    "instruments": [
+     "newspaper snare",
+     "typewriter-tap percussion"
+    ],
+    "mood": "challenging",
+    "ambience": "soft creasing with parrot calls"
+   },
+   "visualIdentity": "Dusk over Clockwork City: ink navy corrugated grid streets, purple sky of layered sheets, framed by blocks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 253,
+   "name": "The Skybridge District",
+   "chapter": 6,
+   "brief": "Buildings connected by high bridges.",
+   "description": "Buildings connected by high bridges. Playful and small, Skybridge District is seen in the morning, built from corrugated, cardstock, chiyogami paper in lamp gold and ink navy.",
+   "layout": "bridges",
+   "tone": "playful",
+   "size": "small",
+   "timeOfDay": "morning",
+   "terrain": "gaps, bridges, pillars; water as layered blue tissue strips",
+   "landmarks": [
+    "Skybridge District: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of corrugated paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "lamp gold",
+     "ink navy",
+     "slate",
+     "brass-yellow card"
+    ],
+    "types": [
+     "corrugated",
+     "cardstock",
+     "chiyogami"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Fenell",
+     "role": "conductor",
+     "personality": "shy",
+     "story": "Fenell the conductor is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Oakbri",
+     "role": "doctor",
+     "personality": "gentle",
+     "story": "Oakbri knows a secret of Skybridge District but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "cat",
+    "pony",
+    "rat"
+   ],
+   "activities": [
+    "Repair broken crossings with folded planks",
+    "Balance across swaying paper spans"
+   ],
+   "quests": [
+    {
+     "id": "p253-main",
+     "title": "Restore Skybridge District",
+     "giver": "Fenell",
+     "kind": "use-fold",
+     "summary": "Help Fenell restore the creases of Skybridge District."
+    },
+    {
+     "id": "p253-side",
+     "title": "Oakbri's request",
+     "giver": "Oakbri",
+     "kind": "reach",
+     "summary": "A small favour for Oakbri the doctor."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Antique ribbon of Skybridge District"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p253-main"
+    ],
+    "opens": [
+     254
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 113,
+    "instruments": [
+     "typewriter-tap percussion",
+     "newspaper snare"
+    ],
+    "mood": "playful",
+    "ambience": "distant page-turns with cat calls"
+   },
+   "visualIdentity": "Morning over Skybridge District: lamp gold corrugated gaps, clear light on crisp creases, framed by bridges.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 254,
+   "name": "The Paper Royal Palace",
+   "chapter": 6,
+   "brief": "A grand royal residence.",
+   "description": "A grand royal residence. Challenging and enormous, Paper Royal Palace is seen by starlight, built from cardstock, newsprint, lined paper in brick red and ink navy.",
+   "layout": "temple",
+   "tone": "challenging",
+   "size": "enormous",
+   "timeOfDay": "starlight",
+   "terrain": "stepped-temple, courtyard, pillars",
+   "landmarks": [
+    "Paper Royal Palace: the page's centrepiece, folded at towering scale",
+    "a pop-up signpost of cardstock paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "brick red",
+     "ink navy",
+     "lamp gold",
+     "slate"
+    ],
+    "types": [
+     "cardstock",
+     "newsprint",
+     "lined"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Kainim",
+     "role": "mayor",
+     "personality": "shy",
+     "story": "Kainim the mayor is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Bribri",
+     "role": "conductor",
+     "personality": "nervous",
+     "story": "Bribri knows a secret of Paper Royal Palace but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "pony",
+    "cat",
+    "rat"
+   ],
+   "activities": [
+    "Solve the temple seals",
+    "Climb the stepped faces"
+   ],
+   "quests": [
+    {
+     "id": "p254-main",
+     "title": "Restore Paper Royal Palace",
+     "giver": "Kainim",
+     "kind": "talk",
+     "summary": "Help Kainim restore the creases of Paper Royal Palace."
+    },
+    {
+     "id": "p254-side",
+     "title": "Bribri's request",
+     "giver": "Bribri",
+     "kind": "deliver",
+     "summary": "A small favour for Bribri the conductor."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Antique stamp of Paper Royal Palace"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p254-main"
+    ],
+    "opens": [
+     255
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 150,
+    "instruments": [
+     "street-organ of punched card",
+     "typewriter-tap percussion"
+    ],
+    "mood": "challenging",
+    "ambience": "fluttering sheets with pony calls"
+   },
+   "visualIdentity": "Starlight over Paper Royal Palace: brick red cardstock stepped temple, pin-pricked star sheets overhead, framed by courtyard.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 255,
+   "name": "The Inventors’ Quarter",
+   "chapter": 6,
+   "brief": "Workshops and experiments.",
+   "description": "Workshops and experiments. Challenging and small, Inventors’ Quarter is seen by starlight, built from newsprint, chiyogami, cardstock paper in ink navy and slate.",
+   "layout": "interior",
+   "tone": "challenging",
+   "size": "small",
+   "timeOfDay": "starlight",
+   "terrain": "rooms, shelves, walls",
+   "landmarks": [
+    "Inventors’ Quarter: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of newsprint paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "ink navy",
+     "slate",
+     "lamp gold",
+     "brass-yellow card"
+    ],
+    "types": [
+     "newsprint",
+     "chiyogami",
+     "cardstock"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Temmi",
+     "role": "doctor",
+     "personality": "grumpy but kind",
+     "story": "Temmi the doctor is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Tobmi",
+     "role": "actor",
+     "personality": "chatty",
+     "story": "Tobmi knows a secret of Inventors’ Quarter but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "rat",
+    "goldfish",
+    "pigeon"
+   ],
+   "activities": [
+    "Search shelves and rooms",
+    "Unfold the hidden room"
+   ],
+   "quests": [
+    {
+     "id": "p255-main",
+     "title": "Restore Inventors’ Quarter",
+     "giver": "Temmi",
+     "kind": "collect",
+     "summary": "Help Temmi restore the creases of Inventors’ Quarter."
+    },
+    {
+     "id": "p255-side",
+     "title": "Tobmi's request",
+     "giver": "Tobmi",
+     "kind": "reach",
+     "summary": "A small favour for Tobmi the actor."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Sparkling bookmark of Inventors’ Quarter"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p255-main"
+    ],
+    "opens": [
+     256
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 139,
+    "instruments": [
+     "street-organ of punched card",
+     "typewriter-tap percussion"
+    ],
+    "mood": "challenging",
+    "ambience": "paper rustle with rat calls"
+   },
+   "visualIdentity": "Starlight over Inventors’ Quarter: ink navy newsprint rooms, pin-pricked star sheets overhead, framed by shelves.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 256,
+   "name": "The Floating Market City",
+   "chapter": 6,
+   "brief": "A city of floating shops.",
+   "description": "A city of floating shops. Festive and medium, Floating Market City is seen at noon, built from newsprint, cardstock, chiyogami paper in brass-yellow card and brick red.",
+   "layout": "sky",
+   "tone": "festive",
+   "size": "medium",
+   "timeOfDay": "noon",
+   "terrain": "floating-islands, cloud-steps, void",
+   "landmarks": [
+    "Floating Market City: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of newsprint paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "brass-yellow card",
+     "brick red",
+     "slate",
+     "lamp gold"
+    ],
+    "types": [
+     "newsprint",
+     "cardstock",
+     "chiyogami"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Itoquil",
+     "role": "conductor",
+     "personality": "shy",
+     "story": "Itoquil the conductor is losing a song to the Unfolding."
+    },
+    {
+     "name": "Soratem",
+     "role": "mayor",
+     "personality": "nervous",
+     "story": "Soratem knows a secret of Floating Market City but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "parrot",
+    "goldfish",
+    "sparrow"
+   ],
+   "activities": [
+    "Glide between floating islands",
+    "Ride updrafts"
+   ],
+   "quests": [
+    {
+     "id": "p256-main",
+     "title": "Restore Floating Market City",
+     "giver": "Itoquil",
+     "kind": "reach",
+     "summary": "Help Itoquil restore the creases of Floating Market City."
+    },
+    {
+     "id": "p256-side",
+     "title": "Soratem's request",
+     "giver": "Soratem",
+     "kind": "collect",
+     "summary": "A small favour for Soratem the mayor."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Antique stamp of Floating Market City"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p256-main"
+    ],
+    "opens": [
+     257
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 100,
+    "instruments": [
+     "paper-cone brass band",
+     "typewriter-tap percussion"
+    ],
+    "mood": "festive",
+    "ambience": "paper rustle with parrot calls"
+   },
+   "visualIdentity": "Noon over Floating Market City: brass-yellow card newsprint floating islands, flat bright light and short cut-paper shadows, framed by cloud steps.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 257,
+   "name": "The Paper Theatre District",
+   "chapter": 6,
+   "brief": "A city of performances.",
+   "description": "A city of performances. Festive and medium, Paper Theatre District is seen at dawn, built from lined, chiyogami, corrugated paper in brass-yellow card and lamp gold.",
+   "layout": "interior",
+   "tone": "festive",
+   "size": "medium",
+   "timeOfDay": "dawn",
+   "terrain": "rooms, shelves, walls",
+   "landmarks": [
+    "Paper Theatre District: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of lined paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "brass-yellow card",
+     "lamp gold",
+     "ink navy",
+     "brick red"
+    ],
+    "types": [
+     "lined",
+     "chiyogami",
+     "corrugated"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Quiltob",
+     "role": "chef",
+     "personality": "forgetful",
+     "story": "Quiltob the chef is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Quiltem",
+     "role": "tailor",
+     "personality": "mischievous",
+     "story": "Quiltem knows a secret of Paper Theatre District but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "parrot",
+    "cat",
+    "goldfish"
+   ],
+   "activities": [
+    "Search shelves and rooms",
+    "Unfold the hidden room"
+   ],
+   "quests": [
+    {
+     "id": "p257-main",
+     "title": "Restore Paper Theatre District",
+     "giver": "Quiltob",
+     "kind": "collect",
+     "summary": "Help Quiltob restore the creases of Paper Theatre District."
+    },
+    {
+     "id": "p257-side",
+     "title": "Quiltem's request",
+     "giver": "Quiltem",
+     "kind": "collect",
+     "summary": "A small favour for Quiltem the tailor."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Printed charm of Paper Theatre District"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p257-main"
+    ],
+    "opens": [
+     258
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 88,
+    "instruments": [
+     "newspaper snare",
+     "street-organ of punched card"
+    ],
+    "mood": "festive",
+    "ambience": "distant page-turns with parrot calls"
+   },
+   "visualIdentity": "Dawn over Paper Theatre District: brass-yellow card lined rooms, pink light through tissue clouds, framed by shelves.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 258,
+   "name": "The Grand Library City",
+   "chapter": 6,
+   "brief": "A city-sized library.",
+   "description": "A city-sized library. Eerie and enormous, Grand Library City is seen in the golden hour, built from chiyogami, cardstock, lined paper in ink navy and slate.",
+   "layout": "interior",
+   "tone": "eerie",
+   "size": "enormous",
+   "timeOfDay": "golden hour",
+   "terrain": "rooms, shelves, walls",
+   "landmarks": [
+    "Grand Library City: the page's centrepiece, folded at towering scale",
+    "a pop-up statue of chiyogami paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "ink navy",
+     "slate",
+     "brick red",
+     "lamp gold"
+    ],
+    "types": [
+     "chiyogami",
+     "cardstock",
+     "lined"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Batem",
+     "role": "reporter",
+     "personality": "grumpy but kind",
+     "story": "Batem the reporter is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Zanvel",
+     "role": "doctor",
+     "personality": "mischievous",
+     "story": "Zanvel knows a secret of Grand Library City but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "pigeon",
+    "dog",
+    "goldfish"
+   ],
+   "activities": [
+    "Search shelves and rooms",
+    "Unfold the hidden room"
+   ],
+   "quests": [
+    {
+     "id": "p258-main",
+     "title": "Restore Grand Library City",
+     "giver": "Batem",
+     "kind": "reach",
+     "summary": "Help Batem restore the creases of Grand Library City."
+    },
+    {
+     "id": "p258-side",
+     "title": "Zanvel's request",
+     "giver": "Zanvel",
+     "kind": "collect",
+     "summary": "A small favour for Zanvel the doctor."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Sparkling bookmark of Grand Library City"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p258-main"
+    ],
+    "opens": [
+     259
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 107,
+    "instruments": [
+     "street-organ of punched card",
+     "newspaper snare"
+    ],
+    "mood": "eerie",
+    "ambience": "soft creasing with pigeon calls"
+   },
+   "visualIdentity": "Golden hour over Grand Library City: ink navy chiyogami rooms, long amber shadows from each fold, framed by shelves.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 259,
+   "name": "The Train Network",
+   "chapter": 6,
+   "brief": "A railway world.",
+   "description": "A railway world. Peaceful and medium, Train Network is seen at night, built from corrugated, chiyogami, lined paper in ink navy and lamp gold.",
+   "layout": "city",
+   "tone": "peaceful",
+   "size": "medium",
+   "timeOfDay": "night",
+   "terrain": "grid-streets, blocks, plaza, rooftops",
+   "landmarks": [
+    "Train Network: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of corrugated paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "ink navy",
+     "lamp gold",
+     "brick red",
+     "brass-yellow card"
+    ],
+    "types": [
+     "corrugated",
+     "chiyogami",
+     "lined"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Marlo",
+     "role": "doctor",
+     "personality": "shy",
+     "story": "Marlo the doctor is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Quilra",
+     "role": "mayor",
+     "personality": "mischievous",
+     "story": "Quilra knows a secret of Train Network but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "dog",
+    "rat",
+    "pony"
+   ],
+   "activities": [
+    "Help residents across districts",
+    "Rooftop route"
+   ],
+   "quests": [
+    {
+     "id": "p259-main",
+     "title": "Restore Train Network",
+     "giver": "Marlo",
+     "kind": "deliver",
+     "summary": "Help Marlo restore the creases of Train Network."
+    },
+    {
+     "id": "p259-side",
+     "title": "Quilra's request",
+     "giver": "Quilra",
+     "kind": "talk",
+     "summary": "A small favour for Quilra the mayor."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Tiny stamp of Train Network"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "human"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p259-main"
+    ],
+    "opens": [
+     260
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 69,
+    "instruments": [
+     "typewriter-tap percussion",
+     "newspaper snare"
+    ],
+    "mood": "peaceful",
+    "ambience": "paper rustle with dog calls"
+   },
+   "visualIdentity": "Night over Train Network: ink navy corrugated grid streets, lantern-lit paper glowing from inside, framed by blocks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 260,
+   "name": "The Paper Airship Port",
+   "chapter": 6,
+   "brief": "A city of flying vessels.",
+   "description": "A city of flying vessels. Festive and small, Paper Airship Port is seen in a storm, built from chiyogami, cardstock, newsprint paper in lamp gold and brass-yellow card.",
+   "layout": "sky",
+   "tone": "festive",
+   "size": "small",
+   "timeOfDay": "storm",
+   "terrain": "floating-islands, cloud-steps, void",
+   "landmarks": [
+    "Paper Airship Port: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of chiyogami paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "lamp gold",
+     "brass-yellow card",
+     "slate",
+     "brick red"
+    ],
+    "types": [
+     "chiyogami",
+     "cardstock",
+     "newsprint"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Marquil",
+     "role": "clockmaker",
+     "personality": "wise",
+     "story": "Marquil the clockmaker is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Ashgin",
+     "role": "tailor",
+     "personality": "gentle",
+     "story": "Ashgin knows a secret of Paper Airship Port but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "cat",
+    "pigeon",
+    "sparrow"
+   ],
+   "activities": [
+    "Glide between floating islands",
+    "Ride updrafts"
+   ],
+   "quests": [
+    {
+     "id": "p260-main",
+     "title": "Restore Paper Airship Port",
+     "giver": "Marquil",
+     "kind": "deliver",
+     "summary": "Help Marquil restore the creases of Paper Airship Port."
+    },
+    {
+     "id": "p260-side",
+     "title": "Ashgin's request",
+     "giver": "Ashgin",
+     "kind": "deliver",
+     "summary": "A small favour for Ashgin the tailor."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Tiny ribbon of Paper Airship Port"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p260-main"
+    ],
+    "opens": [
+     261
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 116,
+    "instruments": [
+     "street-organ of punched card",
+     "newspaper snare"
+    ],
+    "mood": "festive",
+    "ambience": "paper rustle with cat calls"
+   },
+   "visualIdentity": "Storm over Paper Airship Port: lamp gold chiyogami floating islands, flickering paper lightning, framed by cloud steps.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 261,
+   "name": "The Underground Metro",
+   "chapter": 6,
+   "brief": "A folded underground transport system.",
+   "description": "A folded underground transport system. Epic and large, Underground Metro is seen at noon, built from chiyogami, cardstock, lined paper in slate and brick red.",
+   "layout": "caves",
+   "tone": "epic",
+   "size": "large",
+   "timeOfDay": "noon",
+   "terrain": "tunnels, chambers, roof",
+   "landmarks": [
+    "Underground Metro: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of chiyogami paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "slate",
+     "brick red",
+     "lamp gold",
+     "ink navy"
+    ],
+    "types": [
+     "chiyogami",
+     "cardstock",
+     "lined"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Daxkai",
+     "role": "conductor",
+     "personality": "forgetful",
+     "story": "Daxkai the conductor is losing a song to the Unfolding."
+    },
+    {
+     "name": "Lohollo",
+     "role": "actor",
+     "personality": "proud",
+     "story": "Lohollo knows a secret of Underground Metro but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "pony",
+    "pigeon",
+    "parrot"
+   ],
+   "activities": [
+    "Light the dark tunnels",
+    "Squeeze through narrow folds"
+   ],
+   "quests": [
+    {
+     "id": "p261-main",
+     "title": "Restore Underground Metro",
+     "giver": "Daxkai",
+     "kind": "talk",
+     "summary": "Help Daxkai restore the creases of Underground Metro."
+    },
+    {
+     "id": "p261-side",
+     "title": "Lohollo's request",
+     "giver": "Lohollo",
+     "kind": "reach",
+     "summary": "A small favour for Lohollo the actor."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Pressed charm of Underground Metro"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p261-main"
+    ],
+    "opens": [
+     262
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 142,
+    "instruments": [
+     "typewriter-tap percussion",
+     "paper-cone brass band"
+    ],
+    "mood": "epic",
+    "ambience": "fluttering sheets with pony calls"
+   },
+   "visualIdentity": "Noon over Underground Metro: slate chiyogami tunnels, flat bright light and short cut-paper shadows, framed by chambers.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 262,
+   "name": "The Towering Skyscrapers",
+   "chapter": 6,
+   "brief": "A vertical paper metropolis.",
+   "description": "A vertical paper metropolis. Cosy and medium, Towering Skyscrapers is seen at noon, built from newsprint, cardstock, lined paper in brass-yellow card and brick red.",
+   "layout": "caves",
+   "tone": "cosy",
+   "size": "medium",
+   "timeOfDay": "noon",
+   "terrain": "tunnels, chambers, roof",
+   "landmarks": [
+    "Towering Skyscrapers: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of newsprint paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "brass-yellow card",
+     "brick red",
+     "slate",
+     "ink navy"
+    ],
+    "types": [
+     "newsprint",
+     "cardstock",
+     "lined"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Pipsab",
+     "role": "inventor",
+     "personality": "shy",
+     "story": "Pipsab the inventor is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Lobri",
+     "role": "tailor",
+     "personality": "mischievous",
+     "story": "Lobri knows a secret of Towering Skyscrapers but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "dog",
+    "cat",
+    "pigeon"
+   ],
+   "activities": [
+    "Light the dark tunnels",
+    "Squeeze through narrow folds"
+   ],
+   "quests": [
+    {
+     "id": "p262-main",
+     "title": "Restore Towering Skyscrapers",
+     "giver": "Pipsab",
+     "kind": "use-fold",
+     "summary": "Help Pipsab restore the creases of Towering Skyscrapers."
+    },
+    {
+     "id": "p262-side",
+     "title": "Lobri's request",
+     "giver": "Lobri",
+     "kind": "talk",
+     "summary": "A small favour for Lobri the tailor."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Pressed bookmark of Towering Skyscrapers"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p262-main"
+    ],
+    "opens": [
+     263
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 78,
+    "instruments": [
+     "typewriter-tap percussion",
+     "street-organ of punched card"
+    ],
+    "mood": "cosy",
+    "ambience": "paper rustle with dog calls"
+   },
+   "visualIdentity": "Noon over Towering Skyscrapers: brass-yellow card newsprint tunnels, flat bright light and short cut-paper shadows, framed by chambers.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 263,
+   "name": "The Old Town",
+   "chapter": 6,
+   "brief": "Narrow streets and old buildings.",
+   "description": "Narrow streets and old buildings. Challenging and large, Old Town is seen at noon, built from chiyogami, cardstock, lined paper in lamp gold and slate.",
+   "layout": "city",
+   "tone": "challenging",
+   "size": "large",
+   "timeOfDay": "noon",
+   "terrain": "grid-streets, blocks, plaza, rooftops",
+   "landmarks": [
+    "Old Town: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of chiyogami paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "lamp gold",
+     "slate",
+     "brick red",
+     "brass-yellow card"
+    ],
+    "types": [
+     "chiyogami",
+     "cardstock",
+     "lined"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Quilito",
+     "role": "chef",
+     "personality": "curious",
+     "story": "Quilito the chef is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Marba",
+     "role": "clockmaker",
+     "personality": "nervous",
+     "story": "Marba knows a secret of Old Town but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "cat",
+    "pigeon",
+    "goldfish"
+   ],
+   "activities": [
+    "Help residents across districts",
+    "Rooftop route"
+   ],
+   "quests": [
+    {
+     "id": "p263-main",
+     "title": "Restore Old Town",
+     "giver": "Quilito",
+     "kind": "use-fold",
+     "summary": "Help Quilito restore the creases of Old Town."
+    },
+    {
+     "id": "p263-side",
+     "title": "Marba's request",
+     "giver": "Marba",
+     "kind": "collect",
+     "summary": "A small favour for Marba the clockmaker."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Tiny ribbon of Old Town"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "lily"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p263-main"
+    ],
+    "opens": [
+     264
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 145,
+    "instruments": [
+     "typewriter-tap percussion",
+     "newspaper snare"
+    ],
+    "mood": "challenging",
+    "ambience": "soft creasing with cat calls"
+   },
+   "visualIdentity": "Noon over Old Town: lamp gold chiyogami grid streets, flat bright light and short cut-paper shadows, framed by blocks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 264,
+   "name": "The Festival City",
+   "chapter": 6,
+   "brief": "A city that never stops celebrating.",
+   "description": "A city that never stops celebrating. Festive and large, Festival City is seen in the morning, built from cardstock, newsprint, lined paper in slate and brick red.",
+   "layout": "city",
+   "tone": "festive",
+   "size": "large",
+   "timeOfDay": "morning",
+   "terrain": "grid-streets, blocks, plaza, rooftops",
+   "landmarks": [
+    "Festival City: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of cardstock paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "slate",
+     "brick red",
+     "ink navy",
+     "brass-yellow card"
+    ],
+    "types": [
+     "cardstock",
+     "newsprint",
+     "lined"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Ellkai",
+     "role": "inventor",
+     "personality": "dramatic",
+     "story": "Ellkai the inventor is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Hollorue",
+     "role": "actor",
+     "personality": "chatty",
+     "story": "Hollorue knows a secret of Festival City but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "rat",
+    "cat",
+    "pigeon"
+   ],
+   "activities": [
+    "Help residents across districts",
+    "Rooftop route"
+   ],
+   "quests": [
+    {
+     "id": "p264-main",
+     "title": "Restore Festival City",
+     "giver": "Ellkai",
+     "kind": "reach",
+     "summary": "Help Ellkai restore the creases of Festival City."
+    },
+    {
+     "id": "p264-side",
+     "title": "Hollorue's request",
+     "giver": "Hollorue",
+     "kind": "deliver",
+     "summary": "A small favour for Hollorue the actor."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Antique pattern card of Festival City"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p264-main"
+    ],
+    "opens": [
+     265
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 113,
+    "instruments": [
+     "newspaper snare",
+     "street-organ of punched card"
+    ],
+    "mood": "festive",
+    "ambience": "soft creasing with rat calls"
+   },
+   "visualIdentity": "Morning over Festival City: slate cardstock grid streets, clear light on crisp creases, framed by blocks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 265,
+   "name": "The Paper University",
+   "chapter": 6,
+   "brief": "A place of learning.",
+   "description": "A place of learning. Peaceful and small, Paper University is seen in the mist, built from corrugated, lined, cardstock paper in brass-yellow card and brick red.",
+   "layout": "interior",
+   "tone": "peaceful",
+   "size": "small",
+   "timeOfDay": "mist",
+   "terrain": "rooms, shelves, walls",
+   "landmarks": [
+    "Paper University: the page's centrepiece, folded at grand scale",
+    "a pop-up well of corrugated paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "brass-yellow card",
+     "brick red",
+     "ink navy",
+     "slate"
+    ],
+    "types": [
+     "corrugated",
+     "lined",
+     "cardstock"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Tesszan",
+     "role": "actor",
+     "personality": "forgetful",
+     "story": "Tesszan the actor is losing a song to the Unfolding."
+    },
+    {
+     "name": "Orinim",
+     "role": "clockmaker",
+     "personality": "proud",
+     "story": "Orinim knows a secret of Paper University but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "sparrow",
+    "parrot",
+    "pony"
+   ],
+   "activities": [
+    "Search shelves and rooms",
+    "Unfold the hidden room"
+   ],
+   "quests": [
+    {
+     "id": "p265-main",
+     "title": "Restore Paper University",
+     "giver": "Tesszan",
+     "kind": "collect",
+     "summary": "Help Tesszan restore the creases of Paper University."
+    },
+    {
+     "id": "p265-side",
+     "title": "Orinim's request",
+     "giver": "Orinim",
+     "kind": "deliver",
+     "summary": "A small favour for Orinim the clockmaker."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Antique ribbon of Paper University"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p265-main"
+    ],
+    "opens": [
+     266
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 83,
+    "instruments": [
+     "typewriter-tap percussion",
+     "newspaper snare"
+    ],
+    "mood": "peaceful",
+    "ambience": "paper rustle with sparrow calls"
+   },
+   "visualIdentity": "Mist over Paper University: brass-yellow card corrugated rooms, tracing-paper mist layers, framed by shelves.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 266,
+   "name": "The Royal Garden District",
+   "chapter": 6,
+   "brief": "A city of gardens.",
+   "description": "A city of gardens. Festive and medium, Royal Garden District is seen at night, built from chiyogami, corrugated, lined paper in lamp gold and ink navy.",
+   "layout": "city",
+   "tone": "festive",
+   "size": "medium",
+   "timeOfDay": "night",
+   "terrain": "grid-streets, blocks, plaza, rooftops",
+   "landmarks": [
+    "Royal Garden District: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of chiyogami paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "lamp gold",
+     "ink navy",
+     "brass-yellow card",
+     "slate"
+    ],
+    "types": [
+     "chiyogami",
+     "corrugated",
+     "lined"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Ashdax",
+     "role": "chef",
+     "personality": "wise",
+     "story": "Ashdax the chef is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Tobsora",
+     "role": "inventor",
+     "personality": "chatty",
+     "story": "Tobsora knows a secret of Royal Garden District but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "parrot",
+    "pony",
+    "pigeon"
+   ],
+   "activities": [
+    "Help residents across districts",
+    "Rooftop route"
+   ],
+   "quests": [
+    {
+     "id": "p266-main",
+     "title": "Restore Royal Garden District",
+     "giver": "Ashdax",
+     "kind": "reach",
+     "summary": "Help Ashdax restore the creases of Royal Garden District."
+    },
+    {
+     "id": "p266-side",
+     "title": "Tobsora's request",
+     "giver": "Tobsora",
+     "kind": "reach",
+     "summary": "A small favour for Tobsora the inventor."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Sparkling charm of Royal Garden District"
+   },
+   "secrets": [
+    "A hidden fold leads to secret page 270."
+   ],
+   "secretOpens": [
+    270
+   ],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p266-main"
+    ],
+    "opens": [
+     267
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 97,
+    "instruments": [
+     "newspaper snare",
+     "street-organ of punched card"
+    ],
+    "mood": "festive",
+    "ambience": "paper rustle with parrot calls"
+   },
+   "visualIdentity": "Night over Royal Garden District: lamp gold chiyogami grid streets, lantern-lit paper glowing from inside, framed by blocks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 267,
+   "name": "The Canal City",
+   "chapter": 6,
+   "brief": "A network of paper waterways.",
+   "description": "A network of paper waterways. Challenging and large, Canal City is seen at dawn, built from cardstock, newsprint, lined paper in brass-yellow card and lamp gold.",
+   "layout": "riverbank",
+   "tone": "challenging",
+   "size": "large",
+   "timeOfDay": "dawn",
+   "terrain": "river, banks, island; water as layered blue tissue strips",
+   "landmarks": [
+    "Canal City: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of cardstock paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "brass-yellow card",
+     "lamp gold",
+     "ink navy",
+     "brick red"
+    ],
+    "types": [
+     "cardstock",
+     "newsprint",
+     "lined"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Britess",
+     "role": "reporter",
+     "personality": "wise",
+     "story": "Britess the reporter is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Pellquil",
+     "role": "actor",
+     "personality": "chatty",
+     "story": "Pellquil knows a secret of Canal City but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "pigeon",
+    "parrot",
+    "rat"
+   ],
+   "activities": [
+    "Follow the river to its source",
+    "Ferry passengers"
+   ],
+   "quests": [
+    {
+     "id": "p267-main",
+     "title": "Restore Canal City",
+     "giver": "Britess",
+     "kind": "use-fold",
+     "summary": "Help Britess restore the creases of Canal City."
+    },
+    {
+     "id": "p267-side",
+     "title": "Pellquil's request",
+     "giver": "Pellquil",
+     "kind": "collect",
+     "summary": "A small favour for Pellquil the actor."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Pressed ribbon of Canal City"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p267-main"
+    ],
+    "opens": [
+     268
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 137,
+    "instruments": [
+     "street-organ of punched card",
+     "newspaper snare"
+    ],
+    "mood": "challenging",
+    "ambience": "paper rustle with pigeon calls"
+   },
+   "visualIdentity": "Dawn over Canal City: brass-yellow card cardstock river, pink light through tissue clouds, framed by banks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 268,
+   "name": "The Mechanical Workshop City",
+   "chapter": 6,
+   "brief": "An industrial paper settlement.",
+   "description": "An industrial paper settlement. Challenging and medium, Mechanical Workshop City is seen under an overcast sky, built from lined, corrugated, newsprint paper in brick red and slate.",
+   "layout": "interior",
+   "tone": "challenging",
+   "size": "medium",
+   "timeOfDay": "overcast",
+   "terrain": "rooms, shelves, walls",
+   "landmarks": [
+    "Mechanical Workshop City: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of lined paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "brick red",
+     "slate",
+     "lamp gold",
+     "brass-yellow card"
+    ],
+    "types": [
+     "lined",
+     "corrugated",
+     "newsprint"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Rueell",
+     "role": "doctor",
+     "personality": "curious",
+     "story": "Rueell the doctor is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Nimhollo",
+     "role": "tailor",
+     "personality": "nervous",
+     "story": "Nimhollo knows a secret of Mechanical Workshop City but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "pigeon",
+    "goldfish",
+    "dog"
+   ],
+   "activities": [
+    "Search shelves and rooms",
+    "Unfold the hidden room"
+   ],
+   "quests": [
+    {
+     "id": "p268-main",
+     "title": "Restore Mechanical Workshop City",
+     "giver": "Rueell",
+     "kind": "talk",
+     "summary": "Help Rueell restore the creases of Mechanical Workshop City."
+    },
+    {
+     "id": "p268-side",
+     "title": "Nimhollo's request",
+     "giver": "Nimhollo",
+     "kind": "deliver",
+     "summary": "A small favour for Nimhollo the tailor."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Printed stamp of Mechanical Workshop City"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p268-main"
+    ],
+    "opens": [
+     269
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 140,
+    "instruments": [
+     "street-organ of punched card",
+     "paper-cone brass band"
+    ],
+    "mood": "challenging",
+    "ambience": "distant page-turns with pigeon calls"
+   },
+   "visualIdentity": "Overcast over Mechanical Workshop City: brick red lined rooms, soft grey light with no harsh shadows, framed by shelves.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 269,
+   "name": "The Rooftop Kingdom",
+   "chapter": 6,
+   "brief": "A world above the city.",
+   "description": "A world above the city. Epic and large, Rooftop Kingdom is seen by starlight, built from lined, chiyogami, newsprint paper in ink navy and slate.",
+   "layout": "city",
+   "tone": "epic",
+   "size": "large",
+   "timeOfDay": "starlight",
+   "terrain": "grid-streets, blocks, plaza, rooftops",
+   "landmarks": [
+    "Rooftop Kingdom: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of lined paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "ink navy",
+     "slate",
+     "brick red",
+     "lamp gold"
+    ],
+    "types": [
+     "lined",
+     "chiyogami",
+     "newsprint"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Temito",
+     "role": "mayor",
+     "personality": "dramatic",
+     "story": "Temito the mayor is losing a song to the Unfolding."
+    },
+    {
+     "name": "Mibri",
+     "role": "tailor",
+     "personality": "patient",
+     "story": "Mibri knows a secret of Rooftop Kingdom but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "pigeon",
+    "pony",
+    "cat"
+   ],
+   "activities": [
+    "Help residents across districts",
+    "Rooftop route"
+   ],
+   "quests": [
+    {
+     "id": "p269-main",
+     "title": "Restore Rooftop Kingdom",
+     "giver": "Temito",
+     "kind": "reach",
+     "summary": "Help Temito restore the creases of Rooftop Kingdom."
+    },
+    {
+     "id": "p269-side",
+     "title": "Mibri's request",
+     "giver": "Mibri",
+     "kind": "talk",
+     "summary": "A small favour for Mibri the tailor."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Tiny ribbon of Rooftop Kingdom"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "crane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p269-main"
+    ],
+    "opens": [
+     271
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 150,
+    "instruments": [
+     "paper-cone brass band",
+     "typewriter-tap percussion"
+    ],
+    "mood": "epic",
+    "ambience": "fluttering sheets with pigeon calls"
+   },
+   "visualIdentity": "Starlight over Rooftop Kingdom: ink navy lined grid streets, pin-pricked star sheets overhead, framed by blocks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 270,
+   "name": "The Hidden Alleyways",
+   "chapter": 6,
+   "brief": "A secret maze of streets.",
+   "description": "A secret maze of streets. Eerie and small, Hidden Alleyways is seen in the afternoon, built from lined, newsprint, corrugated paper in slate and brass-yellow card.",
+   "layout": "maze",
+   "tone": "eerie",
+   "size": "small",
+   "timeOfDay": "afternoon",
+   "terrain": "maze-walls, centre-goal",
+   "landmarks": [
+    "Hidden Alleyways: the page's centrepiece, folded at grand scale",
+    "a pop-up well of lined paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "slate",
+     "brass-yellow card",
+     "lamp gold",
+     "ink navy"
+    ],
+    "types": [
+     "lined",
+     "newsprint",
+     "corrugated"
+    ],
+    "pattern": "pinstripe"
+   },
+   "npcs": [
+    {
+     "name": "Daxra",
+     "role": "actor",
+     "personality": "grumpy but kind",
+     "story": "Daxra the actor is losing a song to the Unfolding."
+    },
+    {
+     "name": "Velbri",
+     "role": "architect",
+     "personality": "nervous",
+     "story": "Velbri knows a secret of Hidden Alleyways but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "dog",
+    "pigeon",
+    "goldfish"
+   ],
+   "activities": [
+    "Find the centre of Hidden Alleyways",
+    "Fold-pattern doors that open in sequence"
+   ],
+   "quests": [
+    {
+     "id": "p270-main",
+     "title": "Restore Hidden Alleyways",
+     "giver": "Daxra",
+     "kind": "talk",
+     "summary": "Help Daxra restore the creases of Hidden Alleyways."
+    },
+    {
+     "id": "p270-side",
+     "title": "Velbri's request",
+     "giver": "Velbri",
+     "kind": "talk",
+     "summary": "A small favour for Velbri the architect."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Sparkling charm of Hidden Alleyways"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p270-main"
+    ],
+    "opens": [
+     271
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 86,
+    "instruments": [
+     "newspaper snare",
+     "street-organ of punched card"
+    ],
+    "mood": "eerie",
+    "ambience": "fluttering sheets with dog calls"
+   },
+   "visualIdentity": "Afternoon over Hidden Alleyways: slate lined maze walls, warm side-light on every fold, framed by centre goal.",
+   "cinematic": true,
+   "secretPage": true,
+   "secretFrom": 266,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 271,
+   "name": "The Grand Museum",
+   "chapter": 6,
+   "brief": "A museum of mysterious artifacts.",
+   "description": "A museum of mysterious artifacts. Epic and large, Grand Museum is seen at noon, built from chiyogami, corrugated, cardstock paper in lamp gold and slate.",
+   "layout": "interior",
+   "tone": "epic",
+   "size": "large",
+   "timeOfDay": "noon",
+   "terrain": "rooms, shelves, walls",
+   "landmarks": [
+    "Grand Museum: the page's centrepiece, folded at grand scale",
+    "a pop-up well of chiyogami paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "lamp gold",
+     "slate",
+     "ink navy",
+     "brick red"
+    ],
+    "types": [
+     "chiyogami",
+     "corrugated",
+     "cardstock"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Itozan",
+     "role": "actor",
+     "personality": "dramatic",
+     "story": "Itozan the actor is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Loba",
+     "role": "mayor",
+     "personality": "chatty",
+     "story": "Loba knows a secret of Grand Museum but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "parrot",
+    "dog",
+    "cat"
+   ],
+   "activities": [
+    "Search shelves and rooms",
+    "Unfold the hidden room"
+   ],
+   "quests": [
+    {
+     "id": "p271-main",
+     "title": "Restore Grand Museum",
+     "giver": "Itozan",
+     "kind": "deliver",
+     "summary": "Help Itozan restore the creases of Grand Museum."
+    },
+    {
+     "id": "p271-side",
+     "title": "Loba's request",
+     "giver": "Loba",
+     "kind": "deliver",
+     "summary": "A small favour for Loba the mayor."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Tiny seal of Grand Museum"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p271-main"
+    ],
+    "opens": [
+     272
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 125,
+    "instruments": [
+     "typewriter-tap percussion",
+     "street-organ of punched card"
+    ],
+    "mood": "epic",
+    "ambience": "distant page-turns with parrot calls"
+   },
+   "visualIdentity": "Noon over Grand Museum: lamp gold chiyogami rooms, flat bright light and short cut-paper shadows, framed by shelves.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 272,
+   "name": "The Paper Hospital",
+   "chapter": 6,
+   "brief": "A city healing centre.",
+   "description": "A city healing centre. Eerie and medium, Paper Hospital is seen in the golden hour, built from cardstock, lined, chiyogami paper in lamp gold and brick red.",
+   "layout": "interior",
+   "tone": "eerie",
+   "size": "medium",
+   "timeOfDay": "golden hour",
+   "terrain": "rooms, shelves, walls",
+   "landmarks": [
+    "Paper Hospital: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of cardstock paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "lamp gold",
+     "brick red",
+     "ink navy",
+     "slate"
+    ],
+    "types": [
+     "cardstock",
+     "lined",
+     "chiyogami"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Daxwren",
+     "role": "chef",
+     "personality": "shy",
+     "story": "Daxwren the chef is losing a song to the Unfolding."
+    },
+    {
+     "name": "Kaiori",
+     "role": "inventor",
+     "personality": "mischievous",
+     "story": "Kaiori knows a secret of Paper Hospital but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "pigeon",
+    "cat",
+    "dog"
+   ],
+   "activities": [
+    "Search shelves and rooms",
+    "Unfold the hidden room"
+   ],
+   "quests": [
+    {
+     "id": "p272-main",
+     "title": "Restore Paper Hospital",
+     "giver": "Daxwren",
+     "kind": "talk",
+     "summary": "Help Daxwren restore the creases of Paper Hospital."
+    },
+    {
+     "id": "p272-side",
+     "title": "Kaiori's request",
+     "giver": "Kaiori",
+     "kind": "deliver",
+     "summary": "A small favour for Kaiori the inventor."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Printed pattern card of Paper Hospital"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p272-main"
+    ],
+    "opens": [
+     273
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 94,
+    "instruments": [
+     "paper-cone brass band",
+     "typewriter-tap percussion"
+    ],
+    "mood": "eerie",
+    "ambience": "paper rustle with pigeon calls"
+   },
+   "visualIdentity": "Golden hour over Paper Hospital: lamp gold cardstock rooms, long amber shadows from each fold, framed by shelves.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 273,
+   "name": "The Grand Bakery Town",
+   "chapter": 6,
+   "brief": "A food-themed paper city.",
+   "description": "A food-themed paper city. Epic and large, Grand Bakery Town is seen at noon, built from newsprint, lined, corrugated paper in brass-yellow card and slate.",
+   "layout": "city",
+   "tone": "epic",
+   "size": "large",
+   "timeOfDay": "noon",
+   "terrain": "grid-streets, blocks, plaza, rooftops",
+   "landmarks": [
+    "Grand Bakery Town: the page's centrepiece, folded at grand scale",
+    "a pop-up well of newsprint paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "brass-yellow card",
+     "slate",
+     "lamp gold",
+     "brick red"
+    ],
+    "types": [
+     "newsprint",
+     "lined",
+     "corrugated"
+    ],
+    "pattern": "pinstripe"
+   },
+   "npcs": [
+    {
+     "name": "Tessquil",
+     "role": "architect",
+     "personality": "grumpy but kind",
+     "story": "Tessquil the architect is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Nimkai",
+     "role": "reporter",
+     "personality": "proud",
+     "story": "Nimkai knows a secret of Grand Bakery Town but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "parrot",
+    "cat",
+    "pony"
+   ],
+   "activities": [
+    "Help residents across districts",
+    "Rooftop route"
+   ],
+   "quests": [
+    {
+     "id": "p273-main",
+     "title": "Restore Grand Bakery Town",
+     "giver": "Tessquil",
+     "kind": "collect",
+     "summary": "Help Tessquil restore the creases of Grand Bakery Town."
+    },
+    {
+     "id": "p273-side",
+     "title": "Nimkai's request",
+     "giver": "Nimkai",
+     "kind": "talk",
+     "summary": "A small favour for Nimkai the reporter."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Antique ribbon of Grand Bakery Town"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "lily"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p273-main"
+    ],
+    "opens": [
+     274
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 123,
+    "instruments": [
+     "street-organ of punched card",
+     "typewriter-tap percussion"
+    ],
+    "mood": "epic",
+    "ambience": "paper rustle with parrot calls"
+   },
+   "visualIdentity": "Noon over Grand Bakery Town: brass-yellow card newsprint grid streets, flat bright light and short cut-paper shadows, framed by blocks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 274,
+   "name": "The Artist’s Quarter",
+   "chapter": 6,
+   "brief": "A district of creative workshops.",
+   "description": "A district of creative workshops. Mysterious and small, Artist’s Quarter is seen at night, built from cardstock, chiyogami, lined paper in brick red and brass-yellow card.",
+   "layout": "interior",
+   "tone": "mysterious",
+   "size": "small",
+   "timeOfDay": "night",
+   "terrain": "rooms, shelves, walls",
+   "landmarks": [
+    "Artist’s Quarter: the page's centrepiece, folded at grand scale",
+    "a pop-up well of cardstock paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "brick red",
+     "brass-yellow card",
+     "slate",
+     "ink navy"
+    ],
+    "types": [
+     "cardstock",
+     "chiyogami",
+     "lined"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Wrentess",
+     "role": "chef",
+     "personality": "forgetful",
+     "story": "Wrentess the chef is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Mikai",
+     "role": "inventor",
+     "personality": "nervous",
+     "story": "Mikai knows a secret of Artist’s Quarter but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "rat",
+    "pigeon",
+    "sparrow"
+   ],
+   "activities": [
+    "Search shelves and rooms",
+    "Unfold the hidden room"
+   ],
+   "quests": [
+    {
+     "id": "p274-main",
+     "title": "Restore Artist’s Quarter",
+     "giver": "Wrentess",
+     "kind": "deliver",
+     "summary": "Help Wrentess restore the creases of Artist’s Quarter."
+    },
+    {
+     "id": "p274-side",
+     "title": "Mikai's request",
+     "giver": "Mikai",
+     "kind": "deliver",
+     "summary": "A small favour for Mikai the inventor."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Pressed seal of Artist’s Quarter"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p274-main"
+    ],
+    "opens": [
+     275
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 103,
+    "instruments": [
+     "street-organ of punched card",
+     "newspaper snare"
+    ],
+    "mood": "mysterious",
+    "ambience": "paper rustle with rat calls"
+   },
+   "visualIdentity": "Night over Artist’s Quarter: brick red cardstock rooms, lantern-lit paper glowing from inside, framed by shelves.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 275,
+   "name": "The Paper Fashion District",
+   "chapter": 6,
+   "brief": "A world of paper clothing.",
+   "description": "A world of paper clothing. Mysterious and small, Paper Fashion District is seen in the afternoon, built from cardstock, chiyogami, newsprint paper in brick red and ink navy.",
+   "layout": "city",
+   "tone": "mysterious",
+   "size": "small",
+   "timeOfDay": "afternoon",
+   "terrain": "grid-streets, blocks, plaza, rooftops",
+   "landmarks": [
+    "Paper Fashion District: the page's centrepiece, folded at grand scale",
+    "a pop-up well of cardstock paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "brick red",
+     "ink navy",
+     "lamp gold",
+     "brass-yellow card"
+    ],
+    "types": [
+     "cardstock",
+     "chiyogami",
+     "newsprint"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Lolin",
+     "role": "actor",
+     "personality": "cheerful",
+     "story": "Lolin the actor is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Tessba",
+     "role": "doctor",
+     "personality": "chatty",
+     "story": "Tessba knows a secret of Paper Fashion District but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "dog",
+    "goldfish",
+    "pony"
+   ],
+   "activities": [
+    "Help residents across districts",
+    "Rooftop route"
+   ],
+   "quests": [
+    {
+     "id": "p275-main",
+     "title": "Restore Paper Fashion District",
+     "giver": "Lolin",
+     "kind": "talk",
+     "summary": "Help Lolin restore the creases of Paper Fashion District."
+    },
+    {
+     "id": "p275-side",
+     "title": "Tessba's request",
+     "giver": "Tessba",
+     "kind": "talk",
+     "summary": "A small favour for Tessba the doctor."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Antique pattern card of Paper Fashion District"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "human"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p275-main"
+    ],
+    "opens": [
+     276
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 113,
+    "instruments": [
+     "paper-cone brass band",
+     "newspaper snare"
+    ],
+    "mood": "mysterious",
+    "ambience": "fluttering sheets with dog calls"
+   },
+   "visualIdentity": "Afternoon over Paper Fashion District: brick red cardstock grid streets, warm side-light on every fold, framed by blocks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 276,
+   "name": "The Grand Clock Tower City",
+   "chapter": 6,
+   "brief": "A city built around a huge clock.",
+   "description": "A city built around a huge clock. Peaceful and large, Grand Clock Tower City is seen at dawn, built from cardstock, chiyogami, newsprint paper in brick red and brass-yellow card.",
+   "layout": "tower",
+   "tone": "peaceful",
+   "size": "large",
+   "timeOfDay": "dawn",
+   "terrain": "central-tower, spiral-platforms",
+   "landmarks": [
+    "Grand Clock Tower City: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of cardstock paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "brick red",
+     "brass-yellow card",
+     "ink navy",
+     "lamp gold"
+    ],
+    "types": [
+     "cardstock",
+     "chiyogami",
+     "newsprint"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Brigin",
+     "role": "reporter",
+     "personality": "cheerful",
+     "story": "Brigin the reporter is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Wrenrue",
+     "role": "inventor",
+     "personality": "mischievous",
+     "story": "Wrenrue knows a secret of Grand Clock Tower City but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "sparrow",
+    "pigeon",
+    "cat"
+   ],
+   "activities": [
+    "Climb to the top",
+    "Restore the light or mechanism at the summit"
+   ],
+   "quests": [
+    {
+     "id": "p276-main",
+     "title": "Restore Grand Clock Tower City",
+     "giver": "Brigin",
+     "kind": "talk",
+     "summary": "Help Brigin restore the creases of Grand Clock Tower City."
+    },
+    {
+     "id": "p276-side",
+     "title": "Wrenrue's request",
+     "giver": "Wrenrue",
+     "kind": "talk",
+     "summary": "A small favour for Wrenrue the inventor."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Sparkling ribbon of Grand Clock Tower City"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p276-main"
+    ],
+    "opens": [
+     277
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 69,
+    "instruments": [
+     "paper-cone brass band",
+     "typewriter-tap percussion"
+    ],
+    "mood": "peaceful",
+    "ambience": "fluttering sheets with sparrow calls"
+   },
+   "visualIdentity": "Dawn over Grand Clock Tower City: brick red cardstock central tower, pink light through tissue clouds, framed by spiral platforms.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 277,
+   "name": "The Floating Rooftop Gardens",
+   "chapter": 6,
+   "brief": "Gardens above the skyline.",
+   "description": "Gardens above the skyline. Peaceful and small, Floating Rooftop Gardens is seen at dusk, built from lined, cardstock, newsprint paper in brick red and slate.",
+   "layout": "sky",
+   "tone": "peaceful",
+   "size": "small",
+   "timeOfDay": "dusk",
+   "terrain": "floating-islands, cloud-steps, void",
+   "landmarks": [
+    "Floating Rooftop Gardens: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of lined paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "brick red",
+     "slate",
+     "ink navy",
+     "lamp gold"
+    ],
+    "types": [
+     "lined",
+     "cardstock",
+     "newsprint"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Rara",
+     "role": "inventor",
+     "personality": "cheerful",
+     "story": "Rara the inventor is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Tobpell",
+     "role": "doctor",
+     "personality": "nervous",
+     "story": "Tobpell knows a secret of Floating Rooftop Gardens but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "parrot",
+    "pony",
+    "goldfish"
+   ],
+   "activities": [
+    "Glide between floating islands",
+    "Ride updrafts"
+   ],
+   "quests": [
+    {
+     "id": "p277-main",
+     "title": "Restore Floating Rooftop Gardens",
+     "giver": "Rara",
+     "kind": "deliver",
+     "summary": "Help Rara restore the creases of Floating Rooftop Gardens."
+    },
+    {
+     "id": "p277-side",
+     "title": "Tobpell's request",
+     "giver": "Tobpell",
+     "kind": "collect",
+     "summary": "A small favour for Tobpell the doctor."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Tiny seal of Floating Rooftop Gardens"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p277-main"
+    ],
+    "opens": [
+     278
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 72,
+    "instruments": [
+     "paper-cone brass band",
+     "typewriter-tap percussion"
+    ],
+    "mood": "peaceful",
+    "ambience": "paper rustle with parrot calls"
+   },
+   "visualIdentity": "Dusk over Floating Rooftop Gardens: brick red lined floating islands, purple sky of layered sheets, framed by cloud steps.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 278,
+   "name": "The Paper Harbor City",
+   "chapter": 6,
+   "brief": "A major port.",
+   "description": "A major port. Mysterious and small, Paper Harbor City is seen by starlight, built from newsprint, cardstock, lined paper in lamp gold and brass-yellow card.",
+   "layout": "ocean",
+   "tone": "mysterious",
+   "size": "small",
+   "timeOfDay": "starlight",
+   "terrain": "open-sea, rafts, waves; water as layered blue tissue strips",
+   "landmarks": [
+    "Paper Harbor City: the page's centrepiece, folded at grand scale",
+    "a pop-up well of newsprint paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "lamp gold",
+     "brass-yellow card",
+     "ink navy",
+     "slate"
+    ],
+    "types": [
+     "newsprint",
+     "cardstock",
+     "lined"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Ginash",
+     "role": "clockmaker",
+     "personality": "grumpy but kind",
+     "story": "Ginash the clockmaker is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Zantem",
+     "role": "conductor",
+     "personality": "patient",
+     "story": "Zantem knows a secret of Paper Harbor City but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "cat",
+    "pigeon",
+    "goldfish"
+   ],
+   "activities": [
+    "Sail the open paper sea",
+    "Ride paper waves"
+   ],
+   "quests": [
+    {
+     "id": "p278-main",
+     "title": "Restore Paper Harbor City",
+     "giver": "Ginash",
+     "kind": "talk",
+     "summary": "Help Ginash restore the creases of Paper Harbor City."
+    },
+    {
+     "id": "p278-side",
+     "title": "Zantem's request",
+     "giver": "Zantem",
+     "kind": "deliver",
+     "summary": "A small favour for Zantem the conductor."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Printed ribbon of Paper Harbor City"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p278-main"
+    ],
+    "opens": [
+     279
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 108,
+    "instruments": [
+     "typewriter-tap percussion",
+     "street-organ of punched card"
+    ],
+    "mood": "mysterious",
+    "ambience": "soft creasing with cat calls"
+   },
+   "visualIdentity": "Starlight over Paper Harbor City: lamp gold newsprint open sea, pin-pricked star sheets overhead, framed by rafts.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 279,
+   "name": "The Royal Guard Academy",
+   "chapter": 6,
+   "brief": "A training city.",
+   "description": "A training city. Peaceful and large, Royal Guard Academy is seen by starlight, built from chiyogami, newsprint, lined paper in lamp gold and slate.",
+   "layout": "city",
+   "tone": "peaceful",
+   "size": "large",
+   "timeOfDay": "starlight",
+   "terrain": "grid-streets, blocks, plaza, rooftops",
+   "landmarks": [
+    "Royal Guard Academy: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of chiyogami paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "lamp gold",
+     "slate",
+     "brick red",
+     "brass-yellow card"
+    ],
+    "types": [
+     "chiyogami",
+     "newsprint",
+     "lined"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Itoash",
+     "role": "tailor",
+     "personality": "shy",
+     "story": "Itoash the tailor is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Wrenito",
+     "role": "clockmaker",
+     "personality": "proud",
+     "story": "Wrenito knows a secret of Royal Guard Academy but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "pony",
+    "sparrow",
+    "goldfish"
+   ],
+   "activities": [
+    "Help residents across districts",
+    "Rooftop route"
+   ],
+   "quests": [
+    {
+     "id": "p279-main",
+     "title": "Restore Royal Guard Academy",
+     "giver": "Itoash",
+     "kind": "talk",
+     "summary": "Help Itoash restore the creases of Royal Guard Academy."
+    },
+    {
+     "id": "p279-side",
+     "title": "Wrenito's request",
+     "giver": "Wrenito",
+     "kind": "collect",
+     "summary": "A small favour for Wrenito the clockmaker."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 11,
+    "goldenCrease": 1,
+    "special": "Sparkling ribbon of Royal Guard Academy"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p279-main"
+    ],
+    "opens": [
+     280
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 81,
+    "instruments": [
+     "newspaper snare",
+     "paper-cone brass band"
+    ],
+    "mood": "peaceful",
+    "ambience": "fluttering sheets with pony calls"
+   },
+   "visualIdentity": "Starlight over Royal Guard Academy: lamp gold chiyogami grid streets, pin-pricked star sheets overhead, framed by blocks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 280,
+   "name": "The Great Marketplace",
+   "chapter": 6,
+   "brief": "A gigantic trading district.",
+   "description": "A gigantic trading district. Festive and enormous, Great Marketplace is seen under an overcast sky, built from lined, corrugated, newsprint paper in ink navy and slate.",
+   "layout": "city",
+   "tone": "festive",
+   "size": "enormous",
+   "timeOfDay": "overcast",
+   "terrain": "grid-streets, blocks, plaza, rooftops",
+   "landmarks": [
+    "Great Marketplace: the page's centrepiece, folded at towering scale",
+    "a pop-up well of lined paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "ink navy",
+     "slate",
+     "lamp gold",
+     "brass-yellow card"
+    ],
+    "types": [
+     "lined",
+     "corrugated",
+     "newsprint"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Lindax",
+     "role": "doctor",
+     "personality": "dramatic",
+     "story": "Lindax the doctor is losing a song to the Unfolding."
+    },
+    {
+     "name": "Orioak",
+     "role": "chef",
+     "personality": "nervous",
+     "story": "Orioak knows a secret of Great Marketplace but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "parrot",
+    "pigeon",
+    "dog"
+   ],
+   "activities": [
+    "Help residents across districts",
+    "Rooftop route"
+   ],
+   "quests": [
+    {
+     "id": "p280-main",
+     "title": "Restore Great Marketplace",
+     "giver": "Lindax",
+     "kind": "reach",
+     "summary": "Help Lindax restore the creases of Great Marketplace."
+    },
+    {
+     "id": "p280-side",
+     "title": "Orioak's request",
+     "giver": "Orioak",
+     "kind": "deliver",
+     "summary": "A small favour for Orioak the chef."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Tiny bookmark of Great Marketplace"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p280-main"
+    ],
+    "opens": [
+     281
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 112,
+    "instruments": [
+     "newspaper snare",
+     "street-organ of punched card"
+    ],
+    "mood": "festive",
+    "ambience": "paper rustle with parrot calls"
+   },
+   "visualIdentity": "Overcast over Great Marketplace: ink navy lined grid streets, soft grey light with no harsh shadows, framed by blocks.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 281,
+   "name": "The Lantern City",
+   "chapter": 6,
+   "brief": "A glowing night-time metropolis.",
+   "description": "A glowing night-time metropolis. Festive and medium, Lantern City is seen at dusk, built from newsprint, chiyogami, corrugated paper in lantern amber and brass-yellow card.",
+   "layout": "caves",
+   "tone": "festive",
+   "size": "medium",
+   "timeOfDay": "dusk",
+   "terrain": "tunnels, chambers, roof",
+   "landmarks": [
+    "Lantern City: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of newsprint paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "lantern amber",
+     "brass-yellow card",
+     "lamp gold",
+     "ink navy"
+    ],
+    "types": [
+     "newsprint",
+     "chiyogami",
+     "corrugated"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Oriori",
+     "role": "chef",
+     "personality": "wise",
+     "story": "Oriori the chef is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Gintess",
+     "role": "mayor",
+     "personality": "mischievous",
+     "story": "Gintess knows a secret of Lantern City but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "goldfish",
+    "pony",
+    "pigeon"
+   ],
+   "activities": [
+    "Light the dark tunnels",
+    "Squeeze through narrow folds"
+   ],
+   "quests": [
+    {
+     "id": "p281-main",
+     "title": "Restore Lantern City",
+     "giver": "Oriori",
+     "kind": "talk",
+     "summary": "Help Oriori restore the creases of Lantern City."
+    },
+    {
+     "id": "p281-side",
+     "title": "Gintess's request",
+     "giver": "Gintess",
+     "kind": "collect",
+     "summary": "A small favour for Gintess the mayor."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Printed ribbon of Lantern City"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p281-main"
+    ],
+    "opens": [
+     282
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 86,
+    "instruments": [
+     "newspaper snare",
+     "street-organ of punched card"
+    ],
+    "mood": "festive",
+    "ambience": "distant page-turns with goldfish calls"
+   },
+   "visualIdentity": "Dusk over Lantern City: lantern amber newsprint tunnels, purple sky of layered sheets, framed by chambers.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 282,
+   "name": "The Paper Circus City",
+   "chapter": 6,
+   "brief": "A city of acrobats and performers.",
+   "description": "A city of acrobats and performers. Festive and small, Paper Circus City is seen under an overcast sky, built from lined, chiyogami, corrugated paper in lamp gold and brass-yellow card.",
+   "layout": "arena",
+   "tone": "festive",
+   "size": "small",
+   "timeOfDay": "overcast",
+   "terrain": "ring, stands, centre-stage",
+   "landmarks": [
+    "Paper Circus City: the page's centrepiece, folded at grand scale",
+    "a pop-up well of lined paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "lamp gold",
+     "brass-yellow card",
+     "brick red",
+     "slate"
+    ],
+    "types": [
+     "lined",
+     "chiyogami",
+     "corrugated"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Quilra",
+     "role": "conductor",
+     "personality": "cheerful",
+     "story": "Quilra the conductor is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Holloori",
+     "role": "actor",
+     "personality": "proud",
+     "story": "Holloori knows a secret of Paper Circus City but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "dog",
+    "rat",
+    "pony"
+   ],
+   "activities": [
+    "Face the page's trial",
+    "Cross the turning page"
+   ],
+   "quests": [
+    {
+     "id": "p282-main",
+     "title": "Restore Paper Circus City",
+     "giver": "Quilra",
+     "kind": "talk",
+     "summary": "Help Quilra restore the creases of Paper Circus City."
+    },
+    {
+     "id": "p282-side",
+     "title": "Holloori's request",
+     "giver": "Holloori",
+     "kind": "reach",
+     "summary": "A small favour for Holloori the actor."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Antique stamp of Paper Circus City"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "boat"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p282-main"
+    ],
+    "opens": [
+     283
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 103,
+    "instruments": [
+     "newspaper snare",
+     "typewriter-tap percussion"
+    ],
+    "mood": "festive",
+    "ambience": "soft creasing with dog calls"
+   },
+   "visualIdentity": "Overcast over Paper Circus City: lamp gold lined ring, soft grey light with no harsh shadows, framed by stands.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 283,
+   "name": "The Invented Machines Expo",
+   "chapter": 6,
+   "brief": "A showcase of paper inventions.",
+   "description": "A showcase of paper inventions. Festive and small, Invented Machines Expo is seen at noon, built from cardstock, chiyogami, corrugated paper in brass-yellow card and brick red.",
+   "layout": "city",
+   "tone": "festive",
+   "size": "small",
+   "timeOfDay": "noon",
+   "terrain": "grid-streets, blocks, plaza, rooftops",
+   "landmarks": [
+    "Invented Machines Expo: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of cardstock paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "brass-yellow card",
+     "brick red",
+     "lamp gold",
+     "ink navy"
+    ],
+    "types": [
+     "cardstock",
+     "chiyogami",
+     "corrugated"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Quilbri",
+     "role": "actor",
+     "personality": "grumpy but kind",
+     "story": "Quilbri the actor is losing a song to the Unfolding."
+    },
+    {
+     "name": "Ruemi",
+     "role": "conductor",
+     "personality": "nervous",
+     "story": "Ruemi knows a secret of Invented Machines Expo but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "pigeon",
+    "cat",
+    "sparrow"
+   ],
+   "activities": [
+    "Help residents across districts",
+    "Rooftop route"
+   ],
+   "quests": [
+    {
+     "id": "p283-main",
+     "title": "Restore Invented Machines Expo",
+     "giver": "Quilbri",
+     "kind": "talk",
+     "summary": "Help Quilbri restore the creases of Invented Machines Expo."
+    },
+    {
+     "id": "p283-side",
+     "title": "Ruemi's request",
+     "giver": "Ruemi",
+     "kind": "talk",
+     "summary": "A small favour for Ruemi the conductor."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Tiny seal of Invented Machines Expo"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "kite"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p283-main"
+    ],
+    "opens": [
+     284
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 93,
+    "instruments": [
+     "paper-cone brass band",
+     "newspaper snare"
+    ],
+    "mood": "festive",
+    "ambience": "distant page-turns with pigeon calls"
+   },
+   "visualIdentity": "Noon over Invented Machines Expo: brass-yellow card cardstock grid streets, flat bright light and short cut-paper shadows, framed by blocks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 284,
+   "name": "The Library of Lost Maps",
+   "chapter": 6,
+   "brief": "A map-filled city.",
+   "description": "A map-filled city. Mysterious and medium, Library of Lost Maps is seen in a storm, built from cardstock, corrugated, newsprint paper in brass-yellow card and ink navy.",
+   "layout": "interior",
+   "tone": "mysterious",
+   "size": "medium",
+   "timeOfDay": "storm",
+   "terrain": "rooms, shelves, walls",
+   "landmarks": [
+    "Library of Lost Maps: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of cardstock paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "brass-yellow card",
+     "ink navy",
+     "slate",
+     "lamp gold"
+    ],
+    "types": [
+     "cardstock",
+     "corrugated",
+     "newsprint"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Pelllin",
+     "role": "actor",
+     "personality": "shy",
+     "story": "Pelllin the actor is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Soravel",
+     "role": "tailor",
+     "personality": "mischievous",
+     "story": "Soravel knows a secret of Library of Lost Maps but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "sparrow",
+    "cat",
+    "dog"
+   ],
+   "activities": [
+    "Search shelves and rooms",
+    "Unfold the hidden room"
+   ],
+   "quests": [
+    {
+     "id": "p284-main",
+     "title": "Restore Library of Lost Maps",
+     "giver": "Pelllin",
+     "kind": "use-fold",
+     "summary": "Help Pelllin restore the creases of Library of Lost Maps."
+    },
+    {
+     "id": "p284-side",
+     "title": "Soravel's request",
+     "giver": "Soravel",
+     "kind": "talk",
+     "summary": "A small favour for Soravel the tailor."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Printed charm of Library of Lost Maps"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p284-main"
+    ],
+    "opens": [
+     285
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 96,
+    "instruments": [
+     "newspaper snare",
+     "typewriter-tap percussion"
+    ],
+    "mood": "mysterious",
+    "ambience": "soft creasing with sparrow calls"
+   },
+   "visualIdentity": "Storm over Library of Lost Maps: brass-yellow card cardstock rooms, flickering paper lightning, framed by shelves.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 285,
+   "name": "The Paper Cinema District",
+   "chapter": 6,
+   "brief": "A world of animated stories.",
+   "description": "A world of animated stories. Eerie and medium, Paper Cinema District is seen in the golden hour, built from newsprint, cardstock, corrugated paper in lamp gold and brass-yellow card.",
+   "layout": "interior",
+   "tone": "eerie",
+   "size": "medium",
+   "timeOfDay": "golden hour",
+   "terrain": "rooms, shelves, walls",
+   "landmarks": [
+    "Paper Cinema District: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of newsprint paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "lamp gold",
+     "brass-yellow card",
+     "ink navy",
+     "brick red"
+    ],
+    "types": [
+     "newsprint",
+     "cardstock",
+     "corrugated"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Lora",
+     "role": "tailor",
+     "personality": "grumpy but kind",
+     "story": "Lora the tailor is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Mikai",
+     "role": "actor",
+     "personality": "gentle",
+     "story": "Mikai knows a secret of Paper Cinema District but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "parrot",
+    "sparrow",
+    "pigeon"
+   ],
+   "activities": [
+    "Search shelves and rooms",
+    "Unfold the hidden room"
+   ],
+   "quests": [
+    {
+     "id": "p285-main",
+     "title": "Restore Paper Cinema District",
+     "giver": "Lora",
+     "kind": "use-fold",
+     "summary": "Help Lora restore the creases of Paper Cinema District."
+    },
+    {
+     "id": "p285-side",
+     "title": "Mikai's request",
+     "giver": "Mikai",
+     "kind": "collect",
+     "summary": "A small favour for Mikai the actor."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Sparkling pattern card of Paper Cinema District"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p285-main"
+    ],
+    "opens": [
+     286
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 107,
+    "instruments": [
+     "street-organ of punched card",
+     "paper-cone brass band"
+    ],
+    "mood": "eerie",
+    "ambience": "paper rustle with parrot calls"
+   },
+   "visualIdentity": "Golden hour over Paper Cinema District: lamp gold newsprint rooms, long amber shadows from each fold, framed by shelves.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 286,
+   "name": "The Grand Bridge City",
+   "chapter": 6,
+   "brief": "A city built around crossings.",
+   "description": "A city built around crossings. Challenging and large, Grand Bridge City is seen by starlight, built from cardstock, corrugated, chiyogami paper in slate and lamp gold.",
+   "layout": "bridges",
+   "tone": "challenging",
+   "size": "large",
+   "timeOfDay": "starlight",
+   "terrain": "gaps, bridges, pillars; water as layered blue tissue strips",
+   "landmarks": [
+    "Grand Bridge City: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of cardstock paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "slate",
+     "lamp gold",
+     "brick red",
+     "ink navy"
+    ],
+    "types": [
+     "cardstock",
+     "corrugated",
+     "chiyogami"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Pelloak",
+     "role": "doctor",
+     "personality": "shy",
+     "story": "Pelloak the doctor is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Gindax",
+     "role": "inventor",
+     "personality": "chatty",
+     "story": "Gindax knows a secret of Grand Bridge City but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "parrot",
+    "sparrow",
+    "dog"
+   ],
+   "activities": [
+    "Repair broken crossings with folded planks",
+    "Balance across swaying paper spans"
+   ],
+   "quests": [
+    {
+     "id": "p286-main",
+     "title": "Restore Grand Bridge City",
+     "giver": "Pelloak",
+     "kind": "deliver",
+     "summary": "Help Pelloak restore the creases of Grand Bridge City."
+    },
+    {
+     "id": "p286-side",
+     "title": "Gindax's request",
+     "giver": "Gindax",
+     "kind": "deliver",
+     "summary": "A small favour for Gindax the inventor."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Sparkling stamp of Grand Bridge City"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p286-main"
+    ],
+    "opens": [
+     287
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 143,
+    "instruments": [
+     "paper-cone brass band",
+     "typewriter-tap percussion"
+    ],
+    "mood": "challenging",
+    "ambience": "paper rustle with parrot calls"
+   },
+   "visualIdentity": "Starlight over Grand Bridge City: slate cardstock gaps, pin-pricked star sheets overhead, framed by bridges.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 287,
+   "name": "The Paper Parliament",
+   "chapter": 6,
+   "brief": "A city of rulers and decisions.",
+   "description": "A city of rulers and decisions. Cosy and medium, Paper Parliament is seen by starlight, built from corrugated, newsprint, chiyogami paper in ink navy and slate.",
+   "layout": "city",
+   "tone": "cosy",
+   "size": "medium",
+   "timeOfDay": "starlight",
+   "terrain": "grid-streets, blocks, plaza, rooftops",
+   "landmarks": [
+    "Paper Parliament: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of corrugated paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "ink navy",
+     "slate",
+     "brick red",
+     "lamp gold"
+    ],
+    "types": [
+     "corrugated",
+     "newsprint",
+     "chiyogami"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Quilash",
+     "role": "chef",
+     "personality": "curious",
+     "story": "Quilash the chef is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Rueash",
+     "role": "inventor",
+     "personality": "nervous",
+     "story": "Rueash knows a secret of Paper Parliament but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "rat",
+    "pony",
+    "parrot"
+   ],
+   "activities": [
+    "Help residents across districts",
+    "Rooftop route"
+   ],
+   "quests": [
+    {
+     "id": "p287-main",
+     "title": "Restore Paper Parliament",
+     "giver": "Quilash",
+     "kind": "collect",
+     "summary": "Help Quilash restore the creases of Paper Parliament."
+    },
+    {
+     "id": "p287-side",
+     "title": "Rueash's request",
+     "giver": "Rueash",
+     "kind": "deliver",
+     "summary": "A small favour for Rueash the inventor."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 11,
+    "goldenCrease": 1,
+    "special": "Tiny ribbon of Paper Parliament"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "snowflake"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p287-main"
+    ],
+    "opens": [
+     288
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 81,
+    "instruments": [
+     "street-organ of punched card",
+     "paper-cone brass band"
+    ],
+    "mood": "cosy",
+    "ambience": "fluttering sheets with rat calls"
+   },
+   "visualIdentity": "Starlight over Paper Parliament: ink navy corrugated grid streets, pin-pricked star sheets overhead, framed by blocks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 288,
+   "name": "The Clockmaker’s City",
+   "chapter": 6,
+   "brief": "A town of timekeeping inventors.",
+   "description": "A town of timekeeping inventors. Eerie and small, Clockmaker’s City is seen in the afternoon, built from newsprint, cardstock, chiyogami paper in lamp gold and ink navy.",
+   "layout": "city",
+   "tone": "eerie",
+   "size": "small",
+   "timeOfDay": "afternoon",
+   "terrain": "grid-streets, blocks, plaza, rooftops",
+   "landmarks": [
+    "Clockmaker’s City: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of newsprint paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "lamp gold",
+     "ink navy",
+     "brick red",
+     "brass-yellow card"
+    ],
+    "types": [
+     "newsprint",
+     "cardstock",
+     "chiyogami"
+    ],
+    "pattern": "pinstripe"
+   },
+   "npcs": [
+    {
+     "name": "Tobbri",
+     "role": "inventor",
+     "personality": "curious",
+     "story": "Tobbri the inventor is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Oriell",
+     "role": "doctor",
+     "personality": "mischievous",
+     "story": "Oriell knows a secret of Clockmaker’s City but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "pigeon",
+    "goldfish",
+    "parrot"
+   ],
+   "activities": [
+    "Help residents across districts",
+    "Rooftop route"
+   ],
+   "quests": [
+    {
+     "id": "p288-main",
+     "title": "Restore Clockmaker’s City",
+     "giver": "Tobbri",
+     "kind": "use-fold",
+     "summary": "Help Tobbri restore the creases of Clockmaker’s City."
+    },
+    {
+     "id": "p288-side",
+     "title": "Oriell's request",
+     "giver": "Oriell",
+     "kind": "talk",
+     "summary": "A small favour for Oriell the doctor."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Tiny bookmark of Clockmaker’s City"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "lantern"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p288-main"
+    ],
+    "opens": [
+     289
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 116,
+    "instruments": [
+     "typewriter-tap percussion",
+     "paper-cone brass band"
+    ],
+    "mood": "eerie",
+    "ambience": "fluttering sheets with pigeon calls"
+   },
+   "visualIdentity": "Afternoon over Clockmaker’s City: lamp gold newsprint grid streets, warm side-light on every fold, framed by blocks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 289,
+   "name": "The Paper Garden City",
+   "chapter": 6,
+   "brief": "A metropolis overtaken by plants.",
+   "description": "A metropolis overtaken by plants. Peaceful and small, Paper Garden City is seen in the mist, built from chiyogami, corrugated, newsprint paper in slate and brass-yellow card.",
+   "layout": "caves",
+   "tone": "peaceful",
+   "size": "small",
+   "timeOfDay": "mist",
+   "terrain": "tunnels, chambers, roof",
+   "landmarks": [
+    "Paper Garden City: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of chiyogami paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "slate",
+     "brass-yellow card",
+     "brick red",
+     "lamp gold"
+    ],
+    "types": [
+     "chiyogami",
+     "corrugated",
+     "newsprint"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Pipzan",
+     "role": "actor",
+     "personality": "wise",
+     "story": "Pipzan the actor is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Kaikai",
+     "role": "tailor",
+     "personality": "proud",
+     "story": "Kaikai knows a secret of Paper Garden City but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "pony",
+    "rat",
+    "dog"
+   ],
+   "activities": [
+    "Light the dark tunnels",
+    "Squeeze through narrow folds"
+   ],
+   "quests": [
+    {
+     "id": "p289-main",
+     "title": "Restore Paper Garden City",
+     "giver": "Pipzan",
+     "kind": "use-fold",
+     "summary": "Help Pipzan restore the creases of Paper Garden City."
+    },
+    {
+     "id": "p289-side",
+     "title": "Kaikai's request",
+     "giver": "Kaikai",
+     "kind": "deliver",
+     "summary": "A small favour for Kaikai the tailor."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Sparkling ribbon of Paper Garden City"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p289-main"
+    ],
+    "opens": [
+     290
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 73,
+    "instruments": [
+     "newspaper snare",
+     "paper-cone brass band"
+    ],
+    "mood": "peaceful",
+    "ambience": "distant page-turns with pony calls"
+   },
+   "visualIdentity": "Mist over Paper Garden City: slate chiyogami tunnels, tracing-paper mist layers, framed by chambers.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 290,
+   "name": "The Rooftop Railway",
+   "chapter": 6,
+   "brief": "A train route above the city.",
+   "description": "A train route above the city. Challenging and small, Rooftop Railway is seen at dusk, built from newsprint, cardstock, lined paper in lamp gold and slate.",
+   "layout": "city",
+   "tone": "challenging",
+   "size": "small",
+   "timeOfDay": "dusk",
+   "terrain": "grid-streets, blocks, plaza, rooftops",
+   "landmarks": [
+    "Rooftop Railway: the page's centrepiece, folded at grand scale",
+    "a pop-up well of newsprint paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "lamp gold",
+     "slate",
+     "brass-yellow card",
+     "brick red"
+    ],
+    "types": [
+     "newsprint",
+     "cardstock",
+     "lined"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Losab",
+     "role": "inventor",
+     "personality": "brave",
+     "story": "Losab the inventor is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Gindax",
+     "role": "conductor",
+     "personality": "mischievous",
+     "story": "Gindax knows a secret of Rooftop Railway but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "rat",
+    "pigeon",
+    "parrot"
+   ],
+   "activities": [
+    "Help residents across districts",
+    "Rooftop route"
+   ],
+   "quests": [
+    {
+     "id": "p290-main",
+     "title": "Restore Rooftop Railway",
+     "giver": "Losab",
+     "kind": "collect",
+     "summary": "Help Losab restore the creases of Rooftop Railway."
+    },
+    {
+     "id": "p290-side",
+     "title": "Gindax's request",
+     "giver": "Gindax",
+     "kind": "collect",
+     "summary": "A small favour for Gindax the conductor."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Pressed pattern card of Rooftop Railway"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "lantern"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p290-main"
+    ],
+    "opens": [
+     291
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 123,
+    "instruments": [
+     "newspaper snare",
+     "paper-cone brass band"
+    ],
+    "mood": "challenging",
+    "ambience": "soft creasing with rat calls"
+   },
+   "visualIdentity": "Dusk over Rooftop Railway: lamp gold newsprint grid streets, purple sky of layered sheets, framed by blocks.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 291,
+   "name": "The Grand Paper Hotel",
+   "chapter": 6,
+   "brief": "A huge hotel with hidden rooms.",
+   "description": "A huge hotel with hidden rooms. Eerie and enormous, Grand Paper Hotel is seen in the mist, built from cardstock, lined, corrugated paper in lamp gold and ink navy.",
+   "layout": "interior",
+   "tone": "eerie",
+   "size": "enormous",
+   "timeOfDay": "mist",
+   "terrain": "rooms, shelves, walls",
+   "landmarks": [
+    "Grand Paper Hotel: the page's centrepiece, folded at towering scale",
+    "a pop-up archway of cardstock paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "lamp gold",
+     "ink navy",
+     "slate",
+     "brick red"
+    ],
+    "types": [
+     "cardstock",
+     "lined",
+     "corrugated"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Ruepell",
+     "role": "tailor",
+     "personality": "cheerful",
+     "story": "Ruepell the tailor is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Oakba",
+     "role": "conductor",
+     "personality": "patient",
+     "story": "Oakba knows a secret of Grand Paper Hotel but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "sparrow",
+    "goldfish",
+    "rat"
+   ],
+   "activities": [
+    "Search shelves and rooms",
+    "Unfold the hidden room"
+   ],
+   "quests": [
+    {
+     "id": "p291-main",
+     "title": "Restore Grand Paper Hotel",
+     "giver": "Ruepell",
+     "kind": "deliver",
+     "summary": "Help Ruepell restore the creases of Grand Paper Hotel."
+    },
+    {
+     "id": "p291-side",
+     "title": "Oakba's request",
+     "giver": "Oakba",
+     "kind": "reach",
+     "summary": "A small favour for Oakba the conductor."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Printed ribbon of Grand Paper Hotel"
+   },
+   "secrets": [
+    "A hidden fold leads to secret page 294."
+   ],
+   "secretOpens": [
+    294
+   ],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p291-main"
+    ],
+    "opens": [
+     292
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 116,
+    "instruments": [
+     "typewriter-tap percussion",
+     "newspaper snare"
+    ],
+    "mood": "eerie",
+    "ambience": "distant page-turns with sparrow calls"
+   },
+   "visualIdentity": "Mist over Grand Paper Hotel: lamp gold cardstock rooms, tracing-paper mist layers, framed by shelves.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 292,
+   "name": "The Floating Palace District",
+   "chapter": 6,
+   "brief": "A palace suspended above the city.",
+   "description": "A palace suspended above the city. Festive and large, Floating Palace District is seen at noon, built from cardstock, lined, newsprint paper in slate and brick red.",
+   "layout": "sky",
+   "tone": "festive",
+   "size": "large",
+   "timeOfDay": "noon",
+   "terrain": "floating-islands, cloud-steps, void",
+   "landmarks": [
+    "Floating Palace District: the page's centrepiece, folded at grand scale",
+    "a pop-up well of cardstock paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "slate",
+     "brick red",
+     "lamp gold",
+     "ink navy"
+    ],
+    "types": [
+     "cardstock",
+     "lined",
+     "newsprint"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Kaitem",
+     "role": "inventor",
+     "personality": "shy",
+     "story": "Kaitem the inventor is losing a song to the Unfolding."
+    },
+    {
+     "name": "Margin",
+     "role": "doctor",
+     "personality": "proud",
+     "story": "Margin knows a secret of Floating Palace District but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "parrot",
+    "dog",
+    "goldfish"
+   ],
+   "activities": [
+    "Glide between floating islands",
+    "Ride updrafts"
+   ],
+   "quests": [
+    {
+     "id": "p292-main",
+     "title": "Restore Floating Palace District",
+     "giver": "Kaitem",
+     "kind": "use-fold",
+     "summary": "Help Kaitem restore the creases of Floating Palace District."
+    },
+    {
+     "id": "p292-side",
+     "title": "Margin's request",
+     "giver": "Margin",
+     "kind": "talk",
+     "summary": "A small favour for Margin the doctor."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Antique seal of Floating Palace District"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p292-main"
+    ],
+    "opens": [
+     293
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 86,
+    "instruments": [
+     "street-organ of punched card",
+     "paper-cone brass band"
+    ],
+    "mood": "festive",
+    "ambience": "soft creasing with parrot calls"
+   },
+   "visualIdentity": "Noon over Floating Palace District: slate cardstock floating islands, flat bright light and short cut-paper shadows, framed by cloud steps.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 293,
+   "name": "The Forgotten Suburb",
+   "chapter": 6,
+   "brief": "An abandoned neighbourhood.",
+   "description": "An abandoned neighbourhood. Mysterious and large, Forgotten Suburb is seen at night, built from corrugated, lined, newsprint paper in lamp gold and ink navy.",
+   "layout": "city",
+   "tone": "mysterious",
+   "size": "large",
+   "timeOfDay": "night",
+   "terrain": "grid-streets, blocks, plaza, rooftops",
+   "landmarks": [
+    "Forgotten Suburb: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of corrugated paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "lamp gold",
+     "ink navy",
+     "slate",
+     "brick red"
+    ],
+    "types": [
+     "corrugated",
+     "lined",
+     "newsprint"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Mardax",
+     "role": "architect",
+     "personality": "dramatic",
+     "story": "Mardax the architect is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Ashmi",
+     "role": "conductor",
+     "personality": "nervous",
+     "story": "Ashmi knows a secret of Forgotten Suburb but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "pony",
+    "cat",
+    "goldfish"
+   ],
+   "activities": [
+    "Help residents across districts",
+    "Rooftop route"
+   ],
+   "quests": [
+    {
+     "id": "p293-main",
+     "title": "Restore Forgotten Suburb",
+     "giver": "Mardax",
+     "kind": "collect",
+     "summary": "Help Mardax restore the creases of Forgotten Suburb."
+    },
+    {
+     "id": "p293-side",
+     "title": "Ashmi's request",
+     "giver": "Ashmi",
+     "kind": "deliver",
+     "summary": "A small favour for Ashmi the conductor."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Antique pattern card of Forgotten Suburb"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "boat"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p293-main"
+    ],
+    "opens": [
+     295
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 108,
+    "instruments": [
+     "street-organ of punched card",
+     "paper-cone brass band"
+    ],
+    "mood": "mysterious",
+    "ambience": "distant page-turns with pony calls"
+   },
+   "visualIdentity": "Night over Forgotten Suburb: lamp gold corrugated grid streets, lantern-lit paper glowing from inside, framed by blocks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 294,
+   "name": "The City Beneath the City",
+   "chapter": 6,
+   "brief": "A secret underground settlement.",
+   "description": "A secret underground settlement. Mysterious and large, City Beneath the City is seen in the morning, built from chiyogami, newsprint, corrugated paper in lamp gold and slate.",
+   "layout": "caves",
+   "tone": "mysterious",
+   "size": "large",
+   "timeOfDay": "morning",
+   "terrain": "tunnels, chambers, roof",
+   "landmarks": [
+    "City Beneath the City: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of chiyogami paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "lamp gold",
+     "slate",
+     "brass-yellow card",
+     "brick red"
+    ],
+    "types": [
+     "chiyogami",
+     "newsprint",
+     "corrugated"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Daxtob",
+     "role": "inventor",
+     "personality": "dramatic",
+     "story": "Daxtob the inventor is losing a song to the Unfolding."
+    },
+    {
+     "name": "Pellquil",
+     "role": "architect",
+     "personality": "patient",
+     "story": "Pellquil knows a secret of City Beneath the City but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "parrot",
+    "pigeon",
+    "pony"
+   ],
+   "activities": [
+    "Light the dark tunnels",
+    "Squeeze through narrow folds"
+   ],
+   "quests": [
+    {
+     "id": "p294-main",
+     "title": "Restore City Beneath the City",
+     "giver": "Daxtob",
+     "kind": "reach",
+     "summary": "Help Daxtob restore the creases of City Beneath the City."
+    },
+    {
+     "id": "p294-side",
+     "title": "Pellquil's request",
+     "giver": "Pellquil",
+     "kind": "deliver",
+     "summary": "A small favour for Pellquil the architect."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Tiny stamp of City Beneath the City"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p294-main"
+    ],
+    "opens": [
+     295
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 110,
+    "instruments": [
+     "typewriter-tap percussion",
+     "street-organ of punched card"
+    ],
+    "mood": "mysterious",
+    "ambience": "fluttering sheets with parrot calls"
+   },
+   "visualIdentity": "Morning over City Beneath the City: lamp gold chiyogami tunnels, clear light on crisp creases, framed by chambers.",
+   "cinematic": false,
+   "secretPage": true,
+   "secretFrom": 291,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 295,
+   "name": "The Thousand-Window Tower",
+   "chapter": 6,
+   "brief": "A giant vertical exploration world.",
+   "description": "A giant vertical exploration world. Mysterious and large, Thousand-Window Tower is seen under an overcast sky, built from corrugated, cardstock, chiyogami paper in slate and brick red.",
+   "layout": "tower",
+   "tone": "mysterious",
+   "size": "large",
+   "timeOfDay": "overcast",
+   "terrain": "central-tower, spiral-platforms",
+   "landmarks": [
+    "Thousand-Window Tower: the page's centrepiece, folded at grand scale",
+    "a pop-up well of corrugated paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "slate",
+     "brick red",
+     "ink navy",
+     "brass-yellow card"
+    ],
+    "types": [
+     "corrugated",
+     "cardstock",
+     "chiyogami"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Ruesab",
+     "role": "chef",
+     "personality": "grumpy but kind",
+     "story": "Ruesab the chef is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Sorasora",
+     "role": "reporter",
+     "personality": "chatty",
+     "story": "Sorasora knows a secret of Thousand-Window Tower but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "rat",
+    "dog",
+    "pigeon"
+   ],
+   "activities": [
+    "Climb to the top",
+    "Restore the light or mechanism at the summit"
+   ],
+   "quests": [
+    {
+     "id": "p295-main",
+     "title": "Restore Thousand-Window Tower",
+     "giver": "Ruesab",
+     "kind": "reach",
+     "summary": "Help Ruesab restore the creases of Thousand-Window Tower."
+    },
+    {
+     "id": "p295-side",
+     "title": "Sorasora's request",
+     "giver": "Sorasora",
+     "kind": "collect",
+     "summary": "A small favour for Sorasora the reporter."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Printed seal of Thousand-Window Tower"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane",
+    "kite"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p295-main"
+    ],
+    "opens": [
+     296
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 115,
+    "instruments": [
+     "paper-cone brass band",
+     "typewriter-tap percussion"
+    ],
+    "mood": "mysterious",
+    "ambience": "soft creasing with rat calls"
+   },
+   "visualIdentity": "Overcast over Thousand-Window Tower: slate corrugated central tower, soft grey light with no harsh shadows, framed by spiral platforms.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 296,
+   "name": "The Paper Festival Grounds",
+   "chapter": 6,
+   "brief": "A huge celebration arena.",
+   "description": "A huge celebration arena. Challenging and small, Paper Festival Grounds is seen in the mist, built from cardstock, corrugated, chiyogami paper in slate and ink navy.",
+   "layout": "arena",
+   "tone": "challenging",
+   "size": "small",
+   "timeOfDay": "mist",
+   "terrain": "ring, stands, centre-stage",
+   "landmarks": [
+    "Paper Festival Grounds: the page's centrepiece, folded at grand scale",
+    "a pop-up well of cardstock paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "slate",
+     "ink navy",
+     "brick red",
+     "lamp gold"
+    ],
+    "types": [
+     "cardstock",
+     "corrugated",
+     "chiyogami"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Tobzan",
+     "role": "doctor",
+     "personality": "curious",
+     "story": "Tobzan the doctor is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Quilpip",
+     "role": "chef",
+     "personality": "patient",
+     "story": "Quilpip knows a secret of Paper Festival Grounds but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "rat",
+    "pony",
+    "pigeon"
+   ],
+   "activities": [
+    "Face the page's trial",
+    "Cross the turning page"
+   ],
+   "quests": [
+    {
+     "id": "p296-main",
+     "title": "Restore Paper Festival Grounds",
+     "giver": "Tobzan",
+     "kind": "use-fold",
+     "summary": "Help Tobzan restore the creases of Paper Festival Grounds."
+    },
+    {
+     "id": "p296-side",
+     "title": "Quilpip's request",
+     "giver": "Quilpip",
+     "kind": "deliver",
+     "summary": "A small favour for Quilpip the chef."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Printed charm of Paper Festival Grounds"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "bridge"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p296-main"
+    ],
+    "opens": [
+     297
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 131,
+    "instruments": [
+     "paper-cone brass band",
+     "typewriter-tap percussion"
+    ],
+    "mood": "challenging",
+    "ambience": "paper rustle with rat calls"
+   },
+   "visualIdentity": "Mist over Paper Festival Grounds: slate cardstock ring, tracing-paper mist layers, framed by stands.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 297,
+   "name": "The Great City Race",
+   "chapter": 6,
+   "brief": "A city-wide traversal challenge.",
+   "description": "A city-wide traversal challenge. Challenging and large, Great City Race is seen under an overcast sky, built from lined, chiyogami, cardstock paper in brick red and lamp gold.",
+   "layout": "raceway",
+   "tone": "challenging",
+   "size": "large",
+   "timeOfDay": "overcast",
+   "terrain": "loop-track, checkpoints, jumps",
+   "landmarks": [
+    "Great City Race: the page's centrepiece, folded at grand scale",
+    "a pop-up well of lined paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "brick red",
+     "lamp gold",
+     "brass-yellow card",
+     "slate"
+    ],
+    "types": [
+     "lined",
+     "chiyogami",
+     "cardstock"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Orisab",
+     "role": "conductor",
+     "personality": "grumpy but kind",
+     "story": "Orisab the conductor is losing a song to the Unfolding."
+    },
+    {
+     "name": "Pipsab",
+     "role": "architect",
+     "personality": "patient",
+     "story": "Pipsab knows a secret of Great City Race but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "goldfish",
+    "sparrow",
+    "pony"
+   ],
+   "activities": [
+    "Timed race against a local champion",
+    "Shortcut-hunting"
+   ],
+   "quests": [
+    {
+     "id": "p297-main",
+     "title": "Restore Great City Race",
+     "giver": "Orisab",
+     "kind": "reach",
+     "summary": "Help Orisab restore the creases of Great City Race."
+    },
+    {
+     "id": "p297-side",
+     "title": "Pipsab's request",
+     "giver": "Pipsab",
+     "kind": "collect",
+     "summary": "A small favour for Pipsab the architect."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Printed seal of Great City Race"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p297-main"
+    ],
+    "opens": [
+     298
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 120,
+    "instruments": [
+     "street-organ of punched card",
+     "paper-cone brass band"
+    ],
+    "mood": "challenging",
+    "ambience": "fluttering sheets with goldfish calls"
+   },
+   "visualIdentity": "Overcast over Great City Race: brick red lined loop track, soft grey light with no harsh shadows, framed by checkpoints.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 298,
+   "name": "The Royal City Mystery",
+   "chapter": 6,
+   "brief": "A mystery across multiple districts.",
+   "description": "A mystery across multiple districts. Eerie and medium, Royal City Mystery is seen under an aurora, built from chiyogami, corrugated, cardstock paper in slate and lamp gold.",
+   "layout": "city",
+   "tone": "eerie",
+   "size": "medium",
+   "timeOfDay": "aurora",
+   "terrain": "grid-streets, blocks, plaza, rooftops",
+   "landmarks": [
+    "Royal City Mystery: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of chiyogami paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "slate",
+     "lamp gold",
+     "brass-yellow card",
+     "brick red"
+    ],
+    "types": [
+     "chiyogami",
+     "corrugated",
+     "cardstock"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Rapell",
+     "role": "chef",
+     "personality": "grumpy but kind",
+     "story": "Rapell the chef is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Ashnim",
+     "role": "architect",
+     "personality": "nervous",
+     "story": "Ashnim knows a secret of Royal City Mystery but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "pony",
+    "sparrow",
+    "dog"
+   ],
+   "activities": [
+    "Help residents across districts",
+    "Rooftop route"
+   ],
+   "quests": [
+    {
+     "id": "p298-main",
+     "title": "Restore Royal City Mystery",
+     "giver": "Rapell",
+     "kind": "reach",
+     "summary": "Help Rapell restore the creases of Royal City Mystery."
+    },
+    {
+     "id": "p298-side",
+     "title": "Ashnim's request",
+     "giver": "Ashnim",
+     "kind": "reach",
+     "summary": "A small favour for Ashnim the architect."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Antique bookmark of Royal City Mystery"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p298-main"
+    ],
+    "opens": [
+     299
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 92,
+    "instruments": [
+     "street-organ of punched card",
+     "paper-cone brass band"
+    ],
+    "mood": "eerie",
+    "ambience": "fluttering sheets with pony calls"
+   },
+   "visualIdentity": "Aurora over Royal City Mystery: slate chiyogami grid streets, ribbons of tissue aurora, framed by blocks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 299,
+   "name": "The Capital’s Hidden Heart",
+   "chapter": 6,
+   "brief": "A secret beneath the metropolis.",
+   "description": "A secret beneath the metropolis. Mysterious and large, Capital’s Hidden Heart is seen at night, built from lined, cardstock, newsprint paper in brick red and lamp gold.",
+   "layout": "caves",
+   "tone": "mysterious",
+   "size": "large",
+   "timeOfDay": "night",
+   "terrain": "tunnels, chambers, roof",
+   "landmarks": [
+    "Capital’s Hidden Heart: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of lined paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "brick red",
+     "lamp gold",
+     "ink navy",
+     "brass-yellow card"
+    ],
+    "types": [
+     "lined",
+     "cardstock",
+     "newsprint"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Oriori",
+     "role": "architect",
+     "personality": "dramatic",
+     "story": "Oriori the architect is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Hollozan",
+     "role": "actor",
+     "personality": "patient",
+     "story": "Hollozan knows a secret of Capital’s Hidden Heart but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "goldfish",
+    "rat",
+    "parrot"
+   ],
+   "activities": [
+    "Light the dark tunnels",
+    "Squeeze through narrow folds"
+   ],
+   "quests": [
+    {
+     "id": "p299-main",
+     "title": "Restore Capital’s Hidden Heart",
+     "giver": "Oriori",
+     "kind": "reach",
+     "summary": "Help Oriori restore the creases of Capital’s Hidden Heart."
+    },
+    {
+     "id": "p299-side",
+     "title": "Hollozan's request",
+     "giver": "Hollozan",
+     "kind": "reach",
+     "summary": "A small favour for Hollozan the actor."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 11,
+    "goldenCrease": 1,
+    "special": "Printed pattern card of Capital’s Hidden Heart"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p299-main"
+    ],
+    "opens": [
+     300
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 102,
+    "instruments": [
+     "paper-cone brass band",
+     "newspaper snare"
+    ],
+    "mood": "mysterious",
+    "ambience": "soft creasing with goldfish calls"
+   },
+   "visualIdentity": "Night over Capital’s Hidden Heart: brick red lined tunnels, lantern-lit paper glowing from inside, framed by chambers.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 300,
+   "name": "The Great City Page Turn",
+   "chapter": 6,
+   "brief": "A spectacular transition.",
+   "description": "A spectacular transition. Epic and large, Great City Page Turn is seen in the afternoon, built from corrugated, newsprint, lined paper in ink navy and brick red.",
+   "layout": "arena",
+   "tone": "epic",
+   "size": "large",
+   "timeOfDay": "afternoon",
+   "terrain": "ring, stands, centre-stage",
+   "landmarks": [
+    "Great City Page Turn: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of corrugated paper",
+    "the page exit: a great turning page"
+   ],
+   "paper": {
+    "palette": [
+     "ink navy",
+     "brick red",
+     "brass-yellow card",
+     "slate"
+    ],
+    "types": [
+     "corrugated",
+     "newsprint",
+     "lined"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Britess",
+     "role": "mayor",
+     "personality": "cheerful",
+     "story": "Britess the mayor is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Ashquil",
+     "role": "tailor",
+     "personality": "chatty",
+     "story": "Ashquil knows a secret of Great City Page Turn but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "cat",
+    "parrot",
+    "rat"
+   ],
+   "activities": [
+    "Face the page's trial",
+    "Cross the turning page"
+   ],
+   "quests": [
+    {
+     "id": "p300-main",
+     "title": "Restore Great City Page Turn",
+     "giver": "Britess",
+     "kind": "use-fold",
+     "summary": "Help Britess restore the creases of Great City Page Turn."
+    },
+    {
+     "id": "p300-side",
+     "title": "Ashquil's request",
+     "giver": "Ashquil",
+     "kind": "reach",
+     "summary": "A small favour for Ashquil the tailor."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Printed bookmark of Great City Page Turn"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "major-turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p300-main"
+    ],
+    "opens": [
+     301
+    ]
+   },
+   "music": {
+    "scale": "major (swing)",
+    "tempo": 126,
+    "instruments": [
+     "newspaper snare",
+     "typewriter-tap percussion"
+    ],
+    "mood": "epic",
+    "ambience": "distant page-turns with cat calls"
+   },
+   "visualIdentity": "Afternoon over Great City Page Turn: ink navy corrugated ring, warm side-light on every fold, framed by stands.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  }
+ ]
+}

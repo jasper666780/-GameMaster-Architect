@@ -1,0 +1,107 @@
+{
+  "shared": [
+    { "label": "Facets you can count", "text": "Every surface is built from large, visible polygons. Trees are cones, spheres and blobs; rocks have 6 to 20 faces; mountains are a handful of big triangles. Nothing is sculpted or textured to look real." },
+    { "label": "Flat or softly faceted shading", "text": "Flat colour per face, with at most a gentle vertical gradient and soft ambient occlusion. No photo textures, normal-mapped detail or pixel art. Fine detail comes from shape, not from painting." },
+    { "label": "Dioramas and floating islands", "text": "Levels read as toy-like dioramas: chunky ground with a visible earth edge, clean water planes and one big landmark you can steer by from anywhere in the level." },
+    { "label": "Cheerful first, mysterious second", "text": "Bright, saturated daylight is the default. Mystery comes from one accent colour that glows only in hidden places (crystals, portals, old machines), from ruins of a lost civilisation, and from quiet, empty spaces. It never comes from gore, darkness or jump scares." },
+    { "label": "One family across all six biomes", "text": "The same shape rules, edge softness, outline-free look and lighting model apply everywhere, from fern valleys to laboratories. Only the palette and the landmark set change between biomes." }
+  ],
+  "biomes": {
+    "whispering-woods": {
+      "tagline": "A sunny storybook forest where the trees seem to murmur.",
+      "direction": "Start with rounded lollipop and cone trees in yellow-green, clustered on soft rolling islands cut by flat turquoise streams. Homes are crooked and tiny (acorn, mushroom and tree-trunk houses), so the forest feels huge and friendly. Landmarks rise above the canopy: a waterfall cliff, a stepped temple and one enormous tree. As you go deeper, violet crystals and glowing mushrooms appear more often and the light shifts towards evening, a gentle sign that the woods are older and stranger than they look.",
+      "palette": [["Canopy yellow", "#D6D84A"], ["Moss green", "#7FB547"], ["Bark brown", "#8A5A3C"], ["Stream turquoise", "#4FB3C9"], ["Whisper violet", "#8C6FD1"]],
+      "shape": "Round and soft: ball canopies, cone pines, lopsided roofs, mushrooms with oversized caps.",
+      "light": "Warm late-morning sun, light blue sky with low, puffy polygon clouds; dusk tints in the deeper levels.",
+      "mystery": "Violet crystals and bioluminescent mushrooms that only appear off the main path; ruins wrapped in vines.",
+      "levels": {
+        "little-acorn-village": "Steep orange roofs crowded on a hill, a river looping the village, and lopsided cottages sized for small folk.",
+        "mushroom-hollow": "Red-capped mushroom homes with round windows, giant flat-shaded flowers, and pink mushrooms that glow at night.",
+        "crystal-waterfalls": "A pale faceted cliff with a broad falls, stacked floating ledges to climb, and rainbow crystal clusters beside the pools.",
+        "forgotten-temple": "A vine-wrapped stepped temple as the landmark, lonely stone arches and broken white columns scattered through the trees.",
+        "breezy-meadow": "A white-sailed windmill on open grass, oversized primary-colour flowers, and small floating meadow islands.",
+        "the-hollow-tree": "One colossal broad-canopied tree with a house in its branches; inside, something preserved under glass."
+      }
+    },
+    "lost-wilds": {
+      "tagline": "An untamed prehistoric jungle of giant plants and gentle giants.",
+      "direction": "Go big and green: oversized ferns, chunky palms and thick-trunked trees dwarf the player. Friendly dinosaurs and megafauna made from a few bold polygons act as moving landmarks. A smoking volcano island anchors the map, ringed by turquoise lagoons and sandy shores. Rope bridges and stilt huts show that someone once lived here. Sunken ruins and a tortoise carrying a crystal island hint at an ancient civilisation the jungle has swallowed.",
+      "palette": [["Jungle green", "#3E9B4F"], ["Fern lime", "#A6D64B"], ["Lagoon teal", "#2CC6C0"], ["Sun sand", "#F2D59B"], ["Lava orange", "#F0703A"]],
+      "shape": "Big and chunky: wide fronds, fat trunks, rounded creature silhouettes, sagging rope lines.",
+      "light": "Bright humid daylight, slight haze in the distance, a steady plume from the volcano on the horizon.",
+      "mystery": "Ancient carved stone under water and roots, glowing eggs, and a sleeping tree that might be alive.",
+      "levels": {
+        "giant-fern-valley": "Tree-sized fern fronds, shaggy faceted megafauna grazing, and lotus pools along the valley floor.",
+        "ancient-nesting-grounds": "Giant twig nests on warm volcanic rock, speckled and glowing eggs, and lava cracks keeping the ground warm.",
+        "the-vine-bridges": "Chains of orange-plank hanging bridges between trees and cliffs, sagging just enough to feel adventurous.",
+        "sunken-ruins": "A faceted underwater cave lit by drifting light, coral gardens, and a giant crystal-backed tortoise guarding the ruins.",
+        "the-sleeping-giant-tree": "A baobab-like giant with a faceted canopy; at night its exposed roots reveal it might be dreaming.",
+        "the-hidden-lagoon": "A clear turquoise lagoon with fish shadows, a stilt hut hideaway, and a lake spilling off a floating island."
+      }
+    },
+    "frozen-hours": {
+      "tagline": "A snowbound land where time seems to have stopped mid-breath.",
+      "direction": "Keep the snow soft and rounded, with clean white drifts, chunky snow-capped pines and blue faceted ice, warmed by cabins with glowing yellow windows. The signature idea is the snow globe: villages, forests and moments sealed under glass, as if a single hour has been frozen. Peaks are sharp, few-faced triangles; caves glow with blue crystals. Candy-coloured details (a red snowcat, striped scarves) keep it playful rather than bleak.",
+      "palette": [["Fresh snow", "#F4F6FA"], ["Ice blue", "#9ED8F0"], ["Pine teal", "#2F6F73"], ["Dusk lilac", "#B9A6D8"], ["Lantern gold", "#F5C152"]],
+      "shape": "Rounded drifts and caps contrasted with sharp crystal and peak triangles.",
+      "light": "Low pale sun and lilac twilight; warm window light as the friendly counterpoint.",
+      "mystery": "Glass domes over frozen scenes, ancient arches locked in ice, and an observatory watching a sky that no longer moves.",
+      "levels": {
+        "snowflake-village": "Timber houses around an icy stream, cabins with warm glowing windows, and a whole village moment kept in a snow globe.",
+        "frozen-lake": "A wide blue lake in a ring of pines and red cabins, huts out on the ice, and an ancient arch frozen into the river.",
+        "crystal-ice-caves": "A faceted cave mouth in grey rock, rails into the dark, and glowing blue crystals lighting the way.",
+        "the-windy-peaks": "Sharp faceted summits, cabins on rock pillars above pink snowfields, and a clean white peak as the final goal.",
+        "the-forgotten-observatory": "A snowed-in dome opened to the stars, curved stargazing stairs and arcs, and toy-like brass-and-teal telescopes.",
+        "the-frozen-forest": "Tall white-capped pines along a frozen river, and a grove sealed under a glass dome where nothing moves."
+      }
+    },
+    "forgotten-sands": {
+      "tagline": "Sun-gold dunes hiding a clockwork civilisation beneath.",
+      "direction": "Use warm sandstone, gold and terracotta with turquoise water as the relief colour. Monuments are small and cute (stubby pyramids, cube houses, rounded obelisks) set in wide, calm dunes. Canyons are bold: stratified walls, natural arches and one canyon of magenta rock and glowing cyan crystal. Underneath it all runs a forgotten machine: brass gears, steampunk towers and underground halls that the sand has only partly buried.",
+      "palette": [["Dune sand", "#EBC48A"], ["Terracotta", "#C9714A"], ["Oasis teal", "#2BB3A3"], ["Sunstone gold", "#F2B134"], ["Canyon magenta", "#B0406A"]],
+      "shape": "Blocky and stepped (pyramids, mesas, cube houses), with smooth dune curves in between.",
+      "light": "High bright sun with short shadows by day; a big moon over the dunes by night.",
+      "mystery": "Obelisks and temple tops poking out of the sand, brass gears glimpsed through cracks, and crystal veins in canyon walls.",
+      "levels": {
+        "golden-dunes": "Smooth peach dunes with a lone obelisk, friendly camel traders, and small pyramids under a big night moon.",
+        "sunstone-oasis": "A palm-ringed pool, bright faceted palms, and a glowing warm sunstone rock that feeds the water.",
+        "buried-city": "A walled desert city of domes and cube houses, its temple gateway half-swallowed by dunes.",
+        "the-glass-canyon": "Stratified canyon walls, a magenta natural arch over turquoise water, and cyan glass crystals in the rock.",
+        "ancient-clockwork-temple": "A sandstone pyramid shell around brass gear rings and a gear-ringed tower spire at its heart.",
+        "the-underground-kingdom": "A rock-arch mine entrance with rails, timber-framed doors in boulders, and stone halls lining underground streets."
+      }
+    },
+    "broken-future": {
+      "tagline": "A bright future city, gently overgrown, waiting for its people.",
+      "direction": "Make the future candy-coloured, not grim: pastel towers, floating city blocks and rounded robots. Nature is reclaiming it softly, with lily pads on flooded rails, mushrooms sprouting from old computers and vines on monorails, so the mood is wistful rather than ruined. Solarpunk gardens, glowing plants and glass domes show the city's hopeful side, while a broken tower crowned with a faceted pink orb hints at what went wrong with time itself.",
+      "palette": [["Mint glass", "#8FD9B6"], ["Coral pink", "#F28C8C"], ["Sky blue", "#8EC9F0"], ["Warm concrete", "#B9B4AE"], ["Vine green", "#4C9A5B"]],
+      "shape": "Clean tall boxes and pills, rounded robots, organic plant shapes breaking straight lines.",
+      "light": "Soft, clear afternoon light with a pastel sky; neon only indoors and in the archives.",
+      "mystery": "Lonely caretaker robots, whole districts preserved under glass, and a clock tower that stopped all at once.",
+      "levels": {
+        "overgrown-city": "Flooded rails under lily pads, mushroom-sprouting technology, and small abandoned houses with fallen wires.",
+        "skybridge-district": "Clean white and pastel towers linked by skyways, airships threading through, and a district kept under glass.",
+        "abandoned-transit-station": "A small red-roofed station, a monorail on concrete pillars, and a moss-covered train being reclaimed.",
+        "the-energy-gardens": "Glowing faceted flowers, plants nurtured in glass capsules, and a moss-covered greenhouse shrine under a gold dome.",
+        "broken-time-tower": "A cracked tower rising over cone pines, a lattice spire crowned by a pink faceted orb, and a great clock face.",
+        "the-research-archives": "A two-storey reading room with stairs and warm lamps, and corner rooms of colour-coded bookshelves."
+      }
+    },
+    "hidden-laboratory": {
+      "tagline": "A secret lab under the world, where the story's experiment began.",
+      "direction": "Keep the lab friendly and readable: white and pale-teal surfaces, rounded capsule shapes, lime and amber accents, and toy-like machinery seen as cut-away dioramas. The entrance hides in plain sight (a dome or a door in a hillside), and each wing gets more mysterious as you descend. Corruption is shown as beautiful light, with neon pink and cyan leaking from crates and crystals rather than slime or horror. The final room is an ancient-looking portal and an hourglass of glowing liquid: science and time fused.",
+      "palette": [["Lab white", "#EEF2F3"], ["Teal glow", "#2EC4C4"], ["Bench lime", "#B7D84B"], ["Hazard amber", "#F3A93B"], ["Corruption pink", "#E04FA8"]],
+      "shape": "Pills, capsules, rounded doors and chunky consoles; soft bevels on every box.",
+      "light": "Cool even overhead light in the upper wings, then pools of coloured glow deeper down.",
+      "mystery": "Glowing crates and crystals, portals that are still humming, and an empty observation room with its screens left on.",
+      "levels": {
+        "forgotten-entrance": "A rounded sci-fi door with lilac windows, an entrance hidden in rock, and a heavier glowing gate further in.",
+        "experiment-chambers": "A teal lab with specimen shelves and a friendly creature in a jar, bubbling coloured flasks, and burner stations.",
+        "the-observation-wing": "A bright domed gallery with tall windows, a cosy screen-lit observation bunk, and chunky orange consoles.",
+        "the-corrupted-storage": "Plain toon boxes overrun by crates leaking neon energy, and a white crystal glowing in a gold cradle.",
+        "the-underground-facility": "White modules linked by tubes over teal water, a tall white-and-teal core tower, and colourful tanks.",
+        "the-original-experiment-room": "A stepped stone portal flanked by pink crystals, a humming blue portal, and an hourglass capsule of glowing liquid."
+      }
+    }
+  }
+}

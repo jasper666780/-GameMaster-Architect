@@ -1,0 +1,5419 @@
+{
+ "chapter": 4,
+ "title": "The Frozen Folds",
+ "theme": "Snow, ice and winter kingdoms.",
+ "pages": [
+  {
+   "page": 151,
+   "name": "Snowflake Valley",
+   "chapter": 4,
+   "brief": "A valley of giant folded snowflakes.",
+   "description": "A valley of giant folded snowflakes. Playful and large, Snowflake Valley is seen in the golden hour, built from rice, tissue, vellum paper in snow white and ice blue.",
+   "layout": "lake",
+   "tone": "playful",
+   "size": "large",
+   "timeOfDay": "golden hour",
+   "terrain": "lake, floating-pads, shore; water as layered blue tissue strips",
+   "landmarks": [
+    "Snowflake Valley: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of rice paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "snow white",
+     "ice blue",
+     "silver grey",
+     "berry red"
+    ],
+    "types": [
+     "rice",
+     "tissue",
+     "vellum"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Wrenori",
+     "role": "snow-sweeper",
+     "personality": "dramatic",
+     "story": "Wrenori the snow-sweeper is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Marsora",
+     "role": "mountaineer",
+     "personality": "chatty",
+     "story": "Marsora knows a secret of Snowflake Valley but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "snow rabbit",
+    "reindeer",
+    "penguin"
+   ],
+   "activities": [
+    "Hop across floating pads",
+    "Fish with a paper line"
+   ],
+   "quests": [
+    {
+     "id": "p151-main",
+     "title": "Restore Snowflake Valley",
+     "giver": "Wrenori",
+     "kind": "use-fold",
+     "summary": "Help Wrenori restore the creases of Snowflake Valley."
+    },
+    {
+     "id": "p151-side",
+     "title": "Marsora's request",
+     "giver": "Marsora",
+     "kind": "deliver",
+     "summary": "A small favour for Marsora the mountaineer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Antique seal of Snowflake Valley"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p151-main"
+    ],
+    "opens": [
+     152
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 108,
+    "instruments": [
+     "glassy tissue harmonics",
+     "sleigh-bell paper"
+    ],
+    "mood": "playful",
+    "ambience": "distant page-turns with snow rabbit calls"
+   },
+   "visualIdentity": "Golden hour over Snowflake Valley: snow white rice lake, long amber shadows from each fold, framed by floating pads.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 152,
+   "name": "The Paper Glacier",
+   "chapter": 4,
+   "brief": "A towering layered-paper glacier.",
+   "description": "A towering layered-paper glacier. Peaceful and large, Paper Glacier is seen in a storm, built from tracing, tissue, vellum paper in scarlet and silver grey.",
+   "layout": "glacier",
+   "tone": "peaceful",
+   "size": "large",
+   "timeOfDay": "storm",
+   "terrain": "ice-shelves, crevasses, snowfields; water as layered blue tissue strips",
+   "landmarks": [
+    "Paper Glacier: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of tracing paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "scarlet",
+     "silver grey",
+     "ice blue",
+     "aurora green"
+    ],
+    "types": [
+     "tracing",
+     "tissue",
+     "vellum"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Nimkai",
+     "role": "fur-trader",
+     "personality": "curious",
+     "story": "Nimkai the fur-trader is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Ginlin",
+     "role": "ice-carver",
+     "personality": "nervous",
+     "story": "Ginlin knows a secret of Paper Glacier but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "reindeer",
+    "snow rabbit",
+    "polar bear"
+   ],
+   "activities": [
+    "Slide across ice shelves",
+    "Cross crevasses"
+   ],
+   "quests": [
+    {
+     "id": "p152-main",
+     "title": "Restore Paper Glacier",
+     "giver": "Nimkai",
+     "kind": "reach",
+     "summary": "Help Nimkai restore the creases of Paper Glacier."
+    },
+    {
+     "id": "p152-side",
+     "title": "Ginlin's request",
+     "giver": "Ginlin",
+     "kind": "reach",
+     "summary": "A small favour for Ginlin the ice-carver."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Tiny bookmark of Paper Glacier"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "lantern"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p152-main"
+    ],
+    "opens": [
+     153
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 72,
+    "instruments": [
+     "snow-crunch brushes",
+     "sleigh-bell paper"
+    ],
+    "mood": "peaceful",
+    "ambience": "fluttering sheets with reindeer calls"
+   },
+   "visualIdentity": "Storm over Paper Glacier: scarlet tracing ice shelves, flickering paper lightning, framed by crevasses.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 153,
+   "name": "The Frozen Village",
+   "chapter": 4,
+   "brief": "A snowy paper settlement.",
+   "description": "A snowy paper settlement. Festive and large, Frozen Village is seen in the golden hour, built from rice, tracing, cardstock paper in snow white and berry red.",
+   "layout": "village",
+   "tone": "festive",
+   "size": "large",
+   "timeOfDay": "golden hour",
+   "terrain": "streets, houses, square",
+   "landmarks": [
+    "Frozen Village: the page's centrepiece, folded at grand scale",
+    "a pop-up well of rice paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "snow white",
+     "berry red",
+     "aurora green",
+     "ice blue"
+    ],
+    "types": [
+     "rice",
+     "tracing",
+     "cardstock"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Pipell",
+     "role": "mountaineer",
+     "personality": "forgetful",
+     "story": "Pipell the mountaineer is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Kaibri",
+     "role": "snow-sweeper",
+     "personality": "nervous",
+     "story": "Kaibri knows a secret of Frozen Village but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "snowy owl",
+    "snow leopard",
+    "polar bear"
+   ],
+   "activities": [
+    "Help the villagers",
+    "Deliveries"
+   ],
+   "quests": [
+    {
+     "id": "p153-main",
+     "title": "Restore Frozen Village",
+     "giver": "Pipell",
+     "kind": "use-fold",
+     "summary": "Help Pipell restore the creases of Frozen Village."
+    },
+    {
+     "id": "p153-side",
+     "title": "Kaibri's request",
+     "giver": "Kaibri",
+     "kind": "deliver",
+     "summary": "A small favour for Kaibri the snow-sweeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Antique bookmark of Frozen Village"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "bridge"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p153-main"
+    ],
+    "opens": [
+     154
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 113,
+    "instruments": [
+     "frost-bell card chimes",
+     "snow-crunch brushes"
+    ],
+    "mood": "festive",
+    "ambience": "paper rustle with snowy owl calls"
+   },
+   "visualIdentity": "Golden hour over Frozen Village: snow white rice streets, long amber shadows from each fold, framed by houses.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 154,
+   "name": "The Ice Palace",
+   "chapter": 4,
+   "brief": "A magnificent folded palace.",
+   "description": "A magnificent folded palace. Eerie and large, Ice Palace is seen in the afternoon, built from cardstock, vellum, tissue paper in snow white and berry red.",
+   "layout": "temple",
+   "tone": "eerie",
+   "size": "large",
+   "timeOfDay": "afternoon",
+   "terrain": "stepped-temple, courtyard, pillars",
+   "landmarks": [
+    "Ice Palace: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of cardstock paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "snow white",
+     "berry red",
+     "ice blue",
+     "silver grey"
+    ],
+    "types": [
+     "cardstock",
+     "vellum",
+     "tissue"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Temgin",
+     "role": "ice-carver",
+     "personality": "curious",
+     "story": "Temgin the ice-carver is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Oakoak",
+     "role": "cocoa seller",
+     "personality": "patient",
+     "story": "Oakoak knows a secret of Ice Palace but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "penguin",
+    "seal",
+    "reindeer"
+   ],
+   "activities": [
+    "Solve the temple seals",
+    "Climb the stepped faces"
+   ],
+   "quests": [
+    {
+     "id": "p154-main",
+     "title": "Restore Ice Palace",
+     "giver": "Temgin",
+     "kind": "use-fold",
+     "summary": "Help Temgin restore the creases of Ice Palace."
+    },
+    {
+     "id": "p154-side",
+     "title": "Oakoak's request",
+     "giver": "Oakoak",
+     "kind": "talk",
+     "summary": "A small favour for Oakoak the cocoa seller."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Antique ribbon of Ice Palace"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p154-main"
+    ],
+    "opens": [
+     155
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 115,
+    "instruments": [
+     "snow-crunch brushes",
+     "glassy tissue harmonics"
+    ],
+    "mood": "eerie",
+    "ambience": "paper rustle with penguin calls"
+   },
+   "visualIdentity": "Afternoon over Ice Palace: snow white cardstock stepped temple, warm side-light on every fold, framed by courtyard.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 155,
+   "name": "The Penguin Kingdom",
+   "chapter": 4,
+   "brief": "A penguin civilization.",
+   "description": "A penguin civilization. Challenging and medium, Penguin Kingdom is seen in the morning, built from vellum, rice, tissue paper in berry red and aurora green.",
+   "layout": "city",
+   "tone": "challenging",
+   "size": "medium",
+   "timeOfDay": "morning",
+   "terrain": "grid-streets, blocks, plaza, rooftops",
+   "landmarks": [
+    "Penguin Kingdom: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of vellum paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "berry red",
+     "aurora green",
+     "ice blue",
+     "silver grey"
+    ],
+    "types": [
+     "vellum",
+     "rice",
+     "tissue"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Velgin",
+     "role": "mountaineer",
+     "personality": "curious",
+     "story": "Velgin the mountaineer is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Tesstess",
+     "role": "stargazer",
+     "personality": "mischievous",
+     "story": "Tesstess knows a secret of Penguin Kingdom but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "penguin",
+    "polar bear",
+    "white fox"
+   ],
+   "activities": [
+    "Help residents across districts",
+    "Rooftop route"
+   ],
+   "quests": [
+    {
+     "id": "p155-main",
+     "title": "Restore Penguin Kingdom",
+     "giver": "Velgin",
+     "kind": "use-fold",
+     "summary": "Help Velgin restore the creases of Penguin Kingdom."
+    },
+    {
+     "id": "p155-side",
+     "title": "Tesstess's request",
+     "giver": "Tesstess",
+     "kind": "talk",
+     "summary": "A small favour for Tesstess the stargazer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Printed charm of Penguin Kingdom"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p155-main"
+    ],
+    "opens": [
+     156
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 123,
+    "instruments": [
+     "frost-bell card chimes",
+     "glassy tissue harmonics"
+    ],
+    "mood": "challenging",
+    "ambience": "soft creasing with penguin calls"
+   },
+   "visualIdentity": "Morning over Penguin Kingdom: berry red vellum grid streets, clear light on crisp creases, framed by blocks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 156,
+   "name": "The Northern Lights",
+   "chapter": 4,
+   "brief": "A glowing folded-sky world.",
+   "description": "A glowing folded-sky world. Mysterious and large, Northern Lights is seen at noon, built from cardstock, vellum, rice paper in lantern amber and aurora green.",
+   "layout": "sky",
+   "tone": "mysterious",
+   "size": "large",
+   "timeOfDay": "noon",
+   "terrain": "floating-islands, cloud-steps, void",
+   "landmarks": [
+    "Northern Lights: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of cardstock paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "lantern amber",
+     "aurora green",
+     "ice blue",
+     "snow white"
+    ],
+    "types": [
+     "cardstock",
+     "vellum",
+     "rice"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Tesswren",
+     "role": "sled-maker",
+     "personality": "shy",
+     "story": "Tesswren the sled-maker is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Lora",
+     "role": "ice-carver",
+     "personality": "gentle",
+     "story": "Lora knows a secret of Northern Lights but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "snow leopard",
+    "white fox",
+    "seal"
+   ],
+   "activities": [
+    "Glide between floating islands",
+    "Ride updrafts"
+   ],
+   "quests": [
+    {
+     "id": "p156-main",
+     "title": "Restore Northern Lights",
+     "giver": "Tesswren",
+     "kind": "deliver",
+     "summary": "Help Tesswren restore the creases of Northern Lights."
+    },
+    {
+     "id": "p156-side",
+     "title": "Lora's request",
+     "giver": "Lora",
+     "kind": "collect",
+     "summary": "A small favour for Lora the ice-carver."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Pressed ribbon of Northern Lights"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p156-main"
+    ],
+    "opens": [
+     157
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 93,
+    "instruments": [
+     "snow-crunch brushes",
+     "glassy tissue harmonics"
+    ],
+    "mood": "mysterious",
+    "ambience": "fluttering sheets with snow leopard calls"
+   },
+   "visualIdentity": "Noon over Northern Lights: lantern amber cardstock floating islands, flat bright light and short cut-paper shadows, framed by cloud steps.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 157,
+   "name": "The Snow Rabbit Woods",
+   "chapter": 4,
+   "brief": "A snowy animal forest.",
+   "description": "A snowy animal forest. Festive and large, Snow Rabbit Woods is seen at dusk, built from cardstock, tracing, tissue paper in snow white and silver grey.",
+   "layout": "forest",
+   "tone": "festive",
+   "size": "large",
+   "timeOfDay": "dusk",
+   "terrain": "tree-clusters, clearings, ridge",
+   "landmarks": [
+    "Snow Rabbit Woods: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of cardstock paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "snow white",
+     "silver grey",
+     "berry red",
+     "ice blue"
+    ],
+    "types": [
+     "cardstock",
+     "tracing",
+     "tissue"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Kaiell",
+     "role": "toymaker",
+     "personality": "dramatic",
+     "story": "Kaiell the toymaker is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Pellell",
+     "role": "fur-trader",
+     "personality": "gentle",
+     "story": "Pellell knows a secret of Snow Rabbit Woods but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "snowy owl",
+    "white fox",
+    "snow leopard"
+   ],
+   "activities": [
+    "Track animals through the trees",
+    "Find the oldest tree"
+   ],
+   "quests": [
+    {
+     "id": "p157-main",
+     "title": "Restore Snow Rabbit Woods",
+     "giver": "Kaiell",
+     "kind": "reach",
+     "summary": "Help Kaiell restore the creases of Snow Rabbit Woods."
+    },
+    {
+     "id": "p157-side",
+     "title": "Pellell's request",
+     "giver": "Pellell",
+     "kind": "collect",
+     "summary": "A small favour for Pellell the fur-trader."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Tiny charm of Snow Rabbit Woods"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p157-main"
+    ],
+    "opens": [
+     158
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 113,
+    "instruments": [
+     "glassy tissue harmonics",
+     "snow-crunch brushes"
+    ],
+    "mood": "festive",
+    "ambience": "soft creasing with snowy owl calls"
+   },
+   "visualIdentity": "Dusk over Snow Rabbit Woods: snow white cardstock tree clusters, purple sky of layered sheets, framed by clearings.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 158,
+   "name": "The Frozen Waterfall",
+   "chapter": 4,
+   "brief": "A waterfall frozen into paper layers.",
+   "description": "A waterfall frozen into paper layers. Festive and medium, Frozen Waterfall is seen under an overcast sky, built from rice, tissue, tracing paper in snow white and berry red.",
+   "layout": "riverbank",
+   "tone": "festive",
+   "size": "medium",
+   "timeOfDay": "overcast",
+   "terrain": "river, banks, island; water as layered blue tissue strips",
+   "landmarks": [
+    "Frozen Waterfall: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of rice paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "snow white",
+     "berry red",
+     "ice blue",
+     "silver grey"
+    ],
+    "types": [
+     "rice",
+     "tissue",
+     "tracing"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Daxsab",
+     "role": "fur-trader",
+     "personality": "grumpy but kind",
+     "story": "Daxsab the fur-trader is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Miwren",
+     "role": "cocoa seller",
+     "personality": "patient",
+     "story": "Miwren knows a secret of Frozen Waterfall but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "snow leopard",
+    "penguin",
+    "reindeer"
+   ],
+   "activities": [
+    "Follow the river to its source",
+    "Ferry passengers"
+   ],
+   "quests": [
+    {
+     "id": "p158-main",
+     "title": "Restore Frozen Waterfall",
+     "giver": "Daxsab",
+     "kind": "deliver",
+     "summary": "Help Daxsab restore the creases of Frozen Waterfall."
+    },
+    {
+     "id": "p158-side",
+     "title": "Miwren's request",
+     "giver": "Miwren",
+     "kind": "reach",
+     "summary": "A small favour for Miwren the cocoa seller."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Tiny bookmark of Frozen Waterfall"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p158-main"
+    ],
+    "opens": [
+     159
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 112,
+    "instruments": [
+     "snow-crunch brushes",
+     "glassy tissue harmonics"
+    ],
+    "mood": "festive",
+    "ambience": "fluttering sheets with snow leopard calls"
+   },
+   "visualIdentity": "Overcast over Frozen Waterfall: snow white rice river, soft grey light with no harsh shadows, framed by banks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 159,
+   "name": "The Ice Bridge Labyrinth",
+   "chapter": 4,
+   "brief": "A slippery bridge puzzle.",
+   "description": "A slippery bridge puzzle. Epic and small, Ice Bridge Labyrinth is seen in the afternoon, built from tracing, vellum, rice paper in silver grey and berry red.",
+   "layout": "maze",
+   "tone": "epic",
+   "size": "small",
+   "timeOfDay": "afternoon",
+   "terrain": "maze-walls, centre-goal",
+   "landmarks": [
+    "Ice Bridge Labyrinth: the page's centrepiece, folded at grand scale",
+    "a pop-up well of tracing paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "silver grey",
+     "berry red",
+     "ice blue",
+     "aurora green"
+    ],
+    "types": [
+     "tracing",
+     "vellum",
+     "rice"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Maroak",
+     "role": "mountaineer",
+     "personality": "curious",
+     "story": "Maroak the mountaineer is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Zanash",
+     "role": "toymaker",
+     "personality": "gentle",
+     "story": "Zanash knows a secret of Ice Bridge Labyrinth but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "penguin",
+    "snow rabbit",
+    "seal"
+   ],
+   "activities": [
+    "Find the centre of Ice Bridge Labyrinth",
+    "Fold-pattern doors that open in sequence"
+   ],
+   "quests": [
+    {
+     "id": "p159-main",
+     "title": "Restore Ice Bridge Labyrinth",
+     "giver": "Maroak",
+     "kind": "use-fold",
+     "summary": "Help Maroak restore the creases of Ice Bridge Labyrinth."
+    },
+    {
+     "id": "p159-side",
+     "title": "Zanash's request",
+     "giver": "Zanash",
+     "kind": "reach",
+     "summary": "A small favour for Zanash the toymaker."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Antique charm of Ice Bridge Labyrinth"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p159-main"
+    ],
+    "opens": [
+     160
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 139,
+    "instruments": [
+     "frost-bell card chimes",
+     "glassy tissue harmonics"
+    ],
+    "mood": "epic",
+    "ambience": "fluttering sheets with penguin calls"
+   },
+   "visualIdentity": "Afternoon over Ice Bridge Labyrinth: silver grey tracing maze walls, warm side-light on every fold, framed by centre goal.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 160,
+   "name": "The Snowflake Cathedral",
+   "chapter": 4,
+   "brief": "A gigantic snowflake-shaped temple.",
+   "description": "A gigantic snowflake-shaped temple. Festive and small, Snowflake Cathedral is seen in the afternoon, built from tracing, rice, tissue paper in snow white and silver grey.",
+   "layout": "lake",
+   "tone": "festive",
+   "size": "small",
+   "timeOfDay": "afternoon",
+   "terrain": "lake, floating-pads, shore; water as layered blue tissue strips",
+   "landmarks": [
+    "Snowflake Cathedral: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of tracing paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "snow white",
+     "silver grey",
+     "ice blue",
+     "berry red"
+    ],
+    "types": [
+     "tracing",
+     "rice",
+     "tissue"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Ginkai",
+     "role": "fur-trader",
+     "personality": "dramatic",
+     "story": "Ginkai the fur-trader is losing a song to the Unfolding."
+    },
+    {
+     "name": "Hollovel",
+     "role": "sled-maker",
+     "personality": "proud",
+     "story": "Hollovel knows a secret of Snowflake Cathedral but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "snow rabbit",
+    "snow leopard",
+    "polar bear"
+   ],
+   "activities": [
+    "Hop across floating pads",
+    "Fish with a paper line"
+   ],
+   "quests": [
+    {
+     "id": "p160-main",
+     "title": "Restore Snowflake Cathedral",
+     "giver": "Ginkai",
+     "kind": "collect",
+     "summary": "Help Ginkai restore the creases of Snowflake Cathedral."
+    },
+    {
+     "id": "p160-side",
+     "title": "Hollovel's request",
+     "giver": "Hollovel",
+     "kind": "reach",
+     "summary": "A small favour for Hollovel the sled-maker."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Pressed seal of Snowflake Cathedral"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p160-main"
+    ],
+    "opens": [
+     161
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 106,
+    "instruments": [
+     "sleigh-bell paper",
+     "frost-bell card chimes"
+    ],
+    "mood": "festive",
+    "ambience": "fluttering sheets with snow rabbit calls"
+   },
+   "visualIdentity": "Afternoon over Snowflake Cathedral: snow white tracing lake, warm side-light on every fold, framed by floating pads.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 161,
+   "name": "The Polar Bear Coast",
+   "chapter": 4,
+   "brief": "A frozen wildlife coastline.",
+   "description": "A frozen wildlife coastline. Cosy and medium, Polar Bear Coast is seen in the morning, built from cardstock, rice, tracing paper in berry red and ice blue.",
+   "layout": "ocean",
+   "tone": "cosy",
+   "size": "medium",
+   "timeOfDay": "morning",
+   "terrain": "open-sea, rafts, waves; water as layered blue tissue strips",
+   "landmarks": [
+    "Polar Bear Coast: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of cardstock paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "berry red",
+     "ice blue",
+     "snow white",
+     "silver grey"
+    ],
+    "types": [
+     "cardstock",
+     "rice",
+     "tracing"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Marito",
+     "role": "cocoa seller",
+     "personality": "forgetful",
+     "story": "Marito the cocoa seller is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Oriquil",
+     "role": "sled-maker",
+     "personality": "patient",
+     "story": "Oriquil knows a secret of Polar Bear Coast but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "polar bear",
+    "penguin",
+    "white fox"
+   ],
+   "activities": [
+    "Sail the open paper sea",
+    "Ride paper waves"
+   ],
+   "quests": [
+    {
+     "id": "p161-main",
+     "title": "Restore Polar Bear Coast",
+     "giver": "Marito",
+     "kind": "use-fold",
+     "summary": "Help Marito restore the creases of Polar Bear Coast."
+    },
+    {
+     "id": "p161-side",
+     "title": "Oriquil's request",
+     "giver": "Oriquil",
+     "kind": "deliver",
+     "summary": "A small favour for Oriquil the sled-maker."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Tiny seal of Polar Bear Coast"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p161-main"
+    ],
+    "opens": [
+     162
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 72,
+    "instruments": [
+     "snow-crunch brushes",
+     "frost-bell card chimes"
+    ],
+    "mood": "cosy",
+    "ambience": "paper rustle with polar bear calls"
+   },
+   "visualIdentity": "Morning over Polar Bear Coast: berry red cardstock open sea, clear light on crisp creases, framed by rafts.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 162,
+   "name": "The Frosted Pine Forest",
+   "chapter": 4,
+   "brief": "A forest of snow-covered paper trees.",
+   "description": "A forest of snow-covered paper trees. Challenging and large, Frosted Pine Forest is seen at noon, built from rice, tracing, vellum paper in scarlet and ice blue.",
+   "layout": "ocean",
+   "tone": "challenging",
+   "size": "large",
+   "timeOfDay": "noon",
+   "terrain": "open-sea, rafts, waves; water as layered blue tissue strips",
+   "landmarks": [
+    "Frosted Pine Forest: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of rice paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "scarlet",
+     "ice blue",
+     "snow white",
+     "aurora green"
+    ],
+    "types": [
+     "rice",
+     "tracing",
+     "vellum"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Rapip",
+     "role": "fur-trader",
+     "personality": "wise",
+     "story": "Rapip the fur-trader is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Nimdax",
+     "role": "cocoa seller",
+     "personality": "gentle",
+     "story": "Nimdax knows a secret of Frosted Pine Forest but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "snow rabbit",
+    "seal",
+    "polar bear"
+   ],
+   "activities": [
+    "Sail the open paper sea",
+    "Ride paper waves"
+   ],
+   "quests": [
+    {
+     "id": "p162-main",
+     "title": "Restore Frosted Pine Forest",
+     "giver": "Rapip",
+     "kind": "deliver",
+     "summary": "Help Rapip restore the creases of Frosted Pine Forest."
+    },
+    {
+     "id": "p162-side",
+     "title": "Nimdax's request",
+     "giver": "Nimdax",
+     "kind": "reach",
+     "summary": "A small favour for Nimdax the cocoa seller."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Pressed bookmark of Frosted Pine Forest"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p162-main"
+    ],
+    "opens": [
+     163
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 143,
+    "instruments": [
+     "snow-crunch brushes",
+     "sleigh-bell paper"
+    ],
+    "mood": "challenging",
+    "ambience": "soft creasing with snow rabbit calls"
+   },
+   "visualIdentity": "Noon over Frosted Pine Forest: scarlet rice open sea, flat bright light and short cut-paper shadows, framed by rafts.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 163,
+   "name": "The Winter Festival Town",
+   "chapter": 4,
+   "brief": "A lively snowy village.",
+   "description": "A lively snowy village. Festive and large, Winter Festival Town is seen at noon, built from rice, vellum, cardstock paper in snow white and ice blue.",
+   "layout": "city",
+   "tone": "festive",
+   "size": "large",
+   "timeOfDay": "noon",
+   "terrain": "grid-streets, blocks, plaza, rooftops",
+   "landmarks": [
+    "Winter Festival Town: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of rice paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "snow white",
+     "ice blue",
+     "silver grey",
+     "aurora green"
+    ],
+    "types": [
+     "rice",
+     "vellum",
+     "cardstock"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Pelltob",
+     "role": "snow-sweeper",
+     "personality": "shy",
+     "story": "Pelltob the snow-sweeper is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Ellhollo",
+     "role": "cocoa seller",
+     "personality": "nervous",
+     "story": "Ellhollo knows a secret of Winter Festival Town but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "snowy owl",
+    "polar bear",
+    "snow leopard"
+   ],
+   "activities": [
+    "Help residents across districts",
+    "Rooftop route"
+   ],
+   "quests": [
+    {
+     "id": "p163-main",
+     "title": "Restore Winter Festival Town",
+     "giver": "Pelltob",
+     "kind": "talk",
+     "summary": "Help Pelltob restore the creases of Winter Festival Town."
+    },
+    {
+     "id": "p163-side",
+     "title": "Ellhollo's request",
+     "giver": "Ellhollo",
+     "kind": "reach",
+     "summary": "A small favour for Ellhollo the cocoa seller."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Printed stamp of Winter Festival Town"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "swan"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p163-main"
+    ],
+    "opens": [
+     164
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 108,
+    "instruments": [
+     "glassy tissue harmonics",
+     "frost-bell card chimes"
+    ],
+    "mood": "festive",
+    "ambience": "distant page-turns with snowy owl calls"
+   },
+   "visualIdentity": "Noon over Winter Festival Town: snow white rice grid streets, flat bright light and short cut-paper shadows, framed by blocks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 164,
+   "name": "The Crystal Paper Caves",
+   "chapter": 4,
+   "brief": "Glittering folded caves.",
+   "description": "Glittering folded caves. Playful and large, Crystal Paper Caves is seen at noon, built from tissue, rice, tracing paper in ice blue and aurora green.",
+   "layout": "caves",
+   "tone": "playful",
+   "size": "large",
+   "timeOfDay": "noon",
+   "terrain": "tunnels, chambers, roof",
+   "landmarks": [
+    "Crystal Paper Caves: the page's centrepiece, folded at grand scale",
+    "a pop-up well of tissue paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "ice blue",
+     "aurora green",
+     "snow white",
+     "silver grey"
+    ],
+    "types": [
+     "tissue",
+     "rice",
+     "tracing"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Ashtess",
+     "role": "sled-maker",
+     "personality": "forgetful",
+     "story": "Ashtess the sled-maker is losing a song to the Unfolding."
+    },
+    {
+     "name": "Pippip",
+     "role": "mountaineer",
+     "personality": "proud",
+     "story": "Pippip knows a secret of Crystal Paper Caves but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "snow rabbit",
+    "reindeer",
+    "penguin"
+   ],
+   "activities": [
+    "Light the dark tunnels",
+    "Squeeze through narrow folds"
+   ],
+   "quests": [
+    {
+     "id": "p164-main",
+     "title": "Restore Crystal Paper Caves",
+     "giver": "Ashtess",
+     "kind": "talk",
+     "summary": "Help Ashtess restore the creases of Crystal Paper Caves."
+    },
+    {
+     "id": "p164-side",
+     "title": "Pippip's request",
+     "giver": "Pippip",
+     "kind": "deliver",
+     "summary": "A small favour for Pippip the mountaineer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Printed pattern card of Crystal Paper Caves"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p164-main"
+    ],
+    "opens": [
+     165
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 114,
+    "instruments": [
+     "sleigh-bell paper",
+     "glassy tissue harmonics"
+    ],
+    "mood": "playful",
+    "ambience": "fluttering sheets with snow rabbit calls"
+   },
+   "visualIdentity": "Noon over Crystal Paper Caves: ice blue tissue tunnels, flat bright light and short cut-paper shadows, framed by chambers.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 165,
+   "name": "The Snowboard Mountains",
+   "chapter": 4,
+   "brief": "A mountain sports world.",
+   "description": "A mountain sports world. Festive and medium, Snowboard Mountains is seen in the afternoon, built from tracing, tissue, rice paper in snow white and aurora green.",
+   "layout": "mountain",
+   "tone": "festive",
+   "size": "medium",
+   "timeOfDay": "afternoon",
+   "terrain": "peak, switchbacks, ledges",
+   "landmarks": [
+    "Snowboard Mountains: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of tracing paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "snow white",
+     "aurora green",
+     "berry red",
+     "silver grey"
+    ],
+    "types": [
+     "tracing",
+     "tissue",
+     "rice"
+    ],
+    "pattern": "pinstripe"
+   },
+   "npcs": [
+    {
+     "name": "Kaiash",
+     "role": "toymaker",
+     "personality": "dramatic",
+     "story": "Kaiash the toymaker is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Mibri",
+     "role": "stargazer",
+     "personality": "gentle",
+     "story": "Mibri knows a secret of Snowboard Mountains but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "snow rabbit",
+    "white fox",
+    "penguin"
+   ],
+   "activities": [
+    "Climb the switchbacks",
+    "Glide down from the peak"
+   ],
+   "quests": [
+    {
+     "id": "p165-main",
+     "title": "Restore Snowboard Mountains",
+     "giver": "Kaiash",
+     "kind": "deliver",
+     "summary": "Help Kaiash restore the creases of Snowboard Mountains."
+    },
+    {
+     "id": "p165-side",
+     "title": "Mibri's request",
+     "giver": "Mibri",
+     "kind": "talk",
+     "summary": "A small favour for Mibri the stargazer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Sparkling ribbon of Snowboard Mountains"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p165-main"
+    ],
+    "opens": [
+     166
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 102,
+    "instruments": [
+     "frost-bell card chimes",
+     "snow-crunch brushes"
+    ],
+    "mood": "festive",
+    "ambience": "paper rustle with snow rabbit calls"
+   },
+   "visualIdentity": "Afternoon over Snowboard Mountains: snow white tracing peak, warm side-light on every fold, framed by switchbacks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 166,
+   "name": "The Frozen Shipwreck",
+   "chapter": 4,
+   "brief": "A trapped paper ship.",
+   "description": "A trapped paper ship. Mysterious and small, Frozen Shipwreck is seen under an overcast sky, built from rice, tracing, cardstock paper in snow white and aurora green.",
+   "layout": "glacier",
+   "tone": "mysterious",
+   "size": "small",
+   "timeOfDay": "overcast",
+   "terrain": "ice-shelves, crevasses, snowfields; water as layered blue tissue strips",
+   "landmarks": [
+    "Frozen Shipwreck: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of rice paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "snow white",
+     "aurora green",
+     "ice blue",
+     "berry red"
+    ],
+    "types": [
+     "rice",
+     "tracing",
+     "cardstock"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Ruepell",
+     "role": "ice-carver",
+     "personality": "grumpy but kind",
+     "story": "Ruepell the ice-carver is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Pipbri",
+     "role": "cocoa seller",
+     "personality": "patient",
+     "story": "Pipbri knows a secret of Frozen Shipwreck but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "reindeer",
+    "seal",
+    "polar bear"
+   ],
+   "activities": [
+    "Slide across ice shelves",
+    "Cross crevasses"
+   ],
+   "quests": [
+    {
+     "id": "p166-main",
+     "title": "Restore Frozen Shipwreck",
+     "giver": "Ruepell",
+     "kind": "collect",
+     "summary": "Help Ruepell restore the creases of Frozen Shipwreck."
+    },
+    {
+     "id": "p166-side",
+     "title": "Pipbri's request",
+     "giver": "Pipbri",
+     "kind": "talk",
+     "summary": "A small favour for Pipbri the cocoa seller."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Tiny charm of Frozen Shipwreck"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "ball"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p166-main"
+    ],
+    "opens": [
+     167
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 113,
+    "instruments": [
+     "glassy tissue harmonics",
+     "frost-bell card chimes"
+    ],
+    "mood": "mysterious",
+    "ambience": "paper rustle with reindeer calls"
+   },
+   "visualIdentity": "Overcast over Frozen Shipwreck: snow white rice ice shelves, soft grey light with no harsh shadows, framed by crevasses.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 167,
+   "name": "The Iceberg Kingdom",
+   "chapter": 4,
+   "brief": "A kingdom built on icebergs.",
+   "description": "A kingdom built on icebergs. Playful and medium, Iceberg Kingdom is seen in the afternoon, built from tracing, cardstock, vellum paper in berry red and silver grey.",
+   "layout": "glacier",
+   "tone": "playful",
+   "size": "medium",
+   "timeOfDay": "afternoon",
+   "terrain": "ice-shelves, crevasses, snowfields; water as layered blue tissue strips",
+   "landmarks": [
+    "Iceberg Kingdom: the page's centrepiece, folded at grand scale",
+    "a pop-up well of tracing paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "berry red",
+     "silver grey",
+     "aurora green",
+     "snow white"
+    ],
+    "types": [
+     "tracing",
+     "cardstock",
+     "vellum"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Ellsora",
+     "role": "ice-carver",
+     "personality": "brave",
+     "story": "Ellsora the ice-carver is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Hollozan",
+     "role": "cocoa seller",
+     "personality": "mischievous",
+     "story": "Hollozan knows a secret of Iceberg Kingdom but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "penguin",
+    "snowy owl",
+    "white fox"
+   ],
+   "activities": [
+    "Slide across ice shelves",
+    "Cross crevasses"
+   ],
+   "quests": [
+    {
+     "id": "p167-main",
+     "title": "Restore Iceberg Kingdom",
+     "giver": "Ellsora",
+     "kind": "deliver",
+     "summary": "Help Ellsora restore the creases of Iceberg Kingdom."
+    },
+    {
+     "id": "p167-side",
+     "title": "Hollozan's request",
+     "giver": "Hollozan",
+     "kind": "collect",
+     "summary": "A small favour for Hollozan the cocoa seller."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Sparkling charm of Iceberg Kingdom"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "bridge"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p167-main"
+    ],
+    "opens": [
+     168
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 87,
+    "instruments": [
+     "glassy tissue harmonics",
+     "snow-crunch brushes"
+    ],
+    "mood": "playful",
+    "ambience": "paper rustle with penguin calls"
+   },
+   "visualIdentity": "Afternoon over Iceberg Kingdom: berry red tracing ice shelves, warm side-light on every fold, framed by crevasses.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 168,
+   "name": "The Arctic Bird Sanctuary",
+   "chapter": 4,
+   "brief": "A polar bird habitat.",
+   "description": "A polar bird habitat. Mysterious and small, Arctic Bird Sanctuary is seen at night, built from rice, tissue, tracing paper in aurora green and berry red.",
+   "layout": "meadow",
+   "tone": "mysterious",
+   "size": "small",
+   "timeOfDay": "night",
+   "terrain": "rolling-hills, flower-patches, hollow",
+   "landmarks": [
+    "Arctic Bird Sanctuary: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of rice paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "aurora green",
+     "berry red",
+     "snow white",
+     "silver grey"
+    ],
+    "types": [
+     "rice",
+     "tissue",
+     "tracing"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Ginrue",
+     "role": "fur-trader",
+     "personality": "grumpy but kind",
+     "story": "Ginrue the fur-trader is losing a song to the Unfolding."
+    },
+    {
+     "name": "Nimmar",
+     "role": "ice-carver",
+     "personality": "proud",
+     "story": "Nimmar knows a secret of Arctic Bird Sanctuary but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "polar bear",
+    "snow rabbit",
+    "white fox"
+   ],
+   "activities": [
+    "Explore the open meadow",
+    "Gather scattered fold-notes"
+   ],
+   "quests": [
+    {
+     "id": "p168-main",
+     "title": "Restore Arctic Bird Sanctuary",
+     "giver": "Ginrue",
+     "kind": "use-fold",
+     "summary": "Help Ginrue restore the creases of Arctic Bird Sanctuary."
+    },
+    {
+     "id": "p168-side",
+     "title": "Nimmar's request",
+     "giver": "Nimmar",
+     "kind": "deliver",
+     "summary": "A small favour for Nimmar the ice-carver."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Antique ribbon of Arctic Bird Sanctuary"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p168-main"
+    ],
+    "opens": [
+     169
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 101,
+    "instruments": [
+     "frost-bell card chimes",
+     "snow-crunch brushes"
+    ],
+    "mood": "mysterious",
+    "ambience": "distant page-turns with polar bear calls"
+   },
+   "visualIdentity": "Night over Arctic Bird Sanctuary: aurora green rice rolling hills, lantern-lit paper glowing from inside, framed by flower patches.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 169,
+   "name": "The Snowstorm Passage",
+   "chapter": 4,
+   "brief": "A dangerous blizzard route.",
+   "description": "A dangerous blizzard route. Challenging and large, Snowstorm Passage is seen under an aurora, built from rice, cardstock, tracing paper in snow white and aurora green.",
+   "layout": "glacier",
+   "tone": "challenging",
+   "size": "large",
+   "timeOfDay": "aurora",
+   "terrain": "ice-shelves, crevasses, snowfields; water as layered blue tissue strips",
+   "landmarks": [
+    "Snowstorm Passage: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of rice paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "snow white",
+     "aurora green",
+     "berry red",
+     "silver grey"
+    ],
+    "types": [
+     "rice",
+     "cardstock",
+     "tracing"
+    ],
+    "pattern": "pinstripe"
+   },
+   "npcs": [
+    {
+     "name": "Itora",
+     "role": "fur-trader",
+     "personality": "shy",
+     "story": "Itora the fur-trader is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Gintess",
+     "role": "sled-maker",
+     "personality": "mischievous",
+     "story": "Gintess knows a secret of Snowstorm Passage but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "snow rabbit",
+    "polar bear",
+    "snowy owl"
+   ],
+   "activities": [
+    "Slide across ice shelves",
+    "Cross crevasses"
+   ],
+   "quests": [
+    {
+     "id": "p169-main",
+     "title": "Restore Snowstorm Passage",
+     "giver": "Itora",
+     "kind": "reach",
+     "summary": "Help Itora restore the creases of Snowstorm Passage."
+    },
+    {
+     "id": "p169-side",
+     "title": "Gintess's request",
+     "giver": "Gintess",
+     "kind": "collect",
+     "summary": "A small favour for Gintess the sled-maker."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Sparkling charm of Snowstorm Passage"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "kite"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p169-main"
+    ],
+    "opens": [
+     170
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 131,
+    "instruments": [
+     "snow-crunch brushes",
+     "sleigh-bell paper"
+    ],
+    "mood": "challenging",
+    "ambience": "distant page-turns with snow rabbit calls"
+   },
+   "visualIdentity": "Aurora over Snowstorm Passage: snow white rice ice shelves, ribbons of tissue aurora, framed by crevasses.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 170,
+   "name": "The Frost Dragon’s Mountain",
+   "chapter": 4,
+   "brief": "A dragon’s icy home.",
+   "description": "A dragon’s icy home. Challenging and medium, Frost Dragon’s Mountain is seen in the afternoon, built from rice, cardstock, tissue paper in snow white and ice blue.",
+   "layout": "mountain",
+   "tone": "challenging",
+   "size": "medium",
+   "timeOfDay": "afternoon",
+   "terrain": "peak, switchbacks, ledges",
+   "landmarks": [
+    "Frost Dragon’s Mountain: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of rice paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "snow white",
+     "ice blue",
+     "berry red",
+     "silver grey"
+    ],
+    "types": [
+     "rice",
+     "cardstock",
+     "tissue"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Ginori",
+     "role": "toymaker",
+     "personality": "cheerful",
+     "story": "Ginori the toymaker is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Oakpip",
+     "role": "cocoa seller",
+     "personality": "nervous",
+     "story": "Oakpip knows a secret of Frost Dragon’s Mountain but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "snow leopard",
+    "penguin",
+    "snow rabbit"
+   ],
+   "activities": [
+    "Climb the switchbacks",
+    "Glide down from the peak"
+   ],
+   "quests": [
+    {
+     "id": "p170-main",
+     "title": "Restore Frost Dragon’s Mountain",
+     "giver": "Ginori",
+     "kind": "collect",
+     "summary": "Help Ginori restore the creases of Frost Dragon’s Mountain."
+    },
+    {
+     "id": "p170-side",
+     "title": "Oakpip's request",
+     "giver": "Oakpip",
+     "kind": "talk",
+     "summary": "A small favour for Oakpip the cocoa seller."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Sparkling pattern card of Frost Dragon’s Mountain"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p170-main"
+    ],
+    "opens": [
+     171
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 146,
+    "instruments": [
+     "sleigh-bell paper",
+     "snow-crunch brushes"
+    ],
+    "mood": "challenging",
+    "ambience": "distant page-turns with snow leopard calls"
+   },
+   "visualIdentity": "Afternoon over Frost Dragon’s Mountain: snow white rice peak, warm side-light on every fold, framed by switchbacks.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 171,
+   "name": "The Frozen Clockwork Village",
+   "chapter": 4,
+   "brief": "A mechanical winter town.",
+   "description": "A mechanical winter town. Mysterious and small, Frozen Clockwork Village is seen by starlight, built from cardstock, tissue, vellum paper in ice blue and silver grey.",
+   "layout": "city",
+   "tone": "mysterious",
+   "size": "small",
+   "timeOfDay": "starlight",
+   "terrain": "grid-streets, blocks, plaza, rooftops",
+   "landmarks": [
+    "Frozen Clockwork Village: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of cardstock paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "ice blue",
+     "silver grey",
+     "snow white",
+     "aurora green"
+    ],
+    "types": [
+     "cardstock",
+     "tissue",
+     "vellum"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Hollosab",
+     "role": "ice-carver",
+     "personality": "shy",
+     "story": "Hollosab the ice-carver is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Maroak",
+     "role": "snow-sweeper",
+     "personality": "nervous",
+     "story": "Maroak knows a secret of Frozen Clockwork Village but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "snow rabbit",
+    "seal",
+    "snow leopard"
+   ],
+   "activities": [
+    "Help residents across districts",
+    "Rooftop route"
+   ],
+   "quests": [
+    {
+     "id": "p171-main",
+     "title": "Restore Frozen Clockwork Village",
+     "giver": "Hollosab",
+     "kind": "use-fold",
+     "summary": "Help Hollosab restore the creases of Frozen Clockwork Village."
+    },
+    {
+     "id": "p171-side",
+     "title": "Maroak's request",
+     "giver": "Maroak",
+     "kind": "reach",
+     "summary": "A small favour for Maroak the snow-sweeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 11,
+    "goldenCrease": 1,
+    "special": "Pressed bookmark of Frozen Clockwork Village"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p171-main"
+    ],
+    "opens": [
+     172
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 94,
+    "instruments": [
+     "snow-crunch brushes",
+     "glassy tissue harmonics"
+    ],
+    "mood": "mysterious",
+    "ambience": "distant page-turns with snow rabbit calls"
+   },
+   "visualIdentity": "Starlight over Frozen Clockwork Village: ice blue cardstock grid streets, pin-pricked star sheets overhead, framed by blocks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 172,
+   "name": "The Snowman Workshop",
+   "chapter": 4,
+   "brief": "A workshop full of paper snowmen.",
+   "description": "A workshop full of paper snowmen. Epic and large, Snowman Workshop is seen by starlight, built from tracing, vellum, tissue paper in snow white and berry red.",
+   "layout": "interior",
+   "tone": "epic",
+   "size": "large",
+   "timeOfDay": "starlight",
+   "terrain": "rooms, shelves, walls",
+   "landmarks": [
+    "Snowman Workshop: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of tracing paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "snow white",
+     "berry red",
+     "ice blue",
+     "silver grey"
+    ],
+    "types": [
+     "tracing",
+     "vellum",
+     "tissue"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Sabkai",
+     "role": "mountaineer",
+     "personality": "brave",
+     "story": "Sabkai the mountaineer is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Pellash",
+     "role": "toymaker",
+     "personality": "mischievous",
+     "story": "Pellash knows a secret of Snowman Workshop but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "snow rabbit",
+    "penguin",
+    "snow leopard"
+   ],
+   "activities": [
+    "Search shelves and rooms",
+    "Unfold the hidden room"
+   ],
+   "quests": [
+    {
+     "id": "p172-main",
+     "title": "Restore Snowman Workshop",
+     "giver": "Sabkai",
+     "kind": "collect",
+     "summary": "Help Sabkai restore the creases of Snowman Workshop."
+    },
+    {
+     "id": "p172-side",
+     "title": "Pellash's request",
+     "giver": "Pellash",
+     "kind": "reach",
+     "summary": "A small favour for Pellash the toymaker."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Tiny bookmark of Snowman Workshop"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p172-main"
+    ],
+    "opens": [
+     173
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 123,
+    "instruments": [
+     "snow-crunch brushes",
+     "glassy tissue harmonics"
+    ],
+    "mood": "epic",
+    "ambience": "distant page-turns with snow rabbit calls"
+   },
+   "visualIdentity": "Starlight over Snowman Workshop: snow white tracing rooms, pin-pricked star sheets overhead, framed by shelves.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 173,
+   "name": "The Ice Lantern Forest",
+   "chapter": 4,
+   "brief": "A forest of glowing ice lanterns.",
+   "description": "A forest of glowing ice lanterns. Mysterious and small, Ice Lantern Forest is seen at night, built from tracing, tissue, vellum paper in lantern amber and aurora green.",
+   "layout": "forest",
+   "tone": "mysterious",
+   "size": "small",
+   "timeOfDay": "night",
+   "terrain": "tree-clusters, clearings, ridge",
+   "landmarks": [
+    "Ice Lantern Forest: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of tracing paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "lantern amber",
+     "aurora green",
+     "silver grey",
+     "berry red"
+    ],
+    "types": [
+     "tracing",
+     "tissue",
+     "vellum"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Zanito",
+     "role": "fur-trader",
+     "personality": "forgetful",
+     "story": "Zanito the fur-trader is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Oakmi",
+     "role": "stargazer",
+     "personality": "gentle",
+     "story": "Oakmi knows a secret of Ice Lantern Forest but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "snowy owl",
+    "snow rabbit",
+    "reindeer"
+   ],
+   "activities": [
+    "Track animals through the trees",
+    "Find the oldest tree"
+   ],
+   "quests": [
+    {
+     "id": "p173-main",
+     "title": "Restore Ice Lantern Forest",
+     "giver": "Zanito",
+     "kind": "reach",
+     "summary": "Help Zanito restore the creases of Ice Lantern Forest."
+    },
+    {
+     "id": "p173-side",
+     "title": "Oakmi's request",
+     "giver": "Oakmi",
+     "kind": "reach",
+     "summary": "A small favour for Oakmi the stargazer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Tiny charm of Ice Lantern Forest"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p173-main"
+    ],
+    "opens": [
+     174
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 105,
+    "instruments": [
+     "sleigh-bell paper",
+     "frost-bell card chimes"
+    ],
+    "mood": "mysterious",
+    "ambience": "distant page-turns with snowy owl calls"
+   },
+   "visualIdentity": "Night over Ice Lantern Forest: lantern amber tracing tree clusters, lantern-lit paper glowing from inside, framed by clearings.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 174,
+   "name": "The White Fox Sanctuary",
+   "chapter": 4,
+   "brief": "A snowy animal reserve.",
+   "description": "A snowy animal reserve. Festive and medium, White Fox Sanctuary is seen in the morning, built from rice, vellum, tracing paper in snow white and ice blue.",
+   "layout": "meadow",
+   "tone": "festive",
+   "size": "medium",
+   "timeOfDay": "morning",
+   "terrain": "rolling-hills, flower-patches, hollow",
+   "landmarks": [
+    "White Fox Sanctuary: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of rice paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "snow white",
+     "ice blue",
+     "silver grey",
+     "berry red"
+    ],
+    "types": [
+     "rice",
+     "vellum",
+     "tracing"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Velmi",
+     "role": "stargazer",
+     "personality": "forgetful",
+     "story": "Velmi the stargazer is losing a song to the Unfolding."
+    },
+    {
+     "name": "Ginoak",
+     "role": "sled-maker",
+     "personality": "proud",
+     "story": "Ginoak knows a secret of White Fox Sanctuary but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "white fox",
+    "reindeer",
+    "snow leopard"
+   ],
+   "activities": [
+    "Explore the open meadow",
+    "Gather scattered fold-notes"
+   ],
+   "quests": [
+    {
+     "id": "p174-main",
+     "title": "Restore White Fox Sanctuary",
+     "giver": "Velmi",
+     "kind": "deliver",
+     "summary": "Help Velmi restore the creases of White Fox Sanctuary."
+    },
+    {
+     "id": "p174-side",
+     "title": "Ginoak's request",
+     "giver": "Ginoak",
+     "kind": "deliver",
+     "summary": "A small favour for Ginoak the sled-maker."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Tiny seal of White Fox Sanctuary"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p174-main"
+    ],
+    "opens": [
+     175
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 116,
+    "instruments": [
+     "glassy tissue harmonics",
+     "sleigh-bell paper"
+    ],
+    "mood": "festive",
+    "ambience": "soft creasing with white fox calls"
+   },
+   "visualIdentity": "Morning over White Fox Sanctuary: snow white rice rolling hills, clear light on crisp creases, framed by flower patches.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 175,
+   "name": "The Frozen Underground City",
+   "chapter": 4,
+   "brief": "A city beneath the ice.",
+   "description": "A city beneath the ice. Eerie and large, Frozen Underground City is seen at noon, built from cardstock, tissue, vellum paper in silver grey and ice blue.",
+   "layout": "caves",
+   "tone": "eerie",
+   "size": "large",
+   "timeOfDay": "noon",
+   "terrain": "tunnels, chambers, roof",
+   "landmarks": [
+    "Frozen Underground City: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of cardstock paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "silver grey",
+     "ice blue",
+     "berry red",
+     "aurora green"
+    ],
+    "types": [
+     "cardstock",
+     "tissue",
+     "vellum"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Pellori",
+     "role": "mountaineer",
+     "personality": "grumpy but kind",
+     "story": "Pellori the mountaineer is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Wrenmi",
+     "role": "snow-sweeper",
+     "personality": "proud",
+     "story": "Wrenmi knows a secret of Frozen Underground City but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "white fox",
+    "snowy owl",
+    "snow leopard"
+   ],
+   "activities": [
+    "Light the dark tunnels",
+    "Squeeze through narrow folds"
+   ],
+   "quests": [
+    {
+     "id": "p175-main",
+     "title": "Restore Frozen Underground City",
+     "giver": "Pellori",
+     "kind": "reach",
+     "summary": "Help Pellori restore the creases of Frozen Underground City."
+    },
+    {
+     "id": "p175-side",
+     "title": "Wrenmi's request",
+     "giver": "Wrenmi",
+     "kind": "reach",
+     "summary": "A small favour for Wrenmi the snow-sweeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Sparkling charm of Frozen Underground City"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p175-main"
+    ],
+    "opens": [
+     176
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 109,
+    "instruments": [
+     "frost-bell card chimes",
+     "glassy tissue harmonics"
+    ],
+    "mood": "eerie",
+    "ambience": "paper rustle with white fox calls"
+   },
+   "visualIdentity": "Noon over Frozen Underground City: silver grey cardstock tunnels, flat bright light and short cut-paper shadows, framed by chambers.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 176,
+   "name": "The Giant Icicle Cavern",
+   "chapter": 4,
+   "brief": "A cave of hanging paper icicles.",
+   "description": "A cave of hanging paper icicles. Eerie and large, Giant Icicle Cavern is seen at noon, built from rice, tracing, tissue paper in berry red and aurora green.",
+   "layout": "caves",
+   "tone": "eerie",
+   "size": "large",
+   "timeOfDay": "noon",
+   "terrain": "tunnels, chambers, roof",
+   "landmarks": [
+    "Giant Icicle Cavern: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of rice paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "berry red",
+     "aurora green",
+     "ice blue",
+     "silver grey"
+    ],
+    "types": [
+     "rice",
+     "tracing",
+     "tissue"
+    ],
+    "pattern": "pinstripe"
+   },
+   "npcs": [
+    {
+     "name": "Nimsab",
+     "role": "toymaker",
+     "personality": "grumpy but kind",
+     "story": "Nimsab the toymaker is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Ginzan",
+     "role": "fur-trader",
+     "personality": "gentle",
+     "story": "Ginzan knows a secret of Giant Icicle Cavern but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "penguin",
+    "snow rabbit",
+    "white fox"
+   ],
+   "activities": [
+    "Light the dark tunnels",
+    "Squeeze through narrow folds"
+   ],
+   "quests": [
+    {
+     "id": "p176-main",
+     "title": "Restore Giant Icicle Cavern",
+     "giver": "Nimsab",
+     "kind": "collect",
+     "summary": "Help Nimsab restore the creases of Giant Icicle Cavern."
+    },
+    {
+     "id": "p176-side",
+     "title": "Ginzan's request",
+     "giver": "Ginzan",
+     "kind": "deliver",
+     "summary": "A small favour for Ginzan the fur-trader."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Printed bookmark of Giant Icicle Cavern"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p176-main"
+    ],
+    "opens": [
+     177
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 91,
+    "instruments": [
+     "frost-bell card chimes",
+     "glassy tissue harmonics"
+    ],
+    "mood": "eerie",
+    "ambience": "distant page-turns with penguin calls"
+   },
+   "visualIdentity": "Noon over Giant Icicle Cavern: berry red rice tunnels, flat bright light and short cut-paper shadows, framed by chambers.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 177,
+   "name": "The Snowfall Observatory",
+   "chapter": 4,
+   "brief": "A mountain observatory.",
+   "description": "A mountain observatory. Festive and medium, Snowfall Observatory is seen at dusk, built from rice, tracing, vellum paper in snow white and aurora green.",
+   "layout": "tower",
+   "tone": "festive",
+   "size": "medium",
+   "timeOfDay": "dusk",
+   "terrain": "central-tower, spiral-platforms",
+   "landmarks": [
+    "Snowfall Observatory: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of rice paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "snow white",
+     "aurora green",
+     "ice blue",
+     "berry red"
+    ],
+    "types": [
+     "rice",
+     "tracing",
+     "vellum"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Quilsab",
+     "role": "ice-carver",
+     "personality": "curious",
+     "story": "Quilsab the ice-carver is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Daxpell",
+     "role": "stargazer",
+     "personality": "gentle",
+     "story": "Daxpell knows a secret of Snowfall Observatory but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "snow rabbit",
+    "polar bear",
+    "seal"
+   ],
+   "activities": [
+    "Climb to the top",
+    "Restore the light or mechanism at the summit"
+   ],
+   "quests": [
+    {
+     "id": "p177-main",
+     "title": "Restore Snowfall Observatory",
+     "giver": "Quilsab",
+     "kind": "deliver",
+     "summary": "Help Quilsab restore the creases of Snowfall Observatory."
+    },
+    {
+     "id": "p177-side",
+     "title": "Daxpell's request",
+     "giver": "Daxpell",
+     "kind": "deliver",
+     "summary": "A small favour for Daxpell the stargazer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Antique ribbon of Snowfall Observatory"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p177-main"
+    ],
+    "opens": [
+     178
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 112,
+    "instruments": [
+     "glassy tissue harmonics",
+     "sleigh-bell paper"
+    ],
+    "mood": "festive",
+    "ambience": "fluttering sheets with snow rabbit calls"
+   },
+   "visualIdentity": "Dusk over Snowfall Observatory: snow white rice central tower, purple sky of layered sheets, framed by spiral platforms.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 178,
+   "name": "The Polar Train",
+   "chapter": 4,
+   "brief": "A train journey across frozen terrain.",
+   "description": "A train journey across frozen terrain. Eerie and large, Polar Train is seen in the afternoon, built from rice, vellum, tracing paper in ice blue and aurora green.",
+   "layout": "glacier",
+   "tone": "eerie",
+   "size": "large",
+   "timeOfDay": "afternoon",
+   "terrain": "ice-shelves, crevasses, snowfields; water as layered blue tissue strips",
+   "landmarks": [
+    "Polar Train: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of rice paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "ice blue",
+     "aurora green",
+     "snow white",
+     "berry red"
+    ],
+    "types": [
+     "rice",
+     "vellum",
+     "tracing"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Oakbri",
+     "role": "mountaineer",
+     "personality": "wise",
+     "story": "Oakbri the mountaineer is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Ginlin",
+     "role": "stargazer",
+     "personality": "patient",
+     "story": "Ginlin knows a secret of Polar Train but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "polar bear",
+    "seal",
+    "snow leopard"
+   ],
+   "activities": [
+    "Slide across ice shelves",
+    "Cross crevasses"
+   ],
+   "quests": [
+    {
+     "id": "p178-main",
+     "title": "Restore Polar Train",
+     "giver": "Oakbri",
+     "kind": "deliver",
+     "summary": "Help Oakbri restore the creases of Polar Train."
+    },
+    {
+     "id": "p178-side",
+     "title": "Ginlin's request",
+     "giver": "Ginlin",
+     "kind": "deliver",
+     "summary": "A small favour for Ginlin the stargazer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 11,
+    "goldenCrease": 1,
+    "special": "Sparkling seal of Polar Train"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "swan"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p178-main"
+    ],
+    "opens": [
+     179
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 113,
+    "instruments": [
+     "snow-crunch brushes",
+     "sleigh-bell paper"
+    ],
+    "mood": "eerie",
+    "ambience": "fluttering sheets with polar bear calls"
+   },
+   "visualIdentity": "Afternoon over Polar Train: ice blue rice ice shelves, warm side-light on every fold, framed by crevasses.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 179,
+   "name": "The Frozen Lake Arena",
+   "chapter": 4,
+   "brief": "A skating and puzzle world.",
+   "description": "A skating and puzzle world. Challenging and large, Frozen Lake Arena is seen at noon, built from cardstock, tissue, tracing paper in aurora green and silver grey.",
+   "layout": "lake",
+   "tone": "challenging",
+   "size": "large",
+   "timeOfDay": "noon",
+   "terrain": "lake, floating-pads, shore; water as layered blue tissue strips",
+   "landmarks": [
+    "Frozen Lake Arena: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of cardstock paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "aurora green",
+     "silver grey",
+     "ice blue",
+     "snow white"
+    ],
+    "types": [
+     "cardstock",
+     "tissue",
+     "tracing"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Oakba",
+     "role": "mountaineer",
+     "personality": "curious",
+     "story": "Oakba the mountaineer is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Zanito",
+     "role": "snow-sweeper",
+     "personality": "gentle",
+     "story": "Zanito knows a secret of Frozen Lake Arena but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "snow rabbit",
+    "seal",
+    "snowy owl"
+   ],
+   "activities": [
+    "Hop across floating pads",
+    "Fish with a paper line"
+   ],
+   "quests": [
+    {
+     "id": "p179-main",
+     "title": "Restore Frozen Lake Arena",
+     "giver": "Oakba",
+     "kind": "reach",
+     "summary": "Help Oakba restore the creases of Frozen Lake Arena."
+    },
+    {
+     "id": "p179-side",
+     "title": "Zanito's request",
+     "giver": "Zanito",
+     "kind": "talk",
+     "summary": "A small favour for Zanito the snow-sweeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Printed stamp of Frozen Lake Arena"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p179-main"
+    ],
+    "opens": [
+     180
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 137,
+    "instruments": [
+     "sleigh-bell paper",
+     "snow-crunch brushes"
+    ],
+    "mood": "challenging",
+    "ambience": "fluttering sheets with snow rabbit calls"
+   },
+   "visualIdentity": "Noon over Frozen Lake Arena: aurora green cardstock lake, flat bright light and short cut-paper shadows, framed by floating pads.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 180,
+   "name": "The Blizzard Castle",
+   "chapter": 4,
+   "brief": "A castle in a permanent snowstorm.",
+   "description": "A castle in a permanent snowstorm. Challenging and small, Blizzard Castle is seen in the golden hour, built from cardstock, vellum, rice paper in snow white and silver grey.",
+   "layout": "temple",
+   "tone": "challenging",
+   "size": "small",
+   "timeOfDay": "golden hour",
+   "terrain": "stepped-temple, courtyard, pillars",
+   "landmarks": [
+    "Blizzard Castle: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of cardstock paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "snow white",
+     "silver grey",
+     "berry red",
+     "ice blue"
+    ],
+    "types": [
+     "cardstock",
+     "vellum",
+     "rice"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Ashhollo",
+     "role": "cocoa seller",
+     "personality": "shy",
+     "story": "Ashhollo the cocoa seller is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Tobkai",
+     "role": "stargazer",
+     "personality": "chatty",
+     "story": "Tobkai knows a secret of Blizzard Castle but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "snow rabbit",
+    "white fox",
+    "snowy owl"
+   ],
+   "activities": [
+    "Solve the temple seals",
+    "Climb the stepped faces"
+   ],
+   "quests": [
+    {
+     "id": "p180-main",
+     "title": "Restore Blizzard Castle",
+     "giver": "Ashhollo",
+     "kind": "use-fold",
+     "summary": "Help Ashhollo restore the creases of Blizzard Castle."
+    },
+    {
+     "id": "p180-side",
+     "title": "Tobkai's request",
+     "giver": "Tobkai",
+     "kind": "reach",
+     "summary": "A small favour for Tobkai the stargazer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Pressed seal of Blizzard Castle"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "kite",
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p180-main"
+    ],
+    "opens": [
+     181
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 147,
+    "instruments": [
+     "snow-crunch brushes",
+     "glassy tissue harmonics"
+    ],
+    "mood": "challenging",
+    "ambience": "paper rustle with snow rabbit calls"
+   },
+   "visualIdentity": "Golden hour over Blizzard Castle: snow white cardstock stepped temple, long amber shadows from each fold, framed by courtyard.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 181,
+   "name": "The Snowy Owl Kingdom",
+   "chapter": 4,
+   "brief": "A snowy owl habitat.",
+   "description": "A snowy owl habitat. Peaceful and large, Snowy Owl Kingdom is seen in the morning, built from tissue, tracing, rice paper in snow white and ice blue.",
+   "layout": "city",
+   "tone": "peaceful",
+   "size": "large",
+   "timeOfDay": "morning",
+   "terrain": "grid-streets, blocks, plaza, rooftops",
+   "landmarks": [
+    "Snowy Owl Kingdom: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of tissue paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "snow white",
+     "ice blue",
+     "silver grey",
+     "aurora green"
+    ],
+    "types": [
+     "tissue",
+     "tracing",
+     "rice"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Pellvel",
+     "role": "ice-carver",
+     "personality": "curious",
+     "story": "Pellvel the ice-carver is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Soraito",
+     "role": "mountaineer",
+     "personality": "patient",
+     "story": "Soraito knows a secret of Snowy Owl Kingdom but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "snowy owl",
+    "snow rabbit",
+    "polar bear"
+   ],
+   "activities": [
+    "Help residents across districts",
+    "Rooftop route"
+   ],
+   "quests": [
+    {
+     "id": "p181-main",
+     "title": "Restore Snowy Owl Kingdom",
+     "giver": "Pellvel",
+     "kind": "talk",
+     "summary": "Help Pellvel restore the creases of Snowy Owl Kingdom."
+    },
+    {
+     "id": "p181-side",
+     "title": "Soraito's request",
+     "giver": "Soraito",
+     "kind": "deliver",
+     "summary": "A small favour for Soraito the mountaineer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Pressed charm of Snowy Owl Kingdom"
+   },
+   "secrets": [
+    "A hidden fold leads to secret page 185."
+   ],
+   "secretOpens": [
+    185
+   ],
+   "requiredFolds": [
+    "swan"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p181-main"
+    ],
+    "opens": [
+     182
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 80,
+    "instruments": [
+     "glassy tissue harmonics",
+     "snow-crunch brushes"
+    ],
+    "mood": "peaceful",
+    "ambience": "fluttering sheets with snowy owl calls"
+   },
+   "visualIdentity": "Morning over Snowy Owl Kingdom: snow white tissue grid streets, clear light on crisp creases, framed by blocks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 182,
+   "name": "The Ice Sculpture Gardens",
+   "chapter": 4,
+   "brief": "A garden of folded sculptures.",
+   "description": "A garden of folded sculptures. Cosy and medium, Ice Sculpture Gardens is seen in the morning, built from rice, vellum, tissue paper in aurora green and berry red.",
+   "layout": "garden",
+   "tone": "cosy",
+   "size": "medium",
+   "timeOfDay": "morning",
+   "terrain": "beds, paths, giant-flowers; water as layered blue tissue strips",
+   "landmarks": [
+    "Ice Sculpture Gardens: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of rice paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "aurora green",
+     "berry red",
+     "silver grey",
+     "snow white"
+    ],
+    "types": [
+     "rice",
+     "vellum",
+     "tissue"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Kaibri",
+     "role": "sled-maker",
+     "personality": "grumpy but kind",
+     "story": "Kaibri the sled-maker is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Lindax",
+     "role": "mountaineer",
+     "personality": "proud",
+     "story": "Lindax knows a secret of Ice Sculpture Gardens but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "polar bear",
+    "penguin",
+    "white fox"
+   ],
+   "activities": [
+    "Tend the giant paper flowers",
+    "Petal-platforming"
+   ],
+   "quests": [
+    {
+     "id": "p182-main",
+     "title": "Restore Ice Sculpture Gardens",
+     "giver": "Kaibri",
+     "kind": "use-fold",
+     "summary": "Help Kaibri restore the creases of Ice Sculpture Gardens."
+    },
+    {
+     "id": "p182-side",
+     "title": "Lindax's request",
+     "giver": "Lindax",
+     "kind": "deliver",
+     "summary": "A small favour for Lindax the mountaineer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Printed ribbon of Ice Sculpture Gardens"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p182-main"
+    ],
+    "opens": [
+     183
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 77,
+    "instruments": [
+     "frost-bell card chimes",
+     "glassy tissue harmonics"
+    ],
+    "mood": "cosy",
+    "ambience": "soft creasing with polar bear calls"
+   },
+   "visualIdentity": "Morning over Ice Sculpture Gardens: aurora green rice beds, clear light on crisp creases, framed by paths.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 183,
+   "name": "The Frozen Waterways",
+   "chapter": 4,
+   "brief": "A network of icy canals.",
+   "description": "A network of icy canals. Festive and small, Frozen Waterways is seen in the morning, built from tissue, vellum, rice paper in ice blue and aurora green.",
+   "layout": "riverbank",
+   "tone": "festive",
+   "size": "small",
+   "timeOfDay": "morning",
+   "terrain": "river, banks, island; water as layered blue tissue strips",
+   "landmarks": [
+    "Frozen Waterways: the page's centrepiece, folded at grand scale",
+    "a pop-up well of tissue paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "ice blue",
+     "aurora green",
+     "silver grey",
+     "berry red"
+    ],
+    "types": [
+     "tissue",
+     "vellum",
+     "rice"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Loori",
+     "role": "stargazer",
+     "personality": "curious",
+     "story": "Loori the stargazer is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Quilito",
+     "role": "toymaker",
+     "personality": "nervous",
+     "story": "Quilito knows a secret of Frozen Waterways but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "white fox",
+    "reindeer",
+    "snowy owl"
+   ],
+   "activities": [
+    "Follow the river to its source",
+    "Ferry passengers"
+   ],
+   "quests": [
+    {
+     "id": "p183-main",
+     "title": "Restore Frozen Waterways",
+     "giver": "Loori",
+     "kind": "reach",
+     "summary": "Help Loori restore the creases of Frozen Waterways."
+    },
+    {
+     "id": "p183-side",
+     "title": "Quilito's request",
+     "giver": "Quilito",
+     "kind": "deliver",
+     "summary": "A small favour for Quilito the toymaker."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Printed seal of Frozen Waterways"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p183-main"
+    ],
+    "opens": [
+     184
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 87,
+    "instruments": [
+     "frost-bell card chimes",
+     "glassy tissue harmonics"
+    ],
+    "mood": "festive",
+    "ambience": "distant page-turns with white fox calls"
+   },
+   "visualIdentity": "Morning over Frozen Waterways: ice blue tissue river, clear light on crisp creases, framed by banks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 184,
+   "name": "The Winter Carnival",
+   "chapter": 4,
+   "brief": "A snowy amusement festival.",
+   "description": "A snowy amusement festival. Festive and small, Winter Carnival is seen at dusk, built from tissue, tracing, rice paper in snow white and ice blue.",
+   "layout": "glacier",
+   "tone": "festive",
+   "size": "small",
+   "timeOfDay": "dusk",
+   "terrain": "ice-shelves, crevasses, snowfields; water as layered blue tissue strips",
+   "landmarks": [
+    "Winter Carnival: the page's centrepiece, folded at grand scale",
+    "a pop-up well of tissue paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "snow white",
+     "ice blue",
+     "silver grey",
+     "aurora green"
+    ],
+    "types": [
+     "tissue",
+     "tracing",
+     "rice"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Temlo",
+     "role": "mountaineer",
+     "personality": "brave",
+     "story": "Temlo the mountaineer is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Zanoak",
+     "role": "snow-sweeper",
+     "personality": "nervous",
+     "story": "Zanoak knows a secret of Winter Carnival but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "snowy owl",
+    "polar bear",
+    "snow rabbit"
+   ],
+   "activities": [
+    "Slide across ice shelves",
+    "Cross crevasses"
+   ],
+   "quests": [
+    {
+     "id": "p184-main",
+     "title": "Restore Winter Carnival",
+     "giver": "Temlo",
+     "kind": "use-fold",
+     "summary": "Help Temlo restore the creases of Winter Carnival."
+    },
+    {
+     "id": "p184-side",
+     "title": "Zanoak's request",
+     "giver": "Zanoak",
+     "kind": "reach",
+     "summary": "A small favour for Zanoak the snow-sweeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Tiny pattern card of Winter Carnival"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "swan"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p184-main"
+    ],
+    "opens": [
+     186
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 109,
+    "instruments": [
+     "sleigh-bell paper",
+     "frost-bell card chimes"
+    ],
+    "mood": "festive",
+    "ambience": "distant page-turns with snowy owl calls"
+   },
+   "visualIdentity": "Dusk over Winter Carnival: snow white tissue ice shelves, purple sky of layered sheets, framed by crevasses.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 185,
+   "name": "The Hidden Snow Temple",
+   "chapter": 4,
+   "brief": "An ancient frozen temple.",
+   "description": "An ancient frozen temple. Eerie and medium, Hidden Snow Temple is seen in the morning, built from vellum, tissue, cardstock paper in snow white and berry red.",
+   "layout": "temple",
+   "tone": "eerie",
+   "size": "medium",
+   "timeOfDay": "morning",
+   "terrain": "stepped-temple, courtyard, pillars",
+   "landmarks": [
+    "Hidden Snow Temple: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of vellum paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "snow white",
+     "berry red",
+     "aurora green",
+     "silver grey"
+    ],
+    "types": [
+     "vellum",
+     "tissue",
+     "cardstock"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Ellkai",
+     "role": "snow-sweeper",
+     "personality": "wise",
+     "story": "Ellkai the snow-sweeper is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Ashsora",
+     "role": "sled-maker",
+     "personality": "patient",
+     "story": "Ashsora knows a secret of Hidden Snow Temple but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "snow rabbit",
+    "reindeer",
+    "white fox"
+   ],
+   "activities": [
+    "Solve the temple seals",
+    "Climb the stepped faces"
+   ],
+   "quests": [
+    {
+     "id": "p185-main",
+     "title": "Restore Hidden Snow Temple",
+     "giver": "Ellkai",
+     "kind": "talk",
+     "summary": "Help Ellkai restore the creases of Hidden Snow Temple."
+    },
+    {
+     "id": "p185-side",
+     "title": "Ashsora's request",
+     "giver": "Ashsora",
+     "kind": "reach",
+     "summary": "A small favour for Ashsora the sled-maker."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Printed bookmark of Hidden Snow Temple"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p185-main"
+    ],
+    "opens": [
+     186
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 111,
+    "instruments": [
+     "sleigh-bell paper",
+     "glassy tissue harmonics"
+    ],
+    "mood": "eerie",
+    "ambience": "soft creasing with snow rabbit calls"
+   },
+   "visualIdentity": "Morning over Hidden Snow Temple: snow white vellum stepped temple, clear light on crisp creases, framed by courtyard.",
+   "cinematic": false,
+   "secretPage": true,
+   "secretFrom": 181,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 186,
+   "name": "The Aurora Bridge",
+   "chapter": 4,
+   "brief": "A bridge beneath glowing lights.",
+   "description": "A bridge beneath glowing lights. Epic and large, Aurora Bridge is seen in the mist, built from vellum, rice, tissue paper in lantern amber and silver grey.",
+   "layout": "bridges",
+   "tone": "epic",
+   "size": "large",
+   "timeOfDay": "mist",
+   "terrain": "gaps, bridges, pillars; water as layered blue tissue strips",
+   "landmarks": [
+    "Aurora Bridge: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of vellum paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "lantern amber",
+     "silver grey",
+     "berry red",
+     "aurora green"
+    ],
+    "types": [
+     "vellum",
+     "rice",
+     "tissue"
+    ],
+    "pattern": "pinstripe"
+   },
+   "npcs": [
+    {
+     "name": "Zankai",
+     "role": "stargazer",
+     "personality": "grumpy but kind",
+     "story": "Zankai the stargazer is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Pellito",
+     "role": "sled-maker",
+     "personality": "chatty",
+     "story": "Pellito knows a secret of Aurora Bridge but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "white fox",
+    "polar bear",
+    "seal"
+   ],
+   "activities": [
+    "Repair broken crossings with folded planks",
+    "Balance across swaying paper spans"
+   ],
+   "quests": [
+    {
+     "id": "p186-main",
+     "title": "Restore Aurora Bridge",
+     "giver": "Zankai",
+     "kind": "use-fold",
+     "summary": "Help Zankai restore the creases of Aurora Bridge."
+    },
+    {
+     "id": "p186-side",
+     "title": "Pellito's request",
+     "giver": "Pellito",
+     "kind": "reach",
+     "summary": "A small favour for Pellito the sled-maker."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Printed ribbon of Aurora Bridge"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p186-main"
+    ],
+    "opens": [
+     187
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 120,
+    "instruments": [
+     "glassy tissue harmonics",
+     "sleigh-bell paper"
+    ],
+    "mood": "epic",
+    "ambience": "fluttering sheets with white fox calls"
+   },
+   "visualIdentity": "Mist over Aurora Bridge: lantern amber vellum gaps, tracing-paper mist layers, framed by bridges.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 187,
+   "name": "The Ice Cave Village",
+   "chapter": 4,
+   "brief": "A village inside an ice cave.",
+   "description": "A village inside an ice cave. Eerie and large, Ice Cave Village is seen at noon, built from vellum, cardstock, rice paper in ice blue and silver grey.",
+   "layout": "caves",
+   "tone": "eerie",
+   "size": "large",
+   "timeOfDay": "noon",
+   "terrain": "tunnels, chambers, roof",
+   "landmarks": [
+    "Ice Cave Village: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of vellum paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "ice blue",
+     "silver grey",
+     "aurora green",
+     "snow white"
+    ],
+    "types": [
+     "vellum",
+     "cardstock",
+     "rice"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Marpip",
+     "role": "stargazer",
+     "personality": "curious",
+     "story": "Marpip the stargazer is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Fenba",
+     "role": "sled-maker",
+     "personality": "patient",
+     "story": "Fenba knows a secret of Ice Cave Village but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "polar bear",
+    "snow rabbit",
+    "reindeer"
+   ],
+   "activities": [
+    "Light the dark tunnels",
+    "Squeeze through narrow folds"
+   ],
+   "quests": [
+    {
+     "id": "p187-main",
+     "title": "Restore Ice Cave Village",
+     "giver": "Marpip",
+     "kind": "reach",
+     "summary": "Help Marpip restore the creases of Ice Cave Village."
+    },
+    {
+     "id": "p187-side",
+     "title": "Fenba's request",
+     "giver": "Fenba",
+     "kind": "deliver",
+     "summary": "A small favour for Fenba the sled-maker."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Printed pattern card of Ice Cave Village"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p187-main"
+    ],
+    "opens": [
+     188
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 98,
+    "instruments": [
+     "sleigh-bell paper",
+     "glassy tissue harmonics"
+    ],
+    "mood": "eerie",
+    "ambience": "fluttering sheets with polar bear calls"
+   },
+   "visualIdentity": "Noon over Ice Cave Village: ice blue vellum tunnels, flat bright light and short cut-paper shadows, framed by chambers.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 188,
+   "name": "The Frozen Flower Fields",
+   "chapter": 4,
+   "brief": "Flowers trapped in paper ice.",
+   "description": "Flowers trapped in paper ice. Peaceful and large, Frozen Flower Fields is seen at noon, built from rice, cardstock, vellum paper in ice blue and aurora green.",
+   "layout": "garden",
+   "tone": "peaceful",
+   "size": "large",
+   "timeOfDay": "noon",
+   "terrain": "beds, paths, giant-flowers; water as layered blue tissue strips",
+   "landmarks": [
+    "Frozen Flower Fields: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of rice paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "ice blue",
+     "aurora green",
+     "silver grey",
+     "berry red"
+    ],
+    "types": [
+     "rice",
+     "cardstock",
+     "vellum"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Wrendax",
+     "role": "toymaker",
+     "personality": "shy",
+     "story": "Wrendax the toymaker is losing a song to the Unfolding."
+    },
+    {
+     "name": "Wrenoak",
+     "role": "fur-trader",
+     "personality": "nervous",
+     "story": "Wrenoak knows a secret of Frozen Flower Fields but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "snowy owl",
+    "white fox",
+    "penguin"
+   ],
+   "activities": [
+    "Tend the giant paper flowers",
+    "Petal-platforming"
+   ],
+   "quests": [
+    {
+     "id": "p188-main",
+     "title": "Restore Frozen Flower Fields",
+     "giver": "Wrendax",
+     "kind": "talk",
+     "summary": "Help Wrendax restore the creases of Frozen Flower Fields."
+    },
+    {
+     "id": "p188-side",
+     "title": "Wrenoak's request",
+     "giver": "Wrenoak",
+     "kind": "talk",
+     "summary": "A small favour for Wrenoak the fur-trader."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Printed charm of Frozen Flower Fields"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p188-main"
+    ],
+    "opens": [
+     189
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 71,
+    "instruments": [
+     "glassy tissue harmonics",
+     "snow-crunch brushes"
+    ],
+    "mood": "peaceful",
+    "ambience": "distant page-turns with snowy owl calls"
+   },
+   "visualIdentity": "Noon over Frozen Flower Fields: ice blue rice beds, flat bright light and short cut-paper shadows, framed by paths.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 189,
+   "name": "The Snow Leopard Peaks",
+   "chapter": 4,
+   "brief": "A mountain wildlife world.",
+   "description": "A mountain wildlife world. Epic and large, Snow Leopard Peaks is seen at dawn, built from rice, tissue, tracing paper in snow white and aurora green.",
+   "layout": "mountain",
+   "tone": "epic",
+   "size": "large",
+   "timeOfDay": "dawn",
+   "terrain": "peak, switchbacks, ledges",
+   "landmarks": [
+    "Snow Leopard Peaks: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of rice paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "snow white",
+     "aurora green",
+     "berry red",
+     "silver grey"
+    ],
+    "types": [
+     "rice",
+     "tissue",
+     "tracing"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Ginquil",
+     "role": "stargazer",
+     "personality": "grumpy but kind",
+     "story": "Ginquil the stargazer is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Ramar",
+     "role": "snow-sweeper",
+     "personality": "gentle",
+     "story": "Ramar knows a secret of Snow Leopard Peaks but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "snow rabbit",
+    "penguin",
+    "polar bear"
+   ],
+   "activities": [
+    "Climb the switchbacks",
+    "Glide down from the peak"
+   ],
+   "quests": [
+    {
+     "id": "p189-main",
+     "title": "Restore Snow Leopard Peaks",
+     "giver": "Ginquil",
+     "kind": "use-fold",
+     "summary": "Help Ginquil restore the creases of Snow Leopard Peaks."
+    },
+    {
+     "id": "p189-side",
+     "title": "Ramar's request",
+     "giver": "Ramar",
+     "kind": "reach",
+     "summary": "A small favour for Ramar the snow-sweeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Tiny bookmark of Snow Leopard Peaks"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p189-main"
+    ],
+    "opens": [
+     190
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 148,
+    "instruments": [
+     "frost-bell card chimes",
+     "snow-crunch brushes"
+    ],
+    "mood": "epic",
+    "ambience": "distant page-turns with snow rabbit calls"
+   },
+   "visualIdentity": "Dawn over Snow Leopard Peaks: snow white rice peak, pink light through tissue clouds, framed by switchbacks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 190,
+   "name": "The Great Sled Race",
+   "chapter": 4,
+   "brief": "A racing challenge.",
+   "description": "A racing challenge. Challenging and enormous, Great Sled Race is seen under an overcast sky, built from cardstock, tissue, tracing paper in silver grey and aurora green.",
+   "layout": "raceway",
+   "tone": "challenging",
+   "size": "enormous",
+   "timeOfDay": "overcast",
+   "terrain": "loop-track, checkpoints, jumps",
+   "landmarks": [
+    "Great Sled Race: the page's centrepiece, folded at towering scale",
+    "a pop-up monument of cardstock paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "silver grey",
+     "aurora green",
+     "snow white",
+     "berry red"
+    ],
+    "types": [
+     "cardstock",
+     "tissue",
+     "tracing"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Ginpip",
+     "role": "cocoa seller",
+     "personality": "grumpy but kind",
+     "story": "Ginpip the cocoa seller is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Batess",
+     "role": "toymaker",
+     "personality": "gentle",
+     "story": "Batess knows a secret of Great Sled Race but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "penguin",
+    "snowy owl",
+    "snow rabbit"
+   ],
+   "activities": [
+    "Timed race against a local champion",
+    "Shortcut-hunting"
+   ],
+   "quests": [
+    {
+     "id": "p190-main",
+     "title": "Restore Great Sled Race",
+     "giver": "Ginpip",
+     "kind": "talk",
+     "summary": "Help Ginpip restore the creases of Great Sled Race."
+    },
+    {
+     "id": "p190-side",
+     "title": "Batess's request",
+     "giver": "Batess",
+     "kind": "collect",
+     "summary": "A small favour for Batess the toymaker."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Sparkling ribbon of Great Sled Race"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "sled"
+   ],
+   "grantsFolds": [
+    "sled"
+   ],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p190-main"
+    ],
+    "opens": [
+     191
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 120,
+    "instruments": [
+     "snow-crunch brushes",
+     "frost-bell card chimes"
+    ],
+    "mood": "challenging",
+    "ambience": "distant page-turns with penguin calls"
+   },
+   "visualIdentity": "Overcast over Great Sled Race: silver grey cardstock loop track, soft grey light with no harsh shadows, framed by checkpoints.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 191,
+   "name": "The Frozen Lighthouse",
+   "chapter": 4,
+   "brief": "A lighthouse buried in snow.",
+   "description": "A lighthouse buried in snow. Eerie and small, Frozen Lighthouse is seen at dusk, built from tissue, cardstock, tracing paper in snow white and ice blue.",
+   "layout": "tower",
+   "tone": "eerie",
+   "size": "small",
+   "timeOfDay": "dusk",
+   "terrain": "central-tower, spiral-platforms",
+   "landmarks": [
+    "Frozen Lighthouse: the page's centrepiece, folded at grand scale",
+    "a pop-up well of tissue paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "snow white",
+     "ice blue",
+     "berry red",
+     "aurora green"
+    ],
+    "types": [
+     "tissue",
+     "cardstock",
+     "tracing"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Ellba",
+     "role": "cocoa seller",
+     "personality": "shy",
+     "story": "Ellba the cocoa seller is losing a song to the Unfolding."
+    },
+    {
+     "name": "Zandax",
+     "role": "mountaineer",
+     "personality": "patient",
+     "story": "Zandax knows a secret of Frozen Lighthouse but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "snow rabbit",
+    "polar bear",
+    "white fox"
+   ],
+   "activities": [
+    "Climb to the top",
+    "Restore the light or mechanism at the summit"
+   ],
+   "quests": [
+    {
+     "id": "p191-main",
+     "title": "Restore Frozen Lighthouse",
+     "giver": "Ellba",
+     "kind": "collect",
+     "summary": "Help Ellba restore the creases of Frozen Lighthouse."
+    },
+    {
+     "id": "p191-side",
+     "title": "Zandax's request",
+     "giver": "Zandax",
+     "kind": "reach",
+     "summary": "A small favour for Zandax the mountaineer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Antique ribbon of Frozen Lighthouse"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane",
+    "sled"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p191-main"
+    ],
+    "opens": [
+     192
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 91,
+    "instruments": [
+     "frost-bell card chimes",
+     "sleigh-bell paper"
+    ],
+    "mood": "eerie",
+    "ambience": "fluttering sheets with snow rabbit calls"
+   },
+   "visualIdentity": "Dusk over Frozen Lighthouse: snow white tissue central tower, purple sky of layered sheets, framed by spiral platforms.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 192,
+   "name": "The Iceberg Maze",
+   "chapter": 4,
+   "brief": "A maze of floating icebergs.",
+   "description": "A maze of floating icebergs. Cosy and large, Iceberg Maze is seen in the golden hour, built from rice, cardstock, vellum paper in silver grey and ice blue.",
+   "layout": "maze",
+   "tone": "cosy",
+   "size": "large",
+   "timeOfDay": "golden hour",
+   "terrain": "maze-walls, centre-goal",
+   "landmarks": [
+    "Iceberg Maze: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of rice paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "silver grey",
+     "ice blue",
+     "berry red",
+     "snow white"
+    ],
+    "types": [
+     "rice",
+     "cardstock",
+     "vellum"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Bahollo",
+     "role": "fur-trader",
+     "personality": "grumpy but kind",
+     "story": "Bahollo the fur-trader is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Veltem",
+     "role": "snow-sweeper",
+     "personality": "proud",
+     "story": "Veltem knows a secret of Iceberg Maze but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "snow rabbit",
+    "snowy owl",
+    "snow leopard"
+   ],
+   "activities": [
+    "Find the centre of Iceberg Maze",
+    "Fold-pattern doors that open in sequence"
+   ],
+   "quests": [
+    {
+     "id": "p192-main",
+     "title": "Restore Iceberg Maze",
+     "giver": "Bahollo",
+     "kind": "reach",
+     "summary": "Help Bahollo restore the creases of Iceberg Maze."
+    },
+    {
+     "id": "p192-side",
+     "title": "Veltem's request",
+     "giver": "Veltem",
+     "kind": "reach",
+     "summary": "A small favour for Veltem the snow-sweeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Printed pattern card of Iceberg Maze"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle",
+    "sled"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p192-main"
+    ],
+    "opens": [
+     193
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 67,
+    "instruments": [
+     "sleigh-bell paper",
+     "glassy tissue harmonics"
+    ],
+    "mood": "cosy",
+    "ambience": "soft creasing with snow rabbit calls"
+   },
+   "visualIdentity": "Golden hour over Iceberg Maze: silver grey rice maze walls, long amber shadows from each fold, framed by centre goal.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 193,
+   "name": "The Paper Yeti Highlands",
+   "chapter": 4,
+   "brief": "A mysterious creature’s territory.",
+   "description": "A mysterious creature’s territory. Eerie and small, Paper Yeti Highlands is seen at dusk, built from tracing, tissue, cardstock paper in silver grey and ice blue.",
+   "layout": "mountain",
+   "tone": "eerie",
+   "size": "small",
+   "timeOfDay": "dusk",
+   "terrain": "peak, switchbacks, ledges",
+   "landmarks": [
+    "Paper Yeti Highlands: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of tracing paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "silver grey",
+     "ice blue",
+     "aurora green",
+     "berry red"
+    ],
+    "types": [
+     "tracing",
+     "tissue",
+     "cardstock"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Velquil",
+     "role": "mountaineer",
+     "personality": "grumpy but kind",
+     "story": "Velquil the mountaineer is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Brilo",
+     "role": "cocoa seller",
+     "personality": "chatty",
+     "story": "Brilo knows a secret of Paper Yeti Highlands but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "polar bear",
+    "reindeer",
+    "penguin"
+   ],
+   "activities": [
+    "Climb the switchbacks",
+    "Glide down from the peak"
+   ],
+   "quests": [
+    {
+     "id": "p193-main",
+     "title": "Restore Paper Yeti Highlands",
+     "giver": "Velquil",
+     "kind": "talk",
+     "summary": "Help Velquil restore the creases of Paper Yeti Highlands."
+    },
+    {
+     "id": "p193-side",
+     "title": "Brilo's request",
+     "giver": "Brilo",
+     "kind": "collect",
+     "summary": "A small favour for Brilo the cocoa seller."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Antique stamp of Paper Yeti Highlands"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p193-main"
+    ],
+    "opens": [
+     194
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 93,
+    "instruments": [
+     "snow-crunch brushes",
+     "sleigh-bell paper"
+    ],
+    "mood": "eerie",
+    "ambience": "fluttering sheets with polar bear calls"
+   },
+   "visualIdentity": "Dusk over Paper Yeti Highlands: silver grey tracing peak, purple sky of layered sheets, framed by switchbacks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 194,
+   "name": "The Winter Garden",
+   "chapter": 4,
+   "brief": "A magical frozen garden.",
+   "description": "A magical frozen garden. Challenging and large, Winter Garden is seen by starlight, built from tissue, tracing, rice paper in berry red and silver grey.",
+   "layout": "garden",
+   "tone": "challenging",
+   "size": "large",
+   "timeOfDay": "starlight",
+   "terrain": "beds, paths, giant-flowers; water as layered blue tissue strips",
+   "landmarks": [
+    "Winter Garden: the page's centrepiece, folded at grand scale",
+    "a pop-up well of tissue paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "berry red",
+     "silver grey",
+     "ice blue",
+     "aurora green"
+    ],
+    "types": [
+     "tissue",
+     "tracing",
+     "rice"
+    ],
+    "pattern": "pinstripe"
+   },
+   "npcs": [
+    {
+     "name": "Pellwren",
+     "role": "sled-maker",
+     "personality": "shy",
+     "story": "Pellwren the sled-maker is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Itonim",
+     "role": "cocoa seller",
+     "personality": "gentle",
+     "story": "Itonim knows a secret of Winter Garden but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "reindeer",
+    "polar bear",
+    "snow rabbit"
+   ],
+   "activities": [
+    "Tend the giant paper flowers",
+    "Petal-platforming"
+   ],
+   "quests": [
+    {
+     "id": "p194-main",
+     "title": "Restore Winter Garden",
+     "giver": "Pellwren",
+     "kind": "deliver",
+     "summary": "Help Pellwren restore the creases of Winter Garden."
+    },
+    {
+     "id": "p194-side",
+     "title": "Itonim's request",
+     "giver": "Itonim",
+     "kind": "deliver",
+     "summary": "A small favour for Itonim the cocoa seller."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Sparkling stamp of Winter Garden"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p194-main"
+    ],
+    "opens": [
+     195
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 129,
+    "instruments": [
+     "glassy tissue harmonics",
+     "sleigh-bell paper"
+    ],
+    "mood": "challenging",
+    "ambience": "paper rustle with reindeer calls"
+   },
+   "visualIdentity": "Starlight over Winter Garden: berry red tissue beds, pin-pricked star sheets overhead, framed by paths.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 195,
+   "name": "The Snowflake Factory",
+   "chapter": 4,
+   "brief": "A factory producing paper snowflakes.",
+   "description": "A factory producing paper snowflakes. Playful and small, Snowflake Factory is seen in the morning, built from rice, cardstock, tracing paper in snow white and berry red.",
+   "layout": "lake",
+   "tone": "playful",
+   "size": "small",
+   "timeOfDay": "morning",
+   "terrain": "lake, floating-pads, shore; water as layered blue tissue strips",
+   "landmarks": [
+    "Snowflake Factory: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of rice paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "snow white",
+     "berry red",
+     "silver grey",
+     "ice blue"
+    ],
+    "types": [
+     "rice",
+     "cardstock",
+     "tracing"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Loori",
+     "role": "stargazer",
+     "personality": "wise",
+     "story": "Loori the stargazer is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Linba",
+     "role": "snow-sweeper",
+     "personality": "gentle",
+     "story": "Linba knows a secret of Snowflake Factory but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "snow rabbit",
+    "snow leopard",
+    "penguin"
+   ],
+   "activities": [
+    "Hop across floating pads",
+    "Fish with a paper line"
+   ],
+   "quests": [
+    {
+     "id": "p195-main",
+     "title": "Restore Snowflake Factory",
+     "giver": "Loori",
+     "kind": "reach",
+     "summary": "Help Loori restore the creases of Snowflake Factory."
+    },
+    {
+     "id": "p195-side",
+     "title": "Linba's request",
+     "giver": "Linba",
+     "kind": "reach",
+     "summary": "A small favour for Linba the snow-sweeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Antique seal of Snowflake Factory"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish",
+    "sled"
+   ],
+   "grantsFolds": [
+    "snowflake"
+   ],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p195-main"
+    ],
+    "opens": [
+     196
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 87,
+    "instruments": [
+     "glassy tissue harmonics",
+     "snow-crunch brushes"
+    ],
+    "mood": "playful",
+    "ambience": "fluttering sheets with snow rabbit calls"
+   },
+   "visualIdentity": "Morning over Snowflake Factory: snow white rice lake, clear light on crisp creases, framed by floating pads.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 196,
+   "name": "The Frozen Library",
+   "chapter": 4,
+   "brief": "A library trapped in ice.",
+   "description": "A library trapped in ice. Eerie and large, Frozen Library is seen under an overcast sky, built from cardstock, rice, tissue paper in snow white and ice blue.",
+   "layout": "interior",
+   "tone": "eerie",
+   "size": "large",
+   "timeOfDay": "overcast",
+   "terrain": "rooms, shelves, walls",
+   "landmarks": [
+    "Frozen Library: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of cardstock paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "snow white",
+     "ice blue",
+     "berry red",
+     "silver grey"
+    ],
+    "types": [
+     "cardstock",
+     "rice",
+     "tissue"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Tobba",
+     "role": "snow-sweeper",
+     "personality": "shy",
+     "story": "Tobba the snow-sweeper is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Ellori",
+     "role": "toymaker",
+     "personality": "nervous",
+     "story": "Ellori knows a secret of Frozen Library but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "penguin",
+    "polar bear",
+    "reindeer"
+   ],
+   "activities": [
+    "Search shelves and rooms",
+    "Unfold the hidden room"
+   ],
+   "quests": [
+    {
+     "id": "p196-main",
+     "title": "Restore Frozen Library",
+     "giver": "Tobba",
+     "kind": "use-fold",
+     "summary": "Help Tobba restore the creases of Frozen Library."
+    },
+    {
+     "id": "p196-side",
+     "title": "Ellori's request",
+     "giver": "Ellori",
+     "kind": "talk",
+     "summary": "A small favour for Ellori the toymaker."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Sparkling charm of Frozen Library"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle",
+    "sled"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p196-main"
+    ],
+    "opens": [
+     197
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 114,
+    "instruments": [
+     "sleigh-bell paper",
+     "glassy tissue harmonics"
+    ],
+    "mood": "eerie",
+    "ambience": "distant page-turns with penguin calls"
+   },
+   "visualIdentity": "Overcast over Frozen Library: snow white cardstock rooms, soft grey light with no harsh shadows, framed by shelves.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 197,
+   "name": "The Ice Dragon’s Trial",
+   "chapter": 4,
+   "brief": "A challenging dragon encounter.",
+   "description": "A challenging dragon encounter. Challenging and medium, Ice Dragon’s Trial is seen under an aurora, built from cardstock, rice, vellum paper in berry red and silver grey.",
+   "layout": "arena",
+   "tone": "challenging",
+   "size": "medium",
+   "timeOfDay": "aurora",
+   "terrain": "ring, stands, centre-stage",
+   "landmarks": [
+    "Ice Dragon’s Trial: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of cardstock paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "berry red",
+     "silver grey",
+     "aurora green",
+     "ice blue"
+    ],
+    "types": [
+     "cardstock",
+     "rice",
+     "vellum"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Quilhollo",
+     "role": "ice-carver",
+     "personality": "dramatic",
+     "story": "Quilhollo the ice-carver is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Pelloak",
+     "role": "fur-trader",
+     "personality": "proud",
+     "story": "Pelloak knows a secret of Ice Dragon’s Trial but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "penguin",
+    "white fox",
+    "reindeer"
+   ],
+   "activities": [
+    "Face the page's trial",
+    "Cross the turning page"
+   ],
+   "quests": [
+    {
+     "id": "p197-main",
+     "title": "Restore Ice Dragon’s Trial",
+     "giver": "Quilhollo",
+     "kind": "use-fold",
+     "summary": "Help Quilhollo restore the creases of Ice Dragon’s Trial."
+    },
+    {
+     "id": "p197-side",
+     "title": "Pelloak's request",
+     "giver": "Pelloak",
+     "kind": "reach",
+     "summary": "A small favour for Pelloak the fur-trader."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Printed pattern card of Ice Dragon’s Trial"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "sled"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p197-main"
+    ],
+    "opens": [
+     198
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 135,
+    "instruments": [
+     "snow-crunch brushes",
+     "sleigh-bell paper"
+    ],
+    "mood": "challenging",
+    "ambience": "distant page-turns with penguin calls"
+   },
+   "visualIdentity": "Aurora over Ice Dragon’s Trial: berry red cardstock ring, ribbons of tissue aurora, framed by stands.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 198,
+   "name": "The Great Northern Summit",
+   "chapter": 4,
+   "brief": "A towering snowy peak.",
+   "description": "A towering snowy peak. Peaceful and large, Great Northern Summit is seen in the afternoon, built from vellum, tracing, cardstock paper in snow white and aurora green.",
+   "layout": "tower",
+   "tone": "peaceful",
+   "size": "large",
+   "timeOfDay": "afternoon",
+   "terrain": "central-tower, spiral-platforms",
+   "landmarks": [
+    "Great Northern Summit: the page's centrepiece, folded at grand scale",
+    "a pop-up well of vellum paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "snow white",
+     "aurora green",
+     "ice blue",
+     "silver grey"
+    ],
+    "types": [
+     "vellum",
+     "tracing",
+     "cardstock"
+    ],
+    "pattern": "pinstripe"
+   },
+   "npcs": [
+    {
+     "name": "Zansora",
+     "role": "mountaineer",
+     "personality": "forgetful",
+     "story": "Zansora the mountaineer is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Nimlin",
+     "role": "sled-maker",
+     "personality": "nervous",
+     "story": "Nimlin knows a secret of Great Northern Summit but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "snowy owl",
+    "penguin",
+    "seal"
+   ],
+   "activities": [
+    "Climb to the top",
+    "Restore the light or mechanism at the summit"
+   ],
+   "quests": [
+    {
+     "id": "p198-main",
+     "title": "Restore Great Northern Summit",
+     "giver": "Zansora",
+     "kind": "talk",
+     "summary": "Help Zansora restore the creases of Great Northern Summit."
+    },
+    {
+     "id": "p198-side",
+     "title": "Nimlin's request",
+     "giver": "Nimlin",
+     "kind": "deliver",
+     "summary": "A small favour for Nimlin the sled-maker."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Sparkling stamp of Great Northern Summit"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane",
+    "sled"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p198-main"
+    ],
+    "opens": [
+     199
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 76,
+    "instruments": [
+     "frost-bell card chimes",
+     "glassy tissue harmonics"
+    ],
+    "mood": "peaceful",
+    "ambience": "fluttering sheets with snowy owl calls"
+   },
+   "visualIdentity": "Afternoon over Great Northern Summit: snow white vellum central tower, warm side-light on every fold, framed by spiral platforms.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 199,
+   "name": "The Last Winter Village",
+   "chapter": 4,
+   "brief": "A hidden settlement.",
+   "description": "A hidden settlement. Eerie and medium, Last Winter Village is seen in the golden hour, built from tracing, rice, tissue paper in silver grey and snow white.",
+   "layout": "village",
+   "tone": "eerie",
+   "size": "medium",
+   "timeOfDay": "golden hour",
+   "terrain": "streets, houses, square",
+   "landmarks": [
+    "Last Winter Village: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of tracing paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "silver grey",
+     "snow white",
+     "ice blue",
+     "aurora green"
+    ],
+    "types": [
+     "tracing",
+     "rice",
+     "tissue"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Bara",
+     "role": "mountaineer",
+     "personality": "curious",
+     "story": "Bara the mountaineer is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Itogin",
+     "role": "toymaker",
+     "personality": "patient",
+     "story": "Itogin knows a secret of Last Winter Village but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "penguin",
+    "seal",
+    "reindeer"
+   ],
+   "activities": [
+    "Help the villagers",
+    "Deliveries"
+   ],
+   "quests": [
+    {
+     "id": "p199-main",
+     "title": "Restore Last Winter Village",
+     "giver": "Bara",
+     "kind": "use-fold",
+     "summary": "Help Bara restore the creases of Last Winter Village."
+    },
+    {
+     "id": "p199-side",
+     "title": "Itogin's request",
+     "giver": "Itogin",
+     "kind": "collect",
+     "summary": "A small favour for Itogin the toymaker."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Pressed seal of Last Winter Village"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p199-main"
+    ],
+    "opens": [
+     200
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 109,
+    "instruments": [
+     "sleigh-bell paper",
+     "glassy tissue harmonics"
+    ],
+    "mood": "eerie",
+    "ambience": "distant page-turns with penguin calls"
+   },
+   "visualIdentity": "Golden hour over Last Winter Village: silver grey tracing streets, long amber shadows from each fold, framed by houses.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 200,
+   "name": "The Heart of Winter",
+   "chapter": 4,
+   "brief": "A legendary frozen world.",
+   "description": "A legendary frozen world. Epic and small, Heart of Winter is seen at night, built from vellum, rice, tissue paper in ice blue and berry red.",
+   "layout": "interior",
+   "tone": "epic",
+   "size": "small",
+   "timeOfDay": "night",
+   "terrain": "rooms, shelves, walls",
+   "landmarks": [
+    "Heart of Winter: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of vellum paper",
+    "the page exit: a great turning page"
+   ],
+   "paper": {
+    "palette": [
+     "ice blue",
+     "berry red",
+     "snow white",
+     "silver grey"
+    ],
+    "types": [
+     "vellum",
+     "rice",
+     "tissue"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Fenmar",
+     "role": "cocoa seller",
+     "personality": "forgetful",
+     "story": "Fenmar the cocoa seller is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Marmar",
+     "role": "fur-trader",
+     "personality": "chatty",
+     "story": "Marmar knows a secret of Heart of Winter but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "snow rabbit",
+    "seal",
+    "white fox"
+   ],
+   "activities": [
+    "Search shelves and rooms",
+    "Unfold the hidden room"
+   ],
+   "quests": [
+    {
+     "id": "p200-main",
+     "title": "Restore Heart of Winter",
+     "giver": "Fenmar",
+     "kind": "collect",
+     "summary": "Help Fenmar restore the creases of Heart of Winter."
+    },
+    {
+     "id": "p200-side",
+     "title": "Marmar's request",
+     "giver": "Marmar",
+     "kind": "talk",
+     "summary": "A small favour for Marmar the fur-trader."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Sparkling seal of Heart of Winter"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "major-turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p200-main"
+    ],
+    "opens": [
+     201
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 127,
+    "instruments": [
+     "snow-crunch brushes",
+     "sleigh-bell paper"
+    ],
+    "mood": "epic",
+    "ambience": "soft creasing with snow rabbit calls"
+   },
+   "visualIdentity": "Night over Heart of Winter: ice blue vellum rooms, lantern-lit paper glowing from inside, framed by shelves.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  }
+ ]
+}

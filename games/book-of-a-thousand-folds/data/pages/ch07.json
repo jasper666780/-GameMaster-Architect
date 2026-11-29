@@ -1,0 +1,5415 @@
+{
+ "chapter": 7,
+ "title": "The Impossible Worlds",
+ "theme": "Surreal, magical and physics-bending worlds.",
+ "pages": [
+  {
+   "page": 301,
+   "name": "The Upside-Down Forest",
+   "chapter": 7,
+   "brief": "A forest growing from the sky.",
+   "description": "A forest growing from the sky. Challenging and medium, Upside-Down Forest is seen by starlight, built from chiyogami, vellum, foil paper in violet and mirror grey.",
+   "layout": "sky",
+   "tone": "challenging",
+   "size": "medium",
+   "timeOfDay": "starlight",
+   "terrain": "floating-islands, cloud-steps, void",
+   "landmarks": [
+    "Upside-Down Forest: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of chiyogami paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "violet",
+     "mirror grey",
+     "magenta",
+     "midnight"
+    ],
+    "types": [
+     "chiyogami",
+     "vellum",
+     "foil"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Ruehollo",
+     "role": "mirror-smith",
+     "personality": "wise",
+     "story": "Ruehollo the mirror-smith is losing a song to the Unfolding."
+    },
+    {
+     "name": "Oakpell",
+     "role": "time-keeper",
+     "personality": "patient",
+     "story": "Oakpell knows a secret of Upside-Down Forest but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "moth",
+    "chameleon",
+    "cat"
+   ],
+   "activities": [
+    "Glide between floating islands",
+    "Ride updrafts"
+   ],
+   "quests": [
+    {
+     "id": "p301-main",
+     "title": "Restore Upside-Down Forest",
+     "giver": "Ruehollo",
+     "kind": "use-fold",
+     "summary": "Help Ruehollo restore the creases of Upside-Down Forest."
+    },
+    {
+     "id": "p301-side",
+     "title": "Oakpell's request",
+     "giver": "Oakpell",
+     "kind": "reach",
+     "summary": "A small favour for Oakpell the time-keeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Tiny ribbon of Upside-Down Forest"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p301-main"
+    ],
+    "opens": [
+     302
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 142,
+    "instruments": [
+     "echoing card bells",
+     "detuned music box"
+    ],
+    "mood": "challenging",
+    "ambience": "distant page-turns with moth calls"
+   },
+   "visualIdentity": "Starlight over Upside-Down Forest: violet chiyogami floating islands, pin-pricked star sheets overhead, framed by cloud steps.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 302,
+   "name": "The Floating Mountains",
+   "chapter": 7,
+   "brief": "Mountains suspended in the air.",
+   "description": "Mountains suspended in the air. Cosy and small, Floating Mountains is seen under an aurora, built from foil, vellum, tracing paper in violet and magenta.",
+   "layout": "sky",
+   "tone": "cosy",
+   "size": "small",
+   "timeOfDay": "aurora",
+   "terrain": "floating-islands, cloud-steps, void",
+   "landmarks": [
+    "Floating Mountains: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of foil paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "violet",
+     "magenta",
+     "mirror grey",
+     "midnight"
+    ],
+    "types": [
+     "foil",
+     "vellum",
+     "tracing"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Batem",
+     "role": "riddle keeper",
+     "personality": "grumpy but kind",
+     "story": "Batem the riddle keeper is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Soratess",
+     "role": "gravity gardener",
+     "personality": "mischievous",
+     "story": "Soratess knows a secret of Floating Mountains but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "koi",
+    "cat",
+    "axolotl"
+   ],
+   "activities": [
+    "Glide between floating islands",
+    "Ride updrafts"
+   ],
+   "quests": [
+    {
+     "id": "p302-main",
+     "title": "Restore Floating Mountains",
+     "giver": "Batem",
+     "kind": "collect",
+     "summary": "Help Batem restore the creases of Floating Mountains."
+    },
+    {
+     "id": "p302-side",
+     "title": "Soratess's request",
+     "giver": "Soratess",
+     "kind": "collect",
+     "summary": "A small favour for Soratess the gravity gardener."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Pressed stamp of Floating Mountains"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p302-main"
+    ],
+    "opens": [
+     303
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 65,
+    "instruments": [
+     "echoing card bells",
+     "reversed rustles"
+    ],
+    "mood": "cosy",
+    "ambience": "distant page-turns with koi calls"
+   },
+   "visualIdentity": "Aurora over Floating Mountains: violet foil floating islands, ribbons of tissue aurora, framed by cloud steps.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 303,
+   "name": "The Infinite Staircase",
+   "chapter": 7,
+   "brief": "A staircase with impossible geometry.",
+   "description": "A staircase with impossible geometry. Cosy and large, Infinite Staircase is seen under an aurora, built from marbled, chiyogami, vellum paper in violet and impossible teal.",
+   "layout": "impossible",
+   "tone": "cosy",
+   "size": "large",
+   "timeOfDay": "aurora",
+   "terrain": "floating-inverted, stairs, portals",
+   "landmarks": [
+    "Infinite Staircase: the page's centrepiece, folded at grand scale",
+    "a pop-up well of marbled paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "violet",
+     "impossible teal",
+     "midnight",
+     "mirror grey"
+    ],
+    "types": [
+     "marbled",
+     "chiyogami",
+     "vellum"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Ginmi",
+     "role": "door-warden",
+     "personality": "forgetful",
+     "story": "Ginmi the door-warden is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Quilmi",
+     "role": "shadow puppeteer",
+     "personality": "patient",
+     "story": "Quilmi knows a secret of Infinite Staircase but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "axolotl",
+    "hare",
+    "koi"
+   ],
+   "activities": [
+    "Solve a geometry-bending puzzle",
+    "Find the way when up becomes down"
+   ],
+   "quests": [
+    {
+     "id": "p303-main",
+     "title": "Restore Infinite Staircase",
+     "giver": "Ginmi",
+     "kind": "use-fold",
+     "summary": "Help Ginmi restore the creases of Infinite Staircase."
+    },
+    {
+     "id": "p303-side",
+     "title": "Quilmi's request",
+     "giver": "Quilmi",
+     "kind": "reach",
+     "summary": "A small favour for Quilmi the shadow puppeteer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Antique bookmark of Infinite Staircase"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p303-main"
+    ],
+    "opens": [
+     304
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 75,
+    "instruments": [
+     "glass-free tissue harmonica",
+     "detuned music box"
+    ],
+    "mood": "cosy",
+    "ambience": "soft creasing with axolotl calls"
+   },
+   "visualIdentity": "Aurora over Infinite Staircase: violet marbled floating inverted, ribbons of tissue aurora, framed by stairs.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 304,
+   "name": "The World of Giant Hands",
+   "chapter": 7,
+   "brief": "A landscape of folded hands.",
+   "description": "A landscape of folded hands. Cosy and enormous, World of Giant Hands is seen at night, built from tracing, vellum, foil paper in midnight and violet.",
+   "layout": "impossible",
+   "tone": "cosy",
+   "size": "enormous",
+   "timeOfDay": "night",
+   "terrain": "floating-inverted, stairs, portals",
+   "landmarks": [
+    "World of Giant Hands: the page's centrepiece, folded at towering scale",
+    "a pop-up signpost of tracing paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "midnight",
+     "violet",
+     "mirror grey",
+     "magenta"
+    ],
+    "types": [
+     "tracing",
+     "vellum",
+     "foil"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Fenwren",
+     "role": "mirror-smith",
+     "personality": "brave",
+     "story": "Fenwren the mirror-smith is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Wrensora",
+     "role": "dream-cartographer",
+     "personality": "mischievous",
+     "story": "Wrensora knows a secret of World of Giant Hands but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "moth",
+    "hare",
+    "cat"
+   ],
+   "activities": [
+    "Solve a geometry-bending puzzle",
+    "Find the way when up becomes down"
+   ],
+   "quests": [
+    {
+     "id": "p304-main",
+     "title": "Restore World of Giant Hands",
+     "giver": "Fenwren",
+     "kind": "talk",
+     "summary": "Help Fenwren restore the creases of World of Giant Hands."
+    },
+    {
+     "id": "p304-side",
+     "title": "Wrensora's request",
+     "giver": "Wrensora",
+     "kind": "talk",
+     "summary": "A small favour for Wrensora the dream-cartographer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Printed stamp of World of Giant Hands"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p304-main"
+    ],
+    "opens": [
+     305
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 81,
+    "instruments": [
+     "echoing card bells",
+     "reversed rustles"
+    ],
+    "mood": "cosy",
+    "ambience": "fluttering sheets with moth calls"
+   },
+   "visualIdentity": "Night over World of Giant Hands: midnight tracing floating inverted, lantern-lit paper glowing from inside, framed by stairs.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 305,
+   "name": "The Paper Mirror Maze",
+   "chapter": 7,
+   "brief": "A maze of reflective paper.",
+   "description": "A maze of reflective paper. Cosy and large, Paper Mirror Maze is seen under an aurora, built from foil, tracing, vellum paper in midnight and mirror grey.",
+   "layout": "maze",
+   "tone": "cosy",
+   "size": "large",
+   "timeOfDay": "aurora",
+   "terrain": "maze-walls, centre-goal",
+   "landmarks": [
+    "Paper Mirror Maze: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of foil paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "midnight",
+     "mirror grey",
+     "violet",
+     "magenta"
+    ],
+    "types": [
+     "foil",
+     "tracing",
+     "vellum"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Fentess",
+     "role": "time-keeper",
+     "personality": "forgetful",
+     "story": "Fentess the time-keeper is losing a song to the Unfolding."
+    },
+    {
+     "name": "Kaimi",
+     "role": "shadow puppeteer",
+     "personality": "proud",
+     "story": "Kaimi knows a secret of Paper Mirror Maze but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "chameleon",
+    "cat",
+    "moth"
+   ],
+   "activities": [
+    "Find the centre of Paper Mirror Maze",
+    "Fold-pattern doors that open in sequence"
+   ],
+   "quests": [
+    {
+     "id": "p305-main",
+     "title": "Restore Paper Mirror Maze",
+     "giver": "Fentess",
+     "kind": "use-fold",
+     "summary": "Help Fentess restore the creases of Paper Mirror Maze."
+    },
+    {
+     "id": "p305-side",
+     "title": "Kaimi's request",
+     "giver": "Kaimi",
+     "kind": "deliver",
+     "summary": "A small favour for Kaimi the shadow puppeteer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Printed pattern card of Paper Mirror Maze"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p305-main"
+    ],
+    "opens": [
+     306
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 77,
+    "instruments": [
+     "reversed rustles",
+     "echoing card bells"
+    ],
+    "mood": "cosy",
+    "ambience": "paper rustle with chameleon calls"
+   },
+   "visualIdentity": "Aurora over Paper Mirror Maze: midnight foil maze walls, ribbons of tissue aurora, framed by centre goal.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 306,
+   "name": "The Backwards River",
+   "chapter": 7,
+   "brief": "A river flowing uphill.",
+   "description": "A river flowing uphill. Mysterious and medium, Backwards River is seen at noon, built from chiyogami, tracing, marbled paper in impossible teal and violet.",
+   "layout": "riverbank",
+   "tone": "mysterious",
+   "size": "medium",
+   "timeOfDay": "noon",
+   "terrain": "river, banks, island; water as layered blue tissue strips",
+   "landmarks": [
+    "Backwards River: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of chiyogami paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "impossible teal",
+     "violet",
+     "magenta",
+     "mirror grey"
+    ],
+    "types": [
+     "chiyogami",
+     "tracing",
+     "marbled"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Orisab",
+     "role": "riddle keeper",
+     "personality": "grumpy but kind",
+     "story": "Orisab the riddle keeper is losing a song to the Unfolding."
+    },
+    {
+     "name": "Marwren",
+     "role": "gravity gardener",
+     "personality": "patient",
+     "story": "Marwren knows a secret of Backwards River but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "chameleon",
+    "axolotl",
+    "koi"
+   ],
+   "activities": [
+    "Follow the river to its source",
+    "Ferry passengers"
+   ],
+   "quests": [
+    {
+     "id": "p306-main",
+     "title": "Restore Backwards River",
+     "giver": "Orisab",
+     "kind": "deliver",
+     "summary": "Help Orisab restore the creases of Backwards River."
+    },
+    {
+     "id": "p306-side",
+     "title": "Marwren's request",
+     "giver": "Marwren",
+     "kind": "reach",
+     "summary": "A small favour for Marwren the gravity gardener."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Sparkling stamp of Backwards River"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p306-main"
+    ],
+    "opens": [
+     307
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 108,
+    "instruments": [
+     "reversed rustles",
+     "detuned music box"
+    ],
+    "mood": "mysterious",
+    "ambience": "paper rustle with chameleon calls"
+   },
+   "visualIdentity": "Noon over Backwards River: impossible teal chiyogami river, flat bright light and short cut-paper shadows, framed by banks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 307,
+   "name": "The World of Tiny Giants",
+   "chapter": 7,
+   "brief": "Tiny characters in huge environments.",
+   "description": "Tiny characters in huge environments. Mysterious and small, World of Tiny Giants is seen in the morning, built from chiyogami, foil, vellum paper in magenta and midnight.",
+   "layout": "impossible",
+   "tone": "mysterious",
+   "size": "small",
+   "timeOfDay": "morning",
+   "terrain": "floating-inverted, stairs, portals",
+   "landmarks": [
+    "World of Tiny Giants: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of chiyogami paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "magenta",
+     "midnight",
+     "violet",
+     "impossible teal"
+    ],
+    "types": [
+     "chiyogami",
+     "foil",
+     "vellum"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Velpell",
+     "role": "riddle keeper",
+     "personality": "wise",
+     "story": "Velpell the riddle keeper is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Kaigin",
+     "role": "gravity gardener",
+     "personality": "mischievous",
+     "story": "Kaigin knows a secret of World of Tiny Giants but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "chameleon",
+    "cat",
+    "axolotl"
+   ],
+   "activities": [
+    "Solve a geometry-bending puzzle",
+    "Find the way when up becomes down"
+   ],
+   "quests": [
+    {
+     "id": "p307-main",
+     "title": "Restore World of Tiny Giants",
+     "giver": "Velpell",
+     "kind": "reach",
+     "summary": "Help Velpell restore the creases of World of Tiny Giants."
+    },
+    {
+     "id": "p307-side",
+     "title": "Kaigin's request",
+     "giver": "Kaigin",
+     "kind": "talk",
+     "summary": "A small favour for Kaigin the gravity gardener."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Pressed charm of World of Tiny Giants"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p307-main"
+    ],
+    "opens": [
+     308
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 110,
+    "instruments": [
+     "reversed rustles",
+     "detuned music box"
+    ],
+    "mood": "mysterious",
+    "ambience": "paper rustle with chameleon calls"
+   },
+   "visualIdentity": "Morning over World of Tiny Giants: magenta chiyogami floating inverted, clear light on crisp creases, framed by stairs.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 308,
+   "name": "The Giant Paper Playground",
+   "chapter": 7,
+   "brief": "An enormous impossible playground.",
+   "description": "An enormous impossible playground. Festive and large, Giant Paper Playground is seen in the mist, built from marbled, tracing, foil paper in mirror grey and impossible teal.",
+   "layout": "impossible",
+   "tone": "festive",
+   "size": "large",
+   "timeOfDay": "mist",
+   "terrain": "floating-inverted, stairs, portals",
+   "landmarks": [
+    "Giant Paper Playground: the page's centrepiece, folded at grand scale",
+    "a pop-up well of marbled paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "mirror grey",
+     "impossible teal",
+     "midnight",
+     "violet"
+    ],
+    "types": [
+     "marbled",
+     "tracing",
+     "foil"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Pipito",
+     "role": "shadow puppeteer",
+     "personality": "brave",
+     "story": "Pipito the shadow puppeteer is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Balin",
+     "role": "time-keeper",
+     "personality": "mischievous",
+     "story": "Balin knows a secret of Giant Paper Playground but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "heron",
+    "cat",
+    "koi"
+   ],
+   "activities": [
+    "Solve a geometry-bending puzzle",
+    "Find the way when up becomes down"
+   ],
+   "quests": [
+    {
+     "id": "p308-main",
+     "title": "Restore Giant Paper Playground",
+     "giver": "Pipito",
+     "kind": "use-fold",
+     "summary": "Help Pipito restore the creases of Giant Paper Playground."
+    },
+    {
+     "id": "p308-side",
+     "title": "Balin's request",
+     "giver": "Balin",
+     "kind": "talk",
+     "summary": "A small favour for Balin the time-keeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Printed ribbon of Giant Paper Playground"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p308-main"
+    ],
+    "opens": [
+     309
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 112,
+    "instruments": [
+     "echoing card bells",
+     "glass-free tissue harmonica"
+    ],
+    "mood": "festive",
+    "ambience": "paper rustle with heron calls"
+   },
+   "visualIdentity": "Mist over Giant Paper Playground: mirror grey marbled floating inverted, tracing-paper mist layers, framed by stairs.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 309,
+   "name": "The Folded Sky Islands",
+   "chapter": 7,
+   "brief": "Islands floating in the sky.",
+   "description": "Islands floating in the sky. Epic and large, Folded Sky Islands is seen in the afternoon, built from foil, chiyogami, vellum paper in magenta and violet.",
+   "layout": "islands",
+   "tone": "epic",
+   "size": "large",
+   "timeOfDay": "afternoon",
+   "terrain": "island-chain, sea, shallows; water as layered blue tissue strips",
+   "landmarks": [
+    "Folded Sky Islands: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of foil paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "magenta",
+     "violet",
+     "mirror grey",
+     "impossible teal"
+    ],
+    "types": [
+     "foil",
+     "chiyogami",
+     "vellum"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Ellito",
+     "role": "time-keeper",
+     "personality": "wise",
+     "story": "Ellito the time-keeper is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Ruelin",
+     "role": "riddle keeper",
+     "personality": "proud",
+     "story": "Ruelin knows a secret of Folded Sky Islands but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "chameleon",
+    "moth",
+    "axolotl"
+   ],
+   "activities": [
+    "Island-hop by boat",
+    "Chart each island for the cartographer"
+   ],
+   "quests": [
+    {
+     "id": "p309-main",
+     "title": "Restore Folded Sky Islands",
+     "giver": "Ellito",
+     "kind": "deliver",
+     "summary": "Help Ellito restore the creases of Folded Sky Islands."
+    },
+    {
+     "id": "p309-side",
+     "title": "Ruelin's request",
+     "giver": "Ruelin",
+     "kind": "collect",
+     "summary": "A small favour for Ruelin the riddle keeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Tiny bookmark of Folded Sky Islands"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p309-main"
+    ],
+    "opens": [
+     310
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 144,
+    "instruments": [
+     "reversed rustles",
+     "echoing card bells"
+    ],
+    "mood": "epic",
+    "ambience": "distant page-turns with chameleon calls"
+   },
+   "visualIdentity": "Afternoon over Folded Sky Islands: magenta foil island chain, warm side-light on every fold, framed by sea.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 310,
+   "name": "The Endless Corridor",
+   "chapter": 7,
+   "brief": "A shifting corridor world.",
+   "description": "A shifting corridor world. Playful and large, Endless Corridor is seen in a storm, built from tracing, vellum, chiyogami paper in mirror grey and midnight.",
+   "layout": "impossible",
+   "tone": "playful",
+   "size": "large",
+   "timeOfDay": "storm",
+   "terrain": "floating-inverted, stairs, portals",
+   "landmarks": [
+    "Endless Corridor: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of tracing paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "mirror grey",
+     "midnight",
+     "violet",
+     "impossible teal"
+    ],
+    "types": [
+     "tracing",
+     "vellum",
+     "chiyogami"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Gintob",
+     "role": "riddle keeper",
+     "personality": "shy",
+     "story": "Gintob the riddle keeper is losing a song to the Unfolding."
+    },
+    {
+     "name": "Itogin",
+     "role": "shadow puppeteer",
+     "personality": "patient",
+     "story": "Itogin knows a secret of Endless Corridor but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "axolotl",
+    "moth",
+    "cat"
+   ],
+   "activities": [
+    "Solve a geometry-bending puzzle",
+    "Find the way when up becomes down"
+   ],
+   "quests": [
+    {
+     "id": "p310-main",
+     "title": "Restore Endless Corridor",
+     "giver": "Gintob",
+     "kind": "use-fold",
+     "summary": "Help Gintob restore the creases of Endless Corridor."
+    },
+    {
+     "id": "p310-side",
+     "title": "Itogin's request",
+     "giver": "Itogin",
+     "kind": "reach",
+     "summary": "A small favour for Itogin the shadow puppeteer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Pressed bookmark of Endless Corridor"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p310-main"
+    ],
+    "opens": [
+     311
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 113,
+    "instruments": [
+     "echoing card bells",
+     "detuned music box"
+    ],
+    "mood": "playful",
+    "ambience": "fluttering sheets with axolotl calls"
+   },
+   "visualIdentity": "Storm over Endless Corridor: mirror grey tracing floating inverted, flickering paper lightning, framed by stairs.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 311,
+   "name": "The World Inside a Paper Box",
+   "chapter": 7,
+   "brief": "A hidden box universe.",
+   "description": "A hidden box universe. Mysterious and large, World Inside a Paper Box is seen at noon, built from marbled, vellum, foil paper in magenta and impossible teal.",
+   "layout": "space",
+   "tone": "mysterious",
+   "size": "large",
+   "timeOfDay": "noon",
+   "terrain": "planetoids, star-field, low-gravity",
+   "landmarks": [
+    "World Inside a Paper Box: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of marbled paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "magenta",
+     "impossible teal",
+     "mirror grey",
+     "midnight"
+    ],
+    "types": [
+     "marbled",
+     "vellum",
+     "foil"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Sorapell",
+     "role": "shadow puppeteer",
+     "personality": "wise",
+     "story": "Sorapell the shadow puppeteer is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Marmar",
+     "role": "dream-cartographer",
+     "personality": "patient",
+     "story": "Marmar knows a secret of World Inside a Paper Box but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "cat",
+    "moth",
+    "heron"
+   ],
+   "activities": [
+    "Low-gravity leaps between planetoids",
+    "Star-map puzzle"
+   ],
+   "quests": [
+    {
+     "id": "p311-main",
+     "title": "Restore World Inside a Paper Box",
+     "giver": "Sorapell",
+     "kind": "collect",
+     "summary": "Help Sorapell restore the creases of World Inside a Paper Box."
+    },
+    {
+     "id": "p311-side",
+     "title": "Marmar's request",
+     "giver": "Marmar",
+     "kind": "deliver",
+     "summary": "A small favour for Marmar the dream-cartographer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Sparkling charm of World Inside a Paper Box"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [
+    "box"
+   ],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p311-main"
+    ],
+    "opens": [
+     312
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 111,
+    "instruments": [
+     "echoing card bells",
+     "detuned music box"
+    ],
+    "mood": "mysterious",
+    "ambience": "soft creasing with cat calls"
+   },
+   "visualIdentity": "Noon over World Inside a Paper Box: magenta marbled planetoids, flat bright light and short cut-paper shadows, framed by star field.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 312,
+   "name": "The Paper Planetarium",
+   "chapter": 7,
+   "brief": "A universe of folded stars.",
+   "description": "A universe of folded stars. Cosy and large, Paper Planetarium is seen at dusk, built from chiyogami, vellum, tracing paper in magenta and violet.",
+   "layout": "space",
+   "tone": "cosy",
+   "size": "large",
+   "timeOfDay": "dusk",
+   "terrain": "planetoids, star-field, low-gravity",
+   "landmarks": [
+    "Paper Planetarium: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of chiyogami paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "magenta",
+     "violet",
+     "mirror grey",
+     "midnight"
+    ],
+    "types": [
+     "chiyogami",
+     "vellum",
+     "tracing"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Daxell",
+     "role": "gravity gardener",
+     "personality": "curious",
+     "story": "Daxell the gravity gardener is losing a song to the Unfolding."
+    },
+    {
+     "name": "Mizan",
+     "role": "riddle keeper",
+     "personality": "nervous",
+     "story": "Mizan knows a secret of Paper Planetarium but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "moth",
+    "chameleon",
+    "axolotl"
+   ],
+   "activities": [
+    "Low-gravity leaps between planetoids",
+    "Star-map puzzle"
+   ],
+   "quests": [
+    {
+     "id": "p312-main",
+     "title": "Restore Paper Planetarium",
+     "giver": "Daxell",
+     "kind": "talk",
+     "summary": "Help Daxell restore the creases of Paper Planetarium."
+    },
+    {
+     "id": "p312-side",
+     "title": "Mizan's request",
+     "giver": "Mizan",
+     "kind": "deliver",
+     "summary": "A small favour for Mizan the riddle keeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 11,
+    "goldenCrease": 1,
+    "special": "Sparkling seal of Paper Planetarium"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [
+    "star"
+   ],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p312-main"
+    ],
+    "opens": [
+     313
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 72,
+    "instruments": [
+     "echoing card bells",
+     "glass-free tissue harmonica"
+    ],
+    "mood": "cosy",
+    "ambience": "soft creasing with moth calls"
+   },
+   "visualIdentity": "Dusk over Paper Planetarium: magenta chiyogami planetoids, purple sky of layered sheets, framed by star field.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 313,
+   "name": "The Moving Mountain",
+   "chapter": 7,
+   "brief": "A mountain that changes shape.",
+   "description": "A mountain that changes shape. Epic and medium, Moving Mountain is seen in the afternoon, built from tracing, vellum, chiyogami paper in midnight and violet.",
+   "layout": "mountain",
+   "tone": "epic",
+   "size": "medium",
+   "timeOfDay": "afternoon",
+   "terrain": "peak, switchbacks, ledges",
+   "landmarks": [
+    "Moving Mountain: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of tracing paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "midnight",
+     "violet",
+     "magenta",
+     "impossible teal"
+    ],
+    "types": [
+     "tracing",
+     "vellum",
+     "chiyogami"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Wrensora",
+     "role": "shadow puppeteer",
+     "personality": "cheerful",
+     "story": "Wrensora the shadow puppeteer is losing a song to the Unfolding."
+    },
+    {
+     "name": "Zankai",
+     "role": "dream-cartographer",
+     "personality": "proud",
+     "story": "Zankai knows a secret of Moving Mountain but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "chameleon",
+    "axolotl",
+    "heron"
+   ],
+   "activities": [
+    "Climb the switchbacks",
+    "Glide down from the peak"
+   ],
+   "quests": [
+    {
+     "id": "p313-main",
+     "title": "Restore Moving Mountain",
+     "giver": "Wrensora",
+     "kind": "use-fold",
+     "summary": "Help Wrensora restore the creases of Moving Mountain."
+    },
+    {
+     "id": "p313-side",
+     "title": "Zankai's request",
+     "giver": "Zankai",
+     "kind": "reach",
+     "summary": "A small favour for Zankai the dream-cartographer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Pressed stamp of Moving Mountain"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p313-main"
+    ],
+    "opens": [
+     314
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 148,
+    "instruments": [
+     "glass-free tissue harmonica",
+     "reversed rustles"
+    ],
+    "mood": "epic",
+    "ambience": "fluttering sheets with chameleon calls"
+   },
+   "visualIdentity": "Afternoon over Moving Mountain: midnight tracing peak, warm side-light on every fold, framed by switchbacks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 314,
+   "name": "The Invisible Bridge World",
+   "chapter": 7,
+   "brief": "A puzzle of hidden crossings.",
+   "description": "A puzzle of hidden crossings. Eerie and medium, Invisible Bridge World is seen in the mist, built from tracing, vellum, marbled paper in violet and impossible teal.",
+   "layout": "bridges",
+   "tone": "eerie",
+   "size": "medium",
+   "timeOfDay": "mist",
+   "terrain": "gaps, bridges, pillars; water as layered blue tissue strips",
+   "landmarks": [
+    "Invisible Bridge World: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of tracing paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "violet",
+     "impossible teal",
+     "magenta",
+     "midnight"
+    ],
+    "types": [
+     "tracing",
+     "vellum",
+     "marbled"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Sabell",
+     "role": "gravity gardener",
+     "personality": "forgetful",
+     "story": "Sabell the gravity gardener is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Pellbri",
+     "role": "mirror-smith",
+     "personality": "chatty",
+     "story": "Pellbri knows a secret of Invisible Bridge World but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "heron",
+    "koi",
+    "moth"
+   ],
+   "activities": [
+    "Repair broken crossings with folded planks",
+    "Balance across swaying paper spans"
+   ],
+   "quests": [
+    {
+     "id": "p314-main",
+     "title": "Restore Invisible Bridge World",
+     "giver": "Sabell",
+     "kind": "collect",
+     "summary": "Help Sabell restore the creases of Invisible Bridge World."
+    },
+    {
+     "id": "p314-side",
+     "title": "Pellbri's request",
+     "giver": "Pellbri",
+     "kind": "deliver",
+     "summary": "A small favour for Pellbri the mirror-smith."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Tiny charm of Invisible Bridge World"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p314-main"
+    ],
+    "opens": [
+     315
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 95,
+    "instruments": [
+     "glass-free tissue harmonica",
+     "reversed rustles"
+    ],
+    "mood": "eerie",
+    "ambience": "paper rustle with heron calls"
+   },
+   "visualIdentity": "Mist over Invisible Bridge World: violet tracing gaps, tracing-paper mist layers, framed by bridges.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 315,
+   "name": "The Upside-Down City",
+   "chapter": 7,
+   "brief": "A city hanging overhead.",
+   "description": "A city hanging overhead. Eerie and small, Upside-Down City is seen in the afternoon, built from tracing, foil, chiyogami paper in violet and midnight.",
+   "layout": "sky",
+   "tone": "eerie",
+   "size": "small",
+   "timeOfDay": "afternoon",
+   "terrain": "floating-islands, cloud-steps, void",
+   "landmarks": [
+    "Upside-Down City: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of tracing paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "violet",
+     "midnight",
+     "mirror grey",
+     "magenta"
+    ],
+    "types": [
+     "tracing",
+     "foil",
+     "chiyogami"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Raell",
+     "role": "door-warden",
+     "personality": "shy",
+     "story": "Raell the door-warden is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Rueell",
+     "role": "gravity gardener",
+     "personality": "patient",
+     "story": "Rueell knows a secret of Upside-Down City but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "heron",
+    "hare",
+    "chameleon"
+   ],
+   "activities": [
+    "Glide between floating islands",
+    "Ride updrafts"
+   ],
+   "quests": [
+    {
+     "id": "p315-main",
+     "title": "Restore Upside-Down City",
+     "giver": "Raell",
+     "kind": "use-fold",
+     "summary": "Help Raell restore the creases of Upside-Down City."
+    },
+    {
+     "id": "p315-side",
+     "title": "Rueell's request",
+     "giver": "Rueell",
+     "kind": "deliver",
+     "summary": "A small favour for Rueell the gravity gardener."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Pressed stamp of Upside-Down City"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p315-main"
+    ],
+    "opens": [
+     316
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 89,
+    "instruments": [
+     "glass-free tissue harmonica",
+     "echoing card bells"
+    ],
+    "mood": "eerie",
+    "ambience": "fluttering sheets with heron calls"
+   },
+   "visualIdentity": "Afternoon over Upside-Down City: violet tracing floating islands, warm side-light on every fold, framed by cloud steps.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 316,
+   "name": "The Paper Maze of Doors",
+   "chapter": 7,
+   "brief": "Doors leading to strange places.",
+   "description": "Doors leading to strange places. Playful and large, Paper Maze of Doors is seen under an overcast sky, built from foil, tracing, marbled paper in impossible teal and midnight.",
+   "layout": "maze",
+   "tone": "playful",
+   "size": "large",
+   "timeOfDay": "overcast",
+   "terrain": "maze-walls, centre-goal",
+   "landmarks": [
+    "Paper Maze of Doors: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of foil paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "impossible teal",
+     "midnight",
+     "violet",
+     "magenta"
+    ],
+    "types": [
+     "foil",
+     "tracing",
+     "marbled"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Itorue",
+     "role": "dream-cartographer",
+     "personality": "wise",
+     "story": "Itorue the dream-cartographer is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Ashba",
+     "role": "mirror-smith",
+     "personality": "mischievous",
+     "story": "Ashba knows a secret of Paper Maze of Doors but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "koi",
+    "heron",
+    "moth"
+   ],
+   "activities": [
+    "Find the centre of Paper Maze of Doors",
+    "Fold-pattern doors that open in sequence"
+   ],
+   "quests": [
+    {
+     "id": "p316-main",
+     "title": "Restore Paper Maze of Doors",
+     "giver": "Itorue",
+     "kind": "use-fold",
+     "summary": "Help Itorue restore the creases of Paper Maze of Doors."
+    },
+    {
+     "id": "p316-side",
+     "title": "Ashba's request",
+     "giver": "Ashba",
+     "kind": "deliver",
+     "summary": "A small favour for Ashba the mirror-smith."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Antique pattern card of Paper Maze of Doors"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p316-main"
+    ],
+    "opens": [
+     317
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 88,
+    "instruments": [
+     "detuned music box",
+     "echoing card bells"
+    ],
+    "mood": "playful",
+    "ambience": "paper rustle with koi calls"
+   },
+   "visualIdentity": "Overcast over Paper Maze of Doors: impossible teal foil maze walls, soft grey light with no harsh shadows, framed by centre goal.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 317,
+   "name": "The Giant Origami Clock",
+   "chapter": 7,
+   "brief": "A world inside a clock.",
+   "description": "A world inside a clock. Eerie and enormous, Giant Origami Clock is seen at dusk, built from marbled, chiyogami, vellum paper in violet and magenta.",
+   "layout": "impossible",
+   "tone": "eerie",
+   "size": "enormous",
+   "timeOfDay": "dusk",
+   "terrain": "floating-inverted, stairs, portals",
+   "landmarks": [
+    "Giant Origami Clock: the page's centrepiece, folded at towering scale",
+    "a pop-up beacon of marbled paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "violet",
+     "magenta",
+     "impossible teal",
+     "midnight"
+    ],
+    "types": [
+     "marbled",
+     "chiyogami",
+     "vellum"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Oaklo",
+     "role": "riddle keeper",
+     "personality": "curious",
+     "story": "Oaklo the riddle keeper is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Tobtess",
+     "role": "shadow puppeteer",
+     "personality": "mischievous",
+     "story": "Tobtess knows a secret of Giant Origami Clock but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "axolotl",
+    "heron",
+    "hare"
+   ],
+   "activities": [
+    "Solve a geometry-bending puzzle",
+    "Find the way when up becomes down"
+   ],
+   "quests": [
+    {
+     "id": "p317-main",
+     "title": "Restore Giant Origami Clock",
+     "giver": "Oaklo",
+     "kind": "talk",
+     "summary": "Help Oaklo restore the creases of Giant Origami Clock."
+    },
+    {
+     "id": "p317-side",
+     "title": "Tobtess's request",
+     "giver": "Tobtess",
+     "kind": "reach",
+     "summary": "A small favour for Tobtess the shadow puppeteer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Sparkling charm of Giant Origami Clock"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p317-main"
+    ],
+    "opens": [
+     318
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 105,
+    "instruments": [
+     "glass-free tissue harmonica",
+     "reversed rustles"
+    ],
+    "mood": "eerie",
+    "ambience": "soft creasing with axolotl calls"
+   },
+   "visualIdentity": "Dusk over Giant Origami Clock: violet marbled floating inverted, purple sky of layered sheets, framed by stairs.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 318,
+   "name": "The World of Endless Rain",
+   "chapter": 7,
+   "brief": "A landscape of folded rainfall.",
+   "description": "A landscape of folded rainfall. Cosy and large, World of Endless Rain is seen in the golden hour, built from foil, vellum, marbled paper in mirror grey and magenta.",
+   "layout": "impossible",
+   "tone": "cosy",
+   "size": "large",
+   "timeOfDay": "golden hour",
+   "terrain": "floating-inverted, stairs, portals",
+   "landmarks": [
+    "World of Endless Rain: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of foil paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "mirror grey",
+     "magenta",
+     "impossible teal",
+     "midnight"
+    ],
+    "types": [
+     "foil",
+     "vellum",
+     "marbled"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Tobquil",
+     "role": "dream-cartographer",
+     "personality": "dramatic",
+     "story": "Tobquil the dream-cartographer is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Tessfen",
+     "role": "mirror-smith",
+     "personality": "mischievous",
+     "story": "Tessfen knows a secret of World of Endless Rain but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "heron",
+    "axolotl",
+    "hare"
+   ],
+   "activities": [
+    "Solve a geometry-bending puzzle",
+    "Find the way when up becomes down"
+   ],
+   "quests": [
+    {
+     "id": "p318-main",
+     "title": "Restore World of Endless Rain",
+     "giver": "Tobquil",
+     "kind": "deliver",
+     "summary": "Help Tobquil restore the creases of World of Endless Rain."
+    },
+    {
+     "id": "p318-side",
+     "title": "Tessfen's request",
+     "giver": "Tessfen",
+     "kind": "reach",
+     "summary": "A small favour for Tessfen the mirror-smith."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 11,
+    "goldenCrease": 1,
+    "special": "Pressed seal of World of Endless Rain"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p318-main"
+    ],
+    "opens": [
+     319
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 74,
+    "instruments": [
+     "glass-free tissue harmonica",
+     "detuned music box"
+    ],
+    "mood": "cosy",
+    "ambience": "distant page-turns with heron calls"
+   },
+   "visualIdentity": "Golden hour over World of Endless Rain: mirror grey foil floating inverted, long amber shadows from each fold, framed by stairs.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 319,
+   "name": "The Colourless Page",
+   "chapter": 7,
+   "brief": "A world waiting to be coloured.",
+   "description": "A world waiting to be coloured. Epic and small, Colourless Page is seen in the afternoon, built from vellum, chiyogami, foil paper in scarlet and magenta.",
+   "layout": "impossible",
+   "tone": "epic",
+   "size": "small",
+   "timeOfDay": "afternoon",
+   "terrain": "floating-inverted, stairs, portals",
+   "landmarks": [
+    "Colourless Page: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of vellum paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "scarlet",
+     "magenta",
+     "impossible teal",
+     "mirror grey"
+    ],
+    "types": [
+     "vellum",
+     "chiyogami",
+     "foil"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Tesstem",
+     "role": "shadow puppeteer",
+     "personality": "shy",
+     "story": "Tesstem the shadow puppeteer is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Itoell",
+     "role": "riddle keeper",
+     "personality": "nervous",
+     "story": "Itoell knows a secret of Colourless Page but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "koi",
+    "heron",
+    "cat"
+   ],
+   "activities": [
+    "Solve a geometry-bending puzzle",
+    "Find the way when up becomes down"
+   ],
+   "quests": [
+    {
+     "id": "p319-main",
+     "title": "Restore Colourless Page",
+     "giver": "Tesstem",
+     "kind": "collect",
+     "summary": "Help Tesstem restore the creases of Colourless Page."
+    },
+    {
+     "id": "p319-side",
+     "title": "Itoell's request",
+     "giver": "Itoell",
+     "kind": "talk",
+     "summary": "A small favour for Itoell the riddle keeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 11,
+    "goldenCrease": 1,
+    "special": "Pressed seal of Colourless Page"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p319-main"
+    ],
+    "opens": [
+     320
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 133,
+    "instruments": [
+     "reversed rustles",
+     "glass-free tissue harmonica"
+    ],
+    "mood": "epic",
+    "ambience": "distant page-turns with koi calls"
+   },
+   "visualIdentity": "Afternoon over Colourless Page: scarlet vellum floating inverted, warm side-light on every fold, framed by stairs.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 320,
+   "name": "The Paper Gravity Garden",
+   "chapter": 7,
+   "brief": "A place with changing gravity.",
+   "description": "A place with changing gravity. Challenging and large, Paper Gravity Garden is seen in a storm, built from marbled, foil, chiyogami paper in impossible teal and mirror grey.",
+   "layout": "impossible",
+   "tone": "challenging",
+   "size": "large",
+   "timeOfDay": "storm",
+   "terrain": "floating-inverted, stairs, portals",
+   "landmarks": [
+    "Paper Gravity Garden: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of marbled paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "impossible teal",
+     "mirror grey",
+     "violet",
+     "magenta"
+    ],
+    "types": [
+     "marbled",
+     "foil",
+     "chiyogami"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Briwren",
+     "role": "gravity gardener",
+     "personality": "cheerful",
+     "story": "Briwren the gravity gardener is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Mibri",
+     "role": "time-keeper",
+     "personality": "gentle",
+     "story": "Mibri knows a secret of Paper Gravity Garden but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "heron",
+    "hare",
+    "koi"
+   ],
+   "activities": [
+    "Solve a geometry-bending puzzle",
+    "Find the way when up becomes down"
+   ],
+   "quests": [
+    {
+     "id": "p320-main",
+     "title": "Restore Paper Gravity Garden",
+     "giver": "Briwren",
+     "kind": "reach",
+     "summary": "Help Briwren restore the creases of Paper Gravity Garden."
+    },
+    {
+     "id": "p320-side",
+     "title": "Mibri's request",
+     "giver": "Mibri",
+     "kind": "collect",
+     "summary": "A small favour for Mibri the time-keeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Pressed seal of Paper Gravity Garden"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p320-main"
+    ],
+    "opens": [
+     321
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 127,
+    "instruments": [
+     "detuned music box",
+     "glass-free tissue harmonica"
+    ],
+    "mood": "challenging",
+    "ambience": "paper rustle with heron calls"
+   },
+   "visualIdentity": "Storm over Paper Gravity Garden: impossible teal marbled floating inverted, flickering paper lightning, framed by stairs.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 321,
+   "name": "The Giant Folded Labyrinth",
+   "chapter": 7,
+   "brief": "A massive paper maze.",
+   "description": "A massive paper maze. Mysterious and large, Giant Folded Labyrinth is seen by starlight, built from foil, chiyogami, tracing paper in midnight and magenta.",
+   "layout": "maze",
+   "tone": "mysterious",
+   "size": "large",
+   "timeOfDay": "starlight",
+   "terrain": "maze-walls, centre-goal",
+   "landmarks": [
+    "Giant Folded Labyrinth: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of foil paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "midnight",
+     "magenta",
+     "impossible teal",
+     "mirror grey"
+    ],
+    "types": [
+     "foil",
+     "chiyogami",
+     "tracing"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Hollopip",
+     "role": "shadow puppeteer",
+     "personality": "curious",
+     "story": "Hollopip the shadow puppeteer is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Soratob",
+     "role": "time-keeper",
+     "personality": "proud",
+     "story": "Soratob knows a secret of Giant Folded Labyrinth but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "axolotl",
+    "koi",
+    "hare"
+   ],
+   "activities": [
+    "Find the centre of Giant Folded Labyrinth",
+    "Fold-pattern doors that open in sequence"
+   ],
+   "quests": [
+    {
+     "id": "p321-main",
+     "title": "Restore Giant Folded Labyrinth",
+     "giver": "Hollopip",
+     "kind": "collect",
+     "summary": "Help Hollopip restore the creases of Giant Folded Labyrinth."
+    },
+    {
+     "id": "p321-side",
+     "title": "Soratob's request",
+     "giver": "Soratob",
+     "kind": "deliver",
+     "summary": "A small favour for Soratob the time-keeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Printed bookmark of Giant Folded Labyrinth"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p321-main"
+    ],
+    "opens": [
+     322
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 103,
+    "instruments": [
+     "echoing card bells",
+     "reversed rustles"
+    ],
+    "mood": "mysterious",
+    "ambience": "fluttering sheets with axolotl calls"
+   },
+   "visualIdentity": "Starlight over Giant Folded Labyrinth: midnight foil maze walls, pin-pricked star sheets overhead, framed by centre goal.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 322,
+   "name": "The World of Floating Islands",
+   "chapter": 7,
+   "brief": "A chain of drifting lands.",
+   "description": "A chain of drifting lands. Eerie and medium, World of Floating Islands is seen in the mist, built from marbled, tracing, foil paper in impossible teal and violet.",
+   "layout": "islands",
+   "tone": "eerie",
+   "size": "medium",
+   "timeOfDay": "mist",
+   "terrain": "island-chain, sea, shallows; water as layered blue tissue strips",
+   "landmarks": [
+    "World of Floating Islands: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of marbled paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "impossible teal",
+     "violet",
+     "midnight",
+     "magenta"
+    ],
+    "types": [
+     "marbled",
+     "tracing",
+     "foil"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Temsab",
+     "role": "riddle keeper",
+     "personality": "curious",
+     "story": "Temsab the riddle keeper is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Hollopip",
+     "role": "shadow puppeteer",
+     "personality": "mischievous",
+     "story": "Hollopip knows a secret of World of Floating Islands but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "moth",
+    "hare",
+    "heron"
+   ],
+   "activities": [
+    "Island-hop by boat",
+    "Chart each island for the cartographer"
+   ],
+   "quests": [
+    {
+     "id": "p322-main",
+     "title": "Restore World of Floating Islands",
+     "giver": "Temsab",
+     "kind": "use-fold",
+     "summary": "Help Temsab restore the creases of World of Floating Islands."
+    },
+    {
+     "id": "p322-side",
+     "title": "Hollopip's request",
+     "giver": "Hollopip",
+     "kind": "collect",
+     "summary": "A small favour for Hollopip the shadow puppeteer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Antique pattern card of World of Floating Islands"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p322-main"
+    ],
+    "opens": [
+     323
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 93,
+    "instruments": [
+     "detuned music box",
+     "echoing card bells"
+    ],
+    "mood": "eerie",
+    "ambience": "paper rustle with moth calls"
+   },
+   "visualIdentity": "Mist over World of Floating Islands: impossible teal marbled island chain, tracing-paper mist layers, framed by sea.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 323,
+   "name": "The Infinite Bookshop",
+   "chapter": 7,
+   "brief": "A bookshop with endless shelves.",
+   "description": "A bookshop with endless shelves. Epic and enormous, Infinite Bookshop is seen at night, built from tracing, vellum, foil paper in impossible teal and violet.",
+   "layout": "impossible",
+   "tone": "epic",
+   "size": "enormous",
+   "timeOfDay": "night",
+   "terrain": "floating-inverted, stairs, portals",
+   "landmarks": [
+    "Infinite Bookshop: the page's centrepiece, folded at towering scale",
+    "a pop-up statue of tracing paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "impossible teal",
+     "violet",
+     "midnight",
+     "magenta"
+    ],
+    "types": [
+     "tracing",
+     "vellum",
+     "foil"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Mitess",
+     "role": "door-warden",
+     "personality": "grumpy but kind",
+     "story": "Mitess the door-warden is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Itohollo",
+     "role": "dream-cartographer",
+     "personality": "patient",
+     "story": "Itohollo knows a secret of Infinite Bookshop but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "koi",
+    "hare",
+    "chameleon"
+   ],
+   "activities": [
+    "Solve a geometry-bending puzzle",
+    "Find the way when up becomes down"
+   ],
+   "quests": [
+    {
+     "id": "p323-main",
+     "title": "Restore Infinite Bookshop",
+     "giver": "Mitess",
+     "kind": "deliver",
+     "summary": "Help Mitess restore the creases of Infinite Bookshop."
+    },
+    {
+     "id": "p323-side",
+     "title": "Itohollo's request",
+     "giver": "Itohollo",
+     "kind": "collect",
+     "summary": "A small favour for Itohollo the dream-cartographer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Tiny stamp of Infinite Bookshop"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p323-main"
+    ],
+    "opens": [
+     324
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 133,
+    "instruments": [
+     "reversed rustles",
+     "glass-free tissue harmonica"
+    ],
+    "mood": "epic",
+    "ambience": "fluttering sheets with koi calls"
+   },
+   "visualIdentity": "Night over Infinite Bookshop: impossible teal tracing floating inverted, lantern-lit paper glowing from inside, framed by stairs.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 324,
+   "name": "The Paper Dream World",
+   "chapter": 7,
+   "brief": "A surreal dream landscape.",
+   "description": "A surreal dream landscape. Mysterious and large, Paper Dream World is seen at dusk, built from chiyogami, vellum, tracing paper in violet and midnight.",
+   "layout": "impossible",
+   "tone": "mysterious",
+   "size": "large",
+   "timeOfDay": "dusk",
+   "terrain": "floating-inverted, stairs, portals",
+   "landmarks": [
+    "Paper Dream World: the page's centrepiece, folded at grand scale",
+    "a pop-up well of chiyogami paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "violet",
+     "midnight",
+     "mirror grey",
+     "impossible teal"
+    ],
+    "types": [
+     "chiyogami",
+     "vellum",
+     "tracing"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Soraori",
+     "role": "shadow puppeteer",
+     "personality": "wise",
+     "story": "Soraori the shadow puppeteer is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Linrue",
+     "role": "dream-cartographer",
+     "personality": "mischievous",
+     "story": "Linrue knows a secret of Paper Dream World but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "chameleon",
+    "moth",
+    "hare"
+   ],
+   "activities": [
+    "Solve a geometry-bending puzzle",
+    "Find the way when up becomes down"
+   ],
+   "quests": [
+    {
+     "id": "p324-main",
+     "title": "Restore Paper Dream World",
+     "giver": "Soraori",
+     "kind": "collect",
+     "summary": "Help Soraori restore the creases of Paper Dream World."
+    },
+    {
+     "id": "p324-side",
+     "title": "Linrue's request",
+     "giver": "Linrue",
+     "kind": "reach",
+     "summary": "A small favour for Linrue the dream-cartographer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Tiny pattern card of Paper Dream World"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p324-main"
+    ],
+    "opens": [
+     325
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 92,
+    "instruments": [
+     "echoing card bells",
+     "glass-free tissue harmonica"
+    ],
+    "mood": "mysterious",
+    "ambience": "soft creasing with chameleon calls"
+   },
+   "visualIdentity": "Dusk over Paper Dream World: violet chiyogami floating inverted, purple sky of layered sheets, framed by stairs.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 325,
+   "name": "The Vanishing Forest",
+   "chapter": 7,
+   "brief": "Trees that disappear and reappear.",
+   "description": "Trees that disappear and reappear. Playful and medium, Vanishing Forest is seen under an overcast sky, built from tracing, vellum, foil paper in violet and impossible teal.",
+   "layout": "impossible",
+   "tone": "playful",
+   "size": "medium",
+   "timeOfDay": "overcast",
+   "terrain": "floating-inverted, stairs, portals",
+   "landmarks": [
+    "Vanishing Forest: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of tracing paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "violet",
+     "impossible teal",
+     "midnight",
+     "mirror grey"
+    ],
+    "types": [
+     "tracing",
+     "vellum",
+     "foil"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Daxvel",
+     "role": "gravity gardener",
+     "personality": "grumpy but kind",
+     "story": "Daxvel the gravity gardener is losing a song to the Unfolding."
+    },
+    {
+     "name": "Orivel",
+     "role": "shadow puppeteer",
+     "personality": "mischievous",
+     "story": "Orivel knows a secret of Vanishing Forest but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "cat",
+    "hare",
+    "heron"
+   ],
+   "activities": [
+    "Solve a geometry-bending puzzle",
+    "Find the way when up becomes down"
+   ],
+   "quests": [
+    {
+     "id": "p325-main",
+     "title": "Restore Vanishing Forest",
+     "giver": "Daxvel",
+     "kind": "collect",
+     "summary": "Help Daxvel restore the creases of Vanishing Forest."
+    },
+    {
+     "id": "p325-side",
+     "title": "Orivel's request",
+     "giver": "Orivel",
+     "kind": "reach",
+     "summary": "A small favour for Orivel the shadow puppeteer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Pressed stamp of Vanishing Forest"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p325-main"
+    ],
+    "opens": [
+     326
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 90,
+    "instruments": [
+     "glass-free tissue harmonica",
+     "reversed rustles"
+    ],
+    "mood": "playful",
+    "ambience": "fluttering sheets with cat calls"
+   },
+   "visualIdentity": "Overcast over Vanishing Forest: violet tracing floating inverted, soft grey light with no harsh shadows, framed by stairs.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 326,
+   "name": "The Folded Dimension",
+   "chapter": 7,
+   "brief": "A world folded into itself.",
+   "description": "A world folded into itself. Eerie and large, Folded Dimension is seen at dusk, built from marbled, chiyogami, tracing paper in impossible teal and midnight.",
+   "layout": "impossible",
+   "tone": "eerie",
+   "size": "large",
+   "timeOfDay": "dusk",
+   "terrain": "floating-inverted, stairs, portals",
+   "landmarks": [
+    "Folded Dimension: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of marbled paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "impossible teal",
+     "midnight",
+     "violet",
+     "mirror grey"
+    ],
+    "types": [
+     "marbled",
+     "chiyogami",
+     "tracing"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Marmar",
+     "role": "shadow puppeteer",
+     "personality": "grumpy but kind",
+     "story": "Marmar the shadow puppeteer is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Brilin",
+     "role": "time-keeper",
+     "personality": "mischievous",
+     "story": "Brilin knows a secret of Folded Dimension but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "axolotl",
+    "koi",
+    "heron"
+   ],
+   "activities": [
+    "Solve a geometry-bending puzzle",
+    "Find the way when up becomes down"
+   ],
+   "quests": [
+    {
+     "id": "p326-main",
+     "title": "Restore Folded Dimension",
+     "giver": "Marmar",
+     "kind": "use-fold",
+     "summary": "Help Marmar restore the creases of Folded Dimension."
+    },
+    {
+     "id": "p326-side",
+     "title": "Brilin's request",
+     "giver": "Brilin",
+     "kind": "talk",
+     "summary": "A small favour for Brilin the time-keeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Pressed pattern card of Folded Dimension"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p326-main"
+    ],
+    "opens": [
+     327
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 104,
+    "instruments": [
+     "glass-free tissue harmonica",
+     "reversed rustles"
+    ],
+    "mood": "eerie",
+    "ambience": "distant page-turns with axolotl calls"
+   },
+   "visualIdentity": "Dusk over Folded Dimension: impossible teal marbled floating inverted, purple sky of layered sheets, framed by stairs.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 327,
+   "name": "The World of Paper Shadows",
+   "chapter": 7,
+   "brief": "Living paper silhouettes.",
+   "description": "Living paper silhouettes. Mysterious and large, World of Paper Shadows is seen in the golden hour, built from foil, tracing, chiyogami paper in violet and midnight.",
+   "layout": "impossible",
+   "tone": "mysterious",
+   "size": "large",
+   "timeOfDay": "golden hour",
+   "terrain": "floating-inverted, stairs, portals",
+   "landmarks": [
+    "World of Paper Shadows: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of foil paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "violet",
+     "midnight",
+     "impossible teal",
+     "mirror grey"
+    ],
+    "types": [
+     "foil",
+     "tracing",
+     "chiyogami"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Miquil",
+     "role": "dream-cartographer",
+     "personality": "dramatic",
+     "story": "Miquil the dream-cartographer is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Holloba",
+     "role": "riddle keeper",
+     "personality": "chatty",
+     "story": "Holloba knows a secret of World of Paper Shadows but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "moth",
+    "koi",
+    "axolotl"
+   ],
+   "activities": [
+    "Solve a geometry-bending puzzle",
+    "Find the way when up becomes down"
+   ],
+   "quests": [
+    {
+     "id": "p327-main",
+     "title": "Restore World of Paper Shadows",
+     "giver": "Miquil",
+     "kind": "reach",
+     "summary": "Help Miquil restore the creases of World of Paper Shadows."
+    },
+    {
+     "id": "p327-side",
+     "title": "Holloba's request",
+     "giver": "Holloba",
+     "kind": "collect",
+     "summary": "A small favour for Holloba the riddle keeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Sparkling seal of World of Paper Shadows"
+   },
+   "secrets": [
+    "A hidden fold leads to secret page 331."
+   ],
+   "secretOpens": [
+    331
+   ],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p327-main"
+    ],
+    "opens": [
+     328
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 97,
+    "instruments": [
+     "echoing card bells",
+     "reversed rustles"
+    ],
+    "mood": "mysterious",
+    "ambience": "soft creasing with moth calls"
+   },
+   "visualIdentity": "Golden hour over World of Paper Shadows: violet foil floating inverted, long amber shadows from each fold, framed by stairs.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 328,
+   "name": "The Giant Origami Machine",
+   "chapter": 7,
+   "brief": "An enormous transforming machine.",
+   "description": "An enormous transforming machine. Mysterious and enormous, Giant Origami Machine is seen at night, built from tracing, chiyogami, foil paper in violet and impossible teal.",
+   "layout": "impossible",
+   "tone": "mysterious",
+   "size": "enormous",
+   "timeOfDay": "night",
+   "terrain": "floating-inverted, stairs, portals",
+   "landmarks": [
+    "Giant Origami Machine: the page's centrepiece, folded at towering scale",
+    "a pop-up archway of tracing paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "violet",
+     "impossible teal",
+     "magenta",
+     "mirror grey"
+    ],
+    "types": [
+     "tracing",
+     "chiyogami",
+     "foil"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Briash",
+     "role": "shadow puppeteer",
+     "personality": "dramatic",
+     "story": "Briash the shadow puppeteer is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Rahollo",
+     "role": "riddle keeper",
+     "personality": "chatty",
+     "story": "Rahollo knows a secret of Giant Origami Machine but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "hare",
+    "moth",
+    "heron"
+   ],
+   "activities": [
+    "Solve a geometry-bending puzzle",
+    "Find the way when up becomes down"
+   ],
+   "quests": [
+    {
+     "id": "p328-main",
+     "title": "Restore Giant Origami Machine",
+     "giver": "Briash",
+     "kind": "deliver",
+     "summary": "Help Briash restore the creases of Giant Origami Machine."
+    },
+    {
+     "id": "p328-side",
+     "title": "Rahollo's request",
+     "giver": "Rahollo",
+     "kind": "talk",
+     "summary": "A small favour for Rahollo the riddle keeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Pressed ribbon of Giant Origami Machine"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p328-main"
+    ],
+    "opens": [
+     329
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 93,
+    "instruments": [
+     "echoing card bells",
+     "reversed rustles"
+    ],
+    "mood": "mysterious",
+    "ambience": "paper rustle with hare calls"
+   },
+   "visualIdentity": "Night over Giant Origami Machine: violet tracing floating inverted, lantern-lit paper glowing from inside, framed by stairs.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 329,
+   "name": "The Moving Page City",
+   "chapter": 7,
+   "brief": "A city on a shifting page.",
+   "description": "A city on a shifting page. Festive and large, Moving Page City is seen by starlight, built from vellum, chiyogami, foil paper in midnight and magenta.",
+   "layout": "city",
+   "tone": "festive",
+   "size": "large",
+   "timeOfDay": "starlight",
+   "terrain": "grid-streets, blocks, plaza, rooftops",
+   "landmarks": [
+    "Moving Page City: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of vellum paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "midnight",
+     "magenta",
+     "mirror grey",
+     "violet"
+    ],
+    "types": [
+     "vellum",
+     "chiyogami",
+     "foil"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Ragin",
+     "role": "door-warden",
+     "personality": "shy",
+     "story": "Ragin the door-warden is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Ruezan",
+     "role": "shadow puppeteer",
+     "personality": "gentle",
+     "story": "Ruezan knows a secret of Moving Page City but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "heron",
+    "moth",
+    "chameleon"
+   ],
+   "activities": [
+    "Help residents across districts",
+    "Rooftop route"
+   ],
+   "quests": [
+    {
+     "id": "p329-main",
+     "title": "Restore Moving Page City",
+     "giver": "Ragin",
+     "kind": "collect",
+     "summary": "Help Ragin restore the creases of Moving Page City."
+    },
+    {
+     "id": "p329-side",
+     "title": "Ruezan's request",
+     "giver": "Ruezan",
+     "kind": "collect",
+     "summary": "A small favour for Ruezan the shadow puppeteer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Tiny stamp of Moving Page City"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "sled"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p329-main"
+    ],
+    "opens": [
+     330
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 87,
+    "instruments": [
+     "reversed rustles",
+     "detuned music box"
+    ],
+    "mood": "festive",
+    "ambience": "paper rustle with heron calls"
+   },
+   "visualIdentity": "Starlight over Moving Page City: midnight vellum grid streets, pin-pricked star sheets overhead, framed by blocks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 330,
+   "name": "The Paper Time Garden",
+   "chapter": 7,
+   "brief": "A landscape where seasons change rapidly.",
+   "description": "A landscape where seasons change rapidly. Challenging and large, Paper Time Garden is seen at dusk, built from vellum, tracing, foil paper in mirror grey and impossible teal.",
+   "layout": "impossible",
+   "tone": "challenging",
+   "size": "large",
+   "timeOfDay": "dusk",
+   "terrain": "floating-inverted, stairs, portals",
+   "landmarks": [
+    "Paper Time Garden: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of vellum paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "mirror grey",
+     "impossible teal",
+     "magenta",
+     "midnight"
+    ],
+    "types": [
+     "vellum",
+     "tracing",
+     "foil"
+    ],
+    "pattern": "pinstripe"
+   },
+   "npcs": [
+    {
+     "name": "Tobtob",
+     "role": "door-warden",
+     "personality": "shy",
+     "story": "Tobtob the door-warden is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Raash",
+     "role": "shadow puppeteer",
+     "personality": "mischievous",
+     "story": "Raash knows a secret of Paper Time Garden but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "hare",
+    "cat",
+    "heron"
+   ],
+   "activities": [
+    "Solve a geometry-bending puzzle",
+    "Find the way when up becomes down"
+   ],
+   "quests": [
+    {
+     "id": "p330-main",
+     "title": "Restore Paper Time Garden",
+     "giver": "Tobtob",
+     "kind": "reach",
+     "summary": "Help Tobtob restore the creases of Paper Time Garden."
+    },
+    {
+     "id": "p330-side",
+     "title": "Raash's request",
+     "giver": "Raash",
+     "kind": "reach",
+     "summary": "A small favour for Raash the shadow puppeteer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Tiny ribbon of Paper Time Garden"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p330-main"
+    ],
+    "opens": [
+     332
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 139,
+    "instruments": [
+     "echoing card bells",
+     "detuned music box"
+    ],
+    "mood": "challenging",
+    "ambience": "fluttering sheets with hare calls"
+   },
+   "visualIdentity": "Dusk over Paper Time Garden: mirror grey vellum floating inverted, purple sky of layered sheets, framed by stairs.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 331,
+   "name": "The World Beneath the Fold",
+   "chapter": 7,
+   "brief": "A secret world under a crease.",
+   "description": "A secret world under a crease. Mysterious and large, World Beneath the Fold is seen in the morning, built from vellum, tracing, foil paper in midnight and impossible teal.",
+   "layout": "caves",
+   "tone": "mysterious",
+   "size": "large",
+   "timeOfDay": "morning",
+   "terrain": "tunnels, chambers, roof",
+   "landmarks": [
+    "World Beneath the Fold: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of vellum paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "midnight",
+     "impossible teal",
+     "mirror grey",
+     "violet"
+    ],
+    "types": [
+     "vellum",
+     "tracing",
+     "foil"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Quiltem",
+     "role": "dream-cartographer",
+     "personality": "forgetful",
+     "story": "Quiltem the dream-cartographer is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Nimdax",
+     "role": "gravity gardener",
+     "personality": "chatty",
+     "story": "Nimdax knows a secret of World Beneath the Fold but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "koi",
+    "chameleon",
+    "axolotl"
+   ],
+   "activities": [
+    "Light the dark tunnels",
+    "Squeeze through narrow folds"
+   ],
+   "quests": [
+    {
+     "id": "p331-main",
+     "title": "Restore World Beneath the Fold",
+     "giver": "Quiltem",
+     "kind": "deliver",
+     "summary": "Help Quiltem restore the creases of World Beneath the Fold."
+    },
+    {
+     "id": "p331-side",
+     "title": "Nimdax's request",
+     "giver": "Nimdax",
+     "kind": "collect",
+     "summary": "A small favour for Nimdax the gravity gardener."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Printed seal of World Beneath the Fold"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p331-main"
+    ],
+    "opens": [
+     332
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 110,
+    "instruments": [
+     "detuned music box",
+     "reversed rustles"
+    ],
+    "mood": "mysterious",
+    "ambience": "distant page-turns with koi calls"
+   },
+   "visualIdentity": "Morning over World Beneath the Fold: midnight vellum tunnels, clear light on crisp creases, framed by chambers.",
+   "cinematic": false,
+   "secretPage": true,
+   "secretFrom": 327,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 332,
+   "name": "The Upside-Down Ocean",
+   "chapter": 7,
+   "brief": "An ocean suspended overhead.",
+   "description": "An ocean suspended overhead. Eerie and small, Upside-Down Ocean is seen in the morning, built from foil, marbled, chiyogami paper in mirror grey and violet.",
+   "layout": "ocean",
+   "tone": "eerie",
+   "size": "small",
+   "timeOfDay": "morning",
+   "terrain": "open-sea, rafts, waves; water as layered blue tissue strips",
+   "landmarks": [
+    "Upside-Down Ocean: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of foil paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "mirror grey",
+     "violet",
+     "impossible teal",
+     "magenta"
+    ],
+    "types": [
+     "foil",
+     "marbled",
+     "chiyogami"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Temtob",
+     "role": "time-keeper",
+     "personality": "wise",
+     "story": "Temtob the time-keeper is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Bribri",
+     "role": "door-warden",
+     "personality": "proud",
+     "story": "Bribri knows a secret of Upside-Down Ocean but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "moth",
+    "koi",
+    "heron"
+   ],
+   "activities": [
+    "Sail the open paper sea",
+    "Ride paper waves"
+   ],
+   "quests": [
+    {
+     "id": "p332-main",
+     "title": "Restore Upside-Down Ocean",
+     "giver": "Temtob",
+     "kind": "collect",
+     "summary": "Help Temtob restore the creases of Upside-Down Ocean."
+    },
+    {
+     "id": "p332-side",
+     "title": "Bribri's request",
+     "giver": "Bribri",
+     "kind": "collect",
+     "summary": "A small favour for Bribri the door-warden."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Sparkling stamp of Upside-Down Ocean"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p332-main"
+    ],
+    "opens": [
+     333
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 94,
+    "instruments": [
+     "glass-free tissue harmonica",
+     "detuned music box"
+    ],
+    "mood": "eerie",
+    "ambience": "paper rustle with moth calls"
+   },
+   "visualIdentity": "Morning over Upside-Down Ocean: mirror grey foil open sea, clear light on crisp creases, framed by rafts.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 333,
+   "name": "The Infinite Staircase Library",
+   "chapter": 7,
+   "brief": "A vertical library maze.",
+   "description": "A vertical library maze. Cosy and enormous, Infinite Staircase Library is seen at night, built from vellum, foil, tracing paper in violet and mirror grey.",
+   "layout": "maze",
+   "tone": "cosy",
+   "size": "enormous",
+   "timeOfDay": "night",
+   "terrain": "maze-walls, centre-goal",
+   "landmarks": [
+    "Infinite Staircase Library: the page's centrepiece, folded at towering scale",
+    "a pop-up statue of vellum paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "violet",
+     "mirror grey",
+     "impossible teal",
+     "magenta"
+    ],
+    "types": [
+     "vellum",
+     "foil",
+     "tracing"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Wrenvel",
+     "role": "riddle keeper",
+     "personality": "dramatic",
+     "story": "Wrenvel the riddle keeper is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Itora",
+     "role": "gravity gardener",
+     "personality": "nervous",
+     "story": "Itora knows a secret of Infinite Staircase Library but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "cat",
+    "chameleon",
+    "axolotl"
+   ],
+   "activities": [
+    "Find the centre of Infinite Staircase Library",
+    "Fold-pattern doors that open in sequence"
+   ],
+   "quests": [
+    {
+     "id": "p333-main",
+     "title": "Restore Infinite Staircase Library",
+     "giver": "Wrenvel",
+     "kind": "reach",
+     "summary": "Help Wrenvel restore the creases of Infinite Staircase Library."
+    },
+    {
+     "id": "p333-side",
+     "title": "Itora's request",
+     "giver": "Itora",
+     "kind": "reach",
+     "summary": "A small favour for Itora the gravity gardener."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Pressed seal of Infinite Staircase Library"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p333-main"
+    ],
+    "opens": [
+     334
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 83,
+    "instruments": [
+     "detuned music box",
+     "reversed rustles"
+    ],
+    "mood": "cosy",
+    "ambience": "paper rustle with cat calls"
+   },
+   "visualIdentity": "Night over Infinite Staircase Library: violet vellum maze walls, lantern-lit paper glowing from inside, framed by centre goal.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 334,
+   "name": "The Paper Puzzle Universe",
+   "chapter": 7,
+   "brief": "A world built from puzzles.",
+   "description": "A world built from puzzles. Peaceful and small, Paper Puzzle Universe is seen in the afternoon, built from vellum, chiyogami, tracing paper in mirror grey and magenta.",
+   "layout": "space",
+   "tone": "peaceful",
+   "size": "small",
+   "timeOfDay": "afternoon",
+   "terrain": "planetoids, star-field, low-gravity",
+   "landmarks": [
+    "Paper Puzzle Universe: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of vellum paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "mirror grey",
+     "magenta",
+     "impossible teal",
+     "midnight"
+    ],
+    "types": [
+     "vellum",
+     "chiyogami",
+     "tracing"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Ashhollo",
+     "role": "riddle keeper",
+     "personality": "shy",
+     "story": "Ashhollo the riddle keeper is losing a song to the Unfolding."
+    },
+    {
+     "name": "Tobtob",
+     "role": "mirror-smith",
+     "personality": "nervous",
+     "story": "Tobtob knows a secret of Paper Puzzle Universe but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "cat",
+    "heron",
+    "chameleon"
+   ],
+   "activities": [
+    "Low-gravity leaps between planetoids",
+    "Star-map puzzle"
+   ],
+   "quests": [
+    {
+     "id": "p334-main",
+     "title": "Restore Paper Puzzle Universe",
+     "giver": "Ashhollo",
+     "kind": "talk",
+     "summary": "Help Ashhollo restore the creases of Paper Puzzle Universe."
+    },
+    {
+     "id": "p334-side",
+     "title": "Tobtob's request",
+     "giver": "Tobtob",
+     "kind": "collect",
+     "summary": "A small favour for Tobtob the mirror-smith."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Sparkling charm of Paper Puzzle Universe"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p334-main"
+    ],
+    "opens": [
+     335
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 77,
+    "instruments": [
+     "detuned music box",
+     "echoing card bells"
+    ],
+    "mood": "peaceful",
+    "ambience": "paper rustle with cat calls"
+   },
+   "visualIdentity": "Afternoon over Paper Puzzle Universe: mirror grey vellum planetoids, warm side-light on every fold, framed by star field.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 335,
+   "name": "The Giant Origami Animal",
+   "chapter": 7,
+   "brief": "A landscape-sized creature.",
+   "description": "A landscape-sized creature. Mysterious and enormous, Giant Origami Animal is seen in the golden hour, built from tracing, vellum, marbled paper in violet and magenta.",
+   "layout": "impossible",
+   "tone": "mysterious",
+   "size": "enormous",
+   "timeOfDay": "golden hour",
+   "terrain": "floating-inverted, stairs, portals",
+   "landmarks": [
+    "Giant Origami Animal: the page's centrepiece, folded at towering scale",
+    "a pop-up monument of tracing paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "violet",
+     "magenta",
+     "mirror grey",
+     "midnight"
+    ],
+    "types": [
+     "tracing",
+     "vellum",
+     "marbled"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Pipori",
+     "role": "door-warden",
+     "personality": "grumpy but kind",
+     "story": "Pipori the door-warden is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Temzan",
+     "role": "gravity gardener",
+     "personality": "nervous",
+     "story": "Temzan knows a secret of Giant Origami Animal but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "axolotl",
+    "heron",
+    "cat"
+   ],
+   "activities": [
+    "Solve a geometry-bending puzzle",
+    "Find the way when up becomes down"
+   ],
+   "quests": [
+    {
+     "id": "p335-main",
+     "title": "Restore Giant Origami Animal",
+     "giver": "Pipori",
+     "kind": "deliver",
+     "summary": "Help Pipori restore the creases of Giant Origami Animal."
+    },
+    {
+     "id": "p335-side",
+     "title": "Temzan's request",
+     "giver": "Temzan",
+     "kind": "deliver",
+     "summary": "A small favour for Temzan the gravity gardener."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Pressed charm of Giant Origami Animal"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p335-main"
+    ],
+    "opens": [
+     336
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 108,
+    "instruments": [
+     "reversed rustles",
+     "glass-free tissue harmonica"
+    ],
+    "mood": "mysterious",
+    "ambience": "distant page-turns with axolotl calls"
+   },
+   "visualIdentity": "Golden hour over Giant Origami Animal: violet tracing floating inverted, long amber shadows from each fold, framed by stairs.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 336,
+   "name": "The World of Broken Pages",
+   "chapter": 7,
+   "brief": "A shattered paper landscape.",
+   "description": "A shattered paper landscape. Peaceful and large, World of Broken Pages is seen in a storm, built from marbled, tracing, foil paper in scarlet and mirror grey.",
+   "layout": "impossible",
+   "tone": "peaceful",
+   "size": "large",
+   "timeOfDay": "storm",
+   "terrain": "floating-inverted, stairs, portals",
+   "landmarks": [
+    "World of Broken Pages: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of marbled paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "scarlet",
+     "mirror grey",
+     "magenta",
+     "impossible teal"
+    ],
+    "types": [
+     "marbled",
+     "tracing",
+     "foil"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Lokai",
+     "role": "time-keeper",
+     "personality": "grumpy but kind",
+     "story": "Lokai the time-keeper is losing a song to the Unfolding."
+    },
+    {
+     "name": "Zanash",
+     "role": "gravity gardener",
+     "personality": "patient",
+     "story": "Zanash knows a secret of World of Broken Pages but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "chameleon",
+    "koi",
+    "axolotl"
+   ],
+   "activities": [
+    "Solve a geometry-bending puzzle",
+    "Find the way when up becomes down"
+   ],
+   "quests": [
+    {
+     "id": "p336-main",
+     "title": "Restore World of Broken Pages",
+     "giver": "Lokai",
+     "kind": "deliver",
+     "summary": "Help Lokai restore the creases of World of Broken Pages."
+    },
+    {
+     "id": "p336-side",
+     "title": "Zanash's request",
+     "giver": "Zanash",
+     "kind": "deliver",
+     "summary": "A small favour for Zanash the gravity gardener."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Printed bookmark of World of Broken Pages"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p336-main"
+    ],
+    "opens": [
+     337
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 69,
+    "instruments": [
+     "glass-free tissue harmonica",
+     "detuned music box"
+    ],
+    "mood": "peaceful",
+    "ambience": "distant page-turns with chameleon calls"
+   },
+   "visualIdentity": "Storm over World of Broken Pages: scarlet marbled floating inverted, flickering paper lightning, framed by stairs.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 337,
+   "name": "The Floating Castle",
+   "chapter": 7,
+   "brief": "A castle drifting in the sky.",
+   "description": "A castle drifting in the sky. Epic and small, Floating Castle is seen under an aurora, built from marbled, foil, chiyogami paper in mirror grey and violet.",
+   "layout": "sky",
+   "tone": "epic",
+   "size": "small",
+   "timeOfDay": "aurora",
+   "terrain": "floating-islands, cloud-steps, void",
+   "landmarks": [
+    "Floating Castle: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of marbled paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "mirror grey",
+     "violet",
+     "midnight",
+     "impossible teal"
+    ],
+    "types": [
+     "marbled",
+     "foil",
+     "chiyogami"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Mimar",
+     "role": "gravity gardener",
+     "personality": "curious",
+     "story": "Mimar the gravity gardener is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Tobhollo",
+     "role": "mirror-smith",
+     "personality": "nervous",
+     "story": "Tobhollo knows a secret of Floating Castle but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "heron",
+    "hare",
+    "chameleon"
+   ],
+   "activities": [
+    "Glide between floating islands",
+    "Ride updrafts"
+   ],
+   "quests": [
+    {
+     "id": "p337-main",
+     "title": "Restore Floating Castle",
+     "giver": "Mimar",
+     "kind": "deliver",
+     "summary": "Help Mimar restore the creases of Floating Castle."
+    },
+    {
+     "id": "p337-side",
+     "title": "Tobhollo's request",
+     "giver": "Tobhollo",
+     "kind": "talk",
+     "summary": "A small favour for Tobhollo the mirror-smith."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Tiny charm of Floating Castle"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p337-main"
+    ],
+    "opens": [
+     338
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 143,
+    "instruments": [
+     "echoing card bells",
+     "glass-free tissue harmonica"
+    ],
+    "mood": "epic",
+    "ambience": "paper rustle with heron calls"
+   },
+   "visualIdentity": "Aurora over Floating Castle: mirror grey marbled floating islands, ribbons of tissue aurora, framed by cloud steps.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 338,
+   "name": "The Paper Dimension Train",
+   "chapter": 7,
+   "brief": "A train crossing impossible worlds.",
+   "description": "A train crossing impossible worlds. Cosy and large, Paper Dimension Train is seen at night, built from marbled, tracing, foil paper in magenta and mirror grey.",
+   "layout": "bridges",
+   "tone": "cosy",
+   "size": "large",
+   "timeOfDay": "night",
+   "terrain": "gaps, bridges, pillars; water as layered blue tissue strips",
+   "landmarks": [
+    "Paper Dimension Train: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of marbled paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "magenta",
+     "mirror grey",
+     "impossible teal",
+     "midnight"
+    ],
+    "types": [
+     "marbled",
+     "tracing",
+     "foil"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Tessdax",
+     "role": "gravity gardener",
+     "personality": "wise",
+     "story": "Tessdax the gravity gardener is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Rarue",
+     "role": "dream-cartographer",
+     "personality": "nervous",
+     "story": "Rarue knows a secret of Paper Dimension Train but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "axolotl",
+    "heron",
+    "moth"
+   ],
+   "activities": [
+    "Repair broken crossings with folded planks",
+    "Balance across swaying paper spans"
+   ],
+   "quests": [
+    {
+     "id": "p338-main",
+     "title": "Restore Paper Dimension Train",
+     "giver": "Tessdax",
+     "kind": "collect",
+     "summary": "Help Tessdax restore the creases of Paper Dimension Train."
+    },
+    {
+     "id": "p338-side",
+     "title": "Rarue's request",
+     "giver": "Rarue",
+     "kind": "talk",
+     "summary": "A small favour for Rarue the dream-cartographer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Printed stamp of Paper Dimension Train"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p338-main"
+    ],
+    "opens": [
+     339
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 67,
+    "instruments": [
+     "detuned music box",
+     "glass-free tissue harmonica"
+    ],
+    "mood": "cosy",
+    "ambience": "paper rustle with axolotl calls"
+   },
+   "visualIdentity": "Night over Paper Dimension Train: magenta marbled gaps, lantern-lit paper glowing from inside, framed by bridges.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 339,
+   "name": "The World of Giant Shadows",
+   "chapter": 7,
+   "brief": "A strange shadow-filled land.",
+   "description": "A strange shadow-filled land. Mysterious and large, World of Giant Shadows is seen at dawn, built from marbled, vellum, foil paper in magenta and mirror grey.",
+   "layout": "impossible",
+   "tone": "mysterious",
+   "size": "large",
+   "timeOfDay": "dawn",
+   "terrain": "floating-inverted, stairs, portals",
+   "landmarks": [
+    "World of Giant Shadows: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of marbled paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "magenta",
+     "mirror grey",
+     "midnight",
+     "impossible teal"
+    ],
+    "types": [
+     "marbled",
+     "vellum",
+     "foil"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Fenpell",
+     "role": "mirror-smith",
+     "personality": "forgetful",
+     "story": "Fenpell the mirror-smith is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Daxsab",
+     "role": "time-keeper",
+     "personality": "chatty",
+     "story": "Daxsab knows a secret of World of Giant Shadows but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "cat",
+    "koi",
+    "chameleon"
+   ],
+   "activities": [
+    "Solve a geometry-bending puzzle",
+    "Find the way when up becomes down"
+   ],
+   "quests": [
+    {
+     "id": "p339-main",
+     "title": "Restore World of Giant Shadows",
+     "giver": "Fenpell",
+     "kind": "reach",
+     "summary": "Help Fenpell restore the creases of World of Giant Shadows."
+    },
+    {
+     "id": "p339-side",
+     "title": "Daxsab's request",
+     "giver": "Daxsab",
+     "kind": "deliver",
+     "summary": "A small favour for Daxsab the time-keeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Tiny bookmark of World of Giant Shadows"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p339-main"
+    ],
+    "opens": [
+     340
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 93,
+    "instruments": [
+     "detuned music box",
+     "echoing card bells"
+    ],
+    "mood": "mysterious",
+    "ambience": "paper rustle with cat calls"
+   },
+   "visualIdentity": "Dawn over World of Giant Shadows: magenta marbled floating inverted, pink light through tissue clouds, framed by stairs.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 340,
+   "name": "The Folded Moon World",
+   "chapter": 7,
+   "brief": "A world built from lunar folds.",
+   "description": "A world built from lunar folds. Cosy and small, Folded Moon World is seen under an aurora, built from vellum, foil, chiyogami paper in silver and midnight.",
+   "layout": "space",
+   "tone": "cosy",
+   "size": "small",
+   "timeOfDay": "aurora",
+   "terrain": "planetoids, star-field, low-gravity",
+   "landmarks": [
+    "Folded Moon World: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of vellum paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "silver",
+     "midnight",
+     "mirror grey",
+     "violet"
+    ],
+    "types": [
+     "vellum",
+     "foil",
+     "chiyogami"
+    ],
+    "pattern": "pinstripe"
+   },
+   "npcs": [
+    {
+     "name": "Ginzan",
+     "role": "riddle keeper",
+     "personality": "cheerful",
+     "story": "Ginzan the riddle keeper is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Tessra",
+     "role": "shadow puppeteer",
+     "personality": "chatty",
+     "story": "Tessra knows a secret of Folded Moon World but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "moth",
+    "hare",
+    "chameleon"
+   ],
+   "activities": [
+    "Low-gravity leaps between planetoids",
+    "Star-map puzzle"
+   ],
+   "quests": [
+    {
+     "id": "p340-main",
+     "title": "Restore Folded Moon World",
+     "giver": "Ginzan",
+     "kind": "collect",
+     "summary": "Help Ginzan restore the creases of Folded Moon World."
+    },
+    {
+     "id": "p340-side",
+     "title": "Tessra's request",
+     "giver": "Tessra",
+     "kind": "deliver",
+     "summary": "A small favour for Tessra the shadow puppeteer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 11,
+    "goldenCrease": 1,
+    "special": "Tiny stamp of Folded Moon World"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p340-main"
+    ],
+    "opens": [
+     341
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 81,
+    "instruments": [
+     "reversed rustles",
+     "glass-free tissue harmonica"
+    ],
+    "mood": "cosy",
+    "ambience": "paper rustle with moth calls"
+   },
+   "visualIdentity": "Aurora over Folded Moon World: silver vellum planetoids, ribbons of tissue aurora, framed by star field.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 341,
+   "name": "The Infinite Garden",
+   "chapter": 7,
+   "brief": "A garden with endless paths.",
+   "description": "A garden with endless paths. Playful and enormous, Infinite Garden is seen under an aurora, built from vellum, marbled, chiyogami paper in magenta and midnight.",
+   "layout": "impossible",
+   "tone": "playful",
+   "size": "enormous",
+   "timeOfDay": "aurora",
+   "terrain": "floating-inverted, stairs, portals",
+   "landmarks": [
+    "Infinite Garden: the page's centrepiece, folded at towering scale",
+    "a pop-up archway of vellum paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "magenta",
+     "midnight",
+     "impossible teal",
+     "violet"
+    ],
+    "types": [
+     "vellum",
+     "marbled",
+     "chiyogami"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Veltem",
+     "role": "gravity gardener",
+     "personality": "curious",
+     "story": "Veltem the gravity gardener is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Quiloak",
+     "role": "riddle keeper",
+     "personality": "mischievous",
+     "story": "Quiloak knows a secret of Infinite Garden but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "heron",
+    "koi",
+    "moth"
+   ],
+   "activities": [
+    "Solve a geometry-bending puzzle",
+    "Find the way when up becomes down"
+   ],
+   "quests": [
+    {
+     "id": "p341-main",
+     "title": "Restore Infinite Garden",
+     "giver": "Veltem",
+     "kind": "use-fold",
+     "summary": "Help Veltem restore the creases of Infinite Garden."
+    },
+    {
+     "id": "p341-side",
+     "title": "Quiloak's request",
+     "giver": "Quiloak",
+     "kind": "collect",
+     "summary": "A small favour for Quiloak the riddle keeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 11,
+    "goldenCrease": 1,
+    "special": "Antique charm of Infinite Garden"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p341-main"
+    ],
+    "opens": [
+     342
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 94,
+    "instruments": [
+     "detuned music box",
+     "echoing card bells"
+    ],
+    "mood": "playful",
+    "ambience": "distant page-turns with heron calls"
+   },
+   "visualIdentity": "Aurora over Infinite Garden: magenta vellum floating inverted, ribbons of tissue aurora, framed by stairs.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 342,
+   "name": "The World of Changing Seasons",
+   "chapter": 7,
+   "brief": "A landscape that transforms.",
+   "description": "A landscape that transforms. Festive and medium, World of Changing Seasons is seen in the afternoon, built from tracing, foil, vellum paper in magenta and impossible teal.",
+   "layout": "impossible",
+   "tone": "festive",
+   "size": "medium",
+   "timeOfDay": "afternoon",
+   "terrain": "floating-inverted, stairs, portals",
+   "landmarks": [
+    "World of Changing Seasons: the page's centrepiece, folded at grand scale",
+    "a pop-up well of tracing paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "magenta",
+     "impossible teal",
+     "mirror grey",
+     "midnight"
+    ],
+    "types": [
+     "tracing",
+     "foil",
+     "vellum"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Lokai",
+     "role": "shadow puppeteer",
+     "personality": "curious",
+     "story": "Lokai the shadow puppeteer is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Pipvel",
+     "role": "dream-cartographer",
+     "personality": "gentle",
+     "story": "Pipvel knows a secret of World of Changing Seasons but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "hare",
+    "koi",
+    "chameleon"
+   ],
+   "activities": [
+    "Solve a geometry-bending puzzle",
+    "Find the way when up becomes down"
+   ],
+   "quests": [
+    {
+     "id": "p342-main",
+     "title": "Restore World of Changing Seasons",
+     "giver": "Lokai",
+     "kind": "talk",
+     "summary": "Help Lokai restore the creases of World of Changing Seasons."
+    },
+    {
+     "id": "p342-side",
+     "title": "Pipvel's request",
+     "giver": "Pipvel",
+     "kind": "reach",
+     "summary": "A small favour for Pipvel the dream-cartographer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Sparkling bookmark of World of Changing Seasons"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p342-main"
+    ],
+    "opens": [
+     343
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 91,
+    "instruments": [
+     "reversed rustles",
+     "echoing card bells"
+    ],
+    "mood": "festive",
+    "ambience": "distant page-turns with hare calls"
+   },
+   "visualIdentity": "Afternoon over World of Changing Seasons: magenta tracing floating inverted, warm side-light on every fold, framed by stairs.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 343,
+   "name": "The Paper Portal Network",
+   "chapter": 7,
+   "brief": "A world of interconnected portals.",
+   "description": "A world of interconnected portals. Cosy and small, Paper Portal Network is seen in the golden hour, built from tracing, vellum, chiyogami paper in mirror grey and midnight.",
+   "layout": "impossible",
+   "tone": "cosy",
+   "size": "small",
+   "timeOfDay": "golden hour",
+   "terrain": "floating-inverted, stairs, portals",
+   "landmarks": [
+    "Paper Portal Network: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of tracing paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "mirror grey",
+     "midnight",
+     "impossible teal",
+     "violet"
+    ],
+    "types": [
+     "tracing",
+     "vellum",
+     "chiyogami"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Tobwren",
+     "role": "shadow puppeteer",
+     "personality": "wise",
+     "story": "Tobwren the shadow puppeteer is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Nimoak",
+     "role": "door-warden",
+     "personality": "proud",
+     "story": "Nimoak knows a secret of Paper Portal Network but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "axolotl",
+    "heron",
+    "chameleon"
+   ],
+   "activities": [
+    "Solve a geometry-bending puzzle",
+    "Find the way when up becomes down"
+   ],
+   "quests": [
+    {
+     "id": "p343-main",
+     "title": "Restore Paper Portal Network",
+     "giver": "Tobwren",
+     "kind": "collect",
+     "summary": "Help Tobwren restore the creases of Paper Portal Network."
+    },
+    {
+     "id": "p343-side",
+     "title": "Nimoak's request",
+     "giver": "Nimoak",
+     "kind": "deliver",
+     "summary": "A small favour for Nimoak the door-warden."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Pressed charm of Paper Portal Network"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p343-main"
+    ],
+    "opens": [
+     344
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 65,
+    "instruments": [
+     "detuned music box",
+     "echoing card bells"
+    ],
+    "mood": "cosy",
+    "ambience": "fluttering sheets with axolotl calls"
+   },
+   "visualIdentity": "Golden hour over Paper Portal Network: mirror grey tracing floating inverted, long amber shadows from each fold, framed by stairs.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 344,
+   "name": "The Upside-Down Waterfall",
+   "chapter": 7,
+   "brief": "A waterfall rising into the sky.",
+   "description": "A waterfall rising into the sky. Cosy and medium, Upside-Down Waterfall is seen at night, built from tracing, vellum, marbled paper in impossible teal and magenta.",
+   "layout": "riverbank",
+   "tone": "cosy",
+   "size": "medium",
+   "timeOfDay": "night",
+   "terrain": "river, banks, island; water as layered blue tissue strips",
+   "landmarks": [
+    "Upside-Down Waterfall: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of tracing paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "impossible teal",
+     "magenta",
+     "violet",
+     "midnight"
+    ],
+    "types": [
+     "tracing",
+     "vellum",
+     "marbled"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Quilrue",
+     "role": "door-warden",
+     "personality": "cheerful",
+     "story": "Quilrue the door-warden is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Wrengin",
+     "role": "time-keeper",
+     "personality": "chatty",
+     "story": "Wrengin knows a secret of Upside-Down Waterfall but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "heron",
+    "koi",
+    "axolotl"
+   ],
+   "activities": [
+    "Follow the river to its source",
+    "Ferry passengers"
+   ],
+   "quests": [
+    {
+     "id": "p344-main",
+     "title": "Restore Upside-Down Waterfall",
+     "giver": "Quilrue",
+     "kind": "deliver",
+     "summary": "Help Quilrue restore the creases of Upside-Down Waterfall."
+    },
+    {
+     "id": "p344-side",
+     "title": "Wrengin's request",
+     "giver": "Wrengin",
+     "kind": "deliver",
+     "summary": "A small favour for Wrengin the time-keeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 11,
+    "goldenCrease": 1,
+    "special": "Pressed bookmark of Upside-Down Waterfall"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p344-main"
+    ],
+    "opens": [
+     345
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 69,
+    "instruments": [
+     "detuned music box",
+     "glass-free tissue harmonica"
+    ],
+    "mood": "cosy",
+    "ambience": "paper rustle with heron calls"
+   },
+   "visualIdentity": "Night over Upside-Down Waterfall: impossible teal tracing river, lantern-lit paper glowing from inside, framed by banks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 345,
+   "name": "The World Inside a Folded Flower",
+   "chapter": 7,
+   "brief": "A miniature flower universe.",
+   "description": "A miniature flower universe. Playful and tiny, World Inside a Folded Flower is seen under an aurora, built from chiyogami, tracing, foil paper in mirror grey and violet.",
+   "layout": "space",
+   "tone": "playful",
+   "size": "tiny",
+   "timeOfDay": "aurora",
+   "terrain": "planetoids, star-field, low-gravity",
+   "landmarks": [
+    "World Inside a Folded Flower: the page's centrepiece, folded at miniature scale",
+    "a pop-up monument of chiyogami paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "mirror grey",
+     "violet",
+     "impossible teal",
+     "magenta"
+    ],
+    "types": [
+     "chiyogami",
+     "tracing",
+     "foil"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Linori",
+     "role": "time-keeper",
+     "personality": "grumpy but kind",
+     "story": "Linori the time-keeper is losing a song to the Unfolding."
+    },
+    {
+     "name": "Loito",
+     "role": "mirror-smith",
+     "personality": "patient",
+     "story": "Loito knows a secret of World Inside a Folded Flower but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "hare",
+    "axolotl",
+    "moth"
+   ],
+   "activities": [
+    "Low-gravity leaps between planetoids",
+    "Star-map puzzle"
+   ],
+   "quests": [
+    {
+     "id": "p345-main",
+     "title": "Restore World Inside a Folded Flower",
+     "giver": "Linori",
+     "kind": "use-fold",
+     "summary": "Help Linori restore the creases of World Inside a Folded Flower."
+    },
+    {
+     "id": "p345-side",
+     "title": "Loito's request",
+     "giver": "Loito",
+     "kind": "collect",
+     "summary": "A small favour for Loito the mirror-smith."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Antique pattern card of World Inside a Folded Flower"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p345-main"
+    ],
+    "opens": [
+     346
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 97,
+    "instruments": [
+     "echoing card bells",
+     "detuned music box"
+    ],
+    "mood": "playful",
+    "ambience": "soft creasing with hare calls"
+   },
+   "visualIdentity": "Aurora over World Inside a Folded Flower: mirror grey chiyogami planetoids, ribbons of tissue aurora, framed by star field.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 346,
+   "name": "The Infinite Hall of Mirrors",
+   "chapter": 7,
+   "brief": "A reflection maze.",
+   "description": "A reflection maze. Mysterious and large, Infinite Hall of Mirrors is seen at night, built from chiyogami, foil, vellum paper in impossible teal and mirror grey.",
+   "layout": "maze",
+   "tone": "mysterious",
+   "size": "large",
+   "timeOfDay": "night",
+   "terrain": "maze-walls, centre-goal",
+   "landmarks": [
+    "Infinite Hall of Mirrors: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of chiyogami paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "impossible teal",
+     "mirror grey",
+     "violet",
+     "midnight"
+    ],
+    "types": [
+     "chiyogami",
+     "foil",
+     "vellum"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Quilra",
+     "role": "time-keeper",
+     "personality": "forgetful",
+     "story": "Quilra the time-keeper is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Kaitem",
+     "role": "shadow puppeteer",
+     "personality": "patient",
+     "story": "Kaitem knows a secret of Infinite Hall of Mirrors but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "chameleon",
+    "koi",
+    "moth"
+   ],
+   "activities": [
+    "Find the centre of Infinite Hall of Mirrors",
+    "Fold-pattern doors that open in sequence"
+   ],
+   "quests": [
+    {
+     "id": "p346-main",
+     "title": "Restore Infinite Hall of Mirrors",
+     "giver": "Quilra",
+     "kind": "deliver",
+     "summary": "Help Quilra restore the creases of Infinite Hall of Mirrors."
+    },
+    {
+     "id": "p346-side",
+     "title": "Kaitem's request",
+     "giver": "Kaitem",
+     "kind": "reach",
+     "summary": "A small favour for Kaitem the shadow puppeteer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Pressed stamp of Infinite Hall of Mirrors"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p346-main"
+    ],
+    "opens": [
+     347
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 95,
+    "instruments": [
+     "detuned music box",
+     "glass-free tissue harmonica"
+    ],
+    "mood": "mysterious",
+    "ambience": "fluttering sheets with chameleon calls"
+   },
+   "visualIdentity": "Night over Infinite Hall of Mirrors: impossible teal chiyogami maze walls, lantern-lit paper glowing from inside, framed by centre goal.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 347,
+   "name": "The Moving Island World",
+   "chapter": 7,
+   "brief": "Islands that drift and rearrange.",
+   "description": "Islands that drift and rearrange. Playful and medium, Moving Island World is seen in the afternoon, built from chiyogami, vellum, foil paper in midnight and magenta.",
+   "layout": "islands",
+   "tone": "playful",
+   "size": "medium",
+   "timeOfDay": "afternoon",
+   "terrain": "island-chain, sea, shallows; water as layered blue tissue strips",
+   "landmarks": [
+    "Moving Island World: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of chiyogami paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "midnight",
+     "magenta",
+     "violet",
+     "mirror grey"
+    ],
+    "types": [
+     "chiyogami",
+     "vellum",
+     "foil"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Kaisab",
+     "role": "door-warden",
+     "personality": "cheerful",
+     "story": "Kaisab the door-warden is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Temnim",
+     "role": "mirror-smith",
+     "personality": "proud",
+     "story": "Temnim knows a secret of Moving Island World but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "chameleon",
+    "koi",
+    "moth"
+   ],
+   "activities": [
+    "Island-hop by boat",
+    "Chart each island for the cartographer"
+   ],
+   "quests": [
+    {
+     "id": "p347-main",
+     "title": "Restore Moving Island World",
+     "giver": "Kaisab",
+     "kind": "reach",
+     "summary": "Help Kaisab restore the creases of Moving Island World."
+    },
+    {
+     "id": "p347-side",
+     "title": "Temnim's request",
+     "giver": "Temnim",
+     "kind": "collect",
+     "summary": "A small favour for Temnim the mirror-smith."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Tiny pattern card of Moving Island World"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p347-main"
+    ],
+    "opens": [
+     348
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 92,
+    "instruments": [
+     "reversed rustles",
+     "detuned music box"
+    ],
+    "mood": "playful",
+    "ambience": "paper rustle with chameleon calls"
+   },
+   "visualIdentity": "Afternoon over Moving Island World: midnight chiyogami island chain, warm side-light on every fold, framed by sea.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 348,
+   "name": "The Paper Labyrinth of Time",
+   "chapter": 7,
+   "brief": "A time-based puzzle world.",
+   "description": "A time-based puzzle world. Eerie and small, Paper Labyrinth of Time is seen at dusk, built from vellum, marbled, chiyogami paper in magenta and mirror grey.",
+   "layout": "maze",
+   "tone": "eerie",
+   "size": "small",
+   "timeOfDay": "dusk",
+   "terrain": "maze-walls, centre-goal",
+   "landmarks": [
+    "Paper Labyrinth of Time: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of vellum paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "magenta",
+     "mirror grey",
+     "midnight",
+     "violet"
+    ],
+    "types": [
+     "vellum",
+     "marbled",
+     "chiyogami"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Bridax",
+     "role": "shadow puppeteer",
+     "personality": "wise",
+     "story": "Bridax the shadow puppeteer is losing a song to the Unfolding."
+    },
+    {
+     "name": "Sabzan",
+     "role": "riddle keeper",
+     "personality": "nervous",
+     "story": "Sabzan knows a secret of Paper Labyrinth of Time but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "axolotl",
+    "hare",
+    "chameleon"
+   ],
+   "activities": [
+    "Find the centre of Paper Labyrinth of Time",
+    "Fold-pattern doors that open in sequence"
+   ],
+   "quests": [
+    {
+     "id": "p348-main",
+     "title": "Restore Paper Labyrinth of Time",
+     "giver": "Bridax",
+     "kind": "deliver",
+     "summary": "Help Bridax restore the creases of Paper Labyrinth of Time."
+    },
+    {
+     "id": "p348-side",
+     "title": "Sabzan's request",
+     "giver": "Sabzan",
+     "kind": "talk",
+     "summary": "A small favour for Sabzan the riddle keeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 11,
+    "goldenCrease": 1,
+    "special": "Tiny seal of Paper Labyrinth of Time"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p348-main"
+    ],
+    "opens": [
+     349
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 95,
+    "instruments": [
+     "detuned music box",
+     "glass-free tissue harmonica"
+    ],
+    "mood": "eerie",
+    "ambience": "fluttering sheets with axolotl calls"
+   },
+   "visualIdentity": "Dusk over Paper Labyrinth of Time: magenta vellum maze walls, purple sky of layered sheets, framed by centre goal.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 349,
+   "name": "The Great Reality Fold",
+   "chapter": 7,
+   "brief": "A world where dimensions overlap.",
+   "description": "A world where dimensions overlap. Festive and enormous, Great Reality Fold is seen at night, built from vellum, chiyogami, tracing paper in magenta and mirror grey.",
+   "layout": "impossible",
+   "tone": "festive",
+   "size": "enormous",
+   "timeOfDay": "night",
+   "terrain": "floating-inverted, stairs, portals",
+   "landmarks": [
+    "Great Reality Fold: the page's centrepiece, folded at towering scale",
+    "a pop-up signpost of vellum paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "magenta",
+     "mirror grey",
+     "violet",
+     "midnight"
+    ],
+    "types": [
+     "vellum",
+     "chiyogami",
+     "tracing"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Quilito",
+     "role": "mirror-smith",
+     "personality": "forgetful",
+     "story": "Quilito the mirror-smith is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Tobba",
+     "role": "shadow puppeteer",
+     "personality": "proud",
+     "story": "Tobba knows a secret of Great Reality Fold but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "chameleon",
+    "koi",
+    "heron"
+   ],
+   "activities": [
+    "Solve a geometry-bending puzzle",
+    "Find the way when up becomes down"
+   ],
+   "quests": [
+    {
+     "id": "p349-main",
+     "title": "Restore Great Reality Fold",
+     "giver": "Quilito",
+     "kind": "deliver",
+     "summary": "Help Quilito restore the creases of Great Reality Fold."
+    },
+    {
+     "id": "p349-side",
+     "title": "Tobba's request",
+     "giver": "Tobba",
+     "kind": "collect",
+     "summary": "A small favour for Tobba the shadow puppeteer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Pressed stamp of Great Reality Fold"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p349-main"
+    ],
+    "opens": [
+     350
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 96,
+    "instruments": [
+     "detuned music box",
+     "reversed rustles"
+    ],
+    "mood": "festive",
+    "ambience": "distant page-turns with chameleon calls"
+   },
+   "visualIdentity": "Night over Great Reality Fold: magenta vellum floating inverted, lantern-lit paper glowing from inside, framed by stairs.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 350,
+   "name": "The Impossible Page Gateway",
+   "chapter": 7,
+   "brief": "A gateway to stranger worlds.",
+   "description": "A gateway to stranger worlds. Epic and small, Impossible Page Gateway is seen at night, built from vellum, marbled, tracing paper in impossible teal and midnight.",
+   "layout": "arena",
+   "tone": "epic",
+   "size": "small",
+   "timeOfDay": "night",
+   "terrain": "ring, stands, centre-stage",
+   "landmarks": [
+    "Impossible Page Gateway: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of vellum paper",
+    "the page exit: a great turning page"
+   ],
+   "paper": {
+    "palette": [
+     "impossible teal",
+     "midnight",
+     "violet",
+     "magenta"
+    ],
+    "types": [
+     "vellum",
+     "marbled",
+     "tracing"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Fenra",
+     "role": "shadow puppeteer",
+     "personality": "grumpy but kind",
+     "story": "Fenra the shadow puppeteer is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Fenhollo",
+     "role": "time-keeper",
+     "personality": "proud",
+     "story": "Fenhollo knows a secret of Impossible Page Gateway but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "axolotl",
+    "chameleon",
+    "koi"
+   ],
+   "activities": [
+    "Face the page's trial",
+    "Cross the turning page"
+   ],
+   "quests": [
+    {
+     "id": "p350-main",
+     "title": "Restore Impossible Page Gateway",
+     "giver": "Fenra",
+     "kind": "reach",
+     "summary": "Help Fenra restore the creases of Impossible Page Gateway."
+    },
+    {
+     "id": "p350-side",
+     "title": "Fenhollo's request",
+     "giver": "Fenhollo",
+     "kind": "deliver",
+     "summary": "A small favour for Fenhollo the time-keeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Printed bookmark of Impossible Page Gateway"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [
+    "mobius"
+   ],
+   "exit": {
+    "kind": "major-turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p350-main"
+    ],
+    "opens": [
+     351
+    ]
+   },
+   "music": {
+    "scale": "whole-tone",
+    "tempo": 129,
+    "instruments": [
+     "glass-free tissue harmonica",
+     "echoing card bells"
+    ],
+    "mood": "epic",
+    "ambience": "soft creasing with axolotl calls"
+   },
+   "visualIdentity": "Night over Impossible Page Gateway: impossible teal vellum ring, lantern-lit paper glowing from inside, framed by stands.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  }
+ ]
+}

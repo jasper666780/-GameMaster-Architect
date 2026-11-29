@@ -1,0 +1,287 @@
+<title>Six Biomes Atlas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: an atlas of six tinted "plates", one per biome, each opening with its art direction then its six level strips; a sticky chip bar jumps between plates. */
+:root {
+  --bg: #F4F6F1; --surface: #FFFFFF; --ink: #1D2420; --muted: #56625B; --line: #DCE3DC; --chip: #E8EDE6;
+  --focus: #2F7DD1;
+  --display: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --tint: 9%;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111513; --surface: #1A201C; --ink: #E9EEEA; --muted: #9BA79F; --line: #2C3530; --chip: #232A26; --focus: #7DB6F2; --tint: 14%; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #111513; --surface: #1A201C; --ink: #E9EEEA; --muted: #9BA79F; --line: #2C3530; --chip: #232A26; --focus: #7DB6F2; --tint: 14%; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.55; }
+a { color: inherit; text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.eyebrow { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+/* hero */
+.hero { padding-block: 40px 28px; display: grid; gap: 28px; }
+.hero-top { display: grid; gap: 14px; max-width: 70ch; }
+.hero h1 { font-size: clamp(2.3rem, 5.5vw, 3.9rem); line-height: 1.02; }
+.hero p { margin: 0; color: var(--muted); font-size: 16px; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; }
+.fact { font-family: var(--mono); font-size: 12px; padding: 5px 10px; border-radius: 999px; background: var(--chip); }
+.mosaic { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.tile { position: relative; display: block; border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 5; text-decoration: none; background: var(--chip); max-width: 100%; }
+.tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
+.tile:hover img { transform: scale(1.05); }
+.tile span { position: absolute; inset: auto 0 0 0; padding: 26px 10px 10px; color: #fff; font-family: var(--display); font-weight: 600; font-size: 15px; line-height: 1.15;
+  background: linear-gradient(transparent, rgba(10, 14, 12, .78)); }
+.tile b { display: block; font-family: var(--mono); font-weight: 500; font-size: 10.5px; letter-spacing: .08em; opacity: .85; margin-bottom: 2px; }
+@media (max-width: 900px) { .mosaic { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 460px) { .mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* shared rules */
+.rules { padding-block: 8px 36px; }
+.rules h2 { font-size: 1.45rem; margin-bottom: 14px; }
+.rule-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.rule { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; min-width: 0; }
+.rule h3 { font-size: 1rem; margin-bottom: 6px; }
+.rule p { margin: 0; color: var(--muted); font-size: 13.5px; }
+
+/* sticky nav */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in oklab, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; gap: 6px; overflow-x: auto; padding-block: 9px; scrollbar-width: none; }
+.nav a { flex: none; display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px; text-decoration: none; font-size: 13px; font-weight: 500; background: var(--chip); }
+.nav a i { width: 10px; height: 10px; border-radius: 3px; transform: rotate(45deg); background: var(--c); }
+.nav a[aria-current="true"] { background: var(--ink); color: var(--bg); }
+
+/* biome plate */
+.biome { padding-block: 44px 52px; background: color-mix(in oklab, var(--c2) var(--tint), var(--bg)); border-bottom: 1px solid var(--line); scroll-margin-top: 50px; }
+.biome-head { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+@media (max-width: 860px) { .biome-head { grid-template-columns: minmax(0, 1fr); } }
+.badge { width: 46px; height: 46px; display: grid; place-items: center; font-family: var(--display); font-weight: 600; font-size: 20px; color: var(--bg); background: color-mix(in oklab, var(--c2) 55%, var(--ink));
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); margin-bottom: 12px; }
+.biome h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); line-height: 1.05; }
+.tagline { font-size: 17px; margin: 8px 0 14px; color: var(--muted); }
+.direction { margin: 0; max-width: 68ch; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 14px; min-width: 0; }
+.swatches { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.sw { display: grid; gap: 5px; min-width: 0; }
+.sw i { display: block; height: 42px; border-radius: 8px; background: var(--s); box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+.sw span { font-size: 11.5px; line-height: 1.25; }
+.sw code { font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+.traits { display: grid; gap: 10px; margin: 0; }
+.traits div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; }
+.traits dt { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-top: 2px; }
+.traits dd { margin: 0; font-size: 13.5px; }
+@media (max-width: 460px) { .swatches { grid-template-columns: repeat(3, minmax(0, 1fr)); } .traits div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+
+.sub { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 34px 0 14px; flex-wrap: wrap; }
+.sub h3 { font-size: 1.3rem; }
+.biome-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.biome-grid figure:first-child { grid-column: span 2; grid-row: span 2; }
+@media (max-width: 860px) { .biome-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .biome-grid figure:first-child { grid-column: span 2; grid-row: auto; } }
+@media (max-width: 520px) { .biome-grid { grid-template-columns: minmax(0, 1fr); } .biome-grid figure:first-child { grid-column: auto; } }
+
+/* figure */
+figure { margin: 0; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.shot { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 12px; overflow: hidden; cursor: zoom-in; background: var(--chip); aspect-ratio: 16 / 9; max-width: 100%; }
+.biome-grid figure:first-child .shot { aspect-ratio: auto; height: 100%; min-height: 220px; }
+.shot img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
+.shot:hover img { transform: scale(1.03); }
+.kind { position: absolute; left: 8px; top: 8px; font-family: var(--mono); font-size: 10px; letter-spacing: .04em; padding: 3px 7px; border-radius: 6px; background: rgba(12, 16, 14, .66); color: #fff; }
+figcaption { display: grid; gap: 5px; font-size: 13px; min-width: 0; }
+.seen { color: var(--muted); }
+.insp b { font-family: var(--mono); font-weight: 600; font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; color: color-mix(in oklab, var(--c2) 45%, var(--ink)); margin-right: 4px; }
+.credit { font-family: var(--mono); font-size: 11px; color: var(--muted); overflow-wrap: anywhere; }
+.credit a { color: var(--ink); }
+
+/* level strips */
+.levels { display: grid; gap: 16px; }
+.level { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: grid; gap: 14px; scroll-margin-top: 60px; }
+.level-head { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 8px 20px; align-items: baseline; }
+.level-head h4 { margin: 0; font-family: var(--display); font-weight: 600; font-size: 1.2rem; }
+.level-head .num { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-right: 6px; }
+.level-head p { margin: 0; color: var(--muted); }
+.level-shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 860px) { .level-head { grid-template-columns: minmax(0, 1fr); } .level-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .level-shots { grid-template-columns: minmax(0, 1fr); } }
+
+/* rights */
+.rights { padding-block: 48px 64px; }
+.rights h2 { font-size: 1.8rem; margin-bottom: 12px; }
+.rights-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; }
+@media (max-width: 860px) { .rights-grid { grid-template-columns: minmax(0, 1fr); } }
+.rights ul { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; max-width: 68ch; }
+.tally { display: grid; gap: 8px; align-content: start; }
+.tally div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; font-variant-numeric: tabular-nums; }
+details { margin-top: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+summary { cursor: pointer; padding: 12px 16px; font-weight: 600; }
+.table-wrap { overflow-x: auto; border-top: 1px solid var(--line); }
+table { border-collapse: collapse; width: 100%; font-size: 12.5px; min-width: 720px; }
+th, td { text-align: left; padding: 7px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--mono); font-weight: 500; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+
+/* lightbox */
+dialog { width: min(1100px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 16px; background: var(--surface); color: var(--ink); overflow: auto; }
+dialog::backdrop { background: rgba(8, 10, 9, .78); }
+.lb { display: grid; }
+.lb img { width: 100%; height: auto; max-height: 72dvh; object-fit: contain; background: #0c0f0d; display: block; }
+.lb-body { padding: 14px 18px 18px; display: grid; gap: 8px; }
+.lb-bar { display: flex; gap: 8px; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+.lb-bar button { font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--chip); color: var(--ink); cursor: pointer; }
+.lb-where { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+</style>
+
+<header class="wrap hero">
+  <div class="hero-top">
+    <span class="eyebrow">Visual reference atlas · low-poly 3D</span>
+    <h1>Six Biomes Atlas</h1>
+    <p>Real low-poly 3D references for the six biomes and 36 mini-levels of the adventure, with the art direction for each. Every image is a preview of a published 3D model, credited to its creator, linked to its source and shared under a Creative Commons licence.</p>
+    <div class="facts" id="facts"></div>
+  </div>
+  <nav class="mosaic" id="mosaic" aria-label="Biomes"></nav>
+</header>
+
+<section class="wrap rules" aria-labelledby="rules-h">
+  <h2 id="rules-h">One low-poly style for every biome</h2>
+  <div class="rule-grid" id="rules"></div>
+</section>
+
+<nav class="nav" aria-label="Jump to biome"><div class="wrap" id="chips"></div></nav>
+<main id="biomes"></main>
+
+<section class="wrap rights" id="rights" aria-labelledby="rights-h">
+  <h2 id="rights-h">Rights and usage</h2>
+  <div class="rights-grid">
+    <ul>
+      <li><strong>These images are references, not game assets.</strong> They are here to guide shapes, palettes and mood. The game's own art should be modelled fresh in this style, never copied from any model shown.</li>
+      <li><strong>Every image is a 3D model preview</strong> (a real-time render shown on Sketchfab), not a photograph and not a 2D painting. Previews were resized to at most 960 px wide; nothing else was changed.</li>
+      <li><strong>Licences were read from each model's own Sketchfab record.</strong> CC BY 4.0 requires credit to the creator, a link to the licence and a note of any changes. CC BY-SA 4.0 also requires anything adapted from it to be shared under the same licence.</li>
+      <li><strong>Before using any model or image in the actual game,</strong> open its source page, re-check the licence (creators can change it), and keep the credit in the game's credits. Some models depict real places or buildings; those need no permission as stylised references, but check before shipping a recognisable landmark.</li>
+      <li><strong>No other game's environments are reproduced here.</strong> Fan recreations of existing games were filtered out by name and tags and then by eye.</li>
+    </ul>
+    <div class="tally" id="tally"></div>
+  </div>
+  <details>
+    <summary>All credits (<span id="credit-count"></span>)</summary>
+    <div class="table-wrap"><table><thead><tr><th>Used for</th><th>Model</th><th>Creator</th><th>Licence</th></tr></thead><tbody id="credits"></tbody></table></div>
+  </details>
+</section>
+
+<dialog id="lb" aria-label="Enlarged reference">
+  <div class="lb">
+    <img id="lb-img" alt="">
+    <div class="lb-body">
+      <div class="lb-bar"><span class="lb-where" id="lb-where"></span><span><button type="button" id="lb-prev">← Previous</button> <button type="button" id="lb-next">Next →</button> <button type="button" id="lb-close">Close</button></span></div>
+      <div id="lb-cap"></div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+const DATA = /*__DATA__*/null;
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const licenceName = (url, label) => {
+  const m = /licenses\/([a-z-]+)\/([\d.]+)/.exec(url || "");
+  return m ? `CC ${m[1].toUpperCase()} ${m[2]}` : label;
+};
+const all = []; // every image in page order, for the lightbox
+function split(text) { // "what is shown: what it inspires"
+  const i = text.indexOf(": ");
+  return i > 0 ? [text.slice(0, i), text.slice(i + 2)] : ["", text];
+}
+function credit(im) {
+  return `“<a href="${esc(im.sourceUrl)}" target="_blank" rel="noopener">${esc(im.title)}</a>” by <a href="${esc(im.creatorUrl)}" target="_blank" rel="noopener">${esc(im.creator)}</a> · <a href="${esc(im.licenseUrl)}" target="_blank" rel="noopener">${esc(licenceName(im.licenseUrl, im.license))}</a> · <a href="${esc(im.sourceUrl)}" target="_blank" rel="noopener">Sketchfab ↗</a>`;
+}
+function caption(im) {
+  const [seen, insp] = split(im.inspires);
+  return `${seen ? `<span class="seen">${esc(seen)}.</span>` : ""}<span class="insp"><b>Inspires</b>${esc(insp)}</span><span class="credit">${credit(im)}</span>`;
+}
+function fig(im, where, eager) {
+  const idx = all.push({ im, where }) - 1;
+  const [seen] = split(im.inspires);
+  return `<figure><button class="shot" type="button" data-i="${idx}" aria-label="Enlarge: ${esc(im.title)}"><img src="${esc(im.src)}" width="${im.w}" height="${im.h}" alt="${esc(seen || im.title)}" ${eager ? "" : 'loading="lazy"'} decoding="async"><span class="kind">3D model preview</span></button><figcaption>${caption(im)}</figcaption></figure>`;
+}
+
+const g = DATA.gallery, dir = DATA.direction;
+const total = g.biomes.reduce((n, b) => n + b.images.length + b.levels.reduce((m, l) => m + l.images.length, 0), 0);
+const creators = new Set();
+g.biomes.forEach((b) => [b.images, ...b.levels.map((l) => l.images)].flat().forEach((im) => creators.add(im.creator)));
+document.getElementById("facts").innerHTML = [`6 biomes`, `36 mini-levels`, `${total} references`, `${creators.size} credited creators`, `all Creative Commons`]
+  .map((f) => `<span class="fact">${f}</span>`).join("");
+document.getElementById("rules").innerHTML = dir.shared.map((r) => `<div class="rule"><h3>${esc(r.label)}</h3><p>${esc(r.text)}</p></div>`).join("");
+
+const vars = (p) => `--c:${p[1][1]};--c2:${p[1][1]};--c3:${p[3][1]}`;
+document.getElementById("mosaic").innerHTML = g.biomes.map((b, i) =>
+  `<a class="tile" href="#${b.id}"><img src="${esc(b.images[0].src)}" alt="" width="${b.images[0].w}" height="${b.images[0].h}"><span><b>Biome ${i + 1}</b>${esc(b.name)}</span></a>`).join("");
+document.getElementById("chips").innerHTML = g.biomes.map((b) => {
+  const p = dir.biomes[b.id].palette;
+  return `<a href="#${b.id}" style="--c:${p[1][1]}"><i></i>${esc(b.name.replace(/^The /, ""))}</a>`;
+}).join("");
+
+document.getElementById("biomes").innerHTML = g.biomes.map((b, bi) => {
+  const d = dir.biomes[b.id], p = d.palette;
+  const sw = p.map(([n, hex]) => `<div class="sw"><i style="--s:${hex}"></i><span>${esc(n)}</span><code>${hex}</code></div>`).join("");
+  const levels = b.levels.map((l, li) => `<article class="level" id="${b.id}--${l.id}"><div class="level-head"><h4><span class="num">${bi + 1}.${li + 1}</span>${esc(l.name)}</h4><p>${esc(d.levels[l.id])}</p></div><div class="level-shots">${l.images.map((im) => fig(im, `${b.name} · ${l.name}`)).join("")}</div></article>`).join("");
+  return `<section class="biome" id="${b.id}" style="${vars(p)}" aria-labelledby="${b.id}-h"><div class="wrap">
+    <div class="biome-head"><div><div class="badge" aria-hidden="true">${bi + 1}</div><span class="eyebrow">Biome ${bi + 1} of 6</span><h2 id="${b.id}-h">${esc(b.name)}</h2><p class="tagline">${esc(d.tagline)}</p><p class="direction">${esc(d.direction)}</p></div>
+    <aside class="panel" aria-label="${esc(b.name)} style guide"><div><div class="eyebrow" style="margin-bottom:8px">Palette, drawn from these references</div><div class="swatches">${sw}</div></div>
+    <dl class="traits"><div><dt>Shapes</dt><dd>${esc(d.shape)}</dd></div><div><dt>Light &amp; sky</dt><dd>${esc(d.light)}</dd></div><div><dt>Mystery</dt><dd>${esc(d.mystery)}</dd></div></dl></aside></div>
+    <div class="sub"><h3>Biome references</h3><span class="eyebrow">${b.images.length} images</span></div>
+    <div class="biome-grid">${b.images.map((im, i) => fig(im, b.name, bi === 0 && i < 3)).join("")}</div>
+    <div class="sub"><h3>Mini-levels</h3><span class="eyebrow">6 levels · ${b.levels.reduce((n, l) => n + l.images.length, 0)} images</span></div>
+    <div class="levels">${levels}</div></div></section>`;
+}).join("");
+
+// licence tally and credits table
+const tally = {};
+const rows = [];
+g.biomes.forEach((b) => {
+  const add = (im, used) => { const n = licenceName(im.licenseUrl, im.license); tally[n] = (tally[n] || 0) + 1;
+    rows.push(`<tr><td>${esc(used)}</td><td><a href="${esc(im.sourceUrl)}" target="_blank" rel="noopener">${esc(im.title)}</a></td><td><a href="${esc(im.creatorUrl)}" target="_blank" rel="noopener">${esc(im.creator)}</a></td><td><a href="${esc(im.licenseUrl)}" target="_blank" rel="noopener">${esc(n)}</a></td></tr>`); };
+  b.images.forEach((im) => add(im, b.name));
+  b.levels.forEach((l) => l.images.forEach((im) => add(im, `${b.name} · ${l.name}`)));
+});
+document.getElementById("tally").innerHTML = Object.entries(tally).map(([k, v]) => `<div><span>${esc(k)}</span><strong>${v}</strong></div>`).join("")
+  + `<div><span>Creators credited</span><strong>${creators.size}</strong></div><div><span>Source</span><strong>Sketchfab</strong></div>`;
+document.getElementById("credits").innerHTML = rows.join("");
+document.getElementById("credit-count").textContent = `${rows.length} images`;
+
+// highlight the chip of the biome in view
+const chips = [...document.querySelectorAll(".nav a")];
+const io = new IntersectionObserver((es) => es.forEach((e) => {
+  if (e.isIntersecting) chips.forEach((c) => c.setAttribute("aria-current", String(c.getAttribute("href") === "#" + e.target.id)));
+}), { rootMargin: "-45% 0px -50% 0px" });
+document.querySelectorAll(".biome").forEach((s) => io.observe(s));
+
+// lightbox
+const lb = document.getElementById("lb");
+let cur = 0;
+function show(i) {
+  cur = (i + all.length) % all.length;
+  const { im, where } = all[cur];
+  const img = document.getElementById("lb-img");
+  img.src = im.src; img.alt = split(im.inspires)[0] || im.title;
+  document.getElementById("lb-where").textContent = `${where} · ${cur + 1} / ${all.length}`;
+  document.getElementById("lb-cap").innerHTML = `<figcaption>${caption(im)}<span class="credit">${esc(im.kind)} · published ${esc(im.published)}</span></figcaption>`;
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest(".shot");
+  if (!b) return;
+  show(+b.dataset.i);
+  if (typeof lb.showModal === "function") lb.showModal(); else lb.setAttribute("open", "");
+});
+document.getElementById("lb-prev").onclick = () => show(cur - 1);
+document.getElementById("lb-next").onclick = () => show(cur + 1);
+document.getElementById("lb-close").onclick = () => lb.close();
+lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
+lb.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1); });
+</script>

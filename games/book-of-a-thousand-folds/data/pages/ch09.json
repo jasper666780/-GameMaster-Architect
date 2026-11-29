@@ -1,0 +1,5413 @@
+{
+ "chapter": 9,
+ "title": "The Ancient Paper Mysteries",
+ "theme": "Legends, secrets and forgotten history.",
+ "pages": [
+  {
+   "page": 401,
+   "name": "The First Fold Temple",
+   "chapter": 9,
+   "brief": "The birthplace of origami.",
+   "description": "The birthplace of origami. Eerie and small, First Fold Temple is seen at dawn, built from rice, parchment, blotting paper in faded gold and ink black.",
+   "layout": "temple",
+   "tone": "eerie",
+   "size": "small",
+   "timeOfDay": "dawn",
+   "terrain": "stepped-temple, courtyard, pillars",
+   "landmarks": [
+    "First Fold Temple: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of rice paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "faded gold",
+     "ink black",
+     "vermilion",
+     "ancient ivory"
+    ],
+    "types": [
+     "rice",
+     "parchment",
+     "blotting"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Marmi",
+     "role": "historian",
+     "personality": "shy",
+     "story": "Marmi the historian is losing a song to the Unfolding."
+    },
+    {
+     "name": "Ralo",
+     "role": "archivist",
+     "personality": "patient",
+     "story": "Ralo knows a secret of First Fold Temple but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "phoenix",
+    "dragon",
+    "koi"
+   ],
+   "activities": [
+    "Solve the temple seals",
+    "Climb the stepped faces"
+   ],
+   "quests": [
+    {
+     "id": "p401-main",
+     "title": "Restore First Fold Temple",
+     "giver": "Marmi",
+     "kind": "talk",
+     "summary": "Help Marmi restore the creases of First Fold Temple."
+    },
+    {
+     "id": "p401-side",
+     "title": "Ralo's request",
+     "giver": "Ralo",
+     "kind": "deliver",
+     "summary": "A small favour for Ralo the archivist."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Tiny pattern card of First Fold Temple"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p401-main"
+    ],
+    "opens": [
+     402
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 89,
+    "instruments": [
+     "brush-stroke rustles",
+     "paper koto"
+    ],
+    "mood": "eerie",
+    "ambience": "fluttering sheets with phoenix calls"
+   },
+   "visualIdentity": "Dawn over First Fold Temple: faded gold rice stepped temple, pink light through tissue clouds, framed by courtyard.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 402,
+   "name": "The Ancient Paper Kingdom",
+   "chapter": 9,
+   "brief": "A forgotten civilization.",
+   "description": "A forgotten civilization. Eerie and small, Ancient Paper Kingdom is seen at night, built from parchment, rice, washi paper in faded gold and ink black.",
+   "layout": "city",
+   "tone": "eerie",
+   "size": "small",
+   "timeOfDay": "night",
+   "terrain": "grid-streets, blocks, plaza, rooftops",
+   "landmarks": [
+    "Ancient Paper Kingdom: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of parchment paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "faded gold",
+     "ink black",
+     "vermilion",
+     "jade"
+    ],
+    "types": [
+     "parchment",
+     "rice",
+     "washi"
+    ],
+    "pattern": "pinstripe"
+   },
+   "npcs": [
+    {
+     "name": "Temra",
+     "role": "archivist",
+     "personality": "dramatic",
+     "story": "Temra the archivist is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Orilo",
+     "role": "page keeper",
+     "personality": "mischievous",
+     "story": "Orilo knows a secret of Ancient Paper Kingdom but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "phoenix",
+    "qilin",
+    "dragon"
+   ],
+   "activities": [
+    "Help residents across districts",
+    "Rooftop route"
+   ],
+   "quests": [
+    {
+     "id": "p402-main",
+     "title": "Restore Ancient Paper Kingdom",
+     "giver": "Temra",
+     "kind": "deliver",
+     "summary": "Help Temra restore the creases of Ancient Paper Kingdom."
+    },
+    {
+     "id": "p402-side",
+     "title": "Orilo's request",
+     "giver": "Orilo",
+     "kind": "deliver",
+     "summary": "A small favour for Orilo the page keeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Printed charm of Ancient Paper Kingdom"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "pinwheel"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p402-main"
+    ],
+    "opens": [
+     403
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 99,
+    "instruments": [
+     "temple card gongs",
+     "scroll-unrolling drones"
+    ],
+    "mood": "eerie",
+    "ambience": "paper rustle with phoenix calls"
+   },
+   "visualIdentity": "Night over Ancient Paper Kingdom: faded gold parchment grid streets, lantern-lit paper glowing from inside, framed by blocks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 403,
+   "name": "The Library of All Stories",
+   "chapter": 9,
+   "brief": "A library of every known tale.",
+   "description": "A library of every known tale. Challenging and small, Library of All Stories is seen in a storm, built from rice, blotting, parchment paper in ink black and vermilion.",
+   "layout": "interior",
+   "tone": "challenging",
+   "size": "small",
+   "timeOfDay": "storm",
+   "terrain": "rooms, shelves, walls",
+   "landmarks": [
+    "Library of All Stories: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of rice paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "ink black",
+     "vermilion",
+     "faded gold",
+     "jade"
+    ],
+    "types": [
+     "rice",
+     "blotting",
+     "parchment"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Oakpip",
+     "role": "oracle",
+     "personality": "cheerful",
+     "story": "Oakpip the oracle is losing a song to the Unfolding."
+    },
+    {
+     "name": "Markai",
+     "role": "historian",
+     "personality": "mischievous",
+     "story": "Markai knows a secret of Library of All Stories but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "qilin",
+    "tortoise",
+    "crane"
+   ],
+   "activities": [
+    "Search shelves and rooms",
+    "Unfold the hidden room"
+   ],
+   "quests": [
+    {
+     "id": "p403-main",
+     "title": "Restore Library of All Stories",
+     "giver": "Oakpip",
+     "kind": "talk",
+     "summary": "Help Oakpip restore the creases of Library of All Stories."
+    },
+    {
+     "id": "p403-side",
+     "title": "Markai's request",
+     "giver": "Markai",
+     "kind": "reach",
+     "summary": "A small favour for Markai the historian."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Sparkling charm of Library of All Stories"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p403-main"
+    ],
+    "opens": [
+     404
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 121,
+    "instruments": [
+     "brush-stroke rustles",
+     "temple card gongs"
+    ],
+    "mood": "challenging",
+    "ambience": "paper rustle with qilin calls"
+   },
+   "visualIdentity": "Storm over Library of All Stories: ink black rice rooms, flickering paper lightning, framed by shelves.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 404,
+   "name": "The Lost Origami Masters",
+   "chapter": 9,
+   "brief": "A world of ancient folding teachers.",
+   "description": "A world of ancient folding teachers. Eerie and large, Lost Origami Masters is seen at dusk, built from rice, papyrus, parchment paper in vermilion and jade.",
+   "layout": "temple",
+   "tone": "eerie",
+   "size": "large",
+   "timeOfDay": "dusk",
+   "terrain": "stepped-temple, courtyard, pillars",
+   "landmarks": [
+    "Lost Origami Masters: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of rice paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "vermilion",
+     "jade",
+     "ink black",
+     "ancient ivory"
+    ],
+    "types": [
+     "rice",
+     "papyrus",
+     "parchment"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Daxito",
+     "role": "archivist",
+     "personality": "wise",
+     "story": "Daxito the archivist is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Hollopip",
+     "role": "master folder",
+     "personality": "proud",
+     "story": "Hollopip knows a secret of Lost Origami Masters but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "koi",
+    "dragon",
+    "crane"
+   ],
+   "activities": [
+    "Solve the temple seals",
+    "Climb the stepped faces"
+   ],
+   "quests": [
+    {
+     "id": "p404-main",
+     "title": "Restore Lost Origami Masters",
+     "giver": "Daxito",
+     "kind": "talk",
+     "summary": "Help Daxito restore the creases of Lost Origami Masters."
+    },
+    {
+     "id": "p404-side",
+     "title": "Hollopip's request",
+     "giver": "Hollopip",
+     "kind": "talk",
+     "summary": "A small favour for Hollopip the master folder."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Tiny pattern card of Lost Origami Masters"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p404-main"
+    ],
+    "opens": [
+     405
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 99,
+    "instruments": [
+     "scroll-unrolling drones",
+     "temple card gongs"
+    ],
+    "mood": "eerie",
+    "ambience": "soft creasing with koi calls"
+   },
+   "visualIdentity": "Dusk over Lost Origami Masters: vermilion rice stepped temple, purple sky of layered sheets, framed by courtyard.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 405,
+   "name": "The Paper Dragon Empire",
+   "chapter": 9,
+   "brief": "An ancient dragon civilization.",
+   "description": "An ancient dragon civilization. Mysterious and small, Paper Dragon Empire is seen in a storm, built from papyrus, washi, rice paper in ancient ivory and jade.",
+   "layout": "temple",
+   "tone": "mysterious",
+   "size": "small",
+   "timeOfDay": "storm",
+   "terrain": "stepped-temple, courtyard, pillars",
+   "landmarks": [
+    "Paper Dragon Empire: the page's centrepiece, folded at grand scale",
+    "a pop-up well of papyrus paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "ancient ivory",
+     "jade",
+     "vermilion",
+     "faded gold"
+    ],
+    "types": [
+     "papyrus",
+     "washi",
+     "rice"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Itofen",
+     "role": "master folder",
+     "personality": "brave",
+     "story": "Itofen the master folder is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Nimfen",
+     "role": "guardian",
+     "personality": "mischievous",
+     "story": "Nimfen knows a secret of Paper Dragon Empire but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "dragon",
+    "tortoise",
+    "phoenix"
+   ],
+   "activities": [
+    "Solve the temple seals",
+    "Climb the stepped faces"
+   ],
+   "quests": [
+    {
+     "id": "p405-main",
+     "title": "Restore Paper Dragon Empire",
+     "giver": "Itofen",
+     "kind": "talk",
+     "summary": "Help Itofen restore the creases of Paper Dragon Empire."
+    },
+    {
+     "id": "p405-side",
+     "title": "Nimfen's request",
+     "giver": "Nimfen",
+     "kind": "deliver",
+     "summary": "A small favour for Nimfen the guardian."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 11,
+    "goldenCrease": 1,
+    "special": "Sparkling pattern card of Paper Dragon Empire"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p405-main"
+    ],
+    "opens": [
+     406
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 95,
+    "instruments": [
+     "paper koto",
+     "scroll-unrolling drones"
+    ],
+    "mood": "mysterious",
+    "ambience": "fluttering sheets with dragon calls"
+   },
+   "visualIdentity": "Storm over Paper Dragon Empire: ancient ivory papyrus stepped temple, flickering paper lightning, framed by courtyard.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 406,
+   "name": "The Temple Beneath the Spine",
+   "chapter": 9,
+   "brief": "A secret beneath the book’s spine.",
+   "description": "A secret beneath the book’s spine. Eerie and medium, Temple Beneath the Spine is seen by starlight, built from blotting, washi, parchment paper in jade and vermilion.",
+   "layout": "caves",
+   "tone": "eerie",
+   "size": "medium",
+   "timeOfDay": "starlight",
+   "terrain": "tunnels, chambers, roof",
+   "landmarks": [
+    "Temple Beneath the Spine: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of blotting paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "jade",
+     "vermilion",
+     "ink black",
+     "ancient ivory"
+    ],
+    "types": [
+     "blotting",
+     "washi",
+     "parchment"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Quilwren",
+     "role": "oracle",
+     "personality": "forgetful",
+     "story": "Quilwren the oracle is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Brikai",
+     "role": "scholar",
+     "personality": "gentle",
+     "story": "Brikai knows a secret of Temple Beneath the Spine but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "heron",
+    "crane",
+    "phoenix"
+   ],
+   "activities": [
+    "Light the dark tunnels",
+    "Squeeze through narrow folds"
+   ],
+   "quests": [
+    {
+     "id": "p406-main",
+     "title": "Restore Temple Beneath the Spine",
+     "giver": "Quilwren",
+     "kind": "reach",
+     "summary": "Help Quilwren restore the creases of Temple Beneath the Spine."
+    },
+    {
+     "id": "p406-side",
+     "title": "Brikai's request",
+     "giver": "Brikai",
+     "kind": "reach",
+     "summary": "A small favour for Brikai the scholar."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Tiny charm of Temple Beneath the Spine"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p406-main"
+    ],
+    "opens": [
+     407
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 92,
+    "instruments": [
+     "paper koto",
+     "scroll-unrolling drones"
+    ],
+    "mood": "eerie",
+    "ambience": "fluttering sheets with heron calls"
+   },
+   "visualIdentity": "Starlight over Temple Beneath the Spine: jade blotting tunnels, pin-pricked star sheets overhead, framed by chambers.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 407,
+   "name": "The Forgotten Page Keepers",
+   "chapter": 9,
+   "brief": "A hidden order of guardians.",
+   "description": "A hidden order of guardians. Eerie and large, Forgotten Page Keepers is seen in the mist, built from parchment, washi, rice paper in ancient ivory and ink black.",
+   "layout": "temple",
+   "tone": "eerie",
+   "size": "large",
+   "timeOfDay": "mist",
+   "terrain": "stepped-temple, courtyard, pillars",
+   "landmarks": [
+    "Forgotten Page Keepers: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of parchment paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "ancient ivory",
+     "ink black",
+     "faded gold",
+     "jade"
+    ],
+    "types": [
+     "parchment",
+     "washi",
+     "rice"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Elltess",
+     "role": "scholar",
+     "personality": "shy",
+     "story": "Elltess the scholar is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Tobmar",
+     "role": "page keeper",
+     "personality": "nervous",
+     "story": "Tobmar knows a secret of Forgotten Page Keepers but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "heron",
+    "dragon",
+    "qilin"
+   ],
+   "activities": [
+    "Solve the temple seals",
+    "Climb the stepped faces"
+   ],
+   "quests": [
+    {
+     "id": "p407-main",
+     "title": "Restore Forgotten Page Keepers",
+     "giver": "Elltess",
+     "kind": "talk",
+     "summary": "Help Elltess restore the creases of Forgotten Page Keepers."
+    },
+    {
+     "id": "p407-side",
+     "title": "Tobmar's request",
+     "giver": "Tobmar",
+     "kind": "talk",
+     "summary": "A small favour for Tobmar the page keeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Tiny pattern card of Forgotten Page Keepers"
+   },
+   "secrets": [
+    "A hidden fold leads to secret page 411."
+   ],
+   "secretOpens": [
+    411
+   ],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p407-main"
+    ],
+    "opens": [
+     408
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 86,
+    "instruments": [
+     "temple card gongs",
+     "scroll-unrolling drones"
+    ],
+    "mood": "eerie",
+    "ambience": "fluttering sheets with heron calls"
+   },
+   "visualIdentity": "Mist over Forgotten Page Keepers: ancient ivory parchment stepped temple, tracing-paper mist layers, framed by courtyard.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 408,
+   "name": "The Ancient Folded Forest",
+   "chapter": 9,
+   "brief": "A primeval forest.",
+   "description": "A primeval forest. Mysterious and medium, Ancient Folded Forest is seen in the afternoon, built from parchment, rice, blotting paper in ink black and faded gold.",
+   "layout": "forest",
+   "tone": "mysterious",
+   "size": "medium",
+   "timeOfDay": "afternoon",
+   "terrain": "tree-clusters, clearings, ridge",
+   "landmarks": [
+    "Ancient Folded Forest: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of parchment paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "ink black",
+     "faded gold",
+     "vermilion",
+     "ancient ivory"
+    ],
+    "types": [
+     "parchment",
+     "rice",
+     "blotting"
+    ],
+    "pattern": "pinstripe"
+   },
+   "npcs": [
+    {
+     "name": "Zanpip",
+     "role": "archivist",
+     "personality": "shy",
+     "story": "Zanpip the archivist is losing a song to the Unfolding."
+    },
+    {
+     "name": "Itosora",
+     "role": "guardian",
+     "personality": "chatty",
+     "story": "Itosora knows a secret of Ancient Folded Forest but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "phoenix",
+    "koi",
+    "qilin"
+   ],
+   "activities": [
+    "Track animals through the trees",
+    "Find the oldest tree"
+   ],
+   "quests": [
+    {
+     "id": "p408-main",
+     "title": "Restore Ancient Folded Forest",
+     "giver": "Zanpip",
+     "kind": "collect",
+     "summary": "Help Zanpip restore the creases of Ancient Folded Forest."
+    },
+    {
+     "id": "p408-side",
+     "title": "Itosora's request",
+     "giver": "Itosora",
+     "kind": "deliver",
+     "summary": "A small favour for Itosora the guardian."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Antique charm of Ancient Folded Forest"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p408-main"
+    ],
+    "opens": [
+     409
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 109,
+    "instruments": [
+     "temple card gongs",
+     "brush-stroke rustles"
+    ],
+    "mood": "mysterious",
+    "ambience": "paper rustle with phoenix calls"
+   },
+   "visualIdentity": "Afternoon over Ancient Folded Forest: ink black parchment tree clusters, warm side-light on every fold, framed by clearings.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 409,
+   "name": "The Kingdom of the First Crane",
+   "chapter": 9,
+   "brief": "A legendary bird kingdom.",
+   "description": "A legendary bird kingdom. Peaceful and small, Kingdom of the First Crane is seen at dusk, built from washi, papyrus, parchment paper in ancient ivory and faded gold.",
+   "layout": "city",
+   "tone": "peaceful",
+   "size": "small",
+   "timeOfDay": "dusk",
+   "terrain": "grid-streets, blocks, plaza, rooftops",
+   "landmarks": [
+    "Kingdom of the First Crane: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of washi paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "ancient ivory",
+     "faded gold",
+     "jade",
+     "vermilion"
+    ],
+    "types": [
+     "washi",
+     "papyrus",
+     "parchment"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Bamar",
+     "role": "archivist",
+     "personality": "curious",
+     "story": "Bamar the archivist is losing a song to the Unfolding."
+    },
+    {
+     "name": "Ruemi",
+     "role": "historian",
+     "personality": "gentle",
+     "story": "Ruemi knows a secret of Kingdom of the First Crane but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "crane",
+    "phoenix",
+    "qilin"
+   ],
+   "activities": [
+    "Help residents across districts",
+    "Rooftop route"
+   ],
+   "quests": [
+    {
+     "id": "p409-main",
+     "title": "Restore Kingdom of the First Crane",
+     "giver": "Bamar",
+     "kind": "reach",
+     "summary": "Help Bamar restore the creases of Kingdom of the First Crane."
+    },
+    {
+     "id": "p409-side",
+     "title": "Ruemi's request",
+     "giver": "Ruemi",
+     "kind": "reach",
+     "summary": "A small favour for Ruemi the historian."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Antique seal of Kingdom of the First Crane"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "mobius"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p409-main"
+    ],
+    "opens": [
+     410
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 64,
+    "instruments": [
+     "scroll-unrolling drones",
+     "paper koto"
+    ],
+    "mood": "peaceful",
+    "ambience": "soft creasing with crane calls"
+   },
+   "visualIdentity": "Dusk over Kingdom of the First Crane: ancient ivory washi grid streets, purple sky of layered sheets, framed by blocks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 410,
+   "name": "The Paper Crown Vault",
+   "chapter": 9,
+   "brief": "A chamber of royal treasures.",
+   "description": "A chamber of royal treasures. Mysterious and medium, Paper Crown Vault is seen under an aurora, built from papyrus, washi, parchment paper in ink black and vermilion.",
+   "layout": "interior",
+   "tone": "mysterious",
+   "size": "medium",
+   "timeOfDay": "aurora",
+   "terrain": "rooms, shelves, walls",
+   "landmarks": [
+    "Paper Crown Vault: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of papyrus paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "ink black",
+     "vermilion",
+     "jade",
+     "ancient ivory"
+    ],
+    "types": [
+     "papyrus",
+     "washi",
+     "parchment"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Ruesora",
+     "role": "historian",
+     "personality": "dramatic",
+     "story": "Ruesora the historian is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Zanpell",
+     "role": "archivist",
+     "personality": "nervous",
+     "story": "Zanpell knows a secret of Paper Crown Vault but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "tortoise",
+    "qilin",
+    "phoenix"
+   ],
+   "activities": [
+    "Search shelves and rooms",
+    "Unfold the hidden room"
+   ],
+   "quests": [
+    {
+     "id": "p410-main",
+     "title": "Restore Paper Crown Vault",
+     "giver": "Ruesora",
+     "kind": "talk",
+     "summary": "Help Ruesora restore the creases of Paper Crown Vault."
+    },
+    {
+     "id": "p410-side",
+     "title": "Zanpell's request",
+     "giver": "Zanpell",
+     "kind": "reach",
+     "summary": "A small favour for Zanpell the archivist."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Tiny seal of Paper Crown Vault"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p410-main"
+    ],
+    "opens": [
+     412
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 102,
+    "instruments": [
+     "brush-stroke rustles",
+     "scroll-unrolling drones"
+    ],
+    "mood": "mysterious",
+    "ambience": "fluttering sheets with tortoise calls"
+   },
+   "visualIdentity": "Aurora over Paper Crown Vault: ink black papyrus rooms, ribbons of tissue aurora, framed by shelves.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 411,
+   "name": "The Lost Chapter",
+   "chapter": 9,
+   "brief": "A page missing from history.",
+   "description": "A page missing from history. Mysterious and small, Lost Chapter is seen in the golden hour, built from parchment, blotting, washi paper in ancient ivory and vermilion.",
+   "layout": "temple",
+   "tone": "mysterious",
+   "size": "small",
+   "timeOfDay": "golden hour",
+   "terrain": "stepped-temple, courtyard, pillars",
+   "landmarks": [
+    "Lost Chapter: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of parchment paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "ancient ivory",
+     "vermilion",
+     "ink black",
+     "jade"
+    ],
+    "types": [
+     "parchment",
+     "blotting",
+     "washi"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Lindax",
+     "role": "page keeper",
+     "personality": "dramatic",
+     "story": "Lindax the page keeper is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Balin",
+     "role": "historian",
+     "personality": "gentle",
+     "story": "Balin knows a secret of Lost Chapter but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "phoenix",
+    "qilin",
+    "tortoise"
+   ],
+   "activities": [
+    "Solve the temple seals",
+    "Climb the stepped faces"
+   ],
+   "quests": [
+    {
+     "id": "p411-main",
+     "title": "Restore Lost Chapter",
+     "giver": "Lindax",
+     "kind": "use-fold",
+     "summary": "Help Lindax restore the creases of Lost Chapter."
+    },
+    {
+     "id": "p411-side",
+     "title": "Balin's request",
+     "giver": "Balin",
+     "kind": "talk",
+     "summary": "A small favour for Balin the historian."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Printed charm of Lost Chapter"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p411-main"
+    ],
+    "opens": [
+     412
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 111,
+    "instruments": [
+     "scroll-unrolling drones",
+     "brush-stroke rustles"
+    ],
+    "mood": "mysterious",
+    "ambience": "distant page-turns with phoenix calls"
+   },
+   "visualIdentity": "Golden hour over Lost Chapter: ancient ivory parchment stepped temple, long amber shadows from each fold, framed by courtyard.",
+   "cinematic": false,
+   "secretPage": true,
+   "secretFrom": 407,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 412,
+   "name": "The Temple of a Thousand Doors",
+   "chapter": 9,
+   "brief": "A complex ancient puzzle.",
+   "description": "A complex ancient puzzle. Mysterious and large, Temple of a Thousand Doors is seen at noon, built from blotting, washi, rice paper in faded gold and jade.",
+   "layout": "maze",
+   "tone": "mysterious",
+   "size": "large",
+   "timeOfDay": "noon",
+   "terrain": "maze-walls, centre-goal",
+   "landmarks": [
+    "Temple of a Thousand Doors: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of blotting paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "faded gold",
+     "jade",
+     "ancient ivory",
+     "vermilion"
+    ],
+    "types": [
+     "blotting",
+     "washi",
+     "rice"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Ashrue",
+     "role": "archivist",
+     "personality": "grumpy but kind",
+     "story": "Ashrue the archivist is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Fenash",
+     "role": "scholar",
+     "personality": "mischievous",
+     "story": "Fenash knows a secret of Temple of a Thousand Doors but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "koi",
+    "crane",
+    "dragon"
+   ],
+   "activities": [
+    "Find the centre of Temple of a Thousand Doors",
+    "Fold-pattern doors that open in sequence"
+   ],
+   "quests": [
+    {
+     "id": "p412-main",
+     "title": "Restore Temple of a Thousand Doors",
+     "giver": "Ashrue",
+     "kind": "collect",
+     "summary": "Help Ashrue restore the creases of Temple of a Thousand Doors."
+    },
+    {
+     "id": "p412-side",
+     "title": "Fenash's request",
+     "giver": "Fenash",
+     "kind": "collect",
+     "summary": "A small favour for Fenash the scholar."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Sparkling ribbon of Temple of a Thousand Doors"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p412-main"
+    ],
+    "opens": [
+     413
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 94,
+    "instruments": [
+     "brush-stroke rustles",
+     "paper koto"
+    ],
+    "mood": "mysterious",
+    "ambience": "distant page-turns with koi calls"
+   },
+   "visualIdentity": "Noon over Temple of a Thousand Doors: faded gold blotting maze walls, flat bright light and short cut-paper shadows, framed by centre goal.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 413,
+   "name": "The Forgotten Paper Gods",
+   "chapter": 9,
+   "brief": "Mythical folded beings.",
+   "description": "Mythical folded beings. Eerie and large, Forgotten Paper Gods is seen in the morning, built from rice, blotting, papyrus paper in jade and vermilion.",
+   "layout": "temple",
+   "tone": "eerie",
+   "size": "large",
+   "timeOfDay": "morning",
+   "terrain": "stepped-temple, courtyard, pillars",
+   "landmarks": [
+    "Forgotten Paper Gods: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of rice paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "jade",
+     "vermilion",
+     "faded gold",
+     "ink black"
+    ],
+    "types": [
+     "rice",
+     "blotting",
+     "papyrus"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Lintem",
+     "role": "page keeper",
+     "personality": "dramatic",
+     "story": "Lintem the page keeper is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Ashhollo",
+     "role": "archivist",
+     "personality": "chatty",
+     "story": "Ashhollo knows a secret of Forgotten Paper Gods but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "tortoise",
+    "qilin",
+    "dragon"
+   ],
+   "activities": [
+    "Solve the temple seals",
+    "Climb the stepped faces"
+   ],
+   "quests": [
+    {
+     "id": "p413-main",
+     "title": "Restore Forgotten Paper Gods",
+     "giver": "Lintem",
+     "kind": "collect",
+     "summary": "Help Lintem restore the creases of Forgotten Paper Gods."
+    },
+    {
+     "id": "p413-side",
+     "title": "Ashhollo's request",
+     "giver": "Ashhollo",
+     "kind": "reach",
+     "summary": "A small favour for Ashhollo the archivist."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Pressed ribbon of Forgotten Paper Gods"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p413-main"
+    ],
+    "opens": [
+     414
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 112,
+    "instruments": [
+     "paper koto",
+     "scroll-unrolling drones"
+    ],
+    "mood": "eerie",
+    "ambience": "distant page-turns with tortoise calls"
+   },
+   "visualIdentity": "Morning over Forgotten Paper Gods: jade rice stepped temple, clear light on crisp creases, framed by courtyard.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 414,
+   "name": "The Great Origami Workshop",
+   "chapter": 9,
+   "brief": "An ancient invention centre.",
+   "description": "An ancient invention centre. Mysterious and large, Great Origami Workshop is seen in a storm, built from washi, blotting, papyrus paper in ink black and vermilion.",
+   "layout": "interior",
+   "tone": "mysterious",
+   "size": "large",
+   "timeOfDay": "storm",
+   "terrain": "rooms, shelves, walls",
+   "landmarks": [
+    "Great Origami Workshop: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of washi paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "ink black",
+     "vermilion",
+     "ancient ivory",
+     "faded gold"
+    ],
+    "types": [
+     "washi",
+     "blotting",
+     "papyrus"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Ellito",
+     "role": "scholar",
+     "personality": "brave",
+     "story": "Ellito the scholar is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Hollovel",
+     "role": "guardian",
+     "personality": "nervous",
+     "story": "Hollovel knows a secret of Great Origami Workshop but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "dragon",
+    "heron",
+    "koi"
+   ],
+   "activities": [
+    "Search shelves and rooms",
+    "Unfold the hidden room"
+   ],
+   "quests": [
+    {
+     "id": "p414-main",
+     "title": "Restore Great Origami Workshop",
+     "giver": "Ellito",
+     "kind": "use-fold",
+     "summary": "Help Ellito restore the creases of Great Origami Workshop."
+    },
+    {
+     "id": "p414-side",
+     "title": "Hollovel's request",
+     "giver": "Hollovel",
+     "kind": "talk",
+     "summary": "A small favour for Hollovel the guardian."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 11,
+    "goldenCrease": 1,
+    "special": "Sparkling pattern card of Great Origami Workshop"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p414-main"
+    ],
+    "opens": [
+     415
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 86,
+    "instruments": [
+     "brush-stroke rustles",
+     "scroll-unrolling drones"
+    ],
+    "mood": "mysterious",
+    "ambience": "distant page-turns with dragon calls"
+   },
+   "visualIdentity": "Storm over Great Origami Workshop: ink black washi rooms, flickering paper lightning, framed by shelves.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 415,
+   "name": "The Ruined Paper Citadel",
+   "chapter": 9,
+   "brief": "A collapsed fortress.",
+   "description": "A collapsed fortress. Peaceful and small, Ruined Paper Citadel is seen in the mist, built from blotting, parchment, papyrus paper in jade and faded gold.",
+   "layout": "temple",
+   "tone": "peaceful",
+   "size": "small",
+   "timeOfDay": "mist",
+   "terrain": "stepped-temple, courtyard, pillars",
+   "landmarks": [
+    "Ruined Paper Citadel: the page's centrepiece, folded at grand scale",
+    "a pop-up well of blotting paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "jade",
+     "faded gold",
+     "ink black",
+     "ancient ivory"
+    ],
+    "types": [
+     "blotting",
+     "parchment",
+     "papyrus"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Tessba",
+     "role": "master folder",
+     "personality": "curious",
+     "story": "Tessba the master folder is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Brikai",
+     "role": "monk",
+     "personality": "proud",
+     "story": "Brikai knows a secret of Ruined Paper Citadel but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "phoenix",
+    "heron",
+    "crane"
+   ],
+   "activities": [
+    "Solve the temple seals",
+    "Climb the stepped faces"
+   ],
+   "quests": [
+    {
+     "id": "p415-main",
+     "title": "Restore Ruined Paper Citadel",
+     "giver": "Tessba",
+     "kind": "collect",
+     "summary": "Help Tessba restore the creases of Ruined Paper Citadel."
+    },
+    {
+     "id": "p415-side",
+     "title": "Brikai's request",
+     "giver": "Brikai",
+     "kind": "collect",
+     "summary": "A small favour for Brikai the monk."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Sparkling charm of Ruined Paper Citadel"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p415-main"
+    ],
+    "opens": [
+     416
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 79,
+    "instruments": [
+     "scroll-unrolling drones",
+     "temple card gongs"
+    ],
+    "mood": "peaceful",
+    "ambience": "soft creasing with phoenix calls"
+   },
+   "visualIdentity": "Mist over Ruined Paper Citadel: jade blotting stepped temple, tracing-paper mist layers, framed by courtyard.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 416,
+   "name": "The Hall of Living Stories",
+   "chapter": 9,
+   "brief": "Stories that come alive.",
+   "description": "Stories that come alive. Epic and medium, Hall of Living Stories is seen under an overcast sky, built from blotting, parchment, rice paper in vermilion and jade.",
+   "layout": "interior",
+   "tone": "epic",
+   "size": "medium",
+   "timeOfDay": "overcast",
+   "terrain": "rooms, shelves, walls",
+   "landmarks": [
+    "Hall of Living Stories: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of blotting paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "vermilion",
+     "jade",
+     "ink black",
+     "ancient ivory"
+    ],
+    "types": [
+     "blotting",
+     "parchment",
+     "rice"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Lotem",
+     "role": "oracle",
+     "personality": "dramatic",
+     "story": "Lotem the oracle is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Lopell",
+     "role": "scholar",
+     "personality": "nervous",
+     "story": "Lopell knows a secret of Hall of Living Stories but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "tortoise",
+    "dragon",
+    "phoenix"
+   ],
+   "activities": [
+    "Search shelves and rooms",
+    "Unfold the hidden room"
+   ],
+   "quests": [
+    {
+     "id": "p416-main",
+     "title": "Restore Hall of Living Stories",
+     "giver": "Lotem",
+     "kind": "deliver",
+     "summary": "Help Lotem restore the creases of Hall of Living Stories."
+    },
+    {
+     "id": "p416-side",
+     "title": "Lopell's request",
+     "giver": "Lopell",
+     "kind": "reach",
+     "summary": "A small favour for Lopell the scholar."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Sparkling stamp of Hall of Living Stories"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p416-main"
+    ],
+    "opens": [
+     417
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 141,
+    "instruments": [
+     "temple card gongs",
+     "scroll-unrolling drones"
+    ],
+    "mood": "epic",
+    "ambience": "paper rustle with tortoise calls"
+   },
+   "visualIdentity": "Overcast over Hall of Living Stories: vermilion blotting rooms, soft grey light with no harsh shadows, framed by shelves.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 417,
+   "name": "The Ancient Map Chamber",
+   "chapter": 9,
+   "brief": "A hidden map archive.",
+   "description": "A hidden map archive. Mysterious and medium, Ancient Map Chamber is seen under an aurora, built from parchment, blotting, rice paper in ancient ivory and faded gold.",
+   "layout": "interior",
+   "tone": "mysterious",
+   "size": "medium",
+   "timeOfDay": "aurora",
+   "terrain": "rooms, shelves, walls",
+   "landmarks": [
+    "Ancient Map Chamber: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of parchment paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "ancient ivory",
+     "faded gold",
+     "jade",
+     "vermilion"
+    ],
+    "types": [
+     "parchment",
+     "blotting",
+     "rice"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Sorafen",
+     "role": "guardian",
+     "personality": "wise",
+     "story": "Sorafen the guardian is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Nimra",
+     "role": "page keeper",
+     "personality": "nervous",
+     "story": "Nimra knows a secret of Ancient Map Chamber but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "crane",
+    "dragon",
+    "qilin"
+   ],
+   "activities": [
+    "Search shelves and rooms",
+    "Unfold the hidden room"
+   ],
+   "quests": [
+    {
+     "id": "p417-main",
+     "title": "Restore Ancient Map Chamber",
+     "giver": "Sorafen",
+     "kind": "collect",
+     "summary": "Help Sorafen restore the creases of Ancient Map Chamber."
+    },
+    {
+     "id": "p417-side",
+     "title": "Nimra's request",
+     "giver": "Nimra",
+     "kind": "talk",
+     "summary": "A small favour for Nimra the page keeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Printed stamp of Ancient Map Chamber"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p417-main"
+    ],
+    "opens": [
+     418
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 101,
+    "instruments": [
+     "brush-stroke rustles",
+     "temple card gongs"
+    ],
+    "mood": "mysterious",
+    "ambience": "soft creasing with crane calls"
+   },
+   "visualIdentity": "Aurora over Ancient Map Chamber: ancient ivory parchment rooms, ribbons of tissue aurora, framed by shelves.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 418,
+   "name": "The Paper Phoenix Temple",
+   "chapter": 9,
+   "brief": "A legendary bird sanctuary.",
+   "description": "A legendary bird sanctuary. Eerie and medium, Paper Phoenix Temple is seen at dawn, built from washi, blotting, parchment paper in ancient ivory and vermilion.",
+   "layout": "temple",
+   "tone": "eerie",
+   "size": "medium",
+   "timeOfDay": "dawn",
+   "terrain": "stepped-temple, courtyard, pillars",
+   "landmarks": [
+    "Paper Phoenix Temple: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of washi paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "ancient ivory",
+     "vermilion",
+     "jade",
+     "faded gold"
+    ],
+    "types": [
+     "washi",
+     "blotting",
+     "parchment"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Ashlin",
+     "role": "page keeper",
+     "personality": "shy",
+     "story": "Ashlin the page keeper is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Holloell",
+     "role": "guardian",
+     "personality": "nervous",
+     "story": "Holloell knows a secret of Paper Phoenix Temple but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "phoenix",
+    "tortoise",
+    "crane"
+   ],
+   "activities": [
+    "Solve the temple seals",
+    "Climb the stepped faces"
+   ],
+   "quests": [
+    {
+     "id": "p418-main",
+     "title": "Restore Paper Phoenix Temple",
+     "giver": "Ashlin",
+     "kind": "collect",
+     "summary": "Help Ashlin restore the creases of Paper Phoenix Temple."
+    },
+    {
+     "id": "p418-side",
+     "title": "Holloell's request",
+     "giver": "Holloell",
+     "kind": "talk",
+     "summary": "A small favour for Holloell the guardian."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Antique pattern card of Paper Phoenix Temple"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p418-main"
+    ],
+    "opens": [
+     419
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 98,
+    "instruments": [
+     "temple card gongs",
+     "paper koto"
+    ],
+    "mood": "eerie",
+    "ambience": "soft creasing with phoenix calls"
+   },
+   "visualIdentity": "Dawn over Paper Phoenix Temple: ancient ivory washi stepped temple, pink light through tissue clouds, framed by courtyard.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 419,
+   "name": "The Lost Kingdom of Folds",
+   "chapter": 9,
+   "brief": "A vanished civilization.",
+   "description": "A vanished civilization. Eerie and small, Lost Kingdom of Folds is seen in a storm, built from rice, parchment, washi paper in ink black and ancient ivory.",
+   "layout": "city",
+   "tone": "eerie",
+   "size": "small",
+   "timeOfDay": "storm",
+   "terrain": "grid-streets, blocks, plaza, rooftops",
+   "landmarks": [
+    "Lost Kingdom of Folds: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of rice paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "ink black",
+     "ancient ivory",
+     "faded gold",
+     "jade"
+    ],
+    "types": [
+     "rice",
+     "parchment",
+     "washi"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Oaklo",
+     "role": "archivist",
+     "personality": "wise",
+     "story": "Oaklo the archivist is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Ginori",
+     "role": "monk",
+     "personality": "proud",
+     "story": "Ginori knows a secret of Lost Kingdom of Folds but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "phoenix",
+    "koi",
+    "dragon"
+   ],
+   "activities": [
+    "Help residents across districts",
+    "Rooftop route"
+   ],
+   "quests": [
+    {
+     "id": "p419-main",
+     "title": "Restore Lost Kingdom of Folds",
+     "giver": "Oaklo",
+     "kind": "deliver",
+     "summary": "Help Oaklo restore the creases of Lost Kingdom of Folds."
+    },
+    {
+     "id": "p419-side",
+     "title": "Ginori's request",
+     "giver": "Ginori",
+     "kind": "reach",
+     "summary": "A small favour for Ginori the monk."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Antique seal of Lost Kingdom of Folds"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "lily"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p419-main"
+    ],
+    "opens": [
+     420
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 116,
+    "instruments": [
+     "brush-stroke rustles",
+     "paper koto"
+    ],
+    "mood": "eerie",
+    "ambience": "paper rustle with phoenix calls"
+   },
+   "visualIdentity": "Storm over Lost Kingdom of Folds: ink black rice grid streets, flickering paper lightning, framed by blocks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 420,
+   "name": "The First Page Garden",
+   "chapter": 9,
+   "brief": "An ancient garden.",
+   "description": "An ancient garden. Mysterious and large, First Page Garden is seen in a storm, built from washi, rice, papyrus paper in ink black and faded gold.",
+   "layout": "garden",
+   "tone": "mysterious",
+   "size": "large",
+   "timeOfDay": "storm",
+   "terrain": "beds, paths, giant-flowers; water as layered blue tissue strips",
+   "landmarks": [
+    "First Page Garden: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of washi paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "ink black",
+     "faded gold",
+     "ancient ivory",
+     "jade"
+    ],
+    "types": [
+     "washi",
+     "rice",
+     "papyrus"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Lodax",
+     "role": "page keeper",
+     "personality": "cheerful",
+     "story": "Lodax the page keeper is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Ashzan",
+     "role": "guardian",
+     "personality": "gentle",
+     "story": "Ashzan knows a secret of First Page Garden but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "qilin",
+    "tortoise",
+    "dragon"
+   ],
+   "activities": [
+    "Tend the giant paper flowers",
+    "Petal-platforming"
+   ],
+   "quests": [
+    {
+     "id": "p420-main",
+     "title": "Restore First Page Garden",
+     "giver": "Lodax",
+     "kind": "reach",
+     "summary": "Help Lodax restore the creases of First Page Garden."
+    },
+    {
+     "id": "p420-side",
+     "title": "Ashzan's request",
+     "giver": "Ashzan",
+     "kind": "deliver",
+     "summary": "A small favour for Ashzan the guardian."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Sparkling seal of First Page Garden"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p420-main"
+    ],
+    "opens": [
+     421
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 101,
+    "instruments": [
+     "brush-stroke rustles",
+     "paper koto"
+    ],
+    "mood": "mysterious",
+    "ambience": "fluttering sheets with qilin calls"
+   },
+   "visualIdentity": "Storm over First Page Garden: ink black washi beds, flickering paper lightning, framed by paths.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 421,
+   "name": "The Paper Titan’s Grave",
+   "chapter": 9,
+   "brief": "A landscape surrounding a giant.",
+   "description": "A landscape surrounding a giant. Playful and enormous, Paper Titan’s Grave is seen at dusk, built from papyrus, parchment, rice paper in ancient ivory and faded gold.",
+   "layout": "temple",
+   "tone": "playful",
+   "size": "enormous",
+   "timeOfDay": "dusk",
+   "terrain": "stepped-temple, courtyard, pillars",
+   "landmarks": [
+    "Paper Titan’s Grave: the page's centrepiece, folded at towering scale",
+    "a pop-up signpost of papyrus paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "ancient ivory",
+     "faded gold",
+     "jade",
+     "ink black"
+    ],
+    "types": [
+     "papyrus",
+     "parchment",
+     "rice"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Daxori",
+     "role": "guardian",
+     "personality": "brave",
+     "story": "Daxori the guardian is losing a song to the Unfolding."
+    },
+    {
+     "name": "Itoito",
+     "role": "oracle",
+     "personality": "gentle",
+     "story": "Itoito knows a secret of Paper Titan’s Grave but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "koi",
+    "tortoise",
+    "dragon"
+   ],
+   "activities": [
+    "Solve the temple seals",
+    "Climb the stepped faces"
+   ],
+   "quests": [
+    {
+     "id": "p421-main",
+     "title": "Restore Paper Titan’s Grave",
+     "giver": "Daxori",
+     "kind": "collect",
+     "summary": "Help Daxori restore the creases of Paper Titan’s Grave."
+    },
+    {
+     "id": "p421-side",
+     "title": "Itoito's request",
+     "giver": "Itoito",
+     "kind": "reach",
+     "summary": "A small favour for Itoito the oracle."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Sparkling pattern card of Paper Titan’s Grave"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p421-main"
+    ],
+    "opens": [
+     422
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 108,
+    "instruments": [
+     "brush-stroke rustles",
+     "paper koto"
+    ],
+    "mood": "playful",
+    "ambience": "distant page-turns with koi calls"
+   },
+   "visualIdentity": "Dusk over Paper Titan’s Grave: ancient ivory papyrus stepped temple, purple sky of layered sheets, framed by courtyard.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 422,
+   "name": "The Forgotten Dragon Library",
+   "chapter": 9,
+   "brief": "A dragon-guarded archive.",
+   "description": "A dragon-guarded archive. Eerie and small, Forgotten Dragon Library is seen by starlight, built from rice, washi, blotting paper in ancient ivory and faded gold.",
+   "layout": "interior",
+   "tone": "eerie",
+   "size": "small",
+   "timeOfDay": "starlight",
+   "terrain": "rooms, shelves, walls",
+   "landmarks": [
+    "Forgotten Dragon Library: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of rice paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "ancient ivory",
+     "faded gold",
+     "vermilion",
+     "jade"
+    ],
+    "types": [
+     "rice",
+     "washi",
+     "blotting"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Tobpip",
+     "role": "scholar",
+     "personality": "cheerful",
+     "story": "Tobpip the scholar is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Rawren",
+     "role": "archivist",
+     "personality": "chatty",
+     "story": "Rawren knows a secret of Forgotten Dragon Library but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "dragon",
+    "heron",
+    "crane"
+   ],
+   "activities": [
+    "Search shelves and rooms",
+    "Unfold the hidden room"
+   ],
+   "quests": [
+    {
+     "id": "p422-main",
+     "title": "Restore Forgotten Dragon Library",
+     "giver": "Tobpip",
+     "kind": "use-fold",
+     "summary": "Help Tobpip restore the creases of Forgotten Dragon Library."
+    },
+    {
+     "id": "p422-side",
+     "title": "Rawren's request",
+     "giver": "Rawren",
+     "kind": "deliver",
+     "summary": "A small favour for Rawren the archivist."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Antique seal of Forgotten Dragon Library"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p422-main"
+    ],
+    "opens": [
+     423
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 95,
+    "instruments": [
+     "paper koto",
+     "scroll-unrolling drones"
+    ],
+    "mood": "eerie",
+    "ambience": "distant page-turns with dragon calls"
+   },
+   "visualIdentity": "Starlight over Forgotten Dragon Library: ancient ivory rice rooms, pin-pricked star sheets overhead, framed by shelves.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 423,
+   "name": "The Temple of Hidden Transformations",
+   "chapter": 9,
+   "brief": "A transformation shrine.",
+   "description": "A transformation shrine. Eerie and medium, Temple of Hidden Transformations is seen in the golden hour, built from washi, parchment, rice paper in ancient ivory and jade.",
+   "layout": "temple",
+   "tone": "eerie",
+   "size": "medium",
+   "timeOfDay": "golden hour",
+   "terrain": "stepped-temple, courtyard, pillars",
+   "landmarks": [
+    "Temple of Hidden Transformations: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of washi paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "ancient ivory",
+     "jade",
+     "vermilion",
+     "ink black"
+    ],
+    "types": [
+     "washi",
+     "parchment",
+     "rice"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Tesssora",
+     "role": "master folder",
+     "personality": "dramatic",
+     "story": "Tesssora the master folder is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Raba",
+     "role": "historian",
+     "personality": "gentle",
+     "story": "Raba knows a secret of Temple of Hidden Transformations but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "heron",
+    "crane",
+    "tortoise"
+   ],
+   "activities": [
+    "Solve the temple seals",
+    "Climb the stepped faces"
+   ],
+   "quests": [
+    {
+     "id": "p423-main",
+     "title": "Restore Temple of Hidden Transformations",
+     "giver": "Tesssora",
+     "kind": "talk",
+     "summary": "Help Tesssora restore the creases of Temple of Hidden Transformations."
+    },
+    {
+     "id": "p423-side",
+     "title": "Raba's request",
+     "giver": "Raba",
+     "kind": "deliver",
+     "summary": "A small favour for Raba the historian."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Antique pattern card of Temple of Hidden Transformations"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p423-main"
+    ],
+    "opens": [
+     424
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 111,
+    "instruments": [
+     "temple card gongs",
+     "brush-stroke rustles"
+    ],
+    "mood": "eerie",
+    "ambience": "distant page-turns with heron calls"
+   },
+   "visualIdentity": "Golden hour over Temple of Hidden Transformations: ancient ivory washi stepped temple, long amber shadows from each fold, framed by courtyard.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 424,
+   "name": "The Ancient Paper Arena",
+   "chapter": 9,
+   "brief": "A legendary challenge arena.",
+   "description": "A legendary challenge arena. Eerie and medium, Ancient Paper Arena is seen at night, built from blotting, washi, papyrus paper in jade and vermilion.",
+   "layout": "arena",
+   "tone": "eerie",
+   "size": "medium",
+   "timeOfDay": "night",
+   "terrain": "ring, stands, centre-stage",
+   "landmarks": [
+    "Ancient Paper Arena: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of blotting paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "jade",
+     "vermilion",
+     "ink black",
+     "faded gold"
+    ],
+    "types": [
+     "blotting",
+     "washi",
+     "papyrus"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Ellra",
+     "role": "scholar",
+     "personality": "wise",
+     "story": "Ellra the scholar is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Oaksab",
+     "role": "guardian",
+     "personality": "gentle",
+     "story": "Oaksab knows a secret of Ancient Paper Arena but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "crane",
+    "phoenix",
+    "heron"
+   ],
+   "activities": [
+    "Face the page's trial",
+    "Cross the turning page"
+   ],
+   "quests": [
+    {
+     "id": "p424-main",
+     "title": "Restore Ancient Paper Arena",
+     "giver": "Ellra",
+     "kind": "talk",
+     "summary": "Help Ellra restore the creases of Ancient Paper Arena."
+    },
+    {
+     "id": "p424-side",
+     "title": "Oaksab's request",
+     "giver": "Oaksab",
+     "kind": "deliver",
+     "summary": "A small favour for Oaksab the guardian."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Tiny stamp of Ancient Paper Arena"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "turtle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p424-main"
+    ],
+    "opens": [
+     425
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 101,
+    "instruments": [
+     "scroll-unrolling drones",
+     "temple card gongs"
+    ],
+    "mood": "eerie",
+    "ambience": "distant page-turns with crane calls"
+   },
+   "visualIdentity": "Night over Ancient Paper Arena: jade blotting ring, lantern-lit paper glowing from inside, framed by stands.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 425,
+   "name": "The Ruins of the Old Book",
+   "chapter": 9,
+   "brief": "Remains of a previous book.",
+   "description": "Remains of a previous book. Playful and small, Ruins of the Old Book is seen in the golden hour, built from papyrus, blotting, parchment paper in ink black and vermilion.",
+   "layout": "temple",
+   "tone": "playful",
+   "size": "small",
+   "timeOfDay": "golden hour",
+   "terrain": "stepped-temple, courtyard, pillars",
+   "landmarks": [
+    "Ruins of the Old Book: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of papyrus paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "ink black",
+     "vermilion",
+     "ancient ivory",
+     "faded gold"
+    ],
+    "types": [
+     "papyrus",
+     "blotting",
+     "parchment"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Tesssora",
+     "role": "scholar",
+     "personality": "shy",
+     "story": "Tesssora the scholar is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Rueash",
+     "role": "oracle",
+     "personality": "proud",
+     "story": "Rueash knows a secret of Ruins of the Old Book but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "dragon",
+    "phoenix",
+    "qilin"
+   ],
+   "activities": [
+    "Solve the temple seals",
+    "Climb the stepped faces"
+   ],
+   "quests": [
+    {
+     "id": "p425-main",
+     "title": "Restore Ruins of the Old Book",
+     "giver": "Tesssora",
+     "kind": "deliver",
+     "summary": "Help Tesssora restore the creases of Ruins of the Old Book."
+    },
+    {
+     "id": "p425-side",
+     "title": "Rueash's request",
+     "giver": "Rueash",
+     "kind": "collect",
+     "summary": "A small favour for Rueash the oracle."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Tiny ribbon of Ruins of the Old Book"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p425-main"
+    ],
+    "opens": [
+     426
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 103,
+    "instruments": [
+     "scroll-unrolling drones",
+     "temple card gongs"
+    ],
+    "mood": "playful",
+    "ambience": "distant page-turns with dragon calls"
+   },
+   "visualIdentity": "Golden hour over Ruins of the Old Book: ink black papyrus stepped temple, long amber shadows from each fold, framed by courtyard.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 426,
+   "name": "The Paper King’s Labyrinth",
+   "chapter": 9,
+   "brief": "A royal maze.",
+   "description": "A royal maze. Challenging and medium, Paper King’s Labyrinth is seen by starlight, built from washi, blotting, parchment paper in jade and ink black.",
+   "layout": "maze",
+   "tone": "challenging",
+   "size": "medium",
+   "timeOfDay": "starlight",
+   "terrain": "maze-walls, centre-goal",
+   "landmarks": [
+    "Paper King’s Labyrinth: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of washi paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "jade",
+     "ink black",
+     "ancient ivory",
+     "vermilion"
+    ],
+    "types": [
+     "washi",
+     "blotting",
+     "parchment"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Zanlin",
+     "role": "oracle",
+     "personality": "grumpy but kind",
+     "story": "Zanlin the oracle is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Itorue",
+     "role": "page keeper",
+     "personality": "chatty",
+     "story": "Itorue knows a secret of Paper King’s Labyrinth but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "qilin",
+    "koi",
+    "crane"
+   ],
+   "activities": [
+    "Find the centre of Paper King’s Labyrinth",
+    "Fold-pattern doors that open in sequence"
+   ],
+   "quests": [
+    {
+     "id": "p426-main",
+     "title": "Restore Paper King’s Labyrinth",
+     "giver": "Zanlin",
+     "kind": "deliver",
+     "summary": "Help Zanlin restore the creases of Paper King’s Labyrinth."
+    },
+    {
+     "id": "p426-side",
+     "title": "Itorue's request",
+     "giver": "Itorue",
+     "kind": "deliver",
+     "summary": "A small favour for Itorue the page keeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Printed charm of Paper King’s Labyrinth"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p426-main"
+    ],
+    "opens": [
+     427
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 135,
+    "instruments": [
+     "brush-stroke rustles",
+     "paper koto"
+    ],
+    "mood": "challenging",
+    "ambience": "soft creasing with qilin calls"
+   },
+   "visualIdentity": "Starlight over Paper King’s Labyrinth: jade washi maze walls, pin-pricked star sheets overhead, framed by centre goal.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 427,
+   "name": "The Forgotten Page Train",
+   "chapter": 9,
+   "brief": "An ancient transport route.",
+   "description": "An ancient transport route. Mysterious and large, Forgotten Page Train is seen at night, built from rice, blotting, parchment paper in ancient ivory and ink black.",
+   "layout": "temple",
+   "tone": "mysterious",
+   "size": "large",
+   "timeOfDay": "night",
+   "terrain": "stepped-temple, courtyard, pillars",
+   "landmarks": [
+    "Forgotten Page Train: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of rice paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "ancient ivory",
+     "ink black",
+     "faded gold",
+     "vermilion"
+    ],
+    "types": [
+     "rice",
+     "blotting",
+     "parchment"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Ginkai",
+     "role": "guardian",
+     "personality": "brave",
+     "story": "Ginkai the guardian is losing a song to the Unfolding."
+    },
+    {
+     "name": "Temvel",
+     "role": "scholar",
+     "personality": "chatty",
+     "story": "Temvel knows a secret of Forgotten Page Train but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "phoenix",
+    "qilin",
+    "tortoise"
+   ],
+   "activities": [
+    "Solve the temple seals",
+    "Climb the stepped faces"
+   ],
+   "quests": [
+    {
+     "id": "p427-main",
+     "title": "Restore Forgotten Page Train",
+     "giver": "Ginkai",
+     "kind": "use-fold",
+     "summary": "Help Ginkai restore the creases of Forgotten Page Train."
+    },
+    {
+     "id": "p427-side",
+     "title": "Temvel's request",
+     "giver": "Temvel",
+     "kind": "deliver",
+     "summary": "A small favour for Temvel the scholar."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Sparkling seal of Forgotten Page Train"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p427-main"
+    ],
+    "opens": [
+     428
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 103,
+    "instruments": [
+     "paper koto",
+     "brush-stroke rustles"
+    ],
+    "mood": "mysterious",
+    "ambience": "fluttering sheets with phoenix calls"
+   },
+   "visualIdentity": "Night over Forgotten Page Train: ancient ivory rice stepped temple, lantern-lit paper glowing from inside, framed by courtyard.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 428,
+   "name": "The Chamber of Unwritten Stories",
+   "chapter": 9,
+   "brief": "A mysterious blank world.",
+   "description": "A mysterious blank world. Peaceful and medium, Chamber of Unwritten Stories is seen by starlight, built from blotting, parchment, rice paper in jade and ancient ivory.",
+   "layout": "interior",
+   "tone": "peaceful",
+   "size": "medium",
+   "timeOfDay": "starlight",
+   "terrain": "rooms, shelves, walls",
+   "landmarks": [
+    "Chamber of Unwritten Stories: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of blotting paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "jade",
+     "ancient ivory",
+     "vermilion",
+     "faded gold"
+    ],
+    "types": [
+     "blotting",
+     "parchment",
+     "rice"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Ginvel",
+     "role": "historian",
+     "personality": "cheerful",
+     "story": "Ginvel the historian is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Ruegin",
+     "role": "page keeper",
+     "personality": "mischievous",
+     "story": "Ruegin knows a secret of Chamber of Unwritten Stories but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "dragon",
+    "heron",
+    "crane"
+   ],
+   "activities": [
+    "Search shelves and rooms",
+    "Unfold the hidden room"
+   ],
+   "quests": [
+    {
+     "id": "p428-main",
+     "title": "Restore Chamber of Unwritten Stories",
+     "giver": "Ginvel",
+     "kind": "reach",
+     "summary": "Help Ginvel restore the creases of Chamber of Unwritten Stories."
+    },
+    {
+     "id": "p428-side",
+     "title": "Ruegin's request",
+     "giver": "Ruegin",
+     "kind": "talk",
+     "summary": "A small favour for Ruegin the page keeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Antique charm of Chamber of Unwritten Stories"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p428-main"
+    ],
+    "opens": [
+     429
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 84,
+    "instruments": [
+     "temple card gongs",
+     "brush-stroke rustles"
+    ],
+    "mood": "peaceful",
+    "ambience": "distant page-turns with dragon calls"
+   },
+   "visualIdentity": "Starlight over Chamber of Unwritten Stories: jade blotting rooms, pin-pricked star sheets overhead, framed by shelves.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 429,
+   "name": "The Ancient Folded Ocean",
+   "chapter": 9,
+   "brief": "A prehistoric sea.",
+   "description": "A prehistoric sea. Eerie and large, Ancient Folded Ocean is seen at night, built from parchment, papyrus, blotting paper in jade and ancient ivory.",
+   "layout": "ocean",
+   "tone": "eerie",
+   "size": "large",
+   "timeOfDay": "night",
+   "terrain": "open-sea, rafts, waves; water as layered blue tissue strips",
+   "landmarks": [
+    "Ancient Folded Ocean: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of parchment paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "jade",
+     "ancient ivory",
+     "ink black",
+     "faded gold"
+    ],
+    "types": [
+     "parchment",
+     "papyrus",
+     "blotting"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Sabtob",
+     "role": "oracle",
+     "personality": "curious",
+     "story": "Sabtob the oracle is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Quilkai",
+     "role": "master folder",
+     "personality": "chatty",
+     "story": "Quilkai knows a secret of Ancient Folded Ocean but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "qilin",
+    "koi",
+    "crane"
+   ],
+   "activities": [
+    "Sail the open paper sea",
+    "Ride paper waves"
+   ],
+   "quests": [
+    {
+     "id": "p429-main",
+     "title": "Restore Ancient Folded Ocean",
+     "giver": "Sabtob",
+     "kind": "reach",
+     "summary": "Help Sabtob restore the creases of Ancient Folded Ocean."
+    },
+    {
+     "id": "p429-side",
+     "title": "Quilkai's request",
+     "giver": "Quilkai",
+     "kind": "talk",
+     "summary": "A small favour for Quilkai the master folder."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Pressed ribbon of Ancient Folded Ocean"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p429-main"
+    ],
+    "opens": [
+     430
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 106,
+    "instruments": [
+     "scroll-unrolling drones",
+     "temple card gongs"
+    ],
+    "mood": "eerie",
+    "ambience": "paper rustle with qilin calls"
+   },
+   "visualIdentity": "Night over Ancient Folded Ocean: jade parchment open sea, lantern-lit paper glowing from inside, framed by rafts.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 430,
+   "name": "The Lost Paper Kingdom’s Crown",
+   "chapter": 9,
+   "brief": "A royal treasure hunt.",
+   "description": "A royal treasure hunt. Mysterious and large, Lost Paper Kingdom’s Crown is seen in a storm, built from parchment, washi, rice paper in ink black and faded gold.",
+   "layout": "temple",
+   "tone": "mysterious",
+   "size": "large",
+   "timeOfDay": "storm",
+   "terrain": "stepped-temple, courtyard, pillars",
+   "landmarks": [
+    "Lost Paper Kingdom’s Crown: the page's centrepiece, folded at grand scale",
+    "a pop-up well of parchment paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "ink black",
+     "faded gold",
+     "ancient ivory",
+     "vermilion"
+    ],
+    "types": [
+     "parchment",
+     "washi",
+     "rice"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Ralin",
+     "role": "historian",
+     "personality": "grumpy but kind",
+     "story": "Ralin the historian is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Sorapell",
+     "role": "page keeper",
+     "personality": "nervous",
+     "story": "Sorapell knows a secret of Lost Paper Kingdom’s Crown but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "phoenix",
+    "qilin",
+    "koi"
+   ],
+   "activities": [
+    "Solve the temple seals",
+    "Climb the stepped faces"
+   ],
+   "quests": [
+    {
+     "id": "p430-main",
+     "title": "Restore Lost Paper Kingdom’s Crown",
+     "giver": "Ralin",
+     "kind": "collect",
+     "summary": "Help Ralin restore the creases of Lost Paper Kingdom’s Crown."
+    },
+    {
+     "id": "p430-side",
+     "title": "Sorapell's request",
+     "giver": "Sorapell",
+     "kind": "reach",
+     "summary": "A small favour for Sorapell the page keeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Printed charm of Lost Paper Kingdom’s Crown"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p430-main"
+    ],
+    "opens": [
+     431
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 94,
+    "instruments": [
+     "scroll-unrolling drones",
+     "paper koto"
+    ],
+    "mood": "mysterious",
+    "ambience": "soft creasing with phoenix calls"
+   },
+   "visualIdentity": "Storm over Lost Paper Kingdom’s Crown: ink black parchment stepped temple, flickering paper lightning, framed by courtyard.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 431,
+   "name": "The Temple of the Moving Spine",
+   "chapter": 9,
+   "brief": "A shrine inside the book’s spine.",
+   "description": "A shrine inside the book’s spine. Festive and large, Temple of the Moving Spine is seen under an aurora, built from rice, washi, blotting paper in faded gold and ancient ivory.",
+   "layout": "temple",
+   "tone": "festive",
+   "size": "large",
+   "timeOfDay": "aurora",
+   "terrain": "stepped-temple, courtyard, pillars",
+   "landmarks": [
+    "Temple of the Moving Spine: the page's centrepiece, folded at grand scale",
+    "a pop-up well of rice paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "faded gold",
+     "ancient ivory",
+     "jade",
+     "ink black"
+    ],
+    "types": [
+     "rice",
+     "washi",
+     "blotting"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Tobzan",
+     "role": "master folder",
+     "personality": "dramatic",
+     "story": "Tobzan the master folder is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Velwren",
+     "role": "page keeper",
+     "personality": "chatty",
+     "story": "Velwren knows a secret of Temple of the Moving Spine but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "koi",
+    "crane",
+    "qilin"
+   ],
+   "activities": [
+    "Solve the temple seals",
+    "Climb the stepped faces"
+   ],
+   "quests": [
+    {
+     "id": "p431-main",
+     "title": "Restore Temple of the Moving Spine",
+     "giver": "Tobzan",
+     "kind": "use-fold",
+     "summary": "Help Tobzan restore the creases of Temple of the Moving Spine."
+    },
+    {
+     "id": "p431-side",
+     "title": "Velwren's request",
+     "giver": "Velwren",
+     "kind": "collect",
+     "summary": "A small favour for Velwren the page keeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Pressed bookmark of Temple of the Moving Spine"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p431-main"
+    ],
+    "opens": [
+     432
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 113,
+    "instruments": [
+     "paper koto",
+     "scroll-unrolling drones"
+    ],
+    "mood": "festive",
+    "ambience": "fluttering sheets with koi calls"
+   },
+   "visualIdentity": "Aurora over Temple of the Moving Spine: faded gold rice stepped temple, ribbons of tissue aurora, framed by courtyard.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 432,
+   "name": "The Great Paper Archive",
+   "chapter": 9,
+   "brief": "A vast historical archive.",
+   "description": "A vast historical archive. Epic and enormous, Great Paper Archive is seen by starlight, built from rice, blotting, papyrus paper in jade and ink black.",
+   "layout": "interior",
+   "tone": "epic",
+   "size": "enormous",
+   "timeOfDay": "starlight",
+   "terrain": "rooms, shelves, walls",
+   "landmarks": [
+    "Great Paper Archive: the page's centrepiece, folded at towering scale",
+    "a pop-up signpost of rice paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "jade",
+     "ink black",
+     "ancient ivory",
+     "faded gold"
+    ],
+    "types": [
+     "rice",
+     "blotting",
+     "papyrus"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Martob",
+     "role": "master folder",
+     "personality": "cheerful",
+     "story": "Martob the master folder is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Zanra",
+     "role": "monk",
+     "personality": "patient",
+     "story": "Zanra knows a secret of Great Paper Archive but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "koi",
+    "tortoise",
+    "phoenix"
+   ],
+   "activities": [
+    "Search shelves and rooms",
+    "Unfold the hidden room"
+   ],
+   "quests": [
+    {
+     "id": "p432-main",
+     "title": "Restore Great Paper Archive",
+     "giver": "Martob",
+     "kind": "use-fold",
+     "summary": "Help Martob restore the creases of Great Paper Archive."
+    },
+    {
+     "id": "p432-side",
+     "title": "Zanra's request",
+     "giver": "Zanra",
+     "kind": "deliver",
+     "summary": "A small favour for Zanra the monk."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Antique stamp of Great Paper Archive"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p432-main"
+    ],
+    "opens": [
+     433
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 148,
+    "instruments": [
+     "brush-stroke rustles",
+     "paper koto"
+    ],
+    "mood": "epic",
+    "ambience": "paper rustle with koi calls"
+   },
+   "visualIdentity": "Starlight over Great Paper Archive: jade rice rooms, pin-pricked star sheets overhead, framed by shelves.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 433,
+   "name": "The World of Forgotten Characters",
+   "chapter": 9,
+   "brief": "Lost story characters.",
+   "description": "Lost story characters. Eerie and medium, World of Forgotten Characters is seen at dusk, built from rice, washi, parchment paper in ink black and jade.",
+   "layout": "temple",
+   "tone": "eerie",
+   "size": "medium",
+   "timeOfDay": "dusk",
+   "terrain": "stepped-temple, courtyard, pillars",
+   "landmarks": [
+    "World of Forgotten Characters: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of rice paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "ink black",
+     "jade",
+     "ancient ivory",
+     "faded gold"
+    ],
+    "types": [
+     "rice",
+     "washi",
+     "parchment"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Pellrue",
+     "role": "historian",
+     "personality": "wise",
+     "story": "Pellrue the historian is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Sabhollo",
+     "role": "monk",
+     "personality": "mischievous",
+     "story": "Sabhollo knows a secret of World of Forgotten Characters but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "tortoise",
+    "dragon",
+    "phoenix"
+   ],
+   "activities": [
+    "Solve the temple seals",
+    "Climb the stepped faces"
+   ],
+   "quests": [
+    {
+     "id": "p433-main",
+     "title": "Restore World of Forgotten Characters",
+     "giver": "Pellrue",
+     "kind": "talk",
+     "summary": "Help Pellrue restore the creases of World of Forgotten Characters."
+    },
+    {
+     "id": "p433-side",
+     "title": "Sabhollo's request",
+     "giver": "Sabhollo",
+     "kind": "talk",
+     "summary": "A small favour for Sabhollo the monk."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Sparkling seal of World of Forgotten Characters"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p433-main"
+    ],
+    "opens": [
+     434
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 91,
+    "instruments": [
+     "temple card gongs",
+     "paper koto"
+    ],
+    "mood": "eerie",
+    "ambience": "paper rustle with tortoise calls"
+   },
+   "visualIdentity": "Dusk over World of Forgotten Characters: ink black rice stepped temple, purple sky of layered sheets, framed by courtyard.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 434,
+   "name": "The Ancient Paper Colosseum",
+   "chapter": 9,
+   "brief": "A legendary battle arena.",
+   "description": "A legendary battle arena. Eerie and small, Ancient Paper Colosseum is seen by starlight, built from parchment, blotting, papyrus paper in ancient ivory and jade.",
+   "layout": "arena",
+   "tone": "eerie",
+   "size": "small",
+   "timeOfDay": "starlight",
+   "terrain": "ring, stands, centre-stage",
+   "landmarks": [
+    "Ancient Paper Colosseum: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of parchment paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "ancient ivory",
+     "jade",
+     "ink black",
+     "vermilion"
+    ],
+    "types": [
+     "parchment",
+     "blotting",
+     "papyrus"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Orizan",
+     "role": "master folder",
+     "personality": "wise",
+     "story": "Orizan the master folder is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Ginrue",
+     "role": "archivist",
+     "personality": "mischievous",
+     "story": "Ginrue knows a secret of Ancient Paper Colosseum but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "phoenix",
+    "koi",
+    "crane"
+   ],
+   "activities": [
+    "Face the page's trial",
+    "Cross the turning page"
+   ],
+   "quests": [
+    {
+     "id": "p434-main",
+     "title": "Restore Ancient Paper Colosseum",
+     "giver": "Orizan",
+     "kind": "reach",
+     "summary": "Help Orizan restore the creases of Ancient Paper Colosseum."
+    },
+    {
+     "id": "p434-side",
+     "title": "Ginrue's request",
+     "giver": "Ginrue",
+     "kind": "talk",
+     "summary": "A small favour for Ginrue the archivist."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Printed bookmark of Ancient Paper Colosseum"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "pinwheel"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p434-main"
+    ],
+    "opens": [
+     435
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 106,
+    "instruments": [
+     "scroll-unrolling drones",
+     "temple card gongs"
+    ],
+    "mood": "eerie",
+    "ambience": "paper rustle with phoenix calls"
+   },
+   "visualIdentity": "Starlight over Ancient Paper Colosseum: ancient ivory parchment ring, pin-pricked star sheets overhead, framed by stands.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 435,
+   "name": "The Paper Phoenix Rebirth",
+   "chapter": 9,
+   "brief": "A world of renewal.",
+   "description": "A world of renewal. Festive and medium, Paper Phoenix Rebirth is seen under an overcast sky, built from rice, papyrus, blotting paper in faded gold and jade.",
+   "layout": "temple",
+   "tone": "festive",
+   "size": "medium",
+   "timeOfDay": "overcast",
+   "terrain": "stepped-temple, courtyard, pillars",
+   "landmarks": [
+    "Paper Phoenix Rebirth: the page's centrepiece, folded at grand scale",
+    "a pop-up well of rice paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "faded gold",
+     "jade",
+     "ink black",
+     "ancient ivory"
+    ],
+    "types": [
+     "rice",
+     "papyrus",
+     "blotting"
+    ],
+    "pattern": "pinstripe"
+   },
+   "npcs": [
+    {
+     "name": "Sabell",
+     "role": "master folder",
+     "personality": "cheerful",
+     "story": "Sabell the master folder is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Kaipell",
+     "role": "monk",
+     "personality": "proud",
+     "story": "Kaipell knows a secret of Paper Phoenix Rebirth but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "phoenix",
+    "heron",
+    "koi"
+   ],
+   "activities": [
+    "Solve the temple seals",
+    "Climb the stepped faces"
+   ],
+   "quests": [
+    {
+     "id": "p435-main",
+     "title": "Restore Paper Phoenix Rebirth",
+     "giver": "Sabell",
+     "kind": "reach",
+     "summary": "Help Sabell restore the creases of Paper Phoenix Rebirth."
+    },
+    {
+     "id": "p435-side",
+     "title": "Kaipell's request",
+     "giver": "Kaipell",
+     "kind": "deliver",
+     "summary": "A small favour for Kaipell the monk."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Antique stamp of Paper Phoenix Rebirth"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [
+    "phoenix"
+   ],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p435-main"
+    ],
+    "opens": [
+     436
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 105,
+    "instruments": [
+     "temple card gongs",
+     "paper koto"
+    ],
+    "mood": "festive",
+    "ambience": "paper rustle with phoenix calls"
+   },
+   "visualIdentity": "Overcast over Paper Phoenix Rebirth: faded gold rice stepped temple, soft grey light with no harsh shadows, framed by courtyard.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 436,
+   "name": "The Secret of the First Book",
+   "chapter": 9,
+   "brief": "An ancient mystery.",
+   "description": "An ancient mystery. Eerie and small, Secret of the First Book is seen under an aurora, built from papyrus, rice, blotting paper in jade and ancient ivory.",
+   "layout": "temple",
+   "tone": "eerie",
+   "size": "small",
+   "timeOfDay": "aurora",
+   "terrain": "stepped-temple, courtyard, pillars",
+   "landmarks": [
+    "Secret of the First Book: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of papyrus paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "jade",
+     "ancient ivory",
+     "ink black",
+     "faded gold"
+    ],
+    "types": [
+     "papyrus",
+     "rice",
+     "blotting"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Zanwren",
+     "role": "guardian",
+     "personality": "grumpy but kind",
+     "story": "Zanwren the guardian is losing a song to the Unfolding."
+    },
+    {
+     "name": "Temwren",
+     "role": "scholar",
+     "personality": "nervous",
+     "story": "Temwren knows a secret of Secret of the First Book but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "phoenix",
+    "heron",
+    "crane"
+   ],
+   "activities": [
+    "Solve the temple seals",
+    "Climb the stepped faces"
+   ],
+   "quests": [
+    {
+     "id": "p436-main",
+     "title": "Restore Secret of the First Book",
+     "giver": "Zanwren",
+     "kind": "collect",
+     "summary": "Help Zanwren restore the creases of Secret of the First Book."
+    },
+    {
+     "id": "p436-side",
+     "title": "Temwren's request",
+     "giver": "Temwren",
+     "kind": "talk",
+     "summary": "A small favour for Temwren the scholar."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Sparkling stamp of Secret of the First Book"
+   },
+   "secrets": [
+    "A hidden fold leads to secret page 440."
+   ],
+   "secretOpens": [
+    440
+   ],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p436-main"
+    ],
+    "opens": [
+     437
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 100,
+    "instruments": [
+     "paper koto",
+     "scroll-unrolling drones"
+    ],
+    "mood": "eerie",
+    "ambience": "fluttering sheets with phoenix calls"
+   },
+   "visualIdentity": "Aurora over Secret of the First Book: jade papyrus stepped temple, ribbons of tissue aurora, framed by courtyard.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 437,
+   "name": "The Hall of a Million Folds",
+   "chapter": 9,
+   "brief": "An enormous folding chamber.",
+   "description": "An enormous folding chamber. Festive and large, Hall of a Million Folds is seen at night, built from blotting, rice, washi paper in jade and vermilion.",
+   "layout": "interior",
+   "tone": "festive",
+   "size": "large",
+   "timeOfDay": "night",
+   "terrain": "rooms, shelves, walls",
+   "landmarks": [
+    "Hall of a Million Folds: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of blotting paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "jade",
+     "vermilion",
+     "ancient ivory",
+     "faded gold"
+    ],
+    "types": [
+     "blotting",
+     "rice",
+     "washi"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Velash",
+     "role": "scholar",
+     "personality": "curious",
+     "story": "Velash the scholar is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Rasab",
+     "role": "page keeper",
+     "personality": "gentle",
+     "story": "Rasab knows a secret of Hall of a Million Folds but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "heron",
+    "qilin",
+    "koi"
+   ],
+   "activities": [
+    "Search shelves and rooms",
+    "Unfold the hidden room"
+   ],
+   "quests": [
+    {
+     "id": "p437-main",
+     "title": "Restore Hall of a Million Folds",
+     "giver": "Velash",
+     "kind": "reach",
+     "summary": "Help Velash restore the creases of Hall of a Million Folds."
+    },
+    {
+     "id": "p437-side",
+     "title": "Rasab's request",
+     "giver": "Rasab",
+     "kind": "deliver",
+     "summary": "A small favour for Rasab the page keeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Tiny charm of Hall of a Million Folds"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p437-main"
+    ],
+    "opens": [
+     438
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 113,
+    "instruments": [
+     "scroll-unrolling drones",
+     "brush-stroke rustles"
+    ],
+    "mood": "festive",
+    "ambience": "soft creasing with heron calls"
+   },
+   "visualIdentity": "Night over Hall of a Million Folds: jade blotting rooms, lantern-lit paper glowing from inside, framed by shelves.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 438,
+   "name": "The Forgotten Master Builder",
+   "chapter": 9,
+   "brief": "A world of ancient construction.",
+   "description": "A world of ancient construction. Eerie and large, Forgotten Master Builder is seen in the afternoon, built from washi, parchment, rice paper in jade and faded gold.",
+   "layout": "temple",
+   "tone": "eerie",
+   "size": "large",
+   "timeOfDay": "afternoon",
+   "terrain": "stepped-temple, courtyard, pillars",
+   "landmarks": [
+    "Forgotten Master Builder: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of washi paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "jade",
+     "faded gold",
+     "ink black",
+     "ancient ivory"
+    ],
+    "types": [
+     "washi",
+     "parchment",
+     "rice"
+    ],
+    "pattern": "pinstripe"
+   },
+   "npcs": [
+    {
+     "name": "Itomar",
+     "role": "guardian",
+     "personality": "grumpy but kind",
+     "story": "Itomar the guardian is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Baash",
+     "role": "monk",
+     "personality": "chatty",
+     "story": "Baash knows a secret of Forgotten Master Builder but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "heron",
+    "koi",
+    "dragon"
+   ],
+   "activities": [
+    "Solve the temple seals",
+    "Climb the stepped faces"
+   ],
+   "quests": [
+    {
+     "id": "p438-main",
+     "title": "Restore Forgotten Master Builder",
+     "giver": "Itomar",
+     "kind": "reach",
+     "summary": "Help Itomar restore the creases of Forgotten Master Builder."
+    },
+    {
+     "id": "p438-side",
+     "title": "Baash's request",
+     "giver": "Baash",
+     "kind": "collect",
+     "summary": "A small favour for Baash the monk."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 11,
+    "goldenCrease": 1,
+    "special": "Printed ribbon of Forgotten Master Builder"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p438-main"
+    ],
+    "opens": [
+     439
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 115,
+    "instruments": [
+     "scroll-unrolling drones",
+     "brush-stroke rustles"
+    ],
+    "mood": "eerie",
+    "ambience": "soft creasing with heron calls"
+   },
+   "visualIdentity": "Afternoon over Forgotten Master Builder: jade washi stepped temple, warm side-light on every fold, framed by courtyard.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 439,
+   "name": "The Paper Guardian’s Fortress",
+   "chapter": 9,
+   "brief": "A guardian’s stronghold.",
+   "description": "A guardian’s stronghold. Peaceful and medium, Paper Guardian’s Fortress is seen under an aurora, built from rice, blotting, papyrus paper in ink black and jade.",
+   "layout": "temple",
+   "tone": "peaceful",
+   "size": "medium",
+   "timeOfDay": "aurora",
+   "terrain": "stepped-temple, courtyard, pillars",
+   "landmarks": [
+    "Paper Guardian’s Fortress: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of rice paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "ink black",
+     "jade",
+     "faded gold",
+     "vermilion"
+    ],
+    "types": [
+     "rice",
+     "blotting",
+     "papyrus"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Oakell",
+     "role": "monk",
+     "personality": "dramatic",
+     "story": "Oakell the monk is losing a song to the Unfolding."
+    },
+    {
+     "name": "Zanfen",
+     "role": "historian",
+     "personality": "gentle",
+     "story": "Zanfen knows a secret of Paper Guardian’s Fortress but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "heron",
+    "tortoise",
+    "dragon"
+   ],
+   "activities": [
+    "Solve the temple seals",
+    "Climb the stepped faces"
+   ],
+   "quests": [
+    {
+     "id": "p439-main",
+     "title": "Restore Paper Guardian’s Fortress",
+     "giver": "Oakell",
+     "kind": "reach",
+     "summary": "Help Oakell restore the creases of Paper Guardian’s Fortress."
+    },
+    {
+     "id": "p439-side",
+     "title": "Zanfen's request",
+     "giver": "Zanfen",
+     "kind": "deliver",
+     "summary": "A small favour for Zanfen the historian."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Sparkling charm of Paper Guardian’s Fortress"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p439-main"
+    ],
+    "opens": [
+     441
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 69,
+    "instruments": [
+     "temple card gongs",
+     "paper koto"
+    ],
+    "mood": "peaceful",
+    "ambience": "paper rustle with heron calls"
+   },
+   "visualIdentity": "Aurora over Paper Guardian’s Fortress: ink black rice stepped temple, ribbons of tissue aurora, framed by courtyard.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 440,
+   "name": "The Lost World Between Pages",
+   "chapter": 9,
+   "brief": "A hidden in-between world.",
+   "description": "A hidden in-between world. Mysterious and small, Lost World Between Pages is seen in the golden hour, built from papyrus, washi, rice paper in jade and ancient ivory.",
+   "layout": "temple",
+   "tone": "mysterious",
+   "size": "small",
+   "timeOfDay": "golden hour",
+   "terrain": "stepped-temple, courtyard, pillars",
+   "landmarks": [
+    "Lost World Between Pages: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of papyrus paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "jade",
+     "ancient ivory",
+     "ink black",
+     "faded gold"
+    ],
+    "types": [
+     "papyrus",
+     "washi",
+     "rice"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Tesspell",
+     "role": "scholar",
+     "personality": "curious",
+     "story": "Tesspell the scholar is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Pipori",
+     "role": "archivist",
+     "personality": "gentle",
+     "story": "Pipori knows a secret of Lost World Between Pages but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "koi",
+    "phoenix",
+    "tortoise"
+   ],
+   "activities": [
+    "Solve the temple seals",
+    "Climb the stepped faces"
+   ],
+   "quests": [
+    {
+     "id": "p440-main",
+     "title": "Restore Lost World Between Pages",
+     "giver": "Tesspell",
+     "kind": "collect",
+     "summary": "Help Tesspell restore the creases of Lost World Between Pages."
+    },
+    {
+     "id": "p440-side",
+     "title": "Pipori's request",
+     "giver": "Pipori",
+     "kind": "deliver",
+     "summary": "A small favour for Pipori the archivist."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Printed bookmark of Lost World Between Pages"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p440-main"
+    ],
+    "opens": [
+     441
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 112,
+    "instruments": [
+     "brush-stroke rustles",
+     "scroll-unrolling drones"
+    ],
+    "mood": "mysterious",
+    "ambience": "distant page-turns with koi calls"
+   },
+   "visualIdentity": "Golden hour over Lost World Between Pages: jade papyrus stepped temple, long amber shadows from each fold, framed by courtyard.",
+   "cinematic": true,
+   "secretPage": true,
+   "secretFrom": 436,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 441,
+   "name": "The Ancient Origami Garden",
+   "chapter": 9,
+   "brief": "A garden of legendary folds.",
+   "description": "A garden of legendary folds. Mysterious and large, Ancient Origami Garden is seen at night, built from papyrus, rice, blotting paper in faded gold and jade.",
+   "layout": "garden",
+   "tone": "mysterious",
+   "size": "large",
+   "timeOfDay": "night",
+   "terrain": "beds, paths, giant-flowers; water as layered blue tissue strips",
+   "landmarks": [
+    "Ancient Origami Garden: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of papyrus paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "faded gold",
+     "jade",
+     "ancient ivory",
+     "vermilion"
+    ],
+    "types": [
+     "papyrus",
+     "rice",
+     "blotting"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Tessba",
+     "role": "historian",
+     "personality": "forgetful",
+     "story": "Tessba the historian is losing a song to the Unfolding."
+    },
+    {
+     "name": "Ashra",
+     "role": "archivist",
+     "personality": "nervous",
+     "story": "Ashra knows a secret of Ancient Origami Garden but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "koi",
+    "dragon",
+    "phoenix"
+   ],
+   "activities": [
+    "Tend the giant paper flowers",
+    "Petal-platforming"
+   ],
+   "quests": [
+    {
+     "id": "p441-main",
+     "title": "Restore Ancient Origami Garden",
+     "giver": "Tessba",
+     "kind": "deliver",
+     "summary": "Help Tessba restore the creases of Ancient Origami Garden."
+    },
+    {
+     "id": "p441-side",
+     "title": "Ashra's request",
+     "giver": "Ashra",
+     "kind": "collect",
+     "summary": "A small favour for Ashra the archivist."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Printed charm of Ancient Origami Garden"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p441-main"
+    ],
+    "opens": [
+     442
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 88,
+    "instruments": [
+     "temple card gongs",
+     "paper koto"
+    ],
+    "mood": "mysterious",
+    "ambience": "fluttering sheets with koi calls"
+   },
+   "visualIdentity": "Night over Ancient Origami Garden: faded gold papyrus beds, lantern-lit paper glowing from inside, framed by paths.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 442,
+   "name": "The Royal Story Vault",
+   "chapter": 9,
+   "brief": "A vault of forgotten stories.",
+   "description": "A vault of forgotten stories. Mysterious and large, Royal Story Vault is seen in the morning, built from blotting, papyrus, washi paper in faded gold and ink black.",
+   "layout": "interior",
+   "tone": "mysterious",
+   "size": "large",
+   "timeOfDay": "morning",
+   "terrain": "rooms, shelves, walls",
+   "landmarks": [
+    "Royal Story Vault: the page's centrepiece, folded at grand scale",
+    "a pop-up well of blotting paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "faded gold",
+     "ink black",
+     "jade",
+     "vermilion"
+    ],
+    "types": [
+     "blotting",
+     "papyrus",
+     "washi"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Oritem",
+     "role": "master folder",
+     "personality": "curious",
+     "story": "Oritem the master folder is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Marra",
+     "role": "archivist",
+     "personality": "gentle",
+     "story": "Marra knows a secret of Royal Story Vault but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "heron",
+    "crane",
+    "tortoise"
+   ],
+   "activities": [
+    "Search shelves and rooms",
+    "Unfold the hidden room"
+   ],
+   "quests": [
+    {
+     "id": "p442-main",
+     "title": "Restore Royal Story Vault",
+     "giver": "Oritem",
+     "kind": "collect",
+     "summary": "Help Oritem restore the creases of Royal Story Vault."
+    },
+    {
+     "id": "p442-side",
+     "title": "Marra's request",
+     "giver": "Marra",
+     "kind": "reach",
+     "summary": "A small favour for Marra the archivist."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Printed seal of Royal Story Vault"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p442-main"
+    ],
+    "opens": [
+     443
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 90,
+    "instruments": [
+     "paper koto",
+     "scroll-unrolling drones"
+    ],
+    "mood": "mysterious",
+    "ambience": "distant page-turns with heron calls"
+   },
+   "visualIdentity": "Morning over Royal Story Vault: faded gold blotting rooms, clear light on crisp creases, framed by shelves.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 443,
+   "name": "The Temple of Endless Paper",
+   "chapter": 9,
+   "brief": "A sacred paper sanctuary.",
+   "description": "A sacred paper sanctuary. Cosy and enormous, Temple of Endless Paper is seen under an aurora, built from blotting, rice, parchment paper in scarlet and ink black.",
+   "layout": "impossible",
+   "tone": "cosy",
+   "size": "enormous",
+   "timeOfDay": "aurora",
+   "terrain": "floating-inverted, stairs, portals",
+   "landmarks": [
+    "Temple of Endless Paper: the page's centrepiece, folded at towering scale",
+    "a pop-up monument of blotting paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "scarlet",
+     "ink black",
+     "jade",
+     "vermilion"
+    ],
+    "types": [
+     "blotting",
+     "rice",
+     "parchment"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Briori",
+     "role": "page keeper",
+     "personality": "dramatic",
+     "story": "Briori the page keeper is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Gindax",
+     "role": "historian",
+     "personality": "mischievous",
+     "story": "Gindax knows a secret of Temple of Endless Paper but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "crane",
+    "heron",
+    "dragon"
+   ],
+   "activities": [
+    "Solve a geometry-bending puzzle",
+    "Find the way when up becomes down"
+   ],
+   "quests": [
+    {
+     "id": "p443-main",
+     "title": "Restore Temple of Endless Paper",
+     "giver": "Briori",
+     "kind": "talk",
+     "summary": "Help Briori restore the creases of Temple of Endless Paper."
+    },
+    {
+     "id": "p443-side",
+     "title": "Gindax's request",
+     "giver": "Gindax",
+     "kind": "reach",
+     "summary": "A small favour for Gindax the historian."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Tiny ribbon of Temple of Endless Paper"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p443-main"
+    ],
+    "opens": [
+     444
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 84,
+    "instruments": [
+     "brush-stroke rustles",
+     "scroll-unrolling drones"
+    ],
+    "mood": "cosy",
+    "ambience": "distant page-turns with crane calls"
+   },
+   "visualIdentity": "Aurora over Temple of Endless Paper: scarlet blotting floating inverted, ribbons of tissue aurora, framed by stairs.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 444,
+   "name": "The First Dragon’s Domain",
+   "chapter": 9,
+   "brief": "The oldest dragon territory.",
+   "description": "The oldest dragon territory. Challenging and small, First Dragon’s Domain is seen at noon, built from rice, blotting, papyrus paper in vermilion and faded gold.",
+   "layout": "temple",
+   "tone": "challenging",
+   "size": "small",
+   "timeOfDay": "noon",
+   "terrain": "stepped-temple, courtyard, pillars",
+   "landmarks": [
+    "First Dragon’s Domain: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of rice paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "vermilion",
+     "faded gold",
+     "jade",
+     "ancient ivory"
+    ],
+    "types": [
+     "rice",
+     "blotting",
+     "papyrus"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Nimash",
+     "role": "archivist",
+     "personality": "forgetful",
+     "story": "Nimash the archivist is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Ellori",
+     "role": "page keeper",
+     "personality": "proud",
+     "story": "Ellori knows a secret of First Dragon’s Domain but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "dragon",
+    "heron",
+    "koi"
+   ],
+   "activities": [
+    "Solve the temple seals",
+    "Climb the stepped faces"
+   ],
+   "quests": [
+    {
+     "id": "p444-main",
+     "title": "Restore First Dragon’s Domain",
+     "giver": "Nimash",
+     "kind": "reach",
+     "summary": "Help Nimash restore the creases of First Dragon’s Domain."
+    },
+    {
+     "id": "p444-side",
+     "title": "Ellori's request",
+     "giver": "Ellori",
+     "kind": "reach",
+     "summary": "A small favour for Ellori the page keeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Tiny stamp of First Dragon’s Domain"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p444-main"
+    ],
+    "opens": [
+     445
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 141,
+    "instruments": [
+     "temple card gongs",
+     "paper koto"
+    ],
+    "mood": "challenging",
+    "ambience": "soft creasing with dragon calls"
+   },
+   "visualIdentity": "Noon over First Dragon’s Domain: vermilion rice stepped temple, flat bright light and short cut-paper shadows, framed by courtyard.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 445,
+   "name": "The Forgotten Page Masters",
+   "chapter": 9,
+   "brief": "A world of ancient teachers.",
+   "description": "A world of ancient teachers. Mysterious and large, Forgotten Page Masters is seen in a storm, built from washi, blotting, papyrus paper in faded gold and jade.",
+   "layout": "temple",
+   "tone": "mysterious",
+   "size": "large",
+   "timeOfDay": "storm",
+   "terrain": "stepped-temple, courtyard, pillars",
+   "landmarks": [
+    "Forgotten Page Masters: the page's centrepiece, folded at grand scale",
+    "a pop-up well of washi paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "faded gold",
+     "jade",
+     "ancient ivory",
+     "ink black"
+    ],
+    "types": [
+     "washi",
+     "blotting",
+     "papyrus"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Mitem",
+     "role": "historian",
+     "personality": "dramatic",
+     "story": "Mitem the historian is losing a song to the Unfolding."
+    },
+    {
+     "name": "Pellori",
+     "role": "guardian",
+     "personality": "chatty",
+     "story": "Pellori knows a secret of Forgotten Page Masters but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "phoenix",
+    "qilin",
+    "crane"
+   ],
+   "activities": [
+    "Solve the temple seals",
+    "Climb the stepped faces"
+   ],
+   "quests": [
+    {
+     "id": "p445-main",
+     "title": "Restore Forgotten Page Masters",
+     "giver": "Mitem",
+     "kind": "talk",
+     "summary": "Help Mitem restore the creases of Forgotten Page Masters."
+    },
+    {
+     "id": "p445-side",
+     "title": "Pellori's request",
+     "giver": "Pellori",
+     "kind": "deliver",
+     "summary": "A small favour for Pellori the guardian."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Tiny bookmark of Forgotten Page Masters"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p445-main"
+    ],
+    "opens": [
+     446
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 98,
+    "instruments": [
+     "paper koto",
+     "temple card gongs"
+    ],
+    "mood": "mysterious",
+    "ambience": "fluttering sheets with phoenix calls"
+   },
+   "visualIdentity": "Storm over Forgotten Page Masters: faded gold washi stepped temple, flickering paper lightning, framed by courtyard.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 446,
+   "name": "The Book’s Secret Heart",
+   "chapter": 9,
+   "brief": "A hidden central chamber.",
+   "description": "A hidden central chamber. Eerie and medium, Book’s Secret Heart is seen under an aurora, built from blotting, papyrus, parchment paper in jade and faded gold.",
+   "layout": "interior",
+   "tone": "eerie",
+   "size": "medium",
+   "timeOfDay": "aurora",
+   "terrain": "rooms, shelves, walls",
+   "landmarks": [
+    "Book’s Secret Heart: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of blotting paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "jade",
+     "faded gold",
+     "vermilion",
+     "ink black"
+    ],
+    "types": [
+     "blotting",
+     "papyrus",
+     "parchment"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Ellwren",
+     "role": "archivist",
+     "personality": "forgetful",
+     "story": "Ellwren the archivist is losing a song to the Unfolding."
+    },
+    {
+     "name": "Pellquil",
+     "role": "page keeper",
+     "personality": "mischievous",
+     "story": "Pellquil knows a secret of Book’s Secret Heart but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "phoenix",
+    "crane",
+    "qilin"
+   ],
+   "activities": [
+    "Search shelves and rooms",
+    "Unfold the hidden room"
+   ],
+   "quests": [
+    {
+     "id": "p446-main",
+     "title": "Restore Book’s Secret Heart",
+     "giver": "Ellwren",
+     "kind": "use-fold",
+     "summary": "Help Ellwren restore the creases of Book’s Secret Heart."
+    },
+    {
+     "id": "p446-side",
+     "title": "Pellquil's request",
+     "giver": "Pellquil",
+     "kind": "talk",
+     "summary": "A small favour for Pellquil the page keeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Antique charm of Book’s Secret Heart"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p446-main"
+    ],
+    "opens": [
+     447
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 112,
+    "instruments": [
+     "scroll-unrolling drones",
+     "brush-stroke rustles"
+    ],
+    "mood": "eerie",
+    "ambience": "fluttering sheets with phoenix calls"
+   },
+   "visualIdentity": "Aurora over Book’s Secret Heart: jade blotting rooms, ribbons of tissue aurora, framed by shelves.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 447,
+   "name": "The Final Ancient Trial",
+   "chapter": 9,
+   "brief": "A legendary challenge.",
+   "description": "A legendary challenge. Mysterious and medium, Final Ancient Trial is seen at dusk, built from papyrus, washi, parchment paper in ink black and jade.",
+   "layout": "arena",
+   "tone": "mysterious",
+   "size": "medium",
+   "timeOfDay": "dusk",
+   "terrain": "ring, stands, centre-stage",
+   "landmarks": [
+    "Final Ancient Trial: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of papyrus paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "ink black",
+     "jade",
+     "faded gold",
+     "vermilion"
+    ],
+    "types": [
+     "papyrus",
+     "washi",
+     "parchment"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Hollosab",
+     "role": "master folder",
+     "personality": "grumpy but kind",
+     "story": "Hollosab the master folder is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Soraba",
+     "role": "oracle",
+     "personality": "chatty",
+     "story": "Soraba knows a secret of Final Ancient Trial but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "phoenix",
+    "tortoise",
+    "heron"
+   ],
+   "activities": [
+    "Face the page's trial",
+    "Cross the turning page"
+   ],
+   "quests": [
+    {
+     "id": "p447-main",
+     "title": "Restore Final Ancient Trial",
+     "giver": "Hollosab",
+     "kind": "talk",
+     "summary": "Help Hollosab restore the creases of Final Ancient Trial."
+    },
+    {
+     "id": "p447-side",
+     "title": "Soraba's request",
+     "giver": "Soraba",
+     "kind": "talk",
+     "summary": "A small favour for Soraba the oracle."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Sparkling charm of Final Ancient Trial"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fan"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p447-main"
+    ],
+    "opens": [
+     448
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 90,
+    "instruments": [
+     "brush-stroke rustles",
+     "paper koto"
+    ],
+    "mood": "mysterious",
+    "ambience": "distant page-turns with phoenix calls"
+   },
+   "visualIdentity": "Dusk over Final Ancient Trial: ink black papyrus ring, purple sky of layered sheets, framed by stands.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 448,
+   "name": "The Last Page Keeper",
+   "chapter": 9,
+   "brief": "A meeting with the final guardian.",
+   "description": "A meeting with the final guardian. Cosy and small, Last Page Keeper is seen in the golden hour, built from papyrus, parchment, washi paper in faded gold and ancient ivory.",
+   "layout": "temple",
+   "tone": "cosy",
+   "size": "small",
+   "timeOfDay": "golden hour",
+   "terrain": "stepped-temple, courtyard, pillars",
+   "landmarks": [
+    "Last Page Keeper: the page's centrepiece, folded at grand scale",
+    "a pop-up well of papyrus paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "faded gold",
+     "ancient ivory",
+     "jade",
+     "ink black"
+    ],
+    "types": [
+     "papyrus",
+     "parchment",
+     "washi"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Ellsab",
+     "role": "page keeper",
+     "personality": "curious",
+     "story": "Ellsab the page keeper is losing a song to the Unfolding."
+    },
+    {
+     "name": "Ginkai",
+     "role": "master folder",
+     "personality": "chatty",
+     "story": "Ginkai knows a secret of Last Page Keeper but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "dragon",
+    "phoenix",
+    "crane"
+   ],
+   "activities": [
+    "Solve the temple seals",
+    "Climb the stepped faces"
+   ],
+   "quests": [
+    {
+     "id": "p448-main",
+     "title": "Restore Last Page Keeper",
+     "giver": "Ellsab",
+     "kind": "use-fold",
+     "summary": "Help Ellsab restore the creases of Last Page Keeper."
+    },
+    {
+     "id": "p448-side",
+     "title": "Ginkai's request",
+     "giver": "Ginkai",
+     "kind": "collect",
+     "summary": "A small favour for Ginkai the master folder."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Tiny seal of Last Page Keeper"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p448-main"
+    ],
+    "opens": [
+     449
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 70,
+    "instruments": [
+     "scroll-unrolling drones",
+     "paper koto"
+    ],
+    "mood": "cosy",
+    "ambience": "soft creasing with dragon calls"
+   },
+   "visualIdentity": "Golden hour over Last Page Keeper: faded gold papyrus stepped temple, long amber shadows from each fold, framed by courtyard.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 449,
+   "name": "The Truth Behind the Book",
+   "chapter": 9,
+   "brief": "A major story revelation.",
+   "description": "A major story revelation. Peaceful and medium, Truth Behind the Book is seen at dawn, built from blotting, parchment, washi paper in ink black and vermilion.",
+   "layout": "temple",
+   "tone": "peaceful",
+   "size": "medium",
+   "timeOfDay": "dawn",
+   "terrain": "stepped-temple, courtyard, pillars",
+   "landmarks": [
+    "Truth Behind the Book: the page's centrepiece, folded at grand scale",
+    "a pop-up well of blotting paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "ink black",
+     "vermilion",
+     "jade",
+     "ancient ivory"
+    ],
+    "types": [
+     "blotting",
+     "parchment",
+     "washi"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Kaigin",
+     "role": "scholar",
+     "personality": "shy",
+     "story": "Kaigin the scholar is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Fenpell",
+     "role": "monk",
+     "personality": "nervous",
+     "story": "Fenpell knows a secret of Truth Behind the Book but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "qilin",
+    "koi",
+    "dragon"
+   ],
+   "activities": [
+    "Solve the temple seals",
+    "Climb the stepped faces"
+   ],
+   "quests": [
+    {
+     "id": "p449-main",
+     "title": "Restore Truth Behind the Book",
+     "giver": "Kaigin",
+     "kind": "reach",
+     "summary": "Help Kaigin restore the creases of Truth Behind the Book."
+    },
+    {
+     "id": "p449-side",
+     "title": "Fenpell's request",
+     "giver": "Fenpell",
+     "kind": "talk",
+     "summary": "A small favour for Fenpell the monk."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Pressed pattern card of Truth Behind the Book"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p449-main"
+    ],
+    "opens": [
+     450
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 82,
+    "instruments": [
+     "scroll-unrolling drones",
+     "paper koto"
+    ],
+    "mood": "peaceful",
+    "ambience": "fluttering sheets with qilin calls"
+   },
+   "visualIdentity": "Dawn over Truth Behind the Book: ink black blotting stepped temple, pink light through tissue clouds, framed by courtyard.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 450,
+   "name": "The Ancient Chapter’s End",
+   "chapter": 9,
+   "brief": "The gateway to the final chapter.",
+   "description": "The gateway to the final chapter. Epic and medium, Ancient Chapter’s End is seen by starlight, built from blotting, washi, papyrus paper in ancient ivory and faded gold.",
+   "layout": "arena",
+   "tone": "epic",
+   "size": "medium",
+   "timeOfDay": "starlight",
+   "terrain": "ring, stands, centre-stage",
+   "landmarks": [
+    "Ancient Chapter’s End: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of blotting paper",
+    "the page exit: a great turning page"
+   ],
+   "paper": {
+    "palette": [
+     "ancient ivory",
+     "faded gold",
+     "jade",
+     "vermilion"
+    ],
+    "types": [
+     "blotting",
+     "washi",
+     "papyrus"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Oakori",
+     "role": "guardian",
+     "personality": "curious",
+     "story": "Oakori the guardian is losing a song to the Unfolding."
+    },
+    {
+     "name": "Tesstess",
+     "role": "historian",
+     "personality": "patient",
+     "story": "Tesstess knows a secret of Ancient Chapter’s End but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "tortoise",
+    "crane",
+    "koi"
+   ],
+   "activities": [
+    "Face the page's trial",
+    "Cross the turning page"
+   ],
+   "quests": [
+    {
+     "id": "p450-main",
+     "title": "Restore Ancient Chapter’s End",
+     "giver": "Oakori",
+     "kind": "deliver",
+     "summary": "Help Oakori restore the creases of Ancient Chapter’s End."
+    },
+    {
+     "id": "p450-side",
+     "title": "Tesstess's request",
+     "giver": "Tesstess",
+     "kind": "reach",
+     "summary": "A small favour for Tesstess the historian."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Tiny charm of Ancient Chapter’s End"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "major-turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p450-main"
+    ],
+    "opens": [
+     451
+    ]
+   },
+   "music": {
+    "scale": "aeolian",
+    "tempo": 128,
+    "instruments": [
+     "temple card gongs",
+     "scroll-unrolling drones"
+    ],
+    "mood": "epic",
+    "ambience": "distant page-turns with tortoise calls"
+   },
+   "visualIdentity": "Starlight over Ancient Chapter’s End: ancient ivory blotting ring, pin-pricked star sheets overhead, framed by stands.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  }
+ ]
+}

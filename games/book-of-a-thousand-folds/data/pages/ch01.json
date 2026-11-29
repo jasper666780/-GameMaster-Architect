@@ -1,0 +1,6470 @@
+{
+ "chapter": 1,
+ "title": "The First Folds",
+ "theme": "The beginning of the adventure.",
+ "pages": [
+  {
+   "page": 1,
+   "name": "Paperwood Meadow",
+   "chapter": 1,
+   "brief": "A peaceful folded-paper meadow.",
+   "description": "A peaceful folded-paper meadow where Pip first unfolds. Soft hills of green crepe roll toward the page's far edge, scattered with dandelions cut from cream card and the creased trunk of the Folded Oak. Quill the apprentice librarian is waiting, flustered, because the wind has scattered the meadow's fold-notes.",
+   "layout": "meadow",
+   "tone": "peaceful",
+   "size": "medium",
+   "timeOfDay": "morning",
+   "terrain": "Gentle rolling hills of creased green crepe, a hollow beneath the eastern hill, flower patches, and a raised grassy terrace by the exit.",
+   "landmarks": [
+    "The Folded Oak: a wide tree with a valley-folded trunk and layered tissue leaves",
+    "Giant cream-card dandelions that sway",
+    "A pop-up signpost that unfolds as you approach",
+    "The exit: a red ribbon bookmark curling up from the page corner"
+   ],
+   "paper": {
+    "palette": [
+     "meadow green",
+     "cream",
+     "buttercup yellow",
+     "sky blue"
+    ],
+    "types": [
+     "crepe",
+     "washi",
+     "cardstock"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "id": "quill",
+     "name": "Quill",
+     "role": "apprentice librarian",
+     "personality": "fast-talking, kind, flustered",
+     "story": "Quill was sent to look after Page 1 and has just discovered the first signs of the Unfolding."
+    }
+   ],
+   "animals": [
+    "rabbit",
+    "bird",
+    "butterfly"
+   ],
+   "activities": [
+    "Learn to move, jump and climb",
+    "Gather the scattered fold-notes",
+    "Find the hollow under the hill",
+    "Chase rabbits (they hop away)"
+   ],
+   "quests": [
+    {
+     "id": "p1-main",
+     "title": "The Scattered Notes",
+     "giver": "quill",
+     "kind": "collect",
+     "summary": "Collect 5 fold-notes the wind scattered across the meadow and bring them to Quill.",
+     "objectives": [
+      {
+       "type": "collect",
+       "item": "note",
+       "count": 5
+      }
+     ],
+     "turnIn": "quill",
+     "reward": {
+      "opensExit": true
+     }
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Pip's first bookmark"
+   },
+   "secrets": [
+    "A lifted flap of hillside on the east hill hides a hollow with the meadow's golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "human"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p1-main"
+    ],
+    "opens": [
+     2
+    ]
+   },
+   "music": {
+    "scale": "major pentatonic",
+    "tempo": 72,
+    "instruments": [
+     "paper music box",
+     "rustle shakers"
+    ],
+    "mood": "peaceful",
+    "ambience": "soft grass rustle, distant birdsong of folded wings"
+   },
+   "visualIdentity": "Morning over a green crepe meadow: dew-bright creases, cream dandelions and one red ribbon on the horizon.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "hand-authored",
+   "build": {
+    "spawn": [
+     -62,
+     0,
+     0
+    ],
+    "hills": [
+     [
+      -20,
+      -30,
+      16,
+      4
+     ],
+     [
+      25,
+      -34,
+      20,
+      6
+     ],
+     [
+      40,
+      22,
+      18,
+      4
+     ],
+     [
+      -35,
+      30,
+      14,
+      3
+     ]
+    ],
+    "trees": [
+     {
+      "at": [
+       -10,
+       10
+      ],
+      "kind": "oak",
+      "scale": 2.2
+     },
+     {
+      "at": [
+       -55,
+       -30
+      ],
+      "kind": "round",
+      "scale": 1
+     },
+     {
+      "at": [
+       60,
+       -35
+      ],
+      "kind": "round",
+      "scale": 1.1
+     },
+     {
+      "at": [
+       10,
+       40
+      ],
+      "kind": "round",
+      "scale": 0.9
+     }
+    ],
+    "flowers": {
+     "count": 70,
+     "kinds": [
+      "dandelion",
+      "tulip",
+      "daisy"
+     ]
+    },
+    "platforms": [
+     {
+      "at": [
+       62,
+       0
+      ],
+      "size": [
+       20,
+       2.2,
+       26
+      ],
+      "label": "exit terrace"
+     },
+     {
+      "at": [
+       48,
+       -8
+      ],
+      "size": [
+       5,
+       1.1,
+       5
+      ]
+     }
+    ],
+    "signpost": [
+     -48,
+     0,
+     -6
+    ],
+    "npcs": [
+     {
+      "id": "quill",
+      "at": [
+       -52,
+       6
+      ],
+      "look": {
+       "body": "slim",
+       "paper": "lined",
+       "colour": "#f4f0e0",
+       "accent": "#3b5aa8",
+       "hair": "bun",
+       "face": "glasses"
+      }
+     }
+    ],
+    "animals": [
+     {
+      "kind": "rabbit",
+      "count": 5,
+      "zone": [
+       -40,
+       -20,
+       40,
+       30
+      ]
+     },
+     {
+      "kind": "bird",
+      "count": 4,
+      "zone": [
+       -60,
+       -40,
+       60,
+       40
+      ]
+     },
+     {
+      "kind": "butterfly",
+      "count": 6,
+      "zone": [
+       -50,
+       -40,
+       50,
+       40
+      ]
+     }
+    ],
+    "notes": [
+     [
+      -30,
+      -12
+     ],
+     [
+      5,
+      28
+     ],
+     [
+      22,
+      -34,
+      6.5
+     ],
+     [
+      45,
+      18
+     ],
+     [
+      -12,
+      -40
+     ]
+    ],
+    "secret": {
+     "kind": "hollow",
+     "at": [
+      28,
+      -42
+     ],
+     "crease": [
+      28,
+      -46
+     ]
+    },
+    "exit": {
+     "at": [
+      70,
+      2.2,
+      0
+     ],
+     "radius": 4
+    }
+   }
+  },
+  {
+   "page": 2,
+   "name": "The Whispering Forest",
+   "chapter": 1,
+   "brief": "Trees that rustle like paper.",
+   "description": "Tall triangular trees of folded bark-brown kraft whisper as Pip passes; some have forgotten how to stand and lie flat on the page. Old Ash the woodcutter-artist keeps the crane pattern hidden in the forest's three oldest trees. The exit sits on a ridge that only a glider can reach.",
+   "layout": "forest",
+   "tone": "mysterious",
+   "size": "medium",
+   "timeOfDay": "afternoon",
+   "terrain": "A forest floor of layered leaf paper, a long ridge of stepped stumps, and a gap between the ridge and the exit ledge.",
+   "landmarks": [
+    "Three whispering elder trees that glow when Pip is near",
+    "Old Ash's workshop stump, covered in paper shavings",
+    "The flattened trees: whole trees lying unfolded on the ground",
+    "The Stump Stair: stumps rising to the ridge"
+   ],
+   "paper": {
+    "palette": [
+     "fern green",
+     "bark brown",
+     "amber",
+     "cream"
+    ],
+    "types": [
+     "kraft",
+     "rice",
+     "washi"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "id": "ash",
+     "name": "Old Ash",
+     "role": "woodcutter and artist",
+     "personality": "slow, warm, speaks in short sentences",
+     "story": "Ash carved the forest's patterns for fifty years and fears the trees are forgetting them."
+    }
+   ],
+   "animals": [
+    "deer",
+    "owl",
+    "squirrel"
+   ],
+   "activities": [
+    "Listen for the whispering trees",
+    "Earn the Crane fold",
+    "Glide across to the exit ridge"
+   ],
+   "quests": [
+    {
+     "id": "p2-crane-pattern",
+     "title": "The Crane in the Trees",
+     "giver": "ash",
+     "kind": "reach",
+     "summary": "Touch the three whispering elder trees to gather the pieces of the crane pattern, then return to Old Ash.",
+     "objectives": [
+      {
+       "type": "reach",
+       "targets": [
+        "elder1",
+        "elder2",
+        "elder3"
+       ]
+      }
+     ],
+     "turnIn": "ash",
+     "reward": {
+      "fold": "crane",
+      "opensExit": true
+     }
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "An acorn charm"
+   },
+   "secrets": [
+    "Behind the largest flattened tree, a cut-out door leads to a ring of mushrooms and the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "crane"
+   ],
+   "grantsFolds": [
+    "crane"
+   ],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p2-crane-pattern"
+    ],
+    "opens": [
+     3
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 80,
+    "instruments": [
+     "tissue-reed pipes",
+     "leaf rattles"
+    ],
+    "mood": "mysterious",
+    "ambience": "whispering paper leaves, an owl's card-flap hoot"
+   },
+   "visualIdentity": "Afternoon light through layered rice-paper leaves: dusty amber beams and tall kraft trunks with deep valley folds.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "hand-authored",
+   "build": {
+    "spawn": [
+     -64,
+     0,
+     -20
+    ],
+    "forest": {
+     "count": 60,
+     "avoid": [
+      [
+       -40,
+       -10,
+       12
+      ],
+      [
+       55,
+       30,
+       16
+      ],
+      [
+       0,
+       0,
+       10
+      ]
+     ]
+    },
+    "elders": [
+     {
+      "id": "elder1",
+      "at": [
+       -20,
+       35
+      ]
+     },
+     {
+      "id": "elder2",
+      "at": [
+       15,
+       -38
+      ]
+     },
+     {
+      "id": "elder3",
+      "at": [
+       35,
+       10
+      ]
+     }
+    ],
+    "flatTrees": [
+     [
+      -5,
+      18,
+      0.4
+     ],
+     [
+      20,
+      -15,
+      1.9
+     ],
+     [
+      -35,
+      -35,
+      1.1
+     ]
+    ],
+    "platforms": [
+     {
+      "at": [
+       10,
+       30
+      ],
+      "size": [
+       5,
+       2,
+       5
+      ]
+     },
+     {
+      "at": [
+       18,
+       34
+      ],
+      "size": [
+       5,
+       4,
+       5
+      ]
+     },
+     {
+      "at": [
+       26,
+       38
+      ],
+      "size": [
+       5,
+       6,
+       5
+      ]
+     },
+     {
+      "at": [
+       34,
+       40
+      ],
+      "size": [
+       6,
+       8,
+       6
+      ]
+     },
+     {
+      "at": [
+       60,
+       30
+      ],
+      "size": [
+       20,
+       5,
+       18
+      ],
+      "label": "exit ledge"
+     }
+    ],
+    "npcs": [
+     {
+      "id": "ash",
+      "at": [
+       -42,
+       -6
+      ],
+      "look": {
+       "body": "stout",
+       "paper": "kraft",
+       "colour": "#a7835a",
+       "accent": "#5a7a3a",
+       "hair": "beard",
+       "face": "kind"
+      }
+     }
+    ],
+    "animals": [
+     {
+      "kind": "deer",
+      "count": 3,
+      "zone": [
+       -50,
+       -40,
+       40,
+       40
+      ]
+     },
+     {
+      "kind": "bird",
+      "count": 5,
+      "zone": [
+       -60,
+       -40,
+       60,
+       40
+      ]
+     }
+    ],
+    "notes": [
+     [
+      -50,
+      30
+     ],
+     [
+      -10,
+      -20
+     ],
+     [
+      10,
+      30,
+      2.6
+     ],
+     [
+      40,
+      -30
+     ],
+     [
+      0,
+      45
+     ],
+     [
+      26,
+      38,
+      6.6
+     ]
+    ],
+    "secret": {
+     "kind": "door",
+     "at": [
+      22,
+      -18
+     ],
+     "crease": [
+      26,
+      -26
+     ]
+    },
+    "exit": {
+     "at": [
+      64,
+      5,
+      30
+     ],
+     "radius": 4
+    }
+   }
+  },
+  {
+   "page": 3,
+   "name": "Origami Riverbank",
+   "chapter": 1,
+   "brief": "A winding blue-paper river.",
+   "description": "A winding river of layered blue tissue cuts the page in two. Its ripples are folded strips that slide past each other. Paper is no friend of deep water, and the current pushes Pip back to the bank. Pella the ferry-woman has lost three floating lanterns and folds boats for whoever brings them back.",
+   "layout": "riverbank",
+   "tone": "playful",
+   "size": "large",
+   "timeOfDay": "noon",
+   "terrain": "Two grassy banks of kraft and green washi, a deep river channel of blue tissue ripples, reed beds and a small island.",
+   "landmarks": [
+    "The river itself: layered blue tissue ripples that slide over each other",
+    "Pella's ferry dock, made of folded card planks",
+    "A paper reed island in mid-river",
+    "Folded paper fish leaping from the water"
+   ],
+   "paper": {
+    "palette": [
+     "river blue",
+     "reed green",
+     "kraft tan",
+     "lantern red"
+    ],
+    "types": [
+     "tissue",
+     "washi",
+     "kraft"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "id": "pella",
+     "name": "Pella",
+     "role": "ferry-woman and traveller",
+     "personality": "loud, cheerful, a terrible singer",
+     "story": "Pella has ferried folk across this river for years, but her ferry has started to unfold at the seams."
+    }
+   ],
+   "animals": [
+    "fish",
+    "duck",
+    "frog"
+   ],
+   "activities": [
+    "Find Pella's lanterns along the bank",
+    "Earn the Boat fold",
+    "Sail the river to the far bank"
+   ],
+   "quests": [
+    {
+     "id": "p3-lanterns",
+     "title": "Lanterns on the Water",
+     "giver": "pella",
+     "kind": "collect",
+     "summary": "Find Pella's 3 lost paper lanterns along the near bank and return them.",
+     "objectives": [
+      {
+       "type": "collect",
+       "item": "lantern",
+       "count": 3
+      }
+     ],
+     "turnIn": "pella",
+     "reward": {
+      "fold": "boat",
+      "opensExit": true
+     }
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "A folded fish stamp"
+   },
+   "secrets": [
+    "The reed island hides the golden crease in a nest of folded reeds; you need the Boat to reach it."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "boat"
+   ],
+   "grantsFolds": [
+    "boat"
+   ],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p3-lanterns"
+    ],
+    "opens": [
+     4
+    ]
+   },
+   "music": {
+    "scale": "mixolydian",
+    "tempo": 96,
+    "instruments": [
+     "paper music box",
+     "folded-bellows accordion"
+    ],
+    "mood": "playful",
+    "ambience": "rippling tissue water, duck honks"
+   },
+   "visualIdentity": "Noon sparkle on blue tissue ripples between kraft banks: a bright, open page split by one curling river.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "hand-authored",
+   "build": {
+    "spawn": [
+     -64,
+     0,
+     0
+    ],
+    "river": {
+     "x": 8,
+     "width": 20,
+     "wiggle": 10
+    },
+    "island": [
+     10,
+     -30,
+     5
+    ],
+    "trees": [
+     {
+      "at": [
+       -50,
+       -40
+      ],
+      "kind": "round",
+      "scale": 1
+     },
+     {
+      "at": [
+       -30,
+       42
+      ],
+      "kind": "round",
+      "scale": 1.2
+     },
+     {
+      "at": [
+       55,
+       -38
+      ],
+      "kind": "round",
+      "scale": 1
+     },
+     {
+      "at": [
+       60,
+       40
+      ],
+      "kind": "round",
+      "scale": 0.9
+     }
+    ],
+    "flowers": {
+     "count": 30,
+     "kinds": [
+      "reed",
+      "daisy"
+     ]
+    },
+    "dock": [
+     -14,
+     0,
+     10
+    ],
+    "npcs": [
+     {
+      "id": "pella",
+      "at": [
+       -20,
+       12
+      ],
+      "look": {
+       "body": "round",
+       "paper": "washi",
+       "colour": "#e8d2b0",
+       "accent": "#c0392b",
+       "hair": "braid",
+       "face": "grin"
+      }
+     }
+    ],
+    "animals": [
+     {
+      "kind": "fish",
+      "count": 6,
+      "zone": [
+       0,
+       -50,
+       16,
+       50
+      ]
+     },
+     {
+      "kind": "bird",
+      "count": 3,
+      "zone": [
+       -60,
+       -40,
+       60,
+       40
+      ]
+     }
+    ],
+    "lanterns": [
+     [
+      -45,
+      -30
+     ],
+     [
+      -30,
+      40
+     ],
+     [
+      -60,
+      22
+     ]
+    ],
+    "notes": [
+     [
+      -40,
+      0
+     ],
+     [
+      -25,
+      -45
+     ],
+     [
+      -55,
+      45
+     ],
+     [
+      40,
+      0
+     ],
+     [
+      50,
+      -25
+     ],
+     [
+      35,
+      40
+     ]
+    ],
+    "secret": {
+     "kind": "island",
+     "at": [
+      10,
+      -30
+     ],
+     "crease": [
+      10,
+      -30
+     ]
+    },
+    "exit": {
+     "at": [
+      68,
+      0,
+      0
+     ],
+     "radius": 4
+    }
+   }
+  },
+  {
+   "page": 4,
+   "name": "The Little Folded Village",
+   "chapter": 1,
+   "brief": "A village of paper houses.",
+   "description": "A little village of paper houses with folded roofs, cut-out windows and chimneys that puff tissue smoke. Hob the postman's satchel has split, and three letters need delivering before the village forgets who lives where. The village gate stands on a broken rampart too high to climb.",
+   "layout": "village",
+   "tone": "cosy",
+   "size": "small",
+   "timeOfDay": "golden hour",
+   "terrain": "Cobbled lanes of stamped card, a central square with a fountain of blue tissue, houses in two rows, and a rampart at the east gate.",
+   "landmarks": [
+    "The Square Fountain: blue tissue water folded into an endless pour",
+    "Wren's Workshop, with a spinning pinwheel roof",
+    "Mira's Bakery, which smells (visually) of folded bread loaves",
+    "The East Gate, high on a broken rampart"
+   ],
+   "paper": {
+    "palette": [
+     "brick red",
+     "cream",
+     "roof blue",
+     "honey"
+    ],
+    "types": [
+     "cardstock",
+     "chiyogami",
+     "kraft"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "id": "hob",
+     "name": "Hob",
+     "role": "postman",
+     "personality": "worried, polite, always out of breath",
+     "story": "Hob has never missed a delivery and is horrified that his satchel came unglued."
+    },
+    {
+     "id": "mira",
+     "name": "Mira",
+     "role": "baker",
+     "personality": "warm and bossy",
+     "story": "Mira bakes folded bread for the whole page."
+    },
+    {
+     "id": "tobin",
+     "name": "Tobin",
+     "role": "merchant",
+     "personality": "sly but honest",
+     "story": "Tobin trades in fold-notes and rumours from other pages."
+    },
+    {
+     "id": "wren",
+     "name": "Wren",
+     "role": "inventor",
+     "personality": "excitable, scatter-brained",
+     "story": "Wren designs new folds and is waiting for a letter about her jumping frog."
+    }
+   ],
+   "animals": [
+    "cat",
+    "bird",
+    "mouse"
+   ],
+   "activities": [
+    "Deliver Hob's three letters",
+    "Earn the Frog fold from Wren",
+    "Jump up to the East Gate",
+    "Visit Tobin's stall"
+   ],
+   "quests": [
+    {
+     "id": "p4-letters",
+     "title": "Return to Sender",
+     "giver": "hob",
+     "kind": "deliver",
+     "summary": "Deliver Hob's letters to Mira, Tobin and Wren. Wren will be so happy she gives you her frog design.",
+     "objectives": [
+      {
+       "type": "talk",
+       "npcs": [
+        "mira",
+        "tobin",
+        "wren"
+       ]
+      }
+     ],
+     "turnIn": "hob",
+     "reward": {
+      "fold": "frog",
+      "opensExit": true
+     }
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "A wax letter seal"
+   },
+   "secrets": [
+    "Atop the bakery roof (a frog jump from the water barrels) the chimney hides the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [
+    "frog"
+   ],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p4-letters"
+    ],
+    "opens": [
+     5
+    ]
+   },
+   "music": {
+    "scale": "major pentatonic",
+    "tempo": 84,
+    "instruments": [
+     "comb-and-tissue kazoo",
+     "paper music box"
+    ],
+    "mood": "cosy",
+    "ambience": "chatter, door creaks, a cat's purr of rustled paper"
+   },
+   "visualIdentity": "Golden hour on red cardstock roofs and chiyogami walls, every window glowing from paper lamps inside.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "hand-authored",
+   "build": {
+    "spawn": [
+     -64,
+     0,
+     0
+    ],
+    "houses": [
+     [
+      -40,
+      -22,
+      0
+     ],
+     [
+      -20,
+      -22,
+      1
+     ],
+     [
+      0,
+      -24,
+      2
+     ],
+     [
+      20,
+      -22,
+      3
+     ],
+     [
+      -40,
+      22,
+      4
+     ],
+     [
+      -20,
+      22,
+      5
+     ],
+     [
+      0,
+      24,
+      6
+     ],
+     [
+      20,
+      22,
+      7
+     ],
+     [
+      40,
+      -24,
+      8
+     ]
+    ],
+    "fountain": [
+     0,
+     0
+    ],
+    "platforms": [
+     {
+      "at": [
+       -22,
+       -12
+      ],
+      "size": [
+       3,
+       1.4,
+       3
+      ],
+      "label": "barrel"
+     },
+     {
+      "at": [
+       64,
+       0
+      ],
+      "size": [
+       22,
+       4.2,
+       30
+      ],
+      "label": "rampart"
+     }
+    ],
+    "roofSecret": {
+     "house": 1,
+     "crease": [
+      -20,
+      -22
+     ]
+    },
+    "npcs": [
+     {
+      "id": "hob",
+      "at": [
+       -52,
+       6
+      ],
+      "look": {
+       "body": "slim",
+       "paper": "kraft",
+       "colour": "#c8a878",
+       "accent": "#2c4a7a",
+       "hair": "cap",
+       "face": "worried"
+      }
+     },
+     {
+      "id": "mira",
+      "at": [
+       -20,
+       -14
+      ],
+      "look": {
+       "body": "round",
+       "paper": "washi",
+       "colour": "#f2e6d0",
+       "accent": "#d47a2a",
+       "hair": "bun",
+       "face": "grin"
+      }
+     },
+     {
+      "id": "tobin",
+      "at": [
+       12,
+       8
+      ],
+      "look": {
+       "body": "tall",
+       "paper": "chiyogami",
+       "colour": "#7a4a8a",
+       "accent": "#e8c84a",
+       "hair": "tophat",
+       "face": "sly"
+      }
+     },
+     {
+      "id": "wren",
+      "at": [
+       40,
+       -14
+      ],
+      "look": {
+       "body": "small",
+       "paper": "lined",
+       "colour": "#f0f0e8",
+       "accent": "#3aa86a",
+       "hair": "spiky",
+       "face": "glasses"
+      }
+     }
+    ],
+    "animals": [
+     {
+      "kind": "cat",
+      "count": 3,
+      "zone": [
+       -50,
+       -30,
+       40,
+       30
+      ]
+     },
+     {
+      "kind": "bird",
+      "count": 4,
+      "zone": [
+       -60,
+       -40,
+       60,
+       40
+      ]
+     }
+    ],
+    "notes": [
+     [
+      -50,
+      -40
+     ],
+     [
+      -30,
+      0
+     ],
+     [
+      30,
+      0
+     ],
+     [
+      10,
+      40
+     ],
+     [
+      -10,
+      -40
+     ],
+     [
+      -20,
+      -22,
+      7.2
+     ]
+    ],
+    "secret": {
+     "kind": "roof",
+     "at": [
+      -20,
+      -22
+     ],
+     "crease": [
+      -20,
+      -22
+     ]
+    },
+    "exit": {
+     "at": [
+      68,
+      4.2,
+      0
+     ],
+     "radius": 4
+    }
+   }
+  },
+  {
+   "page": 5,
+   "name": "Butterfly Garden",
+   "chapter": 1,
+   "brief": "Giant colourful paper butterflies.",
+   "description": "Giant colourful paper butterflies drift above a garden of towering flowers. Their wings are printed chiyogami, and their slow flaps lift whole petals. Three young butterflies have lost their way among the stems. The way onward is at the top of the Great Rose, reached by leaping from petal to petal.",
+   "layout": "garden",
+   "tone": "playful",
+   "size": "large",
+   "timeOfDay": "dawn",
+   "terrain": "Flower beds of crepe and tissue, a pond of folded lilies, curving paths and towering flowers whose petals are platforms.",
+   "landmarks": [
+    "The Great Rose: a towering crepe rose with the page exit at its heart",
+    "Butterfly Arch: two giant butterflies resting wing to wing",
+    "The Lily Pond",
+    "Petal stairs spiralling up the tallest stems"
+   ],
+   "paper": {
+    "palette": [
+     "rose pink",
+     "butterfly orange",
+     "leaf green",
+     "lilac"
+    ],
+    "types": [
+     "crepe",
+     "tissue",
+     "chiyogami"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "id": "lin",
+     "name": "Lin",
+     "role": "gardener",
+     "personality": "gentle and patient, hums constantly",
+     "story": "Lin has raised the garden's butterflies since they were folded."
+    }
+   ],
+   "animals": [
+    "butterfly",
+    "bee",
+    "frog"
+   ],
+   "activities": [
+    "Find the three lost butterflies",
+    "Leap up the petal stairs",
+    "Ride a giant butterfly's wings"
+   ],
+   "quests": [
+    {
+     "id": "p5-main",
+     "title": "The Lost Butterflies",
+     "giver": "lin",
+     "kind": "reach",
+     "summary": "Find the 3 lost young butterflies among the flowers so they can fly home.",
+     "objectives": [
+      {
+       "type": "reach",
+       "targets": [
+        "bfly1",
+        "bfly2",
+        "bfly3"
+       ]
+      }
+     ],
+     "turnIn": "lin",
+     "reward": {
+      "opensExit": true
+     }
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "A butterfly-wing pattern card"
+   },
+   "secrets": [
+    "Under the Lily Pond's biggest pad, a folded tunnel holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog",
+    "crane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p5-main"
+    ],
+    "opens": [
+     6
+    ]
+   },
+   "music": {
+    "scale": "major pentatonic",
+    "tempo": 92,
+    "instruments": [
+     "paper music box",
+     "rustle shakers"
+    ],
+    "mood": "playful",
+    "ambience": "soft wingbeats like turning pages, bee buzz of vibrating tissue"
+   },
+   "visualIdentity": "Dawn pink through tissue petals: a garden of giant crepe flowers and slow printed-paper butterflies.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "hand-authored",
+   "build": {
+    "spawn": [
+     -64,
+     0,
+     0
+    ],
+    "pond": [
+     -20,
+     25,
+     12
+    ],
+    "giantFlowers": [
+     [
+      -30,
+      -20,
+      5,
+      "tulip"
+     ],
+     [
+      -5,
+      -35,
+      7,
+      "daisy"
+     ],
+     [
+      20,
+      -10,
+      9,
+      "tulip"
+     ],
+     [
+      30,
+      25,
+      6,
+      "daisy"
+     ],
+     [
+      5,
+      10,
+      4,
+      "tulip"
+     ]
+    ],
+    "rose": [
+     62,
+     0,
+     12
+    ],
+    "petalStairs": [
+     [
+      40,
+      10,
+      2.5
+     ],
+     [
+      46,
+      4,
+      4.5
+     ],
+     [
+      50,
+      -4,
+      6.5
+     ],
+     [
+      56,
+      -8,
+      8.5
+     ],
+     [
+      62,
+      -6,
+      10.5
+     ]
+    ],
+    "flowers": {
+     "count": 90,
+     "kinds": [
+      "tulip",
+      "daisy",
+      "dandelion"
+     ]
+    },
+    "npcs": [
+     {
+      "id": "lin",
+      "at": [
+       -50,
+       -8
+      ],
+      "look": {
+       "body": "slim",
+       "paper": "rice",
+       "colour": "#e8e0f0",
+       "accent": "#d45a8a",
+       "hair": "long",
+       "face": "kind"
+      }
+     }
+    ],
+    "animals": [
+     {
+      "kind": "butterfly",
+      "count": 10,
+      "zone": [
+       -60,
+       -40,
+       60,
+       40
+      ]
+     },
+     {
+      "kind": "bird",
+      "count": 2,
+      "zone": [
+       -60,
+       -40,
+       60,
+       40
+      ]
+     }
+    ],
+    "targets": [
+     {
+      "id": "bfly1",
+      "at": [
+       -30,
+       -20,
+       5.6
+      ]
+     },
+     {
+      "id": "bfly2",
+      "at": [
+       30,
+       25,
+       6.6
+      ]
+     },
+     {
+      "id": "bfly3",
+      "at": [
+       -5,
+       -35,
+       7.6
+      ]
+     }
+    ],
+    "notes": [
+     [
+      -40,
+      40
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      15,
+      40
+     ],
+     [
+      40,
+      -40
+     ],
+     [
+      -60,
+      -40
+     ],
+     [
+      20,
+      -10,
+      9.6
+     ],
+     [
+      46,
+      4,
+      5.4
+     ]
+    ],
+    "secret": {
+     "kind": "pond",
+     "at": [
+      -20,
+      25
+     ],
+     "crease": [
+      -22,
+      28
+     ]
+    },
+    "exit": {
+     "at": [
+      62,
+      12.4,
+      0
+     ],
+     "radius": 4
+    }
+   }
+  },
+  {
+   "page": 6,
+   "name": "The Windmill Hills",
+   "chapter": 1,
+   "brief": "Folded windmills on rolling hills.",
+   "description": "Folded windmills on rolling hills. Challenging and large, Windmill Hills is seen at dusk, built from chiyogami, sugar, crepe paper in meadow green and sky blue.",
+   "layout": "hills",
+   "tone": "challenging",
+   "size": "large",
+   "timeOfDay": "dusk",
+   "terrain": "big-hills, summits, terraces",
+   "landmarks": [
+    "Windmill Hills: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of chiyogami paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "meadow green",
+     "sky blue",
+     "cream",
+     "blush pink"
+    ],
+    "types": [
+     "chiyogami",
+     "sugar",
+     "crepe"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Veltess",
+     "role": "artist",
+     "personality": "brave",
+     "story": "Veltess the artist is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Ellgin",
+     "role": "miller",
+     "personality": "mischievous",
+     "story": "Ellgin knows a secret of Windmill Hills but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "bird",
+    "butterfly",
+    "hedgehog"
+   ],
+   "activities": [
+    "Summit each hill",
+    "Catch the wind"
+   ],
+   "quests": [
+    {
+     "id": "p6-main",
+     "title": "Restore Windmill Hills",
+     "giver": "Veltess",
+     "kind": "collect",
+     "summary": "Help Veltess restore the creases of Windmill Hills."
+    },
+    {
+     "id": "p6-side",
+     "title": "Ellgin's request",
+     "giver": "Ellgin",
+     "kind": "reach",
+     "summary": "A small favour for Ellgin the miller."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Printed seal of Windmill Hills"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "crane"
+   ],
+   "grantsFolds": [
+    "pinwheel"
+   ],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p6-main"
+    ],
+    "opens": [
+     7
+    ]
+   },
+   "music": {
+    "scale": "major pentatonic",
+    "tempo": 136,
+    "instruments": [
+     "comb-and-tissue kazoo",
+     "paper music box"
+    ],
+    "mood": "challenging",
+    "ambience": "distant page-turns with bird calls"
+   },
+   "visualIdentity": "Dusk over Windmill Hills: meadow green chiyogami big hills, purple sky of layered sheets, framed by summits.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 7,
+   "name": "The Paper Rabbit Fields",
+   "chapter": 1,
+   "brief": "A rabbit-filled landscape.",
+   "description": "A rabbit-filled landscape. Playful and large, Paper Rabbit Fields is seen in the mist, built from chiyogami, washi, sugar paper in buttercup yellow and sky blue.",
+   "layout": "meadow",
+   "tone": "playful",
+   "size": "large",
+   "timeOfDay": "mist",
+   "terrain": "rolling-hills, flower-patches, hollow",
+   "landmarks": [
+    "Paper Rabbit Fields: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of chiyogami paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "buttercup yellow",
+     "sky blue",
+     "blush pink",
+     "cream"
+    ],
+    "types": [
+     "chiyogami",
+     "washi",
+     "sugar"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Pelllin",
+     "role": "librarian",
+     "personality": "curious",
+     "story": "Pelllin the librarian is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Oaklin",
+     "role": "shepherd",
+     "personality": "nervous",
+     "story": "Oaklin knows a secret of Paper Rabbit Fields but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "rabbit",
+    "bee",
+    "hedgehog"
+   ],
+   "activities": [
+    "Explore the open meadow",
+    "Gather scattered fold-notes"
+   ],
+   "quests": [
+    {
+     "id": "p7-main",
+     "title": "Restore Paper Rabbit Fields",
+     "giver": "Pelllin",
+     "kind": "talk",
+     "summary": "Help Pelllin restore the creases of Paper Rabbit Fields."
+    },
+    {
+     "id": "p7-side",
+     "title": "Oaklin's request",
+     "giver": "Oaklin",
+     "kind": "talk",
+     "summary": "A small favour for Oaklin the shepherd."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Pressed stamp of Paper Rabbit Fields"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p7-main"
+    ],
+    "opens": [
+     8
+    ]
+   },
+   "music": {
+    "scale": "major pentatonic",
+    "tempo": 91,
+    "instruments": [
+     "rustle shakers",
+     "folded-bellows accordion"
+    ],
+    "mood": "playful",
+    "ambience": "soft creasing with rabbit calls"
+   },
+   "visualIdentity": "Mist over Paper Rabbit Fields: buttercup yellow chiyogami rolling hills, tracing-paper mist layers, framed by flower patches.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 8,
+   "name": "The Sunflower Maze",
+   "chapter": 1,
+   "brief": "Enormous folded sunflowers.",
+   "description": "Enormous folded sunflowers. Playful and large, Sunflower Maze is seen in the golden hour, built from chiyogami, washi, crepe paper in sunflower yellow and cream.",
+   "layout": "maze",
+   "tone": "playful",
+   "size": "large",
+   "timeOfDay": "golden hour",
+   "terrain": "maze-walls, centre-goal",
+   "landmarks": [
+    "Sunflower Maze: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of chiyogami paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "sunflower yellow",
+     "cream",
+     "sky blue",
+     "buttercup yellow"
+    ],
+    "types": [
+     "chiyogami",
+     "washi",
+     "crepe"
+    ],
+    "pattern": "pinstripe"
+   },
+   "npcs": [
+    {
+     "name": "Marsora",
+     "role": "farmer",
+     "personality": "grumpy but kind",
+     "story": "Marsora the farmer is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Tobell",
+     "role": "miller",
+     "personality": "gentle",
+     "story": "Tobell knows a secret of Sunflower Maze but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "butterfly",
+    "bee",
+    "hedgehog"
+   ],
+   "activities": [
+    "Find the centre of Sunflower Maze",
+    "Fold-pattern doors that open in sequence"
+   ],
+   "quests": [
+    {
+     "id": "p8-main",
+     "title": "Restore Sunflower Maze",
+     "giver": "Marsora",
+     "kind": "use-fold",
+     "summary": "Help Marsora restore the creases of Sunflower Maze."
+    },
+    {
+     "id": "p8-side",
+     "title": "Tobell's request",
+     "giver": "Tobell",
+     "kind": "collect",
+     "summary": "A small favour for Tobell the miller."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Sparkling pattern card of Sunflower Maze"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "pinwheel"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p8-main"
+    ],
+    "opens": [
+     9
+    ]
+   },
+   "music": {
+    "scale": "major pentatonic",
+    "tempo": 89,
+    "instruments": [
+     "folded-bellows accordion",
+     "comb-and-tissue kazoo"
+    ],
+    "mood": "playful",
+    "ambience": "paper rustle with butterfly calls"
+   },
+   "visualIdentity": "Golden hour over Sunflower Maze: sunflower yellow chiyogami maze walls, long amber shadows from each fold, framed by centre goal.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 9,
+   "name": "The Floating Leaf Lake",
+   "chapter": 1,
+   "brief": "Giant floating paper leaves.",
+   "description": "Giant floating paper leaves. Playful and enormous, Floating Leaf Lake is seen at night, built from crepe, sugar, washi paper in meadow green and blush pink.",
+   "layout": "lake",
+   "tone": "playful",
+   "size": "enormous",
+   "timeOfDay": "night",
+   "terrain": "lake, floating-pads, shore; water as layered blue tissue strips",
+   "landmarks": [
+    "Floating Leaf Lake: the page's centrepiece, folded at towering scale",
+    "a pop-up signpost of crepe paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "meadow green",
+     "blush pink",
+     "buttercup yellow",
+     "cream"
+    ],
+    "types": [
+     "crepe",
+     "sugar",
+     "washi"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Hollodax",
+     "role": "librarian",
+     "personality": "brave",
+     "story": "Hollodax the librarian is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Pellrue",
+     "role": "miller",
+     "personality": "gentle",
+     "story": "Pellrue knows a secret of Floating Leaf Lake but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "frog",
+    "butterfly",
+    "duck"
+   ],
+   "activities": [
+    "Hop across floating pads",
+    "Fish with a paper line"
+   ],
+   "quests": [
+    {
+     "id": "p9-main",
+     "title": "Restore Floating Leaf Lake",
+     "giver": "Hollodax",
+     "kind": "reach",
+     "summary": "Help Hollodax restore the creases of Floating Leaf Lake."
+    },
+    {
+     "id": "p9-side",
+     "title": "Pellrue's request",
+     "giver": "Pellrue",
+     "kind": "reach",
+     "summary": "A small favour for Pellrue the miller."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Antique bookmark of Floating Leaf Lake"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "swan"
+   ],
+   "grantsFolds": [
+    "swan"
+   ],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p9-main"
+    ],
+    "opens": [
+     10
+    ]
+   },
+   "music": {
+    "scale": "major pentatonic",
+    "tempo": 113,
+    "instruments": [
+     "paper music box",
+     "folded-bellows accordion"
+    ],
+    "mood": "playful",
+    "ambience": "soft creasing with frog calls"
+   },
+   "visualIdentity": "Night over Floating Leaf Lake: meadow green crepe lake, lantern-lit paper glowing from inside, framed by floating pads.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 10,
+   "name": "The First Bridge",
+   "chapter": 1,
+   "brief": "A world of folded crossings.",
+   "description": "A world of folded crossings. Peaceful and small, First Bridge is seen at dawn, built from chiyogami, crepe, kraft paper in sky blue and blush pink.",
+   "layout": "bridges",
+   "tone": "peaceful",
+   "size": "small",
+   "timeOfDay": "dawn",
+   "terrain": "gaps, bridges, pillars; water as layered blue tissue strips",
+   "landmarks": [
+    "First Bridge: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of chiyogami paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "sky blue",
+     "blush pink",
+     "cream",
+     "meadow green"
+    ],
+    "types": [
+     "chiyogami",
+     "crepe",
+     "kraft"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Bridax",
+     "role": "child",
+     "personality": "dramatic",
+     "story": "Bridax the child is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Daxori",
+     "role": "farmer",
+     "personality": "chatty",
+     "story": "Daxori knows a secret of First Bridge but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "bee",
+    "hedgehog",
+    "butterfly"
+   ],
+   "activities": [
+    "Repair broken crossings with folded planks",
+    "Balance across swaying paper spans"
+   ],
+   "quests": [
+    {
+     "id": "p10-main",
+     "title": "Restore First Bridge",
+     "giver": "Bridax",
+     "kind": "collect",
+     "summary": "Help Bridax restore the creases of First Bridge."
+    },
+    {
+     "id": "p10-side",
+     "title": "Daxori's request",
+     "giver": "Daxori",
+     "kind": "talk",
+     "summary": "A small favour for Daxori the farmer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Printed pattern card of First Bridge"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p10-main"
+    ],
+    "opens": [
+     11
+    ]
+   },
+   "music": {
+    "scale": "major pentatonic",
+    "tempo": 73,
+    "instruments": [
+     "rustle shakers",
+     "folded-bellows accordion"
+    ],
+    "mood": "peaceful",
+    "ambience": "distant page-turns with bee calls"
+   },
+   "visualIdentity": "Dawn over First Bridge: sky blue chiyogami gaps, pink light through tissue clouds, framed by bridges.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 11,
+   "name": "The Paper Mushroom Grove",
+   "chapter": 1,
+   "brief": "Oversized paper mushrooms.",
+   "description": "Oversized paper mushrooms. Cosy and small, Paper Mushroom Grove is seen under an aurora, built from kraft, washi, sugar paper in meadow green and blush pink.",
+   "layout": "garden",
+   "tone": "cosy",
+   "size": "small",
+   "timeOfDay": "aurora",
+   "terrain": "beds, paths, giant-flowers; water as layered blue tissue strips",
+   "landmarks": [
+    "Paper Mushroom Grove: the page's centrepiece, folded at grand scale",
+    "a pop-up well of kraft paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "meadow green",
+     "blush pink",
+     "cream",
+     "sky blue"
+    ],
+    "types": [
+     "kraft",
+     "washi",
+     "sugar"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Britem",
+     "role": "child",
+     "personality": "cheerful",
+     "story": "Britem the child is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Pellvel",
+     "role": "shepherd",
+     "personality": "gentle",
+     "story": "Pellvel knows a secret of Paper Mushroom Grove but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "rabbit",
+    "deer",
+    "cat"
+   ],
+   "activities": [
+    "Tend the giant paper flowers",
+    "Petal-platforming"
+   ],
+   "quests": [
+    {
+     "id": "p11-main",
+     "title": "Restore Paper Mushroom Grove",
+     "giver": "Britem",
+     "kind": "collect",
+     "summary": "Help Britem restore the creases of Paper Mushroom Grove."
+    },
+    {
+     "id": "p11-side",
+     "title": "Pellvel's request",
+     "giver": "Pellvel",
+     "kind": "collect",
+     "summary": "A small favour for Pellvel the shepherd."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Printed seal of Paper Mushroom Grove"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p11-main"
+    ],
+    "opens": [
+     12
+    ]
+   },
+   "music": {
+    "scale": "major pentatonic",
+    "tempo": 67,
+    "instruments": [
+     "folded-bellows accordion",
+     "comb-and-tissue kazoo"
+    ],
+    "mood": "cosy",
+    "ambience": "distant page-turns with rabbit calls"
+   },
+   "visualIdentity": "Aurora over Paper Mushroom Grove: meadow green kraft beds, ribbons of tissue aurora, framed by paths.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 12,
+   "name": "The Acorn Village",
+   "chapter": 1,
+   "brief": "Tiny paper homes beneath trees.",
+   "description": "Tiny paper homes beneath trees. Playful and small, Acorn Village is seen at dawn, built from crepe, chiyogami, washi paper in blush pink and cream.",
+   "layout": "caves",
+   "tone": "playful",
+   "size": "small",
+   "timeOfDay": "dawn",
+   "terrain": "tunnels, chambers, roof",
+   "landmarks": [
+    "Acorn Village: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of crepe paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "blush pink",
+     "cream",
+     "buttercup yellow",
+     "sky blue"
+    ],
+    "types": [
+     "crepe",
+     "chiyogami",
+     "washi"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Oakwren",
+     "role": "baker",
+     "personality": "grumpy but kind",
+     "story": "Oakwren the baker is losing a song to the Unfolding."
+    },
+    {
+     "name": "Ashsora",
+     "role": "librarian",
+     "personality": "gentle",
+     "story": "Ashsora knows a secret of Acorn Village but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "bee",
+    "deer",
+    "hedgehog"
+   ],
+   "activities": [
+    "Light the dark tunnels",
+    "Squeeze through narrow folds"
+   ],
+   "quests": [
+    {
+     "id": "p12-main",
+     "title": "Restore Acorn Village",
+     "giver": "Oakwren",
+     "kind": "collect",
+     "summary": "Help Oakwren restore the creases of Acorn Village."
+    },
+    {
+     "id": "p12-side",
+     "title": "Ashsora's request",
+     "giver": "Ashsora",
+     "kind": "collect",
+     "summary": "A small favour for Ashsora the librarian."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Printed bookmark of Acorn Village"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "crane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p12-main"
+    ],
+    "opens": [
+     13
+    ]
+   },
+   "music": {
+    "scale": "major pentatonic",
+    "tempo": 92,
+    "instruments": [
+     "rustle shakers",
+     "folded-bellows accordion"
+    ],
+    "mood": "playful",
+    "ambience": "distant page-turns with bee calls"
+   },
+   "visualIdentity": "Dawn over Acorn Village: blush pink crepe tunnels, pink light through tissue clouds, framed by chambers.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 13,
+   "name": "The Whispering Waterfall",
+   "chapter": 1,
+   "brief": "A layered-paper waterfall.",
+   "description": "A layered-paper waterfall. Eerie and large, Whispering Waterfall is seen by starlight, built from crepe, sugar, kraft paper in scarlet and meadow green.",
+   "layout": "riverbank",
+   "tone": "eerie",
+   "size": "large",
+   "timeOfDay": "starlight",
+   "terrain": "river, banks, island; water as layered blue tissue strips",
+   "landmarks": [
+    "Whispering Waterfall: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of crepe paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "scarlet",
+     "meadow green",
+     "buttercup yellow",
+     "blush pink"
+    ],
+    "types": [
+     "crepe",
+     "sugar",
+     "kraft"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Nimnim",
+     "role": "librarian",
+     "personality": "cheerful",
+     "story": "Nimnim the librarian is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Pellmi",
+     "role": "baker",
+     "personality": "patient",
+     "story": "Pellmi knows a secret of Whispering Waterfall but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "rabbit",
+    "deer",
+    "bird"
+   ],
+   "activities": [
+    "Follow the river to its source",
+    "Ferry passengers"
+   ],
+   "quests": [
+    {
+     "id": "p13-main",
+     "title": "Restore Whispering Waterfall",
+     "giver": "Nimnim",
+     "kind": "reach",
+     "summary": "Help Nimnim restore the creases of Whispering Waterfall."
+    },
+    {
+     "id": "p13-side",
+     "title": "Pellmi's request",
+     "giver": "Pellmi",
+     "kind": "reach",
+     "summary": "A small favour for Pellmi the baker."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Tiny bookmark of Whispering Waterfall"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "swan"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p13-main"
+    ],
+    "opens": [
+     14
+    ]
+   },
+   "music": {
+    "scale": "major pentatonic",
+    "tempo": 92,
+    "instruments": [
+     "comb-and-tissue kazoo",
+     "folded-bellows accordion"
+    ],
+    "mood": "eerie",
+    "ambience": "distant page-turns with rabbit calls"
+   },
+   "visualIdentity": "Starlight over Whispering Waterfall: scarlet crepe river, pin-pricked star sheets overhead, framed by banks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 14,
+   "name": "The Origami Orchard",
+   "chapter": 1,
+   "brief": "Trees bearing paper fruit.",
+   "description": "Trees bearing paper fruit. Playful and large, Origami Orchard is seen at dawn, built from sugar, crepe, washi paper in buttercup yellow and cream.",
+   "layout": "garden",
+   "tone": "playful",
+   "size": "large",
+   "timeOfDay": "dawn",
+   "terrain": "beds, paths, giant-flowers; water as layered blue tissue strips",
+   "landmarks": [
+    "Origami Orchard: the page's centrepiece, folded at grand scale",
+    "a pop-up well of sugar paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "buttercup yellow",
+     "cream",
+     "meadow green",
+     "blush pink"
+    ],
+    "types": [
+     "sugar",
+     "crepe",
+     "washi"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Quilfen",
+     "role": "toymaker",
+     "personality": "forgetful",
+     "story": "Quilfen the toymaker is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Ashmar",
+     "role": "child",
+     "personality": "mischievous",
+     "story": "Ashmar knows a secret of Origami Orchard but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "butterfly",
+    "mouse",
+    "frog"
+   ],
+   "activities": [
+    "Tend the giant paper flowers",
+    "Petal-platforming"
+   ],
+   "quests": [
+    {
+     "id": "p14-main",
+     "title": "Restore Origami Orchard",
+     "giver": "Quilfen",
+     "kind": "use-fold",
+     "summary": "Help Quilfen restore the creases of Origami Orchard."
+    },
+    {
+     "id": "p14-side",
+     "title": "Ashmar's request",
+     "giver": "Ashmar",
+     "kind": "collect",
+     "summary": "A small favour for Ashmar the child."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Tiny bookmark of Origami Orchard"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p14-main"
+    ],
+    "opens": [
+     15
+    ]
+   },
+   "music": {
+    "scale": "major pentatonic",
+    "tempo": 109,
+    "instruments": [
+     "paper music box",
+     "rustle shakers"
+    ],
+    "mood": "playful",
+    "ambience": "soft creasing with butterfly calls"
+   },
+   "visualIdentity": "Dawn over Origami Orchard: buttercup yellow sugar beds, pink light through tissue clouds, framed by paths.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 15,
+   "name": "The Cloud Meadow",
+   "chapter": 1,
+   "brief": "Puffy folded-paper clouds.",
+   "description": "Puffy folded-paper clouds. Playful and large, Cloud Meadow is seen under an aurora, built from sugar, chiyogami, washi paper in sky blue and blush pink.",
+   "layout": "sky",
+   "tone": "playful",
+   "size": "large",
+   "timeOfDay": "aurora",
+   "terrain": "floating-islands, cloud-steps, void",
+   "landmarks": [
+    "Cloud Meadow: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of sugar paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "sky blue",
+     "blush pink",
+     "cream",
+     "meadow green"
+    ],
+    "types": [
+     "sugar",
+     "chiyogami",
+     "washi"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Holloash",
+     "role": "gardener",
+     "personality": "wise",
+     "story": "Holloash the gardener is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Ruepell",
+     "role": "artist",
+     "personality": "patient",
+     "story": "Ruepell knows a secret of Cloud Meadow but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "duck",
+    "frog",
+    "rabbit"
+   ],
+   "activities": [
+    "Glide between floating islands",
+    "Ride updrafts"
+   ],
+   "quests": [
+    {
+     "id": "p15-main",
+     "title": "Restore Cloud Meadow",
+     "giver": "Holloash",
+     "kind": "deliver",
+     "summary": "Help Holloash restore the creases of Cloud Meadow."
+    },
+    {
+     "id": "p15-side",
+     "title": "Ruepell's request",
+     "giver": "Ruepell",
+     "kind": "collect",
+     "summary": "A small favour for Ruepell the artist."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Tiny stamp of Cloud Meadow"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "crane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p15-main"
+    ],
+    "opens": [
+     16
+    ]
+   },
+   "music": {
+    "scale": "major pentatonic",
+    "tempo": 107,
+    "instruments": [
+     "rustle shakers",
+     "comb-and-tissue kazoo"
+    ],
+    "mood": "playful",
+    "ambience": "soft creasing with duck calls"
+   },
+   "visualIdentity": "Aurora over Cloud Meadow: sky blue sugar floating islands, ribbons of tissue aurora, framed by cloud steps.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 16,
+   "name": "The Foxglove Trail",
+   "chapter": 1,
+   "brief": "A winding flower-covered path.",
+   "description": "A winding flower-covered path. Challenging and large, Foxglove Trail is seen at dawn, built from washi, kraft, chiyogami paper in scarlet and sky blue.",
+   "layout": "ocean",
+   "tone": "challenging",
+   "size": "large",
+   "timeOfDay": "dawn",
+   "terrain": "open-sea, rafts, waves; water as layered blue tissue strips",
+   "landmarks": [
+    "Foxglove Trail: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of washi paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "scarlet",
+     "sky blue",
+     "buttercup yellow",
+     "meadow green"
+    ],
+    "types": [
+     "washi",
+     "kraft",
+     "chiyogami"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Temell",
+     "role": "miller",
+     "personality": "grumpy but kind",
+     "story": "Temell the miller is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Mipip",
+     "role": "shepherd",
+     "personality": "proud",
+     "story": "Mipip knows a secret of Foxglove Trail but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "rabbit",
+    "bird",
+    "deer"
+   ],
+   "activities": [
+    "Sail the open paper sea",
+    "Ride paper waves"
+   ],
+   "quests": [
+    {
+     "id": "p16-main",
+     "title": "Restore Foxglove Trail",
+     "giver": "Temell",
+     "kind": "use-fold",
+     "summary": "Help Temell restore the creases of Foxglove Trail."
+    },
+    {
+     "id": "p16-side",
+     "title": "Mipip's request",
+     "giver": "Mipip",
+     "kind": "talk",
+     "summary": "A small favour for Mipip the shepherd."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Printed bookmark of Foxglove Trail"
+   },
+   "secrets": [
+    "A hidden fold leads to secret page 20."
+   ],
+   "secretOpens": [
+    20
+   ],
+   "requiredFolds": [
+    "swan",
+    "crane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p16-main"
+    ],
+    "opens": [
+     17
+    ]
+   },
+   "music": {
+    "scale": "major pentatonic",
+    "tempo": 122,
+    "instruments": [
+     "paper music box",
+     "comb-and-tissue kazoo"
+    ],
+    "mood": "challenging",
+    "ambience": "paper rustle with rabbit calls"
+   },
+   "visualIdentity": "Dawn over Foxglove Trail: scarlet washi open sea, pink light through tissue clouds, framed by rafts.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 17,
+   "name": "The Singing Bird Cliffs",
+   "chapter": 1,
+   "brief": "Paper birds nesting on cliffs.",
+   "description": "Paper birds nesting on cliffs. Mysterious and large, Singing Bird Cliffs is seen in the morning, built from crepe, chiyogami, sugar paper in sky blue and blush pink.",
+   "layout": "cliffs",
+   "tone": "mysterious",
+   "size": "large",
+   "timeOfDay": "morning",
+   "terrain": "terraces, cliff-drop, ledges",
+   "landmarks": [
+    "Singing Bird Cliffs: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of crepe paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "sky blue",
+     "blush pink",
+     "cream",
+     "meadow green"
+    ],
+    "types": [
+     "crepe",
+     "chiyogami",
+     "sugar"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Ginlin",
+     "role": "artist",
+     "personality": "curious",
+     "story": "Ginlin the artist is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Daxvel",
+     "role": "gardener",
+     "personality": "mischievous",
+     "story": "Daxvel knows a secret of Singing Bird Cliffs but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "bird",
+    "frog",
+    "hedgehog"
+   ],
+   "activities": [
+    "Scale the ledges",
+    "Leap from cliff to cliff"
+   ],
+   "quests": [
+    {
+     "id": "p17-main",
+     "title": "Restore Singing Bird Cliffs",
+     "giver": "Ginlin",
+     "kind": "use-fold",
+     "summary": "Help Ginlin restore the creases of Singing Bird Cliffs."
+    },
+    {
+     "id": "p17-side",
+     "title": "Daxvel's request",
+     "giver": "Daxvel",
+     "kind": "reach",
+     "summary": "A small favour for Daxvel the gardener."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Pressed pattern card of Singing Bird Cliffs"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "crane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p17-main"
+    ],
+    "opens": [
+     18
+    ]
+   },
+   "music": {
+    "scale": "major pentatonic",
+    "tempo": 109,
+    "instruments": [
+     "rustle shakers",
+     "comb-and-tissue kazoo"
+    ],
+    "mood": "mysterious",
+    "ambience": "soft creasing with bird calls"
+   },
+   "visualIdentity": "Morning over Singing Bird Cliffs: sky blue crepe terraces, clear light on crisp creases, framed by cliff drop.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 18,
+   "name": "The Folded Wind Caves",
+   "chapter": 1,
+   "brief": "Wind-filled paper caves.",
+   "description": "Wind-filled paper caves. Playful and medium, Folded Wind Caves is seen at night, built from washi, crepe, chiyogami paper in cream and blush pink.",
+   "layout": "caves",
+   "tone": "playful",
+   "size": "medium",
+   "timeOfDay": "night",
+   "terrain": "tunnels, chambers, roof",
+   "landmarks": [
+    "Folded Wind Caves: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of washi paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "cream",
+     "blush pink",
+     "sky blue",
+     "meadow green"
+    ],
+    "types": [
+     "washi",
+     "crepe",
+     "chiyogami"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Marmar",
+     "role": "artist",
+     "personality": "brave",
+     "story": "Marmar the artist is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Zanash",
+     "role": "baker",
+     "personality": "nervous",
+     "story": "Zanash knows a secret of Folded Wind Caves but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "rabbit",
+    "bee",
+    "hedgehog"
+   ],
+   "activities": [
+    "Light the dark tunnels",
+    "Squeeze through narrow folds"
+   ],
+   "quests": [
+    {
+     "id": "p18-main",
+     "title": "Restore Folded Wind Caves",
+     "giver": "Marmar",
+     "kind": "talk",
+     "summary": "Help Marmar restore the creases of Folded Wind Caves."
+    },
+    {
+     "id": "p18-side",
+     "title": "Zanash's request",
+     "giver": "Zanash",
+     "kind": "talk",
+     "summary": "A small favour for Zanash the baker."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Sparkling pattern card of Folded Wind Caves"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "crane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p18-main"
+    ],
+    "opens": [
+     19
+    ]
+   },
+   "music": {
+    "scale": "major pentatonic",
+    "tempo": 95,
+    "instruments": [
+     "paper music box",
+     "folded-bellows accordion"
+    ],
+    "mood": "playful",
+    "ambience": "paper rustle with rabbit calls"
+   },
+   "visualIdentity": "Night over Folded Wind Caves: cream washi tunnels, lantern-lit paper glowing from inside, framed by chambers.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 19,
+   "name": "The Golden Wheat Fields",
+   "chapter": 1,
+   "brief": "Waves of golden paper.",
+   "description": "Waves of golden paper. Challenging and large, Golden Wheat Fields is seen in the afternoon, built from kraft, washi, chiyogami paper in gold and cream.",
+   "layout": "ocean",
+   "tone": "challenging",
+   "size": "large",
+   "timeOfDay": "afternoon",
+   "terrain": "open-sea, rafts, waves; water as layered blue tissue strips",
+   "landmarks": [
+    "Golden Wheat Fields: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of kraft paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "gold",
+     "cream",
+     "buttercup yellow",
+     "blush pink"
+    ],
+    "types": [
+     "kraft",
+     "washi",
+     "chiyogami"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Linoak",
+     "role": "farmer",
+     "personality": "cheerful",
+     "story": "Linoak the farmer is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Kaiori",
+     "role": "baker",
+     "personality": "chatty",
+     "story": "Kaiori knows a secret of Golden Wheat Fields but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "deer",
+    "bird",
+    "bee"
+   ],
+   "activities": [
+    "Sail the open paper sea",
+    "Ride paper waves"
+   ],
+   "quests": [
+    {
+     "id": "p19-main",
+     "title": "Restore Golden Wheat Fields",
+     "giver": "Linoak",
+     "kind": "reach",
+     "summary": "Help Linoak restore the creases of Golden Wheat Fields."
+    },
+    {
+     "id": "p19-side",
+     "title": "Kaiori's request",
+     "giver": "Kaiori",
+     "kind": "collect",
+     "summary": "A small favour for Kaiori the baker."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Printed charm of Golden Wheat Fields"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "swan"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p19-main"
+    ],
+    "opens": [
+     21
+    ]
+   },
+   "music": {
+    "scale": "major pentatonic",
+    "tempo": 130,
+    "instruments": [
+     "comb-and-tissue kazoo",
+     "paper music box"
+    ],
+    "mood": "challenging",
+    "ambience": "paper rustle with deer calls"
+   },
+   "visualIdentity": "Afternoon over Golden Wheat Fields: gold kraft open sea, warm side-light on every fold, framed by rafts.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 20,
+   "name": "The Hidden Garden Gate",
+   "chapter": 1,
+   "brief": "A secret garden entrance.",
+   "description": "A secret garden entrance. Mysterious and small, Hidden Garden Gate is seen in the golden hour, built from kraft, crepe, chiyogami paper in meadow green and blush pink.",
+   "layout": "garden",
+   "tone": "mysterious",
+   "size": "small",
+   "timeOfDay": "golden hour",
+   "terrain": "beds, paths, giant-flowers; water as layered blue tissue strips",
+   "landmarks": [
+    "Hidden Garden Gate: the page's centrepiece, folded at grand scale",
+    "a pop-up well of kraft paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "meadow green",
+     "blush pink",
+     "sky blue",
+     "buttercup yellow"
+    ],
+    "types": [
+     "kraft",
+     "crepe",
+     "chiyogami"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Bamar",
+     "role": "miller",
+     "personality": "brave",
+     "story": "Bamar the miller is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Nimpell",
+     "role": "baker",
+     "personality": "gentle",
+     "story": "Nimpell knows a secret of Hidden Garden Gate but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "deer",
+    "butterfly",
+    "bee"
+   ],
+   "activities": [
+    "Tend the giant paper flowers",
+    "Petal-platforming"
+   ],
+   "quests": [
+    {
+     "id": "p20-main",
+     "title": "Restore Hidden Garden Gate",
+     "giver": "Bamar",
+     "kind": "deliver",
+     "summary": "Help Bamar restore the creases of Hidden Garden Gate."
+    },
+    {
+     "id": "p20-side",
+     "title": "Nimpell's request",
+     "giver": "Nimpell",
+     "kind": "deliver",
+     "summary": "A small favour for Nimpell the baker."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Sparkling bookmark of Hidden Garden Gate"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p20-main"
+    ],
+    "opens": [
+     21
+    ]
+   },
+   "music": {
+    "scale": "major pentatonic",
+    "tempo": 99,
+    "instruments": [
+     "comb-and-tissue kazoo",
+     "rustle shakers"
+    ],
+    "mood": "mysterious",
+    "ambience": "fluttering sheets with deer calls"
+   },
+   "visualIdentity": "Golden hour over Hidden Garden Gate: meadow green kraft beds, long amber shadows from each fold, framed by paths.",
+   "cinematic": true,
+   "secretPage": true,
+   "secretFrom": 16,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 21,
+   "name": "The Paper Pond",
+   "chapter": 1,
+   "brief": "A peaceful pond with paper fish.",
+   "description": "A peaceful pond with paper fish. Epic and large, Paper Pond is seen under an aurora, built from washi, sugar, chiyogami paper in sky blue and blush pink.",
+   "layout": "lake",
+   "tone": "epic",
+   "size": "large",
+   "timeOfDay": "aurora",
+   "terrain": "lake, floating-pads, shore; water as layered blue tissue strips",
+   "landmarks": [
+    "Paper Pond: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of washi paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "sky blue",
+     "blush pink",
+     "cream",
+     "buttercup yellow"
+    ],
+    "types": [
+     "washi",
+     "sugar",
+     "chiyogami"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Oritess",
+     "role": "artist",
+     "personality": "shy",
+     "story": "Oritess the artist is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Rakai",
+     "role": "librarian",
+     "personality": "chatty",
+     "story": "Rakai knows a secret of Paper Pond but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "bird",
+    "bee",
+    "frog"
+   ],
+   "activities": [
+    "Hop across floating pads",
+    "Fish with a paper line"
+   ],
+   "quests": [
+    {
+     "id": "p21-main",
+     "title": "Restore Paper Pond",
+     "giver": "Oritess",
+     "kind": "deliver",
+     "summary": "Help Oritess restore the creases of Paper Pond."
+    },
+    {
+     "id": "p21-side",
+     "title": "Rakai's request",
+     "giver": "Rakai",
+     "kind": "reach",
+     "summary": "A small favour for Rakai the librarian."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Pressed pattern card of Paper Pond"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [
+    "fish"
+   ],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p21-main"
+    ],
+    "opens": [
+     22
+    ]
+   },
+   "music": {
+    "scale": "major pentatonic",
+    "tempo": 135,
+    "instruments": [
+     "rustle shakers",
+     "comb-and-tissue kazoo"
+    ],
+    "mood": "epic",
+    "ambience": "distant page-turns with bird calls"
+   },
+   "visualIdentity": "Aurora over Paper Pond: sky blue washi lake, ribbons of tissue aurora, framed by floating pads.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 22,
+   "name": "The Sleeping Giant Tree",
+   "chapter": 1,
+   "brief": "A gigantic folded tree.",
+   "description": "A gigantic folded tree. Mysterious and large, Sleeping Giant Tree is seen in the mist, built from sugar, crepe, kraft paper in meadow green and blush pink.",
+   "layout": "forest",
+   "tone": "mysterious",
+   "size": "large",
+   "timeOfDay": "mist",
+   "terrain": "tree-clusters, clearings, ridge",
+   "landmarks": [
+    "Sleeping Giant Tree: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of sugar paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "meadow green",
+     "blush pink",
+     "buttercup yellow",
+     "cream"
+    ],
+    "types": [
+     "sugar",
+     "crepe",
+     "kraft"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Rapip",
+     "role": "miller",
+     "personality": "dramatic",
+     "story": "Rapip the miller is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Orira",
+     "role": "baker",
+     "personality": "gentle",
+     "story": "Orira knows a secret of Sleeping Giant Tree but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "duck",
+    "frog",
+    "mouse"
+   ],
+   "activities": [
+    "Track animals through the trees",
+    "Find the oldest tree"
+   ],
+   "quests": [
+    {
+     "id": "p22-main",
+     "title": "Restore Sleeping Giant Tree",
+     "giver": "Rapip",
+     "kind": "reach",
+     "summary": "Help Rapip restore the creases of Sleeping Giant Tree."
+    },
+    {
+     "id": "p22-side",
+     "title": "Orira's request",
+     "giver": "Orira",
+     "kind": "collect",
+     "summary": "A small favour for Orira the baker."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Pressed ribbon of Sleeping Giant Tree"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p22-main"
+    ],
+    "opens": [
+     23
+    ]
+   },
+   "music": {
+    "scale": "major pentatonic",
+    "tempo": 102,
+    "instruments": [
+     "comb-and-tissue kazoo",
+     "paper music box"
+    ],
+    "mood": "mysterious",
+    "ambience": "soft creasing with duck calls"
+   },
+   "visualIdentity": "Mist over Sleeping Giant Tree: meadow green sugar tree clusters, tracing-paper mist layers, framed by clearings.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 23,
+   "name": "The Rabbit Burrows",
+   "chapter": 1,
+   "brief": "A network of paper tunnels.",
+   "description": "A network of paper tunnels. Eerie and medium, Rabbit Burrows is seen in a storm, built from crepe, washi, kraft paper in cream and buttercup yellow.",
+   "layout": "caves",
+   "tone": "eerie",
+   "size": "medium",
+   "timeOfDay": "storm",
+   "terrain": "tunnels, chambers, roof",
+   "landmarks": [
+    "Rabbit Burrows: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of crepe paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "cream",
+     "buttercup yellow",
+     "blush pink",
+     "meadow green"
+    ],
+    "types": [
+     "crepe",
+     "washi",
+     "kraft"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Quilwren",
+     "role": "miller",
+     "personality": "dramatic",
+     "story": "Quilwren the miller is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Ashkai",
+     "role": "librarian",
+     "personality": "mischievous",
+     "story": "Ashkai knows a secret of Rabbit Burrows but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "rabbit",
+    "bird",
+    "mouse"
+   ],
+   "activities": [
+    "Light the dark tunnels",
+    "Squeeze through narrow folds"
+   ],
+   "quests": [
+    {
+     "id": "p23-main",
+     "title": "Restore Rabbit Burrows",
+     "giver": "Quilwren",
+     "kind": "deliver",
+     "summary": "Help Quilwren restore the creases of Rabbit Burrows."
+    },
+    {
+     "id": "p23-side",
+     "title": "Ashkai's request",
+     "giver": "Ashkai",
+     "kind": "reach",
+     "summary": "A small favour for Ashkai the librarian."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Tiny charm of Rabbit Burrows"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "ball"
+   ],
+   "grantsFolds": [
+    "ball"
+   ],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p23-main"
+    ],
+    "opens": [
+     24
+    ]
+   },
+   "music": {
+    "scale": "major pentatonic",
+    "tempo": 103,
+    "instruments": [
+     "folded-bellows accordion",
+     "rustle shakers"
+    ],
+    "mood": "eerie",
+    "ambience": "soft creasing with rabbit calls"
+   },
+   "visualIdentity": "Storm over Rabbit Burrows: cream crepe tunnels, flickering paper lightning, framed by chambers.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 24,
+   "name": "The Little Clock Tower",
+   "chapter": 1,
+   "brief": "A village built around a clock.",
+   "description": "A village built around a clock. Epic and tiny, Little Clock Tower is seen under an aurora, built from kraft, sugar, crepe paper in sky blue and blush pink.",
+   "layout": "tower",
+   "tone": "epic",
+   "size": "tiny",
+   "timeOfDay": "aurora",
+   "terrain": "central-tower, spiral-platforms",
+   "landmarks": [
+    "Little Clock Tower: the page's centrepiece, folded at miniature scale",
+    "a pop-up statue of kraft paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "sky blue",
+     "blush pink",
+     "cream",
+     "meadow green"
+    ],
+    "types": [
+     "kraft",
+     "sugar",
+     "crepe"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Miwren",
+     "role": "gardener",
+     "personality": "brave",
+     "story": "Miwren the gardener is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Oriwren",
+     "role": "child",
+     "personality": "nervous",
+     "story": "Oriwren knows a secret of Little Clock Tower but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "bee",
+    "hedgehog",
+    "cat"
+   ],
+   "activities": [
+    "Climb to the top",
+    "Restore the light or mechanism at the summit"
+   ],
+   "quests": [
+    {
+     "id": "p24-main",
+     "title": "Restore Little Clock Tower",
+     "giver": "Miwren",
+     "kind": "reach",
+     "summary": "Help Miwren restore the creases of Little Clock Tower."
+    },
+    {
+     "id": "p24-side",
+     "title": "Oriwren's request",
+     "giver": "Oriwren",
+     "kind": "talk",
+     "summary": "A small favour for Oriwren the child."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Sparkling seal of Little Clock Tower"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "crane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p24-main"
+    ],
+    "opens": [
+     25
+    ]
+   },
+   "music": {
+    "scale": "major pentatonic",
+    "tempo": 122,
+    "instruments": [
+     "paper music box",
+     "folded-bellows accordion"
+    ],
+    "mood": "epic",
+    "ambience": "paper rustle with bee calls"
+   },
+   "visualIdentity": "Aurora over Little Clock Tower: sky blue kraft central tower, ribbons of tissue aurora, framed by spiral platforms.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 25,
+   "name": "The Rainbow Hill",
+   "chapter": 1,
+   "brief": "A colourful layered-paper mountain.",
+   "description": "A colourful layered-paper mountain. Peaceful and small, Rainbow Hill is seen by starlight, built from crepe, washi, chiyogami paper in scarlet and buttercup yellow.",
+   "layout": "mountain",
+   "tone": "peaceful",
+   "size": "small",
+   "timeOfDay": "starlight",
+   "terrain": "peak, switchbacks, ledges",
+   "landmarks": [
+    "Rainbow Hill: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of crepe paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "scarlet",
+     "buttercup yellow",
+     "cream",
+     "sky blue"
+    ],
+    "types": [
+     "crepe",
+     "washi",
+     "chiyogami"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Pipmar",
+     "role": "gardener",
+     "personality": "cheerful",
+     "story": "Pipmar the gardener is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Ratem",
+     "role": "baker",
+     "personality": "gentle",
+     "story": "Ratem knows a secret of Rainbow Hill but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "rabbit",
+    "butterfly",
+    "bird"
+   ],
+   "activities": [
+    "Climb the switchbacks",
+    "Glide down from the peak"
+   ],
+   "quests": [
+    {
+     "id": "p25-main",
+     "title": "Restore Rainbow Hill",
+     "giver": "Pipmar",
+     "kind": "reach",
+     "summary": "Help Pipmar restore the creases of Rainbow Hill."
+    },
+    {
+     "id": "p25-side",
+     "title": "Ratem's request",
+     "giver": "Ratem",
+     "kind": "deliver",
+     "summary": "A small favour for Ratem the baker."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Tiny pattern card of Rainbow Hill"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "crane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p25-main"
+    ],
+    "opens": [
+     26
+    ]
+   },
+   "music": {
+    "scale": "major pentatonic",
+    "tempo": 76,
+    "instruments": [
+     "comb-and-tissue kazoo",
+     "rustle shakers"
+    ],
+    "mood": "peaceful",
+    "ambience": "fluttering sheets with rabbit calls"
+   },
+   "visualIdentity": "Starlight over Rainbow Hill: scarlet crepe peak, pin-pricked star sheets overhead, framed by switchbacks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 26,
+   "name": "The Lost Picnic",
+   "chapter": 1,
+   "brief": "A giant abandoned picnic scene.",
+   "description": "A giant abandoned picnic scene. Eerie and large, Lost Picnic is seen by starlight, built from crepe, chiyogami, washi paper in sky blue and buttercup yellow.",
+   "layout": "meadow",
+   "tone": "eerie",
+   "size": "large",
+   "timeOfDay": "starlight",
+   "terrain": "rolling-hills, flower-patches, hollow",
+   "landmarks": [
+    "Lost Picnic: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of crepe paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "sky blue",
+     "buttercup yellow",
+     "meadow green",
+     "blush pink"
+    ],
+    "types": [
+     "crepe",
+     "chiyogami",
+     "washi"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Quiltob",
+     "role": "postman",
+     "personality": "wise",
+     "story": "Quiltob the postman is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Holloell",
+     "role": "child",
+     "personality": "gentle",
+     "story": "Holloell knows a secret of Lost Picnic but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "rabbit",
+    "bee",
+    "duck"
+   ],
+   "activities": [
+    "Explore the open meadow",
+    "Gather scattered fold-notes"
+   ],
+   "quests": [
+    {
+     "id": "p26-main",
+     "title": "Restore Lost Picnic",
+     "giver": "Quiltob",
+     "kind": "talk",
+     "summary": "Help Quiltob restore the creases of Lost Picnic."
+    },
+    {
+     "id": "p26-side",
+     "title": "Holloell's request",
+     "giver": "Holloell",
+     "kind": "collect",
+     "summary": "A small favour for Holloell the child."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Pressed charm of Lost Picnic"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p26-main"
+    ],
+    "opens": [
+     27
+    ]
+   },
+   "music": {
+    "scale": "major pentatonic",
+    "tempo": 112,
+    "instruments": [
+     "folded-bellows accordion",
+     "paper music box"
+    ],
+    "mood": "eerie",
+    "ambience": "fluttering sheets with rabbit calls"
+   },
+   "visualIdentity": "Starlight over Lost Picnic: sky blue crepe rolling hills, pin-pricked star sheets overhead, framed by flower patches.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 27,
+   "name": "The Origami Farm",
+   "chapter": 1,
+   "brief": "A farm run by paper humans.",
+   "description": "A farm run by paper humans. Peaceful and medium, Origami Farm is seen under an overcast sky, built from chiyogami, kraft, sugar paper in sky blue and blush pink.",
+   "layout": "village",
+   "tone": "peaceful",
+   "size": "medium",
+   "timeOfDay": "overcast",
+   "terrain": "streets, houses, square",
+   "landmarks": [
+    "Origami Farm: the page's centrepiece, folded at grand scale",
+    "a pop-up well of chiyogami paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "sky blue",
+     "blush pink",
+     "buttercup yellow",
+     "cream"
+    ],
+    "types": [
+     "chiyogami",
+     "kraft",
+     "sugar"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Lindax",
+     "role": "shepherd",
+     "personality": "cheerful",
+     "story": "Lindax the shepherd is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Mitem",
+     "role": "child",
+     "personality": "gentle",
+     "story": "Mitem knows a secret of Origami Farm but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "bird",
+    "mouse",
+    "butterfly"
+   ],
+   "activities": [
+    "Help the villagers",
+    "Deliveries"
+   ],
+   "quests": [
+    {
+     "id": "p27-main",
+     "title": "Restore Origami Farm",
+     "giver": "Lindax",
+     "kind": "talk",
+     "summary": "Help Lindax restore the creases of Origami Farm."
+    },
+    {
+     "id": "p27-side",
+     "title": "Mitem's request",
+     "giver": "Mitem",
+     "kind": "collect",
+     "summary": "A small favour for Mitem the child."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Pressed ribbon of Origami Farm"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "swan"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p27-main"
+    ],
+    "opens": [
+     28
+    ]
+   },
+   "music": {
+    "scale": "major pentatonic",
+    "tempo": 73,
+    "instruments": [
+     "paper music box",
+     "rustle shakers"
+    ],
+    "mood": "peaceful",
+    "ambience": "paper rustle with bird calls"
+   },
+   "visualIdentity": "Overcast over Origami Farm: sky blue chiyogami streets, soft grey light with no harsh shadows, framed by houses.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 28,
+   "name": "The Lantern Woods",
+   "chapter": 1,
+   "brief": "Glowing folded-paper lanterns.",
+   "description": "Glowing folded-paper lanterns. Mysterious and small, Lantern Woods is seen at dusk, built from chiyogami, sugar, crepe paper in lantern amber and sky blue.",
+   "layout": "forest",
+   "tone": "mysterious",
+   "size": "small",
+   "timeOfDay": "dusk",
+   "terrain": "tree-clusters, clearings, ridge",
+   "landmarks": [
+    "Lantern Woods: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of chiyogami paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "lantern amber",
+     "sky blue",
+     "blush pink",
+     "buttercup yellow"
+    ],
+    "types": [
+     "chiyogami",
+     "sugar",
+     "crepe"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Sabnim",
+     "role": "miller",
+     "personality": "shy",
+     "story": "Sabnim the miller is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Quilnim",
+     "role": "gardener",
+     "personality": "nervous",
+     "story": "Quilnim knows a secret of Lantern Woods but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "bird",
+    "duck",
+    "mouse"
+   ],
+   "activities": [
+    "Track animals through the trees",
+    "Find the oldest tree"
+   ],
+   "quests": [
+    {
+     "id": "p28-main",
+     "title": "Restore Lantern Woods",
+     "giver": "Sabnim",
+     "kind": "collect",
+     "summary": "Help Sabnim restore the creases of Lantern Woods."
+    },
+    {
+     "id": "p28-side",
+     "title": "Quilnim's request",
+     "giver": "Quilnim",
+     "kind": "reach",
+     "summary": "A small favour for Quilnim the gardener."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Antique bookmark of Lantern Woods"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [
+    "lantern"
+   ],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p28-main"
+    ],
+    "opens": [
+     29
+    ]
+   },
+   "music": {
+    "scale": "major pentatonic",
+    "tempo": 102,
+    "instruments": [
+     "comb-and-tissue kazoo",
+     "folded-bellows accordion"
+    ],
+    "mood": "mysterious",
+    "ambience": "fluttering sheets with bird calls"
+   },
+   "visualIdentity": "Dusk over Lantern Woods: lantern amber chiyogami tree clusters, purple sky of layered sheets, framed by clearings.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 29,
+   "name": "The Paper Windstorm",
+   "chapter": 1,
+   "brief": "A world of powerful gusts.",
+   "description": "A world of powerful gusts. Challenging and small, Paper Windstorm is seen in the golden hour, built from sugar, crepe, kraft paper in cream and buttercup yellow.",
+   "layout": "meadow",
+   "tone": "challenging",
+   "size": "small",
+   "timeOfDay": "golden hour",
+   "terrain": "rolling-hills, flower-patches, hollow",
+   "landmarks": [
+    "Paper Windstorm: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of sugar paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "cream",
+     "buttercup yellow",
+     "sky blue",
+     "meadow green"
+    ],
+    "types": [
+     "sugar",
+     "crepe",
+     "kraft"
+    ],
+    "pattern": "pinstripe"
+   },
+   "npcs": [
+    {
+     "name": "Hollovel",
+     "role": "child",
+     "personality": "cheerful",
+     "story": "Hollovel the child is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Ralin",
+     "role": "postman",
+     "personality": "gentle",
+     "story": "Ralin knows a secret of Paper Windstorm but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "bird",
+    "deer",
+    "hedgehog"
+   ],
+   "activities": [
+    "Explore the open meadow",
+    "Gather scattered fold-notes"
+   ],
+   "quests": [
+    {
+     "id": "p29-main",
+     "title": "Restore Paper Windstorm",
+     "giver": "Hollovel",
+     "kind": "talk",
+     "summary": "Help Hollovel restore the creases of Paper Windstorm."
+    },
+    {
+     "id": "p29-side",
+     "title": "Ralin's request",
+     "giver": "Ralin",
+     "kind": "talk",
+     "summary": "A small favour for Ralin the postman."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Sparkling ribbon of Paper Windstorm"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fan",
+    "frog"
+   ],
+   "grantsFolds": [
+    "fan"
+   ],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p29-main"
+    ],
+    "opens": [
+     30
+    ]
+   },
+   "music": {
+    "scale": "major pentatonic",
+    "tempo": 144,
+    "instruments": [
+     "folded-bellows accordion",
+     "paper music box"
+    ],
+    "mood": "challenging",
+    "ambience": "paper rustle with bird calls"
+   },
+   "visualIdentity": "Golden hour over Paper Windstorm: cream sugar rolling hills, long amber shadows from each fold, framed by flower patches.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 30,
+   "name": "The Three Bridges",
+   "chapter": 1,
+   "brief": "A puzzle of connected crossings.",
+   "description": "A puzzle of connected crossings. Cosy and medium, Three Bridges is seen by starlight, built from crepe, chiyogami, washi paper in sky blue and cream.",
+   "layout": "bridges",
+   "tone": "cosy",
+   "size": "medium",
+   "timeOfDay": "starlight",
+   "terrain": "gaps, bridges, pillars; water as layered blue tissue strips",
+   "landmarks": [
+    "Three Bridges: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of crepe paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "sky blue",
+     "cream",
+     "blush pink",
+     "meadow green"
+    ],
+    "types": [
+     "crepe",
+     "chiyogami",
+     "washi"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Zanbri",
+     "role": "librarian",
+     "personality": "forgetful",
+     "story": "Zanbri the librarian is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Hollopell",
+     "role": "farmer",
+     "personality": "patient",
+     "story": "Hollopell knows a secret of Three Bridges but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "butterfly",
+    "mouse",
+    "bee"
+   ],
+   "activities": [
+    "Repair broken crossings with folded planks",
+    "Balance across swaying paper spans"
+   ],
+   "quests": [
+    {
+     "id": "p30-main",
+     "title": "Restore Three Bridges",
+     "giver": "Zanbri",
+     "kind": "collect",
+     "summary": "Help Zanbri restore the creases of Three Bridges."
+    },
+    {
+     "id": "p30-side",
+     "title": "Hollopell's request",
+     "giver": "Hollopell",
+     "kind": "collect",
+     "summary": "A small favour for Hollopell the farmer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Printed charm of Three Bridges"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "bridge"
+   ],
+   "grantsFolds": [
+    "bridge"
+   ],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p30-main"
+    ],
+    "opens": [
+     31
+    ]
+   },
+   "music": {
+    "scale": "major pentatonic",
+    "tempo": 67,
+    "instruments": [
+     "folded-bellows accordion",
+     "comb-and-tissue kazoo"
+    ],
+    "mood": "cosy",
+    "ambience": "soft creasing with butterfly calls"
+   },
+   "visualIdentity": "Starlight over Three Bridges: sky blue crepe gaps, pin-pricked star sheets overhead, framed by bridges.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 31,
+   "name": "The Deer Sanctuary",
+   "chapter": 1,
+   "brief": "A peaceful paper wildlife reserve.",
+   "description": "A peaceful paper wildlife reserve. Challenging and medium, Deer Sanctuary is seen in the morning, built from crepe, washi, chiyogami paper in sky blue and meadow green.",
+   "layout": "meadow",
+   "tone": "challenging",
+   "size": "medium",
+   "timeOfDay": "morning",
+   "terrain": "rolling-hills, flower-patches, hollow",
+   "landmarks": [
+    "Deer Sanctuary: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of crepe paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "sky blue",
+     "meadow green",
+     "cream",
+     "buttercup yellow"
+    ],
+    "types": [
+     "crepe",
+     "washi",
+     "chiyogami"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Velmar",
+     "role": "librarian",
+     "personality": "curious",
+     "story": "Velmar the librarian is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Orilo",
+     "role": "toymaker",
+     "personality": "proud",
+     "story": "Orilo knows a secret of Deer Sanctuary but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "deer",
+    "mouse",
+    "cat"
+   ],
+   "activities": [
+    "Explore the open meadow",
+    "Gather scattered fold-notes"
+   ],
+   "quests": [
+    {
+     "id": "p31-main",
+     "title": "Restore Deer Sanctuary",
+     "giver": "Velmar",
+     "kind": "collect",
+     "summary": "Help Velmar restore the creases of Deer Sanctuary."
+    },
+    {
+     "id": "p31-side",
+     "title": "Orilo's request",
+     "giver": "Orilo",
+     "kind": "collect",
+     "summary": "A small favour for Orilo the toymaker."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Printed stamp of Deer Sanctuary"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p31-main"
+    ],
+    "opens": [
+     32
+    ]
+   },
+   "music": {
+    "scale": "major pentatonic",
+    "tempo": 139,
+    "instruments": [
+     "folded-bellows accordion",
+     "comb-and-tissue kazoo"
+    ],
+    "mood": "challenging",
+    "ambience": "soft creasing with deer calls"
+   },
+   "visualIdentity": "Morning over Deer Sanctuary: sky blue crepe rolling hills, clear light on crisp creases, framed by flower patches.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 32,
+   "name": "The Forgotten Playground",
+   "chapter": 1,
+   "brief": "A paper playground.",
+   "description": "A paper playground. Mysterious and small, Forgotten Playground is seen in the afternoon, built from chiyogami, sugar, washi paper in blush pink and sky blue.",
+   "layout": "meadow",
+   "tone": "mysterious",
+   "size": "small",
+   "timeOfDay": "afternoon",
+   "terrain": "rolling-hills, flower-patches, hollow",
+   "landmarks": [
+    "Forgotten Playground: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of chiyogami paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "blush pink",
+     "sky blue",
+     "buttercup yellow",
+     "meadow green"
+    ],
+    "types": [
+     "chiyogami",
+     "sugar",
+     "washi"
+    ],
+    "pattern": "pinstripe"
+   },
+   "npcs": [
+    {
+     "name": "Veloak",
+     "role": "librarian",
+     "personality": "brave",
+     "story": "Veloak the librarian is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Zanquil",
+     "role": "gardener",
+     "personality": "chatty",
+     "story": "Zanquil knows a secret of Forgotten Playground but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "hedgehog",
+    "duck",
+    "rabbit"
+   ],
+   "activities": [
+    "Explore the open meadow",
+    "Gather scattered fold-notes"
+   ],
+   "quests": [
+    {
+     "id": "p32-main",
+     "title": "Restore Forgotten Playground",
+     "giver": "Veloak",
+     "kind": "reach",
+     "summary": "Help Veloak restore the creases of Forgotten Playground."
+    },
+    {
+     "id": "p32-side",
+     "title": "Zanquil's request",
+     "giver": "Zanquil",
+     "kind": "collect",
+     "summary": "A small favour for Zanquil the gardener."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Tiny charm of Forgotten Playground"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p32-main"
+    ],
+    "opens": [
+     33
+    ]
+   },
+   "music": {
+    "scale": "major pentatonic",
+    "tempo": 95,
+    "instruments": [
+     "folded-bellows accordion",
+     "rustle shakers"
+    ],
+    "mood": "mysterious",
+    "ambience": "soft creasing with hedgehog calls"
+   },
+   "visualIdentity": "Afternoon over Forgotten Playground: blush pink chiyogami rolling hills, warm side-light on every fold, framed by flower patches.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 33,
+   "name": "The Paper Train Station",
+   "chapter": 1,
+   "brief": "A tiny folded railway.",
+   "description": "A tiny folded railway. Eerie and tiny, Paper Train Station is seen in the golden hour, built from washi, kraft, chiyogami paper in cream and meadow green.",
+   "layout": "interior",
+   "tone": "eerie",
+   "size": "tiny",
+   "timeOfDay": "golden hour",
+   "terrain": "rooms, shelves, walls",
+   "landmarks": [
+    "Paper Train Station: the page's centrepiece, folded at miniature scale",
+    "a pop-up monument of washi paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "cream",
+     "meadow green",
+     "sky blue",
+     "blush pink"
+    ],
+    "types": [
+     "washi",
+     "kraft",
+     "chiyogami"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Ginmar",
+     "role": "toymaker",
+     "personality": "grumpy but kind",
+     "story": "Ginmar the toymaker is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Velkai",
+     "role": "child",
+     "personality": "nervous",
+     "story": "Velkai knows a secret of Paper Train Station but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "hedgehog",
+    "cat",
+    "butterfly"
+   ],
+   "activities": [
+    "Search shelves and rooms",
+    "Unfold the hidden room"
+   ],
+   "quests": [
+    {
+     "id": "p33-main",
+     "title": "Restore Paper Train Station",
+     "giver": "Ginmar",
+     "kind": "talk",
+     "summary": "Help Ginmar restore the creases of Paper Train Station."
+    },
+    {
+     "id": "p33-side",
+     "title": "Velkai's request",
+     "giver": "Velkai",
+     "kind": "collect",
+     "summary": "A small favour for Velkai the child."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Antique bookmark of Paper Train Station"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "ball"
+   ],
+   "grantsFolds": [
+    "airplane"
+   ],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p33-main"
+    ],
+    "opens": [
+     34
+    ]
+   },
+   "music": {
+    "scale": "major pentatonic",
+    "tempo": 115,
+    "instruments": [
+     "paper music box",
+     "comb-and-tissue kazoo"
+    ],
+    "mood": "eerie",
+    "ambience": "soft creasing with hedgehog calls"
+   },
+   "visualIdentity": "Golden hour over Paper Train Station: cream washi rooms, long amber shadows from each fold, framed by shelves.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 34,
+   "name": "The Honeycomb Village",
+   "chapter": 1,
+   "brief": "Hexagonal paper buildings.",
+   "description": "Hexagonal paper buildings. Cosy and large, Honeycomb Village is seen in a storm, built from kraft, washi, crepe paper in buttercup yellow and cream.",
+   "layout": "village",
+   "tone": "cosy",
+   "size": "large",
+   "timeOfDay": "storm",
+   "terrain": "streets, houses, square",
+   "landmarks": [
+    "Honeycomb Village: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of kraft paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "buttercup yellow",
+     "cream",
+     "blush pink",
+     "sky blue"
+    ],
+    "types": [
+     "kraft",
+     "washi",
+     "crepe"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Veloak",
+     "role": "farmer",
+     "personality": "forgetful",
+     "story": "Veloak the farmer is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Oakori",
+     "role": "gardener",
+     "personality": "mischievous",
+     "story": "Oakori knows a secret of Honeycomb Village but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "bird",
+    "hedgehog",
+    "cat"
+   ],
+   "activities": [
+    "Help the villagers",
+    "Deliveries"
+   ],
+   "quests": [
+    {
+     "id": "p34-main",
+     "title": "Restore Honeycomb Village",
+     "giver": "Veloak",
+     "kind": "collect",
+     "summary": "Help Veloak restore the creases of Honeycomb Village."
+    },
+    {
+     "id": "p34-side",
+     "title": "Oakori's request",
+     "giver": "Oakori",
+     "kind": "collect",
+     "summary": "A small favour for Oakori the gardener."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Tiny ribbon of Honeycomb Village"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "boat"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p34-main"
+    ],
+    "opens": [
+     35
+    ]
+   },
+   "music": {
+    "scale": "major pentatonic",
+    "tempo": 79,
+    "instruments": [
+     "folded-bellows accordion",
+     "paper music box"
+    ],
+    "mood": "cosy",
+    "ambience": "fluttering sheets with bird calls"
+   },
+   "visualIdentity": "Storm over Honeycomb Village: buttercup yellow kraft streets, flickering paper lightning, framed by houses.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 35,
+   "name": "The Bluebell Forest",
+   "chapter": 1,
+   "brief": "A forest of blue paper flowers.",
+   "description": "A forest of blue paper flowers. Mysterious and small, Bluebell Forest is seen in the golden hour, built from sugar, crepe, chiyogami paper in cornflower blue and blush pink.",
+   "layout": "garden",
+   "tone": "mysterious",
+   "size": "small",
+   "timeOfDay": "golden hour",
+   "terrain": "beds, paths, giant-flowers; water as layered blue tissue strips",
+   "landmarks": [
+    "Bluebell Forest: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of sugar paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "cornflower blue",
+     "blush pink",
+     "cream",
+     "meadow green"
+    ],
+    "types": [
+     "sugar",
+     "crepe",
+     "chiyogami"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Tobori",
+     "role": "miller",
+     "personality": "forgetful",
+     "story": "Tobori the miller is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Tesssab",
+     "role": "child",
+     "personality": "chatty",
+     "story": "Tesssab knows a secret of Bluebell Forest but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "hedgehog",
+    "duck",
+    "butterfly"
+   ],
+   "activities": [
+    "Tend the giant paper flowers",
+    "Petal-platforming"
+   ],
+   "quests": [
+    {
+     "id": "p35-main",
+     "title": "Restore Bluebell Forest",
+     "giver": "Tobori",
+     "kind": "talk",
+     "summary": "Help Tobori restore the creases of Bluebell Forest."
+    },
+    {
+     "id": "p35-side",
+     "title": "Tesssab's request",
+     "giver": "Tesssab",
+     "kind": "collect",
+     "summary": "A small favour for Tesssab the child."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Sparkling bookmark of Bluebell Forest"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p35-main"
+    ],
+    "opens": [
+     36
+    ]
+   },
+   "music": {
+    "scale": "major pentatonic",
+    "tempo": 112,
+    "instruments": [
+     "paper music box",
+     "folded-bellows accordion"
+    ],
+    "mood": "mysterious",
+    "ambience": "paper rustle with hedgehog calls"
+   },
+   "visualIdentity": "Golden hour over Bluebell Forest: cornflower blue sugar beds, long amber shadows from each fold, framed by paths.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 36,
+   "name": "The Falling Petal Valley",
+   "chapter": 1,
+   "brief": "A valley of drifting petals.",
+   "description": "A valley of drifting petals. Festive and medium, Falling Petal Valley is seen at dusk, built from kraft, washi, chiyogami paper in sky blue and blush pink.",
+   "layout": "garden",
+   "tone": "festive",
+   "size": "medium",
+   "timeOfDay": "dusk",
+   "terrain": "beds, paths, giant-flowers; water as layered blue tissue strips",
+   "landmarks": [
+    "Falling Petal Valley: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of kraft paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "sky blue",
+     "blush pink",
+     "cream",
+     "buttercup yellow"
+    ],
+    "types": [
+     "kraft",
+     "washi",
+     "chiyogami"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Pipell",
+     "role": "miller",
+     "personality": "wise",
+     "story": "Pipell the miller is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Pipnim",
+     "role": "toymaker",
+     "personality": "nervous",
+     "story": "Pipnim knows a secret of Falling Petal Valley but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "deer",
+    "butterfly",
+    "bird"
+   ],
+   "activities": [
+    "Tend the giant paper flowers",
+    "Petal-platforming"
+   ],
+   "quests": [
+    {
+     "id": "p36-main",
+     "title": "Restore Falling Petal Valley",
+     "giver": "Pipell",
+     "kind": "reach",
+     "summary": "Help Pipell restore the creases of Falling Petal Valley."
+    },
+    {
+     "id": "p36-side",
+     "title": "Pipnim's request",
+     "giver": "Pipnim",
+     "kind": "deliver",
+     "summary": "A small favour for Pipnim the toymaker."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Printed stamp of Falling Petal Valley"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p36-main"
+    ],
+    "opens": [
+     37
+    ]
+   },
+   "music": {
+    "scale": "major pentatonic",
+    "tempo": 104,
+    "instruments": [
+     "rustle shakers",
+     "paper music box"
+    ],
+    "mood": "festive",
+    "ambience": "fluttering sheets with deer calls"
+   },
+   "visualIdentity": "Dusk over Falling Petal Valley: sky blue kraft beds, purple sky of layered sheets, framed by paths.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 37,
+   "name": "The Paper Kite Cliffs",
+   "chapter": 1,
+   "brief": "A windy kite-flying landscape.",
+   "description": "A windy kite-flying landscape. Playful and small, Paper Kite Cliffs is seen under an aurora, built from kraft, chiyogami, crepe paper in meadow green and sky blue.",
+   "layout": "sky",
+   "tone": "playful",
+   "size": "small",
+   "timeOfDay": "aurora",
+   "terrain": "floating-islands, cloud-steps, void",
+   "landmarks": [
+    "Paper Kite Cliffs: the page's centrepiece, folded at grand scale",
+    "a pop-up well of kraft paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "meadow green",
+     "sky blue",
+     "cream",
+     "buttercup yellow"
+    ],
+    "types": [
+     "kraft",
+     "chiyogami",
+     "crepe"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Itotob",
+     "role": "librarian",
+     "personality": "wise",
+     "story": "Itotob the librarian is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Zanfen",
+     "role": "shepherd",
+     "personality": "mischievous",
+     "story": "Zanfen knows a secret of Paper Kite Cliffs but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "bird",
+    "bee",
+    "butterfly"
+   ],
+   "activities": [
+    "Glide between floating islands",
+    "Ride updrafts"
+   ],
+   "quests": [
+    {
+     "id": "p37-main",
+     "title": "Restore Paper Kite Cliffs",
+     "giver": "Itotob",
+     "kind": "use-fold",
+     "summary": "Help Itotob restore the creases of Paper Kite Cliffs."
+    },
+    {
+     "id": "p37-side",
+     "title": "Zanfen's request",
+     "giver": "Zanfen",
+     "kind": "reach",
+     "summary": "A small favour for Zanfen the shepherd."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Printed bookmark of Paper Kite Cliffs"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane",
+    "kite"
+   ],
+   "grantsFolds": [
+    "kite"
+   ],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p37-main"
+    ],
+    "opens": [
+     38
+    ]
+   },
+   "music": {
+    "scale": "major pentatonic",
+    "tempo": 100,
+    "instruments": [
+     "rustle shakers",
+     "paper music box"
+    ],
+    "mood": "playful",
+    "ambience": "fluttering sheets with bird calls"
+   },
+   "visualIdentity": "Aurora over Paper Kite Cliffs: meadow green kraft floating islands, ribbons of tissue aurora, framed by cloud steps.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 38,
+   "name": "The Old Storybook Shop",
+   "chapter": 1,
+   "brief": "A shop full of mysterious books.",
+   "description": "A shop full of mysterious books. Peaceful and large, Old Storybook Shop is seen in the afternoon, built from chiyogami, crepe, kraft paper in blush pink and sky blue.",
+   "layout": "interior",
+   "tone": "peaceful",
+   "size": "large",
+   "timeOfDay": "afternoon",
+   "terrain": "rooms, shelves, walls",
+   "landmarks": [
+    "Old Storybook Shop: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of chiyogami paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "blush pink",
+     "sky blue",
+     "buttercup yellow",
+     "meadow green"
+    ],
+    "types": [
+     "chiyogami",
+     "crepe",
+     "kraft"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Ratob",
+     "role": "librarian",
+     "personality": "wise",
+     "story": "Ratob the librarian is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Quillo",
+     "role": "gardener",
+     "personality": "mischievous",
+     "story": "Quillo knows a secret of Old Storybook Shop but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "frog",
+    "mouse",
+    "cat"
+   ],
+   "activities": [
+    "Search shelves and rooms",
+    "Unfold the hidden room"
+   ],
+   "quests": [
+    {
+     "id": "p38-main",
+     "title": "Restore Old Storybook Shop",
+     "giver": "Ratob",
+     "kind": "reach",
+     "summary": "Help Ratob restore the creases of Old Storybook Shop."
+    },
+    {
+     "id": "p38-side",
+     "title": "Quillo's request",
+     "giver": "Quillo",
+     "kind": "talk",
+     "summary": "A small favour for Quillo the gardener."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Sparkling ribbon of Old Storybook Shop"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "ball"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p38-main"
+    ],
+    "opens": [
+     39
+    ]
+   },
+   "music": {
+    "scale": "major pentatonic",
+    "tempo": 77,
+    "instruments": [
+     "comb-and-tissue kazoo",
+     "rustle shakers"
+    ],
+    "mood": "peaceful",
+    "ambience": "distant page-turns with frog calls"
+   },
+   "visualIdentity": "Afternoon over Old Storybook Shop: blush pink chiyogami rooms, warm side-light on every fold, framed by shelves.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 39,
+   "name": "The Sleeping Butterfly",
+   "chapter": 1,
+   "brief": "A giant folded butterfly.",
+   "description": "A giant folded butterfly. Mysterious and enormous, Sleeping Butterfly is seen in the afternoon, built from sugar, crepe, kraft paper in buttercup yellow and meadow green.",
+   "layout": "meadow",
+   "tone": "mysterious",
+   "size": "enormous",
+   "timeOfDay": "afternoon",
+   "terrain": "rolling-hills, flower-patches, hollow",
+   "landmarks": [
+    "Sleeping Butterfly: the page's centrepiece, folded at towering scale",
+    "a pop-up archway of sugar paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "buttercup yellow",
+     "meadow green",
+     "cream",
+     "blush pink"
+    ],
+    "types": [
+     "sugar",
+     "crepe",
+     "kraft"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Ashmar",
+     "role": "farmer",
+     "personality": "shy",
+     "story": "Ashmar the farmer is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Zanbri",
+     "role": "child",
+     "personality": "nervous",
+     "story": "Zanbri knows a secret of Sleeping Butterfly but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "butterfly",
+    "rabbit",
+    "frog"
+   ],
+   "activities": [
+    "Explore the open meadow",
+    "Gather scattered fold-notes"
+   ],
+   "quests": [
+    {
+     "id": "p39-main",
+     "title": "Restore Sleeping Butterfly",
+     "giver": "Ashmar",
+     "kind": "collect",
+     "summary": "Help Ashmar restore the creases of Sleeping Butterfly."
+    },
+    {
+     "id": "p39-side",
+     "title": "Zanbri's request",
+     "giver": "Zanbri",
+     "kind": "collect",
+     "summary": "A small favour for Zanbri the child."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 11,
+    "goldenCrease": 1,
+    "special": "Tiny charm of Sleeping Butterfly"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p39-main"
+    ],
+    "opens": [
+     40
+    ]
+   },
+   "music": {
+    "scale": "major pentatonic",
+    "tempo": 107,
+    "instruments": [
+     "comb-and-tissue kazoo",
+     "rustle shakers"
+    ],
+    "mood": "mysterious",
+    "ambience": "soft creasing with butterfly calls"
+   },
+   "visualIdentity": "Afternoon over Sleeping Butterfly: buttercup yellow sugar rolling hills, warm side-light on every fold, framed by flower patches.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 40,
+   "name": "The Crooked Path",
+   "chapter": 1,
+   "brief": "A maze of twisting paper trails.",
+   "description": "A maze of twisting paper trails. Playful and small, Crooked Path is seen under an overcast sky, built from chiyogami, sugar, washi paper in cream and meadow green.",
+   "layout": "maze",
+   "tone": "playful",
+   "size": "small",
+   "timeOfDay": "overcast",
+   "terrain": "maze-walls, centre-goal",
+   "landmarks": [
+    "Crooked Path: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of chiyogami paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "cream",
+     "meadow green",
+     "sky blue",
+     "blush pink"
+    ],
+    "types": [
+     "chiyogami",
+     "sugar",
+     "washi"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Linori",
+     "role": "toymaker",
+     "personality": "forgetful",
+     "story": "Linori the toymaker is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Itomi",
+     "role": "postman",
+     "personality": "nervous",
+     "story": "Itomi knows a secret of Crooked Path but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "hedgehog",
+    "frog",
+    "bee"
+   ],
+   "activities": [
+    "Find the centre of Crooked Path",
+    "Fold-pattern doors that open in sequence"
+   ],
+   "quests": [
+    {
+     "id": "p40-main",
+     "title": "Restore Crooked Path",
+     "giver": "Linori",
+     "kind": "reach",
+     "summary": "Help Linori restore the creases of Crooked Path."
+    },
+    {
+     "id": "p40-side",
+     "title": "Itomi's request",
+     "giver": "Itomi",
+     "kind": "deliver",
+     "summary": "A small favour for Itomi the postman."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Sparkling pattern card of Crooked Path"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "ball"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p40-main"
+    ],
+    "opens": [
+     41
+    ]
+   },
+   "music": {
+    "scale": "major pentatonic",
+    "tempo": 112,
+    "instruments": [
+     "rustle shakers",
+     "paper music box"
+    ],
+    "mood": "playful",
+    "ambience": "fluttering sheets with hedgehog calls"
+   },
+   "visualIdentity": "Overcast over Crooked Path: cream chiyogami maze walls, soft grey light with no harsh shadows, framed by centre goal.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 41,
+   "name": "The Paper Lighthouse",
+   "chapter": 1,
+   "brief": "A lighthouse overlooking the sea.",
+   "description": "A lighthouse overlooking the sea. Peaceful and small, Paper Lighthouse is seen at noon, built from sugar, washi, kraft paper in buttercup yellow and blush pink.",
+   "layout": "ocean",
+   "tone": "peaceful",
+   "size": "small",
+   "timeOfDay": "noon",
+   "terrain": "open-sea, rafts, waves; water as layered blue tissue strips",
+   "landmarks": [
+    "Paper Lighthouse: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of sugar paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "buttercup yellow",
+     "blush pink",
+     "cream",
+     "meadow green"
+    ],
+    "types": [
+     "sugar",
+     "washi",
+     "kraft"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Wrensab",
+     "role": "librarian",
+     "personality": "forgetful",
+     "story": "Wrensab the librarian is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Zanoak",
+     "role": "baker",
+     "personality": "patient",
+     "story": "Zanoak knows a secret of Paper Lighthouse but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "frog",
+    "butterfly",
+    "hedgehog"
+   ],
+   "activities": [
+    "Sail the open paper sea",
+    "Ride paper waves"
+   ],
+   "quests": [
+    {
+     "id": "p41-main",
+     "title": "Restore Paper Lighthouse",
+     "giver": "Wrensab",
+     "kind": "deliver",
+     "summary": "Help Wrensab restore the creases of Paper Lighthouse."
+    },
+    {
+     "id": "p41-side",
+     "title": "Zanoak's request",
+     "giver": "Zanoak",
+     "kind": "collect",
+     "summary": "A small favour for Zanoak the baker."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 11,
+    "goldenCrease": 1,
+    "special": "Tiny charm of Paper Lighthouse"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p41-main"
+    ],
+    "opens": [
+     42
+    ]
+   },
+   "music": {
+    "scale": "major pentatonic",
+    "tempo": 78,
+    "instruments": [
+     "rustle shakers",
+     "folded-bellows accordion"
+    ],
+    "mood": "peaceful",
+    "ambience": "fluttering sheets with frog calls"
+   },
+   "visualIdentity": "Noon over Paper Lighthouse: buttercup yellow sugar open sea, flat bright light and short cut-paper shadows, framed by rafts.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 42,
+   "name": "The Forgotten Footbridge",
+   "chapter": 1,
+   "brief": "A broken bridge puzzle.",
+   "description": "A broken bridge puzzle. Mysterious and medium, Forgotten Footbridge is seen at night, built from chiyogami, sugar, kraft paper in sky blue and buttercup yellow.",
+   "layout": "bridges",
+   "tone": "mysterious",
+   "size": "medium",
+   "timeOfDay": "night",
+   "terrain": "gaps, bridges, pillars; water as layered blue tissue strips",
+   "landmarks": [
+    "Forgotten Footbridge: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of chiyogami paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "sky blue",
+     "buttercup yellow",
+     "cream",
+     "meadow green"
+    ],
+    "types": [
+     "chiyogami",
+     "sugar",
+     "kraft"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Ruemi",
+     "role": "farmer",
+     "personality": "wise",
+     "story": "Ruemi the farmer is losing a song to the Unfolding."
+    },
+    {
+     "name": "Orisora",
+     "role": "artist",
+     "personality": "proud",
+     "story": "Orisora knows a secret of Forgotten Footbridge but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "rabbit",
+    "cat",
+    "bird"
+   ],
+   "activities": [
+    "Repair broken crossings with folded planks",
+    "Balance across swaying paper spans"
+   ],
+   "quests": [
+    {
+     "id": "p42-main",
+     "title": "Restore Forgotten Footbridge",
+     "giver": "Ruemi",
+     "kind": "reach",
+     "summary": "Help Ruemi restore the creases of Forgotten Footbridge."
+    },
+    {
+     "id": "p42-side",
+     "title": "Orisora's request",
+     "giver": "Orisora",
+     "kind": "collect",
+     "summary": "A small favour for Orisora the artist."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Sparkling ribbon of Forgotten Footbridge"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "bridge"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p42-main"
+    ],
+    "opens": [
+     43
+    ]
+   },
+   "music": {
+    "scale": "major pentatonic",
+    "tempo": 100,
+    "instruments": [
+     "paper music box",
+     "comb-and-tissue kazoo"
+    ],
+    "mood": "mysterious",
+    "ambience": "distant page-turns with rabbit calls"
+   },
+   "visualIdentity": "Night over Forgotten Footbridge: sky blue chiyogami gaps, lantern-lit paper glowing from inside, framed by bridges.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 43,
+   "name": "The Origami Picnic Park",
+   "chapter": 1,
+   "brief": "A lively paper recreation area.",
+   "description": "A lively paper recreation area. Festive and medium, Origami Picnic Park is seen by starlight, built from chiyogami, sugar, crepe paper in meadow green and sky blue.",
+   "layout": "meadow",
+   "tone": "festive",
+   "size": "medium",
+   "timeOfDay": "starlight",
+   "terrain": "rolling-hills, flower-patches, hollow",
+   "landmarks": [
+    "Origami Picnic Park: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of chiyogami paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "meadow green",
+     "sky blue",
+     "blush pink",
+     "cream"
+    ],
+    "types": [
+     "chiyogami",
+     "sugar",
+     "crepe"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Oakvel",
+     "role": "child",
+     "personality": "curious",
+     "story": "Oakvel the child is losing a song to the Unfolding."
+    },
+    {
+     "name": "Tesssora",
+     "role": "baker",
+     "personality": "mischievous",
+     "story": "Tesssora knows a secret of Origami Picnic Park but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "hedgehog",
+    "rabbit",
+    "cat"
+   ],
+   "activities": [
+    "Explore the open meadow",
+    "Gather scattered fold-notes"
+   ],
+   "quests": [
+    {
+     "id": "p43-main",
+     "title": "Restore Origami Picnic Park",
+     "giver": "Oakvel",
+     "kind": "reach",
+     "summary": "Help Oakvel restore the creases of Origami Picnic Park."
+    },
+    {
+     "id": "p43-side",
+     "title": "Tesssora's request",
+     "giver": "Tesssora",
+     "kind": "talk",
+     "summary": "A small favour for Tesssora the baker."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Antique pattern card of Origami Picnic Park"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p43-main"
+    ],
+    "opens": [
+     44
+    ]
+   },
+   "music": {
+    "scale": "major pentatonic",
+    "tempo": 110,
+    "instruments": [
+     "folded-bellows accordion",
+     "rustle shakers"
+    ],
+    "mood": "festive",
+    "ambience": "fluttering sheets with hedgehog calls"
+   },
+   "visualIdentity": "Starlight over Origami Picnic Park: meadow green chiyogami rolling hills, pin-pricked star sheets overhead, framed by flower patches.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 44,
+   "name": "The Moonflower Garden",
+   "chapter": 1,
+   "brief": "Flowers that glow at night.",
+   "description": "Flowers that glow at night. Peaceful and large, Moonflower Garden is seen by starlight, built from chiyogami, sugar, kraft paper in silver and cream.",
+   "layout": "space",
+   "tone": "peaceful",
+   "size": "large",
+   "timeOfDay": "starlight",
+   "terrain": "planetoids, star-field, low-gravity",
+   "landmarks": [
+    "Moonflower Garden: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of chiyogami paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "silver",
+     "cream",
+     "sky blue",
+     "buttercup yellow"
+    ],
+    "types": [
+     "chiyogami",
+     "sugar",
+     "kraft"
+    ],
+    "pattern": "pinstripe"
+   },
+   "npcs": [
+    {
+     "name": "Velpip",
+     "role": "shepherd",
+     "personality": "curious",
+     "story": "Velpip the shepherd is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Itolin",
+     "role": "postman",
+     "personality": "gentle",
+     "story": "Itolin knows a secret of Moonflower Garden but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "duck",
+    "rabbit",
+    "bee"
+   ],
+   "activities": [
+    "Low-gravity leaps between planetoids",
+    "Star-map puzzle"
+   ],
+   "quests": [
+    {
+     "id": "p44-main",
+     "title": "Restore Moonflower Garden",
+     "giver": "Velpip",
+     "kind": "reach",
+     "summary": "Help Velpip restore the creases of Moonflower Garden."
+    },
+    {
+     "id": "p44-side",
+     "title": "Itolin's request",
+     "giver": "Itolin",
+     "kind": "reach",
+     "summary": "A small favour for Itolin the postman."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Antique pattern card of Moonflower Garden"
+   },
+   "secrets": [
+    "A hidden fold leads to secret page 47."
+   ],
+   "secretOpens": [
+    47
+   ],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [
+    "lily"
+   ],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p44-main"
+    ],
+    "opens": [
+     45
+    ]
+   },
+   "music": {
+    "scale": "major pentatonic",
+    "tempo": 66,
+    "instruments": [
+     "rustle shakers",
+     "folded-bellows accordion"
+    ],
+    "mood": "peaceful",
+    "ambience": "fluttering sheets with duck calls"
+   },
+   "visualIdentity": "Starlight over Moonflower Garden: silver chiyogami planetoids, pin-pricked star sheets overhead, framed by star field.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 45,
+   "name": "The Little Paper Castle",
+   "chapter": 1,
+   "brief": "A small castle with secrets.",
+   "description": "A small castle with secrets. Mysterious and tiny, Little Paper Castle is seen at night, built from chiyogami, sugar, crepe paper in cream and sky blue.",
+   "layout": "temple",
+   "tone": "mysterious",
+   "size": "tiny",
+   "timeOfDay": "night",
+   "terrain": "stepped-temple, courtyard, pillars",
+   "landmarks": [
+    "Little Paper Castle: the page's centrepiece, folded at miniature scale",
+    "a pop-up signpost of chiyogami paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "cream",
+     "sky blue",
+     "meadow green",
+     "blush pink"
+    ],
+    "types": [
+     "chiyogami",
+     "sugar",
+     "crepe"
+    ],
+    "pattern": "pinstripe"
+   },
+   "npcs": [
+    {
+     "name": "Wrentob",
+     "role": "librarian",
+     "personality": "dramatic",
+     "story": "Wrentob the librarian is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Sabfen",
+     "role": "farmer",
+     "personality": "chatty",
+     "story": "Sabfen knows a secret of Little Paper Castle but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "frog",
+    "hedgehog",
+    "rabbit"
+   ],
+   "activities": [
+    "Solve the temple seals",
+    "Climb the stepped faces"
+   ],
+   "quests": [
+    {
+     "id": "p45-main",
+     "title": "Restore Little Paper Castle",
+     "giver": "Wrentob",
+     "kind": "collect",
+     "summary": "Help Wrentob restore the creases of Little Paper Castle."
+    },
+    {
+     "id": "p45-side",
+     "title": "Sabfen's request",
+     "giver": "Sabfen",
+     "kind": "collect",
+     "summary": "A small favour for Sabfen the farmer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Antique pattern card of Little Paper Castle"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p45-main"
+    ],
+    "opens": [
+     46
+    ]
+   },
+   "music": {
+    "scale": "major pentatonic",
+    "tempo": 99,
+    "instruments": [
+     "paper music box",
+     "rustle shakers"
+    ],
+    "mood": "mysterious",
+    "ambience": "distant page-turns with frog calls"
+   },
+   "visualIdentity": "Night over Little Paper Castle: cream chiyogami stepped temple, lantern-lit paper glowing from inside, framed by courtyard.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 46,
+   "name": "The Meadow of a Thousand Folds",
+   "chapter": 1,
+   "brief": "A landscape of intricate folds.",
+   "description": "A landscape of intricate folds. Challenging and large, Meadow of a Thousand Folds is seen in the golden hour, built from kraft, sugar, crepe paper in meadow green and blush pink.",
+   "layout": "dunes",
+   "tone": "challenging",
+   "size": "large",
+   "timeOfDay": "golden hour",
+   "terrain": "dunes, ruins, oasis",
+   "landmarks": [
+    "Meadow of a Thousand Folds: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of kraft paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "meadow green",
+     "blush pink",
+     "buttercup yellow",
+     "sky blue"
+    ],
+    "types": [
+     "kraft",
+     "sugar",
+     "crepe"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Login",
+     "role": "shepherd",
+     "personality": "shy",
+     "story": "Login the shepherd is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Toboak",
+     "role": "child",
+     "personality": "proud",
+     "story": "Toboak knows a secret of Meadow of a Thousand Folds but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "cat",
+    "rabbit",
+    "duck"
+   ],
+   "activities": [
+    "Cross the dunes",
+    "Uncover buried ruins"
+   ],
+   "quests": [
+    {
+     "id": "p46-main",
+     "title": "Restore Meadow of a Thousand Folds",
+     "giver": "Login",
+     "kind": "deliver",
+     "summary": "Help Login restore the creases of Meadow of a Thousand Folds."
+    },
+    {
+     "id": "p46-side",
+     "title": "Toboak's request",
+     "giver": "Toboak",
+     "kind": "collect",
+     "summary": "A small favour for Toboak the child."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Antique ribbon of Meadow of a Thousand Folds"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p46-main"
+    ],
+    "opens": [
+     48
+    ]
+   },
+   "music": {
+    "scale": "major pentatonic",
+    "tempo": 125,
+    "instruments": [
+     "rustle shakers",
+     "paper music box"
+    ],
+    "mood": "challenging",
+    "ambience": "distant page-turns with cat calls"
+   },
+   "visualIdentity": "Golden hour over Meadow of a Thousand Folds: meadow green kraft dunes, long amber shadows from each fold, framed by ruins.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 47,
+   "name": "The Hidden Burrow Kingdom",
+   "chapter": 1,
+   "brief": "A subterranean animal settlement.",
+   "description": "A subterranean animal settlement. Eerie and large, Hidden Burrow Kingdom is seen by starlight, built from kraft, washi, chiyogami paper in meadow green and cream.",
+   "layout": "caves",
+   "tone": "eerie",
+   "size": "large",
+   "timeOfDay": "starlight",
+   "terrain": "tunnels, chambers, roof",
+   "landmarks": [
+    "Hidden Burrow Kingdom: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of kraft paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "meadow green",
+     "cream",
+     "blush pink",
+     "sky blue"
+    ],
+    "types": [
+     "kraft",
+     "washi",
+     "chiyogami"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Marfen",
+     "role": "shepherd",
+     "personality": "curious",
+     "story": "Marfen the shepherd is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Pipbri",
+     "role": "postman",
+     "personality": "chatty",
+     "story": "Pipbri knows a secret of Hidden Burrow Kingdom but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "deer",
+    "bird",
+    "duck"
+   ],
+   "activities": [
+    "Light the dark tunnels",
+    "Squeeze through narrow folds"
+   ],
+   "quests": [
+    {
+     "id": "p47-main",
+     "title": "Restore Hidden Burrow Kingdom",
+     "giver": "Marfen",
+     "kind": "use-fold",
+     "summary": "Help Marfen restore the creases of Hidden Burrow Kingdom."
+    },
+    {
+     "id": "p47-side",
+     "title": "Pipbri's request",
+     "giver": "Pipbri",
+     "kind": "talk",
+     "summary": "A small favour for Pipbri the postman."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Pressed seal of Hidden Burrow Kingdom"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "ball"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p47-main"
+    ],
+    "opens": [
+     48
+    ]
+   },
+   "music": {
+    "scale": "major pentatonic",
+    "tempo": 102,
+    "instruments": [
+     "rustle shakers",
+     "paper music box"
+    ],
+    "mood": "eerie",
+    "ambience": "paper rustle with deer calls"
+   },
+   "visualIdentity": "Starlight over Hidden Burrow Kingdom: meadow green kraft tunnels, pin-pricked star sheets overhead, framed by chambers.",
+   "cinematic": false,
+   "secretPage": true,
+   "secretFrom": 44,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 48,
+   "name": "The Paper Wind Festival",
+   "chapter": 1,
+   "brief": "A village festival.",
+   "description": "A village festival. Festive and large, Paper Wind Festival is seen in the afternoon, built from kraft, washi, crepe paper in meadow green and cream.",
+   "layout": "village",
+   "tone": "festive",
+   "size": "large",
+   "timeOfDay": "afternoon",
+   "terrain": "streets, houses, square",
+   "landmarks": [
+    "Paper Wind Festival: the page's centrepiece, folded at grand scale",
+    "a pop-up well of kraft paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "meadow green",
+     "cream",
+     "buttercup yellow",
+     "sky blue"
+    ],
+    "types": [
+     "kraft",
+     "washi",
+     "crepe"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Bafen",
+     "role": "toymaker",
+     "personality": "grumpy but kind",
+     "story": "Bafen the toymaker is losing a song to the Unfolding."
+    },
+    {
+     "name": "Banim",
+     "role": "baker",
+     "personality": "nervous",
+     "story": "Banim knows a secret of Paper Wind Festival but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "duck",
+    "mouse",
+    "frog"
+   ],
+   "activities": [
+    "Help the villagers",
+    "Deliveries"
+   ],
+   "quests": [
+    {
+     "id": "p48-main",
+     "title": "Restore Paper Wind Festival",
+     "giver": "Bafen",
+     "kind": "reach",
+     "summary": "Help Bafen restore the creases of Paper Wind Festival."
+    },
+    {
+     "id": "p48-side",
+     "title": "Banim's request",
+     "giver": "Banim",
+     "kind": "deliver",
+     "summary": "A small favour for Banim the baker."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Sparkling stamp of Paper Wind Festival"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "kite"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p48-main"
+    ],
+    "opens": [
+     49
+    ]
+   },
+   "music": {
+    "scale": "major pentatonic",
+    "tempo": 104,
+    "instruments": [
+     "rustle shakers",
+     "comb-and-tissue kazoo"
+    ],
+    "mood": "festive",
+    "ambience": "fluttering sheets with duck calls"
+   },
+   "visualIdentity": "Afternoon over Paper Wind Festival: meadow green kraft streets, warm side-light on every fold, framed by houses.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 49,
+   "name": "The First Great Page Turn",
+   "chapter": 1,
+   "brief": "The first major page transition.",
+   "description": "The first major page transition. Epic and large, First Great Page Turn is seen in a storm, built from crepe, chiyogami, sugar paper in meadow green and sky blue.",
+   "layout": "arena",
+   "tone": "epic",
+   "size": "large",
+   "timeOfDay": "storm",
+   "terrain": "ring, stands, centre-stage",
+   "landmarks": [
+    "First Great Page Turn: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of crepe paper",
+    "the page exit: a great turning page"
+   ],
+   "paper": {
+    "palette": [
+     "meadow green",
+     "sky blue",
+     "blush pink",
+     "cream"
+    ],
+    "types": [
+     "crepe",
+     "chiyogami",
+     "sugar"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Looak",
+     "role": "librarian",
+     "personality": "brave",
+     "story": "Looak the librarian is losing a song to the Unfolding."
+    },
+    {
+     "name": "Fenbri",
+     "role": "gardener",
+     "personality": "proud",
+     "story": "Fenbri knows a secret of First Great Page Turn but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "bee",
+    "cat",
+    "duck"
+   ],
+   "activities": [
+    "Face the page's trial",
+    "Cross the turning page"
+   ],
+   "quests": [
+    {
+     "id": "p49-main",
+     "title": "Restore First Great Page Turn",
+     "giver": "Looak",
+     "kind": "collect",
+     "summary": "Help Looak restore the creases of First Great Page Turn."
+    },
+    {
+     "id": "p49-side",
+     "title": "Fenbri's request",
+     "giver": "Fenbri",
+     "kind": "talk",
+     "summary": "A small favour for Fenbri the gardener."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Sparkling bookmark of First Great Page Turn"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fan"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "major-turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p49-main"
+    ],
+    "opens": [
+     50
+    ]
+   },
+   "music": {
+    "scale": "major pentatonic",
+    "tempo": 149,
+    "instruments": [
+     "paper music box",
+     "folded-bellows accordion"
+    ],
+    "mood": "epic",
+    "ambience": "distant page-turns with bee calls"
+   },
+   "visualIdentity": "Storm over First Great Page Turn: meadow green crepe ring, flickering paper lightning, framed by stands.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 50,
+   "name": "The Gateway to the Next Chapter",
+   "chapter": 1,
+   "brief": "A mysterious paper doorway.",
+   "description": "A mysterious paper doorway. Epic and large, Gateway to the Next Chapter is seen in the mist, built from crepe, washi, sugar paper in meadow green and cream.",
+   "layout": "arena",
+   "tone": "epic",
+   "size": "large",
+   "timeOfDay": "mist",
+   "terrain": "ring, stands, centre-stage",
+   "landmarks": [
+    "Gateway to the Next Chapter: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of crepe paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "meadow green",
+     "cream",
+     "sky blue",
+     "blush pink"
+    ],
+    "types": [
+     "crepe",
+     "washi",
+     "sugar"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Rabri",
+     "role": "baker",
+     "personality": "grumpy but kind",
+     "story": "Rabri the baker is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Itoquil",
+     "role": "gardener",
+     "personality": "chatty",
+     "story": "Itoquil knows a secret of Gateway to the Next Chapter but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "bird",
+    "mouse",
+    "duck"
+   ],
+   "activities": [
+    "Face the page's trial",
+    "Cross the turning page"
+   ],
+   "quests": [
+    {
+     "id": "p50-main",
+     "title": "Restore Gateway to the Next Chapter",
+     "giver": "Rabri",
+     "kind": "reach",
+     "summary": "Help Rabri restore the creases of Gateway to the Next Chapter."
+    },
+    {
+     "id": "p50-side",
+     "title": "Itoquil's request",
+     "giver": "Itoquil",
+     "kind": "deliver",
+     "summary": "A small favour for Itoquil the gardener."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Antique ribbon of Gateway to the Next Chapter"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "lantern"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p50-main"
+    ],
+    "opens": [
+     51
+    ]
+   },
+   "music": {
+    "scale": "major pentatonic",
+    "tempo": 133,
+    "instruments": [
+     "folded-bellows accordion",
+     "comb-and-tissue kazoo"
+    ],
+    "mood": "epic",
+    "ambience": "soft creasing with bird calls"
+   },
+   "visualIdentity": "Mist over Gateway to the Next Chapter: meadow green crepe ring, tracing-paper mist layers, framed by stands.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  }
+ ]
+}

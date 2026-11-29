@@ -1,0 +1,5410 @@
+{
+ "chapter": 5,
+ "title": "The Deserts and Ancient Kingdoms",
+ "theme": "Deserts, pyramids and lost civilizations.",
+ "pages": [
+  {
+   "page": 201,
+   "name": "The Golden Paper Desert",
+   "chapter": 5,
+   "brief": "Endless golden-paper dunes.",
+   "description": "Endless golden-paper dunes. Cosy and large, Golden Paper Desert is seen at night, built from parchment, papyrus, sugar paper in gold and lapis blue.",
+   "layout": "impossible",
+   "tone": "cosy",
+   "size": "large",
+   "timeOfDay": "night",
+   "terrain": "floating-inverted, stairs, portals",
+   "landmarks": [
+    "Golden Paper Desert: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of parchment paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "gold",
+     "lapis blue",
+     "terracotta",
+     "saffron"
+    ],
+    "types": [
+     "parchment",
+     "papyrus",
+     "sugar"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Velnim",
+     "role": "caravan leader",
+     "personality": "grumpy but kind",
+     "story": "Velnim the caravan leader is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Linito",
+     "role": "potter",
+     "personality": "chatty",
+     "story": "Linito knows a secret of Golden Paper Desert but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "falcon",
+    "lizard",
+    "scarab"
+   ],
+   "activities": [
+    "Solve a geometry-bending puzzle",
+    "Find the way when up becomes down"
+   ],
+   "quests": [
+    {
+     "id": "p201-main",
+     "title": "Restore Golden Paper Desert",
+     "giver": "Velnim",
+     "kind": "talk",
+     "summary": "Help Velnim restore the creases of Golden Paper Desert."
+    },
+    {
+     "id": "p201-side",
+     "title": "Linito's request",
+     "giver": "Linito",
+     "kind": "deliver",
+     "summary": "A small favour for Linito the potter."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Tiny pattern card of Golden Paper Desert"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p201-main"
+    ],
+    "opens": [
+     202
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 64,
+    "instruments": [
+     "parchment frame drums",
+     "plucked card-string lute"
+    ],
+    "mood": "cosy",
+    "ambience": "soft creasing with falcon calls"
+   },
+   "visualIdentity": "Night over Golden Paper Desert: gold parchment floating inverted, lantern-lit paper glowing from inside, framed by stairs.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 202,
+   "name": "The Folded Sandstone City",
+   "chapter": 5,
+   "brief": "A city of layered-paper buildings.",
+   "description": "A city of layered-paper buildings. Peaceful and large, Folded Sandstone City is seen in the golden hour, built from sugar, parchment, corrugated paper in scarlet and terracotta.",
+   "layout": "city",
+   "tone": "peaceful",
+   "size": "large",
+   "timeOfDay": "golden hour",
+   "terrain": "grid-streets, blocks, plaza, rooftops",
+   "landmarks": [
+    "Folded Sandstone City: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of sugar paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "scarlet",
+     "terracotta",
+     "gold",
+     "saffron"
+    ],
+    "types": [
+     "sugar",
+     "parchment",
+     "corrugated"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Oakwren",
+     "role": "scribe",
+     "personality": "shy",
+     "story": "Oakwren the scribe is losing a song to the Unfolding."
+    },
+    {
+     "name": "Temra",
+     "role": "astronomer",
+     "personality": "mischievous",
+     "story": "Temra knows a secret of Folded Sandstone City but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "lizard",
+    "scarab",
+    "fennec fox"
+   ],
+   "activities": [
+    "Help residents across districts",
+    "Rooftop route"
+   ],
+   "quests": [
+    {
+     "id": "p202-main",
+     "title": "Restore Folded Sandstone City",
+     "giver": "Oakwren",
+     "kind": "talk",
+     "summary": "Help Oakwren restore the creases of Folded Sandstone City."
+    },
+    {
+     "id": "p202-side",
+     "title": "Temra's request",
+     "giver": "Temra",
+     "kind": "reach",
+     "summary": "A small favour for Temra the astronomer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Pressed pattern card of Folded Sandstone City"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p202-main"
+    ],
+    "opens": [
+     203
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 78,
+    "instruments": [
+     "rolled-scroll reed pipes",
+     "plucked card-string lute"
+    ],
+    "mood": "peaceful",
+    "ambience": "distant page-turns with lizard calls"
+   },
+   "visualIdentity": "Golden hour over Folded Sandstone City: scarlet sugar grid streets, long amber shadows from each fold, framed by blocks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 203,
+   "name": "The Pyramid of a Thousand Folds",
+   "chapter": 5,
+   "brief": "A giant folded pyramid.",
+   "description": "A giant folded pyramid. Playful and large, Pyramid of a Thousand Folds is seen in the mist, built from corrugated, parchment, papyrus paper in sandstone and lapis blue.",
+   "layout": "temple",
+   "tone": "playful",
+   "size": "large",
+   "timeOfDay": "mist",
+   "terrain": "stepped-temple, courtyard, pillars",
+   "landmarks": [
+    "Pyramid of a Thousand Folds: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of corrugated paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "sandstone",
+     "lapis blue",
+     "terracotta",
+     "saffron"
+    ],
+    "types": [
+     "corrugated",
+     "parchment",
+     "papyrus"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Kaiquil",
+     "role": "guard",
+     "personality": "dramatic",
+     "story": "Kaiquil the guard is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Temlin",
+     "role": "archaeologist",
+     "personality": "patient",
+     "story": "Temlin knows a secret of Pyramid of a Thousand Folds but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "scorpion",
+    "jerboa",
+    "falcon"
+   ],
+   "activities": [
+    "Solve the temple seals",
+    "Climb the stepped faces"
+   ],
+   "quests": [
+    {
+     "id": "p203-main",
+     "title": "Restore Pyramid of a Thousand Folds",
+     "giver": "Kaiquil",
+     "kind": "talk",
+     "summary": "Help Kaiquil restore the creases of Pyramid of a Thousand Folds."
+    },
+    {
+     "id": "p203-side",
+     "title": "Temlin's request",
+     "giver": "Temlin",
+     "kind": "talk",
+     "summary": "A small favour for Temlin the archaeologist."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 11,
+    "goldenCrease": 1,
+    "special": "Tiny ribbon of Pyramid of a Thousand Folds"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p203-main"
+    ],
+    "opens": [
+     204
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 94,
+    "instruments": [
+     "plucked card-string lute",
+     "rolled-scroll reed pipes"
+    ],
+    "mood": "playful",
+    "ambience": "fluttering sheets with scorpion calls"
+   },
+   "visualIdentity": "Mist over Pyramid of a Thousand Folds: sandstone corrugated stepped temple, tracing-paper mist layers, framed by courtyard.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 204,
+   "name": "The Oasis Garden",
+   "chapter": 5,
+   "brief": "A peaceful desert oasis.",
+   "description": "A peaceful desert oasis. Cosy and small, Oasis Garden is seen in a storm, built from papyrus, kraft, corrugated paper in saffron and gold.",
+   "layout": "lake",
+   "tone": "cosy",
+   "size": "small",
+   "timeOfDay": "storm",
+   "terrain": "lake, floating-pads, shore; water as layered blue tissue strips",
+   "landmarks": [
+    "Oasis Garden: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of papyrus paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "saffron",
+     "gold",
+     "sandstone",
+     "terracotta"
+    ],
+    "types": [
+     "papyrus",
+     "kraft",
+     "corrugated"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Ashlo",
+     "role": "guard",
+     "personality": "wise",
+     "story": "Ashlo the guard is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Brifen",
+     "role": "caravan leader",
+     "personality": "gentle",
+     "story": "Brifen knows a secret of Oasis Garden but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "scorpion",
+    "camel",
+    "scarab"
+   ],
+   "activities": [
+    "Hop across floating pads",
+    "Fish with a paper line"
+   ],
+   "quests": [
+    {
+     "id": "p204-main",
+     "title": "Restore Oasis Garden",
+     "giver": "Ashlo",
+     "kind": "deliver",
+     "summary": "Help Ashlo restore the creases of Oasis Garden."
+    },
+    {
+     "id": "p204-side",
+     "title": "Brifen's request",
+     "giver": "Brifen",
+     "kind": "collect",
+     "summary": "A small favour for Brifen the caravan leader."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Pressed stamp of Oasis Garden"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p204-main"
+    ],
+    "opens": [
+     205
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 64,
+    "instruments": [
+     "plucked card-string lute",
+     "sand-shaker gourds of card"
+    ],
+    "mood": "cosy",
+    "ambience": "paper rustle with scorpion calls"
+   },
+   "visualIdentity": "Storm over Oasis Garden: saffron papyrus lake, flickering paper lightning, framed by floating pads.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 205,
+   "name": "The Camel Caravan",
+   "chapter": 5,
+   "brief": "A travelling paper caravan.",
+   "description": "A travelling paper caravan. Peaceful and large, Camel Caravan is seen at night, built from parchment, kraft, sugar paper in sandstone and terracotta.",
+   "layout": "village",
+   "tone": "peaceful",
+   "size": "large",
+   "timeOfDay": "night",
+   "terrain": "streets, houses, square",
+   "landmarks": [
+    "Camel Caravan: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of parchment paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "sandstone",
+     "terracotta",
+     "lapis blue",
+     "saffron"
+    ],
+    "types": [
+     "parchment",
+     "kraft",
+     "sugar"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Kaigin",
+     "role": "astronomer",
+     "personality": "grumpy but kind",
+     "story": "Kaigin the astronomer is losing a song to the Unfolding."
+    },
+    {
+     "name": "Wrendax",
+     "role": "water-keeper",
+     "personality": "chatty",
+     "story": "Wrendax knows a secret of Camel Caravan but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "camel",
+    "lizard",
+    "scarab"
+   ],
+   "activities": [
+    "Help the villagers",
+    "Deliveries"
+   ],
+   "quests": [
+    {
+     "id": "p205-main",
+     "title": "Restore Camel Caravan",
+     "giver": "Kaigin",
+     "kind": "reach",
+     "summary": "Help Kaigin restore the creases of Camel Caravan."
+    },
+    {
+     "id": "p205-side",
+     "title": "Wrendax's request",
+     "giver": "Wrendax",
+     "kind": "deliver",
+     "summary": "A small favour for Wrendax the water-keeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Tiny pattern card of Camel Caravan"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p205-main"
+    ],
+    "opens": [
+     206
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 70,
+    "instruments": [
+     "rolled-scroll reed pipes",
+     "parchment frame drums"
+    ],
+    "mood": "peaceful",
+    "ambience": "soft creasing with camel calls"
+   },
+   "visualIdentity": "Night over Camel Caravan: sandstone parchment streets, lantern-lit paper glowing from inside, framed by houses.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 206,
+   "name": "The Buried Library",
+   "chapter": 5,
+   "brief": "A library beneath the dunes.",
+   "description": "A library beneath the dunes. Mysterious and large, Buried Library is seen in the morning, built from papyrus, sugar, corrugated paper in lapis blue and terracotta.",
+   "layout": "caves",
+   "tone": "mysterious",
+   "size": "large",
+   "timeOfDay": "morning",
+   "terrain": "tunnels, chambers, roof",
+   "landmarks": [
+    "Buried Library: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of papyrus paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "lapis blue",
+     "terracotta",
+     "sandstone",
+     "gold"
+    ],
+    "types": [
+     "papyrus",
+     "sugar",
+     "corrugated"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Hollohollo",
+     "role": "astronomer",
+     "personality": "shy",
+     "story": "Hollohollo the astronomer is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Mipell",
+     "role": "potter",
+     "personality": "mischievous",
+     "story": "Mipell knows a secret of Buried Library but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "falcon",
+    "eagle",
+    "fennec fox"
+   ],
+   "activities": [
+    "Light the dark tunnels",
+    "Squeeze through narrow folds"
+   ],
+   "quests": [
+    {
+     "id": "p206-main",
+     "title": "Restore Buried Library",
+     "giver": "Hollohollo",
+     "kind": "collect",
+     "summary": "Help Hollohollo restore the creases of Buried Library."
+    },
+    {
+     "id": "p206-side",
+     "title": "Mipell's request",
+     "giver": "Mipell",
+     "kind": "talk",
+     "summary": "A small favour for Mipell the potter."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Antique stamp of Buried Library"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p206-main"
+    ],
+    "opens": [
+     207
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 96,
+    "instruments": [
+     "sand-shaker gourds of card",
+     "parchment frame drums"
+    ],
+    "mood": "mysterious",
+    "ambience": "soft creasing with falcon calls"
+   },
+   "visualIdentity": "Morning over Buried Library: lapis blue papyrus tunnels, clear light on crisp creases, framed by chambers.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 207,
+   "name": "The Sun Temple",
+   "chapter": 5,
+   "brief": "A temple dedicated to the paper sun.",
+   "description": "A temple dedicated to the paper sun. Epic and small, Sun Temple is seen under an overcast sky, built from sugar, papyrus, parchment paper in sunflower yellow and saffron.",
+   "layout": "temple",
+   "tone": "epic",
+   "size": "small",
+   "timeOfDay": "overcast",
+   "terrain": "stepped-temple, courtyard, pillars",
+   "landmarks": [
+    "Sun Temple: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of sugar paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "sunflower yellow",
+     "saffron",
+     "sandstone",
+     "terracotta"
+    ],
+    "types": [
+     "sugar",
+     "papyrus",
+     "parchment"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Kaikai",
+     "role": "potter",
+     "personality": "brave",
+     "story": "Kaikai the potter is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Balin",
+     "role": "water-keeper",
+     "personality": "chatty",
+     "story": "Balin knows a secret of Sun Temple but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "eagle",
+    "jerboa",
+    "camel"
+   ],
+   "activities": [
+    "Solve the temple seals",
+    "Climb the stepped faces"
+   ],
+   "quests": [
+    {
+     "id": "p207-main",
+     "title": "Restore Sun Temple",
+     "giver": "Kaikai",
+     "kind": "deliver",
+     "summary": "Help Kaikai restore the creases of Sun Temple."
+    },
+    {
+     "id": "p207-side",
+     "title": "Balin's request",
+     "giver": "Balin",
+     "kind": "collect",
+     "summary": "A small favour for Balin the water-keeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Printed bookmark of Sun Temple"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p207-main"
+    ],
+    "opens": [
+     208
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 136,
+    "instruments": [
+     "parchment frame drums",
+     "rolled-scroll reed pipes"
+    ],
+    "mood": "epic",
+    "ambience": "paper rustle with eagle calls"
+   },
+   "visualIdentity": "Overcast over Sun Temple: sunflower yellow sugar stepped temple, soft grey light with no harsh shadows, framed by courtyard.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 208,
+   "name": "The Desert Fox Kingdom",
+   "chapter": 5,
+   "brief": "A desert animal settlement.",
+   "description": "A desert animal settlement. Challenging and small, Desert Fox Kingdom is seen in the afternoon, built from corrugated, parchment, sugar paper in gold and terracotta.",
+   "layout": "city",
+   "tone": "challenging",
+   "size": "small",
+   "timeOfDay": "afternoon",
+   "terrain": "grid-streets, blocks, plaza, rooftops",
+   "landmarks": [
+    "Desert Fox Kingdom: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of corrugated paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "gold",
+     "terracotta",
+     "saffron",
+     "lapis blue"
+    ],
+    "types": [
+     "corrugated",
+     "parchment",
+     "sugar"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Zantob",
+     "role": "potter",
+     "personality": "wise",
+     "story": "Zantob the potter is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Pellnim",
+     "role": "guard",
+     "personality": "patient",
+     "story": "Pellnim knows a secret of Desert Fox Kingdom but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "lizard",
+    "camel",
+    "fennec fox"
+   ],
+   "activities": [
+    "Help residents across districts",
+    "Rooftop route"
+   ],
+   "quests": [
+    {
+     "id": "p208-main",
+     "title": "Restore Desert Fox Kingdom",
+     "giver": "Zantob",
+     "kind": "talk",
+     "summary": "Help Zantob restore the creases of Desert Fox Kingdom."
+    },
+    {
+     "id": "p208-side",
+     "title": "Pellnim's request",
+     "giver": "Pellnim",
+     "kind": "deliver",
+     "summary": "A small favour for Pellnim the guard."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Sparkling pattern card of Desert Fox Kingdom"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p208-main"
+    ],
+    "opens": [
+     209
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 135,
+    "instruments": [
+     "sand-shaker gourds of card",
+     "parchment frame drums"
+    ],
+    "mood": "challenging",
+    "ambience": "fluttering sheets with lizard calls"
+   },
+   "visualIdentity": "Afternoon over Desert Fox Kingdom: gold corrugated grid streets, warm side-light on every fold, framed by blocks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 209,
+   "name": "The Mirage City",
+   "chapter": 5,
+   "brief": "A city that appears and disappears.",
+   "description": "A city that appears and disappears. Eerie and medium, Mirage City is seen in the golden hour, built from corrugated, sugar, kraft paper in sandstone and gold.",
+   "layout": "city",
+   "tone": "eerie",
+   "size": "medium",
+   "timeOfDay": "golden hour",
+   "terrain": "grid-streets, blocks, plaza, rooftops",
+   "landmarks": [
+    "Mirage City: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of corrugated paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "sandstone",
+     "gold",
+     "saffron",
+     "terracotta"
+    ],
+    "types": [
+     "corrugated",
+     "sugar",
+     "kraft"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Linrue",
+     "role": "guard",
+     "personality": "wise",
+     "story": "Linrue the guard is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Quilkai",
+     "role": "spice merchant",
+     "personality": "proud",
+     "story": "Quilkai knows a secret of Mirage City but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "falcon",
+    "scarab",
+    "fennec fox"
+   ],
+   "activities": [
+    "Help residents across districts",
+    "Rooftop route"
+   ],
+   "quests": [
+    {
+     "id": "p209-main",
+     "title": "Restore Mirage City",
+     "giver": "Linrue",
+     "kind": "use-fold",
+     "summary": "Help Linrue restore the creases of Mirage City."
+    },
+    {
+     "id": "p209-side",
+     "title": "Quilkai's request",
+     "giver": "Quilkai",
+     "kind": "talk",
+     "summary": "A small favour for Quilkai the spice merchant."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Pressed ribbon of Mirage City"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p209-main"
+    ],
+    "opens": [
+     210
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 111,
+    "instruments": [
+     "sand-shaker gourds of card",
+     "parchment frame drums"
+    ],
+    "mood": "eerie",
+    "ambience": "paper rustle with falcon calls"
+   },
+   "visualIdentity": "Golden hour over Mirage City: sandstone corrugated grid streets, long amber shadows from each fold, framed by blocks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 210,
+   "name": "The Sandstorm Passage",
+   "chapter": 5,
+   "brief": "A dangerous wind-filled desert.",
+   "description": "A dangerous wind-filled desert. Challenging and small, Sandstorm Passage is seen in the golden hour, built from sugar, corrugated, kraft paper in gold and terracotta.",
+   "layout": "dunes",
+   "tone": "challenging",
+   "size": "small",
+   "timeOfDay": "golden hour",
+   "terrain": "dunes, ruins, oasis",
+   "landmarks": [
+    "Sandstorm Passage: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of sugar paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "gold",
+     "terracotta",
+     "saffron",
+     "sandstone"
+    ],
+    "types": [
+     "sugar",
+     "corrugated",
+     "kraft"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Hollovel",
+     "role": "guard",
+     "personality": "forgetful",
+     "story": "Hollovel the guard is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Velpip",
+     "role": "archaeologist",
+     "personality": "patient",
+     "story": "Velpip knows a secret of Sandstorm Passage but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "lizard",
+    "eagle",
+    "camel"
+   ],
+   "activities": [
+    "Cross the dunes",
+    "Uncover buried ruins"
+   ],
+   "quests": [
+    {
+     "id": "p210-main",
+     "title": "Restore Sandstorm Passage",
+     "giver": "Hollovel",
+     "kind": "deliver",
+     "summary": "Help Hollovel restore the creases of Sandstorm Passage."
+    },
+    {
+     "id": "p210-side",
+     "title": "Velpip's request",
+     "giver": "Velpip",
+     "kind": "talk",
+     "summary": "A small favour for Velpip the archaeologist."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Antique pattern card of Sandstorm Passage"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "kite",
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p210-main"
+    ],
+    "opens": [
+     211
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 139,
+    "instruments": [
+     "rolled-scroll reed pipes",
+     "sand-shaker gourds of card"
+    ],
+    "mood": "challenging",
+    "ambience": "soft creasing with lizard calls"
+   },
+   "visualIdentity": "Golden hour over Sandstorm Passage: gold sugar dunes, long amber shadows from each fold, framed by ruins.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 211,
+   "name": "The Ancient Paper Pharaoh’s Tomb",
+   "chapter": 5,
+   "brief": "A royal tomb.",
+   "description": "A royal tomb. Mysterious and large, Ancient Paper Pharaoh’s Tomb is seen at night, built from parchment, corrugated, sugar paper in saffron and sandstone.",
+   "layout": "interior",
+   "tone": "mysterious",
+   "size": "large",
+   "timeOfDay": "night",
+   "terrain": "rooms, shelves, walls",
+   "landmarks": [
+    "Ancient Paper Pharaoh’s Tomb: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of parchment paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "saffron",
+     "sandstone",
+     "gold",
+     "terracotta"
+    ],
+    "types": [
+     "parchment",
+     "corrugated",
+     "sugar"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Pipra",
+     "role": "archaeologist",
+     "personality": "grumpy but kind",
+     "story": "Pipra the archaeologist is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Oriell",
+     "role": "caravan leader",
+     "personality": "mischievous",
+     "story": "Oriell knows a secret of Ancient Paper Pharaoh’s Tomb but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "jerboa",
+    "scorpion",
+    "falcon"
+   ],
+   "activities": [
+    "Search shelves and rooms",
+    "Unfold the hidden room"
+   ],
+   "quests": [
+    {
+     "id": "p211-main",
+     "title": "Restore Ancient Paper Pharaoh’s Tomb",
+     "giver": "Pipra",
+     "kind": "collect",
+     "summary": "Help Pipra restore the creases of Ancient Paper Pharaoh’s Tomb."
+    },
+    {
+     "id": "p211-side",
+     "title": "Oriell's request",
+     "giver": "Oriell",
+     "kind": "talk",
+     "summary": "A small favour for Oriell the caravan leader."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Sparkling charm of Ancient Paper Pharaoh’s Tomb"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p211-main"
+    ],
+    "opens": [
+     212
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 88,
+    "instruments": [
+     "parchment frame drums",
+     "sand-shaker gourds of card"
+    ],
+    "mood": "mysterious",
+    "ambience": "paper rustle with jerboa calls"
+   },
+   "visualIdentity": "Night over Ancient Paper Pharaoh’s Tomb: saffron parchment rooms, lantern-lit paper glowing from inside, framed by shelves.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 212,
+   "name": "The Golden Scorpion Valley",
+   "chapter": 5,
+   "brief": "A desert creature habitat.",
+   "description": "A desert creature habitat. Festive and medium, Golden Scorpion Valley is seen under an overcast sky, built from kraft, corrugated, sugar paper in gold and sandstone.",
+   "layout": "dunes",
+   "tone": "festive",
+   "size": "medium",
+   "timeOfDay": "overcast",
+   "terrain": "dunes, ruins, oasis",
+   "landmarks": [
+    "Golden Scorpion Valley: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of kraft paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "gold",
+     "sandstone",
+     "terracotta",
+     "lapis blue"
+    ],
+    "types": [
+     "kraft",
+     "corrugated",
+     "sugar"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Wrenwren",
+     "role": "water-keeper",
+     "personality": "shy",
+     "story": "Wrenwren the water-keeper is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Tobrue",
+     "role": "potter",
+     "personality": "proud",
+     "story": "Tobrue knows a secret of Golden Scorpion Valley but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "scorpion",
+    "eagle",
+    "camel"
+   ],
+   "activities": [
+    "Cross the dunes",
+    "Uncover buried ruins"
+   ],
+   "quests": [
+    {
+     "id": "p212-main",
+     "title": "Restore Golden Scorpion Valley",
+     "giver": "Wrenwren",
+     "kind": "talk",
+     "summary": "Help Wrenwren restore the creases of Golden Scorpion Valley."
+    },
+    {
+     "id": "p212-side",
+     "title": "Tobrue's request",
+     "giver": "Tobrue",
+     "kind": "talk",
+     "summary": "A small favour for Tobrue the potter."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 11,
+    "goldenCrease": 1,
+    "special": "Tiny charm of Golden Scorpion Valley"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p212-main"
+    ],
+    "opens": [
+     213
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 113,
+    "instruments": [
+     "parchment frame drums",
+     "plucked card-string lute"
+    ],
+    "mood": "festive",
+    "ambience": "paper rustle with scorpion calls"
+   },
+   "visualIdentity": "Overcast over Golden Scorpion Valley: gold kraft dunes, soft grey light with no harsh shadows, framed by ruins.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 213,
+   "name": "The Lost Caravanserai",
+   "chapter": 5,
+   "brief": "An abandoned traveller’s inn.",
+   "description": "An abandoned traveller’s inn. Mysterious and medium, Lost Caravanserai is seen at noon, built from papyrus, kraft, sugar paper in lapis blue and terracotta.",
+   "layout": "village",
+   "tone": "mysterious",
+   "size": "medium",
+   "timeOfDay": "noon",
+   "terrain": "streets, houses, square",
+   "landmarks": [
+    "Lost Caravanserai: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of papyrus paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "lapis blue",
+     "terracotta",
+     "saffron",
+     "gold"
+    ],
+    "types": [
+     "papyrus",
+     "kraft",
+     "sugar"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Rueoak",
+     "role": "scribe",
+     "personality": "curious",
+     "story": "Rueoak the scribe is losing a song to the Unfolding."
+    },
+    {
+     "name": "Temzan",
+     "role": "guard",
+     "personality": "chatty",
+     "story": "Temzan knows a secret of Lost Caravanserai but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "jerboa",
+    "camel",
+    "eagle"
+   ],
+   "activities": [
+    "Help the villagers",
+    "Deliveries"
+   ],
+   "quests": [
+    {
+     "id": "p213-main",
+     "title": "Restore Lost Caravanserai",
+     "giver": "Rueoak",
+     "kind": "talk",
+     "summary": "Help Rueoak restore the creases of Lost Caravanserai."
+    },
+    {
+     "id": "p213-side",
+     "title": "Temzan's request",
+     "giver": "Temzan",
+     "kind": "reach",
+     "summary": "A small favour for Temzan the guard."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Pressed stamp of Lost Caravanserai"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p213-main"
+    ],
+    "opens": [
+     214
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 103,
+    "instruments": [
+     "parchment frame drums",
+     "plucked card-string lute"
+    ],
+    "mood": "mysterious",
+    "ambience": "distant page-turns with jerboa calls"
+   },
+   "visualIdentity": "Noon over Lost Caravanserai: lapis blue papyrus streets, flat bright light and short cut-paper shadows, framed by houses.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 214,
+   "name": "The Moonlit Dunes",
+   "chapter": 5,
+   "brief": "A silver desert at night.",
+   "description": "A silver desert at night. Peaceful and medium, Moonlit Dunes is seen by starlight, built from kraft, sugar, papyrus paper in silver and saffron.",
+   "layout": "space",
+   "tone": "peaceful",
+   "size": "medium",
+   "timeOfDay": "starlight",
+   "terrain": "planetoids, star-field, low-gravity",
+   "landmarks": [
+    "Moonlit Dunes: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of kraft paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "silver",
+     "saffron",
+     "lapis blue",
+     "terracotta"
+    ],
+    "types": [
+     "kraft",
+     "sugar",
+     "papyrus"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Rarue",
+     "role": "caravan leader",
+     "personality": "curious",
+     "story": "Rarue the caravan leader is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Daxnim",
+     "role": "water-keeper",
+     "personality": "nervous",
+     "story": "Daxnim knows a secret of Moonlit Dunes but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "scorpion",
+    "camel",
+    "eagle"
+   ],
+   "activities": [
+    "Low-gravity leaps between planetoids",
+    "Star-map puzzle"
+   ],
+   "quests": [
+    {
+     "id": "p214-main",
+     "title": "Restore Moonlit Dunes",
+     "giver": "Rarue",
+     "kind": "reach",
+     "summary": "Help Rarue restore the creases of Moonlit Dunes."
+    },
+    {
+     "id": "p214-side",
+     "title": "Daxnim's request",
+     "giver": "Daxnim",
+     "kind": "collect",
+     "summary": "A small favour for Daxnim the water-keeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Printed bookmark of Moonlit Dunes"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p214-main"
+    ],
+    "opens": [
+     215
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 78,
+    "instruments": [
+     "rolled-scroll reed pipes",
+     "parchment frame drums"
+    ],
+    "mood": "peaceful",
+    "ambience": "fluttering sheets with scorpion calls"
+   },
+   "visualIdentity": "Starlight over Moonlit Dunes: silver kraft planetoids, pin-pricked star sheets overhead, framed by star field.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 215,
+   "name": "The Paper Sphinx",
+   "chapter": 5,
+   "brief": "A giant puzzle guardian.",
+   "description": "A giant puzzle guardian. Challenging and large, Paper Sphinx is seen at dawn, built from corrugated, sugar, papyrus paper in saffron and terracotta.",
+   "layout": "temple",
+   "tone": "challenging",
+   "size": "large",
+   "timeOfDay": "dawn",
+   "terrain": "stepped-temple, courtyard, pillars",
+   "landmarks": [
+    "Paper Sphinx: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of corrugated paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "saffron",
+     "terracotta",
+     "sandstone",
+     "gold"
+    ],
+    "types": [
+     "corrugated",
+     "sugar",
+     "papyrus"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Pellquil",
+     "role": "water-keeper",
+     "personality": "dramatic",
+     "story": "Pellquil the water-keeper is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Quilvel",
+     "role": "astronomer",
+     "personality": "chatty",
+     "story": "Quilvel knows a secret of Paper Sphinx but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "jerboa",
+    "scorpion",
+    "falcon"
+   ],
+   "activities": [
+    "Solve the temple seals",
+    "Climb the stepped faces"
+   ],
+   "quests": [
+    {
+     "id": "p215-main",
+     "title": "Restore Paper Sphinx",
+     "giver": "Pellquil",
+     "kind": "deliver",
+     "summary": "Help Pellquil restore the creases of Paper Sphinx."
+    },
+    {
+     "id": "p215-side",
+     "title": "Quilvel's request",
+     "giver": "Quilvel",
+     "kind": "deliver",
+     "summary": "A small favour for Quilvel the astronomer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 11,
+    "goldenCrease": 1,
+    "special": "Printed seal of Paper Sphinx"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p215-main"
+    ],
+    "opens": [
+     216
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 131,
+    "instruments": [
+     "sand-shaker gourds of card",
+     "parchment frame drums"
+    ],
+    "mood": "challenging",
+    "ambience": "fluttering sheets with jerboa calls"
+   },
+   "visualIdentity": "Dawn over Paper Sphinx: saffron corrugated stepped temple, pink light through tissue clouds, framed by courtyard.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 216,
+   "name": "The Underground Oasis",
+   "chapter": 5,
+   "brief": "A hidden underground paradise.",
+   "description": "A hidden underground paradise. Eerie and small, Underground Oasis is seen at night, built from kraft, parchment, sugar paper in terracotta and lapis blue.",
+   "layout": "lake",
+   "tone": "eerie",
+   "size": "small",
+   "timeOfDay": "night",
+   "terrain": "lake, floating-pads, shore; water as layered blue tissue strips",
+   "landmarks": [
+    "Underground Oasis: the page's centrepiece, folded at grand scale",
+    "a pop-up well of kraft paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "terracotta",
+     "lapis blue",
+     "sandstone",
+     "saffron"
+    ],
+    "types": [
+     "kraft",
+     "parchment",
+     "sugar"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Linpell",
+     "role": "spice merchant",
+     "personality": "shy",
+     "story": "Linpell the spice merchant is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Soravel",
+     "role": "astronomer",
+     "personality": "gentle",
+     "story": "Soravel knows a secret of Underground Oasis but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "fennec fox",
+    "camel",
+    "jerboa"
+   ],
+   "activities": [
+    "Hop across floating pads",
+    "Fish with a paper line"
+   ],
+   "quests": [
+    {
+     "id": "p216-main",
+     "title": "Restore Underground Oasis",
+     "giver": "Linpell",
+     "kind": "deliver",
+     "summary": "Help Linpell restore the creases of Underground Oasis."
+    },
+    {
+     "id": "p216-side",
+     "title": "Soravel's request",
+     "giver": "Soravel",
+     "kind": "deliver",
+     "summary": "A small favour for Soravel the astronomer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Tiny charm of Underground Oasis"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p216-main"
+    ],
+    "opens": [
+     217
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 104,
+    "instruments": [
+     "plucked card-string lute",
+     "sand-shaker gourds of card"
+    ],
+    "mood": "eerie",
+    "ambience": "fluttering sheets with fennec fox calls"
+   },
+   "visualIdentity": "Night over Underground Oasis: terracotta kraft lake, lantern-lit paper glowing from inside, framed by floating pads.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 217,
+   "name": "The Forgotten Observatory",
+   "chapter": 5,
+   "brief": "An ancient star-watching tower.",
+   "description": "An ancient star-watching tower. Mysterious and small, Forgotten Observatory is seen by starlight, built from corrugated, papyrus, sugar paper in sandstone and terracotta.",
+   "layout": "space",
+   "tone": "mysterious",
+   "size": "small",
+   "timeOfDay": "starlight",
+   "terrain": "planetoids, star-field, low-gravity",
+   "landmarks": [
+    "Forgotten Observatory: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of corrugated paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "sandstone",
+     "terracotta",
+     "lapis blue",
+     "saffron"
+    ],
+    "types": [
+     "corrugated",
+     "papyrus",
+     "sugar"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Saboak",
+     "role": "guard",
+     "personality": "wise",
+     "story": "Saboak the guard is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Briba",
+     "role": "spice merchant",
+     "personality": "mischievous",
+     "story": "Briba knows a secret of Forgotten Observatory but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "jerboa",
+    "lizard",
+    "scorpion"
+   ],
+   "activities": [
+    "Low-gravity leaps between planetoids",
+    "Star-map puzzle"
+   ],
+   "quests": [
+    {
+     "id": "p217-main",
+     "title": "Restore Forgotten Observatory",
+     "giver": "Saboak",
+     "kind": "deliver",
+     "summary": "Help Saboak restore the creases of Forgotten Observatory."
+    },
+    {
+     "id": "p217-side",
+     "title": "Briba's request",
+     "giver": "Briba",
+     "kind": "deliver",
+     "summary": "A small favour for Briba the spice merchant."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Printed charm of Forgotten Observatory"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p217-main"
+    ],
+    "opens": [
+     218
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 98,
+    "instruments": [
+     "sand-shaker gourds of card",
+     "plucked card-string lute"
+    ],
+    "mood": "mysterious",
+    "ambience": "distant page-turns with jerboa calls"
+   },
+   "visualIdentity": "Starlight over Forgotten Observatory: sandstone corrugated planetoids, pin-pricked star sheets overhead, framed by star field.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 218,
+   "name": "The Temple of Folded Suns",
+   "chapter": 5,
+   "brief": "A solar puzzle temple.",
+   "description": "A solar puzzle temple. Playful and small, Temple of Folded Suns is seen at dusk, built from sugar, corrugated, kraft paper in sunflower yellow and lapis blue.",
+   "layout": "temple",
+   "tone": "playful",
+   "size": "small",
+   "timeOfDay": "dusk",
+   "terrain": "stepped-temple, courtyard, pillars",
+   "landmarks": [
+    "Temple of Folded Suns: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of sugar paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "sunflower yellow",
+     "lapis blue",
+     "saffron",
+     "gold"
+    ],
+    "types": [
+     "sugar",
+     "corrugated",
+     "kraft"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Gingin",
+     "role": "caravan leader",
+     "personality": "shy",
+     "story": "Gingin the caravan leader is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Maroak",
+     "role": "guard",
+     "personality": "patient",
+     "story": "Maroak knows a secret of Temple of Folded Suns but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "lizard",
+    "falcon",
+    "jerboa"
+   ],
+   "activities": [
+    "Solve the temple seals",
+    "Climb the stepped faces"
+   ],
+   "quests": [
+    {
+     "id": "p218-main",
+     "title": "Restore Temple of Folded Suns",
+     "giver": "Gingin",
+     "kind": "collect",
+     "summary": "Help Gingin restore the creases of Temple of Folded Suns."
+    },
+    {
+     "id": "p218-side",
+     "title": "Maroak's request",
+     "giver": "Maroak",
+     "kind": "talk",
+     "summary": "A small favour for Maroak the guard."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 11,
+    "goldenCrease": 1,
+    "special": "Sparkling charm of Temple of Folded Suns"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p218-main"
+    ],
+    "opens": [
+     219
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 110,
+    "instruments": [
+     "parchment frame drums",
+     "sand-shaker gourds of card"
+    ],
+    "mood": "playful",
+    "ambience": "soft creasing with lizard calls"
+   },
+   "visualIdentity": "Dusk over Temple of Folded Suns: sunflower yellow sugar stepped temple, purple sky of layered sheets, framed by courtyard.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 219,
+   "name": "The Desert Waterways",
+   "chapter": 5,
+   "brief": "A network of paper canals.",
+   "description": "A network of paper canals. Playful and small, Desert Waterways is seen at dusk, built from corrugated, kraft, papyrus paper in sandstone and terracotta.",
+   "layout": "riverbank",
+   "tone": "playful",
+   "size": "small",
+   "timeOfDay": "dusk",
+   "terrain": "river, banks, island; water as layered blue tissue strips",
+   "landmarks": [
+    "Desert Waterways: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of corrugated paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "sandstone",
+     "terracotta",
+     "gold",
+     "lapis blue"
+    ],
+    "types": [
+     "corrugated",
+     "kraft",
+     "papyrus"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Itotob",
+     "role": "guard",
+     "personality": "brave",
+     "story": "Itotob the guard is losing a song to the Unfolding."
+    },
+    {
+     "name": "Orikai",
+     "role": "astronomer",
+     "personality": "mischievous",
+     "story": "Orikai knows a secret of Desert Waterways but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "eagle",
+    "scarab",
+    "lizard"
+   ],
+   "activities": [
+    "Follow the river to its source",
+    "Ferry passengers"
+   ],
+   "quests": [
+    {
+     "id": "p219-main",
+     "title": "Restore Desert Waterways",
+     "giver": "Itotob",
+     "kind": "talk",
+     "summary": "Help Itotob restore the creases of Desert Waterways."
+    },
+    {
+     "id": "p219-side",
+     "title": "Orikai's request",
+     "giver": "Orikai",
+     "kind": "deliver",
+     "summary": "A small favour for Orikai the astronomer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Antique bookmark of Desert Waterways"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p219-main"
+    ],
+    "opens": [
+     220
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 100,
+    "instruments": [
+     "parchment frame drums",
+     "rolled-scroll reed pipes"
+    ],
+    "mood": "playful",
+    "ambience": "paper rustle with eagle calls"
+   },
+   "visualIdentity": "Dusk over Desert Waterways: sandstone corrugated river, purple sky of layered sheets, framed by banks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 220,
+   "name": "The Royal Sand Gardens",
+   "chapter": 5,
+   "brief": "A palace garden.",
+   "description": "A palace garden. Epic and large, Royal Sand Gardens is seen at dusk, built from parchment, kraft, corrugated paper in saffron and sandstone.",
+   "layout": "temple",
+   "tone": "epic",
+   "size": "large",
+   "timeOfDay": "dusk",
+   "terrain": "stepped-temple, courtyard, pillars",
+   "landmarks": [
+    "Royal Sand Gardens: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of parchment paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "saffron",
+     "sandstone",
+     "terracotta",
+     "gold"
+    ],
+    "types": [
+     "parchment",
+     "kraft",
+     "corrugated"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Ashdax",
+     "role": "spice merchant",
+     "personality": "shy",
+     "story": "Ashdax the spice merchant is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Veltem",
+     "role": "guard",
+     "personality": "gentle",
+     "story": "Veltem knows a secret of Royal Sand Gardens but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "scarab",
+    "fennec fox",
+    "jerboa"
+   ],
+   "activities": [
+    "Solve the temple seals",
+    "Climb the stepped faces"
+   ],
+   "quests": [
+    {
+     "id": "p220-main",
+     "title": "Restore Royal Sand Gardens",
+     "giver": "Ashdax",
+     "kind": "reach",
+     "summary": "Help Ashdax restore the creases of Royal Sand Gardens."
+    },
+    {
+     "id": "p220-side",
+     "title": "Veltem's request",
+     "giver": "Veltem",
+     "kind": "collect",
+     "summary": "A small favour for Veltem the guard."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Antique seal of Royal Sand Gardens"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p220-main"
+    ],
+    "opens": [
+     221
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 134,
+    "instruments": [
+     "plucked card-string lute",
+     "sand-shaker gourds of card"
+    ],
+    "mood": "epic",
+    "ambience": "fluttering sheets with scarab calls"
+   },
+   "visualIdentity": "Dusk over Royal Sand Gardens: saffron parchment stepped temple, purple sky of layered sheets, framed by courtyard.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 221,
+   "name": "The Canyon of Red Paper",
+   "chapter": 5,
+   "brief": "A deep red canyon.",
+   "description": "A deep red canyon. Playful and small, Canyon of Red Paper is seen in the afternoon, built from papyrus, kraft, parchment paper in scarlet and lapis blue.",
+   "layout": "canyon",
+   "tone": "playful",
+   "size": "small",
+   "timeOfDay": "afternoon",
+   "terrain": "trench, walls, arches; water as layered blue tissue strips",
+   "landmarks": [
+    "Canyon of Red Paper: the page's centrepiece, folded at grand scale",
+    "a pop-up well of papyrus paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "scarlet",
+     "lapis blue",
+     "terracotta",
+     "sandstone"
+    ],
+    "types": [
+     "papyrus",
+     "kraft",
+     "parchment"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Kaivel",
+     "role": "guard",
+     "personality": "brave",
+     "story": "Kaivel the guard is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Tobfen",
+     "role": "water-keeper",
+     "personality": "mischievous",
+     "story": "Tobfen knows a secret of Canyon of Red Paper but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "scarab",
+    "eagle",
+    "fennec fox"
+   ],
+   "activities": [
+    "Cross the trench",
+    "Swing between arches"
+   ],
+   "quests": [
+    {
+     "id": "p221-main",
+     "title": "Restore Canyon of Red Paper",
+     "giver": "Kaivel",
+     "kind": "reach",
+     "summary": "Help Kaivel restore the creases of Canyon of Red Paper."
+    },
+    {
+     "id": "p221-side",
+     "title": "Tobfen's request",
+     "giver": "Tobfen",
+     "kind": "talk",
+     "summary": "A small favour for Tobfen the water-keeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Sparkling bookmark of Canyon of Red Paper"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p221-main"
+    ],
+    "opens": [
+     222
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 107,
+    "instruments": [
+     "plucked card-string lute",
+     "parchment frame drums"
+    ],
+    "mood": "playful",
+    "ambience": "fluttering sheets with scarab calls"
+   },
+   "visualIdentity": "Afternoon over Canyon of Red Paper: scarlet papyrus trench, warm side-light on every fold, framed by walls.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 222,
+   "name": "The Ancient Market",
+   "chapter": 5,
+   "brief": "A busy historical marketplace.",
+   "description": "A busy historical marketplace. Mysterious and small, Ancient Market is seen at night, built from kraft, sugar, parchment paper in lapis blue and saffron.",
+   "layout": "city",
+   "tone": "mysterious",
+   "size": "small",
+   "timeOfDay": "night",
+   "terrain": "grid-streets, blocks, plaza, rooftops",
+   "landmarks": [
+    "Ancient Market: the page's centrepiece, folded at grand scale",
+    "a pop-up well of kraft paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "lapis blue",
+     "saffron",
+     "gold",
+     "sandstone"
+    ],
+    "types": [
+     "kraft",
+     "sugar",
+     "parchment"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Rarue",
+     "role": "water-keeper",
+     "personality": "forgetful",
+     "story": "Rarue the water-keeper is losing a song to the Unfolding."
+    },
+    {
+     "name": "Oaknim",
+     "role": "potter",
+     "personality": "chatty",
+     "story": "Oaknim knows a secret of Ancient Market but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "falcon",
+    "camel",
+    "fennec fox"
+   ],
+   "activities": [
+    "Help residents across districts",
+    "Rooftop route"
+   ],
+   "quests": [
+    {
+     "id": "p222-main",
+     "title": "Restore Ancient Market",
+     "giver": "Rarue",
+     "kind": "reach",
+     "summary": "Help Rarue restore the creases of Ancient Market."
+    },
+    {
+     "id": "p222-side",
+     "title": "Oaknim's request",
+     "giver": "Oaknim",
+     "kind": "collect",
+     "summary": "A small favour for Oaknim the potter."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Printed bookmark of Ancient Market"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "lantern"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p222-main"
+    ],
+    "opens": [
+     223
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 112,
+    "instruments": [
+     "plucked card-string lute",
+     "rolled-scroll reed pipes"
+    ],
+    "mood": "mysterious",
+    "ambience": "fluttering sheets with falcon calls"
+   },
+   "visualIdentity": "Night over Ancient Market: lapis blue kraft grid streets, lantern-lit paper glowing from inside, framed by blocks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 223,
+   "name": "The Buried City",
+   "chapter": 5,
+   "brief": "A lost civilization beneath the sand.",
+   "description": "A lost civilization beneath the sand. Eerie and small, Buried City is seen in a storm, built from kraft, sugar, papyrus paper in terracotta and saffron.",
+   "layout": "caves",
+   "tone": "eerie",
+   "size": "small",
+   "timeOfDay": "storm",
+   "terrain": "tunnels, chambers, roof",
+   "landmarks": [
+    "Buried City: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of kraft paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "terracotta",
+     "saffron",
+     "gold",
+     "sandstone"
+    ],
+    "types": [
+     "kraft",
+     "sugar",
+     "papyrus"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Marlo",
+     "role": "spice merchant",
+     "personality": "forgetful",
+     "story": "Marlo the spice merchant is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Nimra",
+     "role": "guard",
+     "personality": "patient",
+     "story": "Nimra knows a secret of Buried City but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "fennec fox",
+    "eagle",
+    "lizard"
+   ],
+   "activities": [
+    "Light the dark tunnels",
+    "Squeeze through narrow folds"
+   ],
+   "quests": [
+    {
+     "id": "p223-main",
+     "title": "Restore Buried City",
+     "giver": "Marlo",
+     "kind": "deliver",
+     "summary": "Help Marlo restore the creases of Buried City."
+    },
+    {
+     "id": "p223-side",
+     "title": "Nimra's request",
+     "giver": "Nimra",
+     "kind": "reach",
+     "summary": "A small favour for Nimra the guard."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Pressed seal of Buried City"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p223-main"
+    ],
+    "opens": [
+     224
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 109,
+    "instruments": [
+     "parchment frame drums",
+     "plucked card-string lute"
+    ],
+    "mood": "eerie",
+    "ambience": "soft creasing with fennec fox calls"
+   },
+   "visualIdentity": "Storm over Buried City: terracotta kraft tunnels, flickering paper lightning, framed by chambers.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 224,
+   "name": "The Giant Scarab Temple",
+   "chapter": 5,
+   "brief": "A temple shaped like a beetle.",
+   "description": "A temple shaped like a beetle. Challenging and large, Giant Scarab Temple is seen at dusk, built from sugar, papyrus, kraft paper in terracotta and lapis blue.",
+   "layout": "temple",
+   "tone": "challenging",
+   "size": "large",
+   "timeOfDay": "dusk",
+   "terrain": "stepped-temple, courtyard, pillars",
+   "landmarks": [
+    "Giant Scarab Temple: the page's centrepiece, folded at grand scale",
+    "a pop-up well of sugar paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "terracotta",
+     "lapis blue",
+     "sandstone",
+     "saffron"
+    ],
+    "types": [
+     "sugar",
+     "papyrus",
+     "kraft"
+    ],
+    "pattern": "pinstripe"
+   },
+   "npcs": [
+    {
+     "name": "Brihollo",
+     "role": "water-keeper",
+     "personality": "forgetful",
+     "story": "Brihollo the water-keeper is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Daxsab",
+     "role": "astronomer",
+     "personality": "mischievous",
+     "story": "Daxsab knows a secret of Giant Scarab Temple but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "scarab",
+    "eagle",
+    "camel"
+   ],
+   "activities": [
+    "Solve the temple seals",
+    "Climb the stepped faces"
+   ],
+   "quests": [
+    {
+     "id": "p224-main",
+     "title": "Restore Giant Scarab Temple",
+     "giver": "Brihollo",
+     "kind": "use-fold",
+     "summary": "Help Brihollo restore the creases of Giant Scarab Temple."
+    },
+    {
+     "id": "p224-side",
+     "title": "Daxsab's request",
+     "giver": "Daxsab",
+     "kind": "deliver",
+     "summary": "A small favour for Daxsab the astronomer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Printed pattern card of Giant Scarab Temple"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p224-main"
+    ],
+    "opens": [
+     225
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 144,
+    "instruments": [
+     "plucked card-string lute",
+     "parchment frame drums"
+    ],
+    "mood": "challenging",
+    "ambience": "fluttering sheets with scarab calls"
+   },
+   "visualIdentity": "Dusk over Giant Scarab Temple: terracotta sugar stepped temple, purple sky of layered sheets, framed by courtyard.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 225,
+   "name": "The Paper Mummy’s Maze",
+   "chapter": 5,
+   "brief": "A mysterious tomb labyrinth.",
+   "description": "A mysterious tomb labyrinth. Challenging and large, Paper Mummy’s Maze is seen in the morning, built from parchment, papyrus, corrugated paper in sandstone and gold.",
+   "layout": "maze",
+   "tone": "challenging",
+   "size": "large",
+   "timeOfDay": "morning",
+   "terrain": "maze-walls, centre-goal",
+   "landmarks": [
+    "Paper Mummy’s Maze: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of parchment paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "sandstone",
+     "gold",
+     "saffron",
+     "lapis blue"
+    ],
+    "types": [
+     "parchment",
+     "papyrus",
+     "corrugated"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Fenwren",
+     "role": "caravan leader",
+     "personality": "wise",
+     "story": "Fenwren the caravan leader is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Ruedax",
+     "role": "archaeologist",
+     "personality": "nervous",
+     "story": "Ruedax knows a secret of Paper Mummy’s Maze but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "jerboa",
+    "scarab",
+    "eagle"
+   ],
+   "activities": [
+    "Find the centre of Paper Mummy’s Maze",
+    "Fold-pattern doors that open in sequence"
+   ],
+   "quests": [
+    {
+     "id": "p225-main",
+     "title": "Restore Paper Mummy’s Maze",
+     "giver": "Fenwren",
+     "kind": "use-fold",
+     "summary": "Help Fenwren restore the creases of Paper Mummy’s Maze."
+    },
+    {
+     "id": "p225-side",
+     "title": "Ruedax's request",
+     "giver": "Ruedax",
+     "kind": "collect",
+     "summary": "A small favour for Ruedax the archaeologist."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Tiny ribbon of Paper Mummy’s Maze"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p225-main"
+    ],
+    "opens": [
+     226
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 128,
+    "instruments": [
+     "sand-shaker gourds of card",
+     "rolled-scroll reed pipes"
+    ],
+    "mood": "challenging",
+    "ambience": "paper rustle with jerboa calls"
+   },
+   "visualIdentity": "Morning over Paper Mummy’s Maze: sandstone parchment maze walls, clear light on crisp creases, framed by centre goal.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 226,
+   "name": "The Desert Airship Port",
+   "chapter": 5,
+   "brief": "An airship settlement.",
+   "description": "An airship settlement. Peaceful and small, Desert Airship Port is seen in the golden hour, built from papyrus, parchment, kraft paper in sandstone and lapis blue.",
+   "layout": "sky",
+   "tone": "peaceful",
+   "size": "small",
+   "timeOfDay": "golden hour",
+   "terrain": "floating-islands, cloud-steps, void",
+   "landmarks": [
+    "Desert Airship Port: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of papyrus paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "sandstone",
+     "lapis blue",
+     "terracotta",
+     "saffron"
+    ],
+    "types": [
+     "papyrus",
+     "parchment",
+     "kraft"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Daxmi",
+     "role": "caravan leader",
+     "personality": "brave",
+     "story": "Daxmi the caravan leader is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Ginrue",
+     "role": "potter",
+     "personality": "nervous",
+     "story": "Ginrue knows a secret of Desert Airship Port but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "scorpion",
+    "camel",
+    "scarab"
+   ],
+   "activities": [
+    "Glide between floating islands",
+    "Ride updrafts"
+   ],
+   "quests": [
+    {
+     "id": "p226-main",
+     "title": "Restore Desert Airship Port",
+     "giver": "Daxmi",
+     "kind": "collect",
+     "summary": "Help Daxmi restore the creases of Desert Airship Port."
+    },
+    {
+     "id": "p226-side",
+     "title": "Ginrue's request",
+     "giver": "Ginrue",
+     "kind": "deliver",
+     "summary": "A small favour for Ginrue the potter."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Tiny ribbon of Desert Airship Port"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p226-main"
+    ],
+    "opens": [
+     227
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 74,
+    "instruments": [
+     "parchment frame drums",
+     "sand-shaker gourds of card"
+    ],
+    "mood": "peaceful",
+    "ambience": "distant page-turns with scorpion calls"
+   },
+   "visualIdentity": "Golden hour over Desert Airship Port: sandstone papyrus floating islands, long amber shadows from each fold, framed by cloud steps.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 227,
+   "name": "The Sunken Sand Palace",
+   "chapter": 5,
+   "brief": "A buried royal palace.",
+   "description": "A buried royal palace. Epic and small, Sunken Sand Palace is seen at dawn, built from corrugated, papyrus, parchment paper in gold and sandstone.",
+   "layout": "underwater",
+   "tone": "epic",
+   "size": "small",
+   "timeOfDay": "dawn",
+   "terrain": "seabed, reef, bubbles; water as layered blue tissue strips",
+   "landmarks": [
+    "Sunken Sand Palace: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of corrugated paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "gold",
+     "sandstone",
+     "lapis blue",
+     "terracotta"
+    ],
+    "types": [
+     "corrugated",
+     "papyrus",
+     "parchment"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Ruequil",
+     "role": "guard",
+     "personality": "curious",
+     "story": "Ruequil the guard is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Ellvel",
+     "role": "archaeologist",
+     "personality": "proud",
+     "story": "Ellvel knows a secret of Sunken Sand Palace but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "fennec fox",
+    "scarab",
+    "falcon"
+   ],
+   "activities": [
+    "Dive for lost items",
+    "Follow currents through the reef"
+   ],
+   "quests": [
+    {
+     "id": "p227-main",
+     "title": "Restore Sunken Sand Palace",
+     "giver": "Ruequil",
+     "kind": "collect",
+     "summary": "Help Ruequil restore the creases of Sunken Sand Palace."
+    },
+    {
+     "id": "p227-side",
+     "title": "Ellvel's request",
+     "giver": "Ellvel",
+     "kind": "deliver",
+     "summary": "A small favour for Ellvel the archaeologist."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Tiny bookmark of Sunken Sand Palace"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p227-main"
+    ],
+    "opens": [
+     228
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 134,
+    "instruments": [
+     "parchment frame drums",
+     "rolled-scroll reed pipes"
+    ],
+    "mood": "epic",
+    "ambience": "soft creasing with fennec fox calls"
+   },
+   "visualIdentity": "Dawn over Sunken Sand Palace: gold corrugated seabed, pink light through tissue clouds, framed by reef.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 228,
+   "name": "The Golden Eagle Cliffs",
+   "chapter": 5,
+   "brief": "High desert cliffs.",
+   "description": "High desert cliffs. Epic and large, Golden Eagle Cliffs is seen in the morning, built from kraft, parchment, papyrus paper in gold and sandstone.",
+   "layout": "cliffs",
+   "tone": "epic",
+   "size": "large",
+   "timeOfDay": "morning",
+   "terrain": "terraces, cliff-drop, ledges",
+   "landmarks": [
+    "Golden Eagle Cliffs: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of kraft paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "gold",
+     "sandstone",
+     "terracotta",
+     "saffron"
+    ],
+    "types": [
+     "kraft",
+     "parchment",
+     "papyrus"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Hollosora",
+     "role": "spice merchant",
+     "personality": "forgetful",
+     "story": "Hollosora the spice merchant is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Nimmar",
+     "role": "caravan leader",
+     "personality": "proud",
+     "story": "Nimmar knows a secret of Golden Eagle Cliffs but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "eagle",
+    "camel",
+    "lizard"
+   ],
+   "activities": [
+    "Scale the ledges",
+    "Leap from cliff to cliff"
+   ],
+   "quests": [
+    {
+     "id": "p228-main",
+     "title": "Restore Golden Eagle Cliffs",
+     "giver": "Hollosora",
+     "kind": "reach",
+     "summary": "Help Hollosora restore the creases of Golden Eagle Cliffs."
+    },
+    {
+     "id": "p228-side",
+     "title": "Nimmar's request",
+     "giver": "Nimmar",
+     "kind": "talk",
+     "summary": "A small favour for Nimmar the caravan leader."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Printed charm of Golden Eagle Cliffs"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p228-main"
+    ],
+    "opens": [
+     229
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 133,
+    "instruments": [
+     "parchment frame drums",
+     "plucked card-string lute"
+    ],
+    "mood": "epic",
+    "ambience": "distant page-turns with eagle calls"
+   },
+   "visualIdentity": "Morning over Golden Eagle Cliffs: gold kraft terraces, clear light on crisp creases, framed by cliff drop.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 229,
+   "name": "The Oasis Festival",
+   "chapter": 5,
+   "brief": "A lively desert celebration.",
+   "description": "A lively desert celebration. Festive and medium, Oasis Festival is seen by starlight, built from kraft, corrugated, parchment paper in terracotta and saffron.",
+   "layout": "lake",
+   "tone": "festive",
+   "size": "medium",
+   "timeOfDay": "starlight",
+   "terrain": "lake, floating-pads, shore; water as layered blue tissue strips",
+   "landmarks": [
+    "Oasis Festival: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of kraft paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "terracotta",
+     "saffron",
+     "lapis blue",
+     "sandstone"
+    ],
+    "types": [
+     "kraft",
+     "corrugated",
+     "parchment"
+    ],
+    "pattern": "pinstripe"
+   },
+   "npcs": [
+    {
+     "name": "Soraito",
+     "role": "scribe",
+     "personality": "wise",
+     "story": "Soraito the scribe is losing a song to the Unfolding."
+    },
+    {
+     "name": "Zanba",
+     "role": "caravan leader",
+     "personality": "mischievous",
+     "story": "Zanba knows a secret of Oasis Festival but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "eagle",
+    "falcon",
+    "scarab"
+   ],
+   "activities": [
+    "Hop across floating pads",
+    "Fish with a paper line"
+   ],
+   "quests": [
+    {
+     "id": "p229-main",
+     "title": "Restore Oasis Festival",
+     "giver": "Soraito",
+     "kind": "deliver",
+     "summary": "Help Soraito restore the creases of Oasis Festival."
+    },
+    {
+     "id": "p229-side",
+     "title": "Zanba's request",
+     "giver": "Zanba",
+     "kind": "reach",
+     "summary": "A small favour for Zanba the caravan leader."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 11,
+    "goldenCrease": 1,
+    "special": "Sparkling seal of Oasis Festival"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p229-main"
+    ],
+    "opens": [
+     230
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 86,
+    "instruments": [
+     "rolled-scroll reed pipes",
+     "sand-shaker gourds of card"
+    ],
+    "mood": "festive",
+    "ambience": "paper rustle with eagle calls"
+   },
+   "visualIdentity": "Starlight over Oasis Festival: terracotta kraft lake, pin-pricked star sheets overhead, framed by floating pads.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 230,
+   "name": "The Valley of Giant Fossils",
+   "chapter": 5,
+   "brief": "Prehistoric paper remains.",
+   "description": "Prehistoric paper remains. Festive and large, Valley of Giant Fossils is seen under an overcast sky, built from parchment, papyrus, corrugated paper in sandstone and gold.",
+   "layout": "dunes",
+   "tone": "festive",
+   "size": "large",
+   "timeOfDay": "overcast",
+   "terrain": "dunes, ruins, oasis",
+   "landmarks": [
+    "Valley of Giant Fossils: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of parchment paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "sandstone",
+     "gold",
+     "lapis blue",
+     "saffron"
+    ],
+    "types": [
+     "parchment",
+     "papyrus",
+     "corrugated"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Elltob",
+     "role": "scribe",
+     "personality": "curious",
+     "story": "Elltob the scribe is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Linmar",
+     "role": "caravan leader",
+     "personality": "proud",
+     "story": "Linmar knows a secret of Valley of Giant Fossils but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "jerboa",
+    "eagle",
+    "falcon"
+   ],
+   "activities": [
+    "Cross the dunes",
+    "Uncover buried ruins"
+   ],
+   "quests": [
+    {
+     "id": "p230-main",
+     "title": "Restore Valley of Giant Fossils",
+     "giver": "Elltob",
+     "kind": "reach",
+     "summary": "Help Elltob restore the creases of Valley of Giant Fossils."
+    },
+    {
+     "id": "p230-side",
+     "title": "Linmar's request",
+     "giver": "Linmar",
+     "kind": "collect",
+     "summary": "A small favour for Linmar the caravan leader."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 11,
+    "goldenCrease": 1,
+    "special": "Printed ribbon of Valley of Giant Fossils"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p230-main"
+    ],
+    "opens": [
+     231
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 115,
+    "instruments": [
+     "rolled-scroll reed pipes",
+     "parchment frame drums"
+    ],
+    "mood": "festive",
+    "ambience": "paper rustle with jerboa calls"
+   },
+   "visualIdentity": "Overcast over Valley of Giant Fossils: sandstone parchment dunes, soft grey light with no harsh shadows, framed by ruins.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 231,
+   "name": "The Desert Dragon’s Nest",
+   "chapter": 5,
+   "brief": "A hidden dragon habitat.",
+   "description": "A hidden dragon habitat. Eerie and large, Desert Dragon’s Nest is seen in the morning, built from papyrus, kraft, corrugated paper in gold and terracotta.",
+   "layout": "dunes",
+   "tone": "eerie",
+   "size": "large",
+   "timeOfDay": "morning",
+   "terrain": "dunes, ruins, oasis",
+   "landmarks": [
+    "Desert Dragon’s Nest: the page's centrepiece, folded at grand scale",
+    "a pop-up well of papyrus paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "gold",
+     "terracotta",
+     "sandstone",
+     "saffron"
+    ],
+    "types": [
+     "papyrus",
+     "kraft",
+     "corrugated"
+    ],
+    "pattern": "pinstripe"
+   },
+   "npcs": [
+    {
+     "name": "Ginpip",
+     "role": "water-keeper",
+     "personality": "wise",
+     "story": "Ginpip the water-keeper is losing a song to the Unfolding."
+    },
+    {
+     "name": "Ashkai",
+     "role": "archaeologist",
+     "personality": "chatty",
+     "story": "Ashkai knows a secret of Desert Dragon’s Nest but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "fennec fox",
+    "scarab",
+    "lizard"
+   ],
+   "activities": [
+    "Cross the dunes",
+    "Uncover buried ruins"
+   ],
+   "quests": [
+    {
+     "id": "p231-main",
+     "title": "Restore Desert Dragon’s Nest",
+     "giver": "Ginpip",
+     "kind": "reach",
+     "summary": "Help Ginpip restore the creases of Desert Dragon’s Nest."
+    },
+    {
+     "id": "p231-side",
+     "title": "Ashkai's request",
+     "giver": "Ashkai",
+     "kind": "reach",
+     "summary": "A small favour for Ashkai the archaeologist."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Tiny ribbon of Desert Dragon’s Nest"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p231-main"
+    ],
+    "opens": [
+     232
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 87,
+    "instruments": [
+     "plucked card-string lute",
+     "rolled-scroll reed pipes"
+    ],
+    "mood": "eerie",
+    "ambience": "fluttering sheets with fennec fox calls"
+   },
+   "visualIdentity": "Morning over Desert Dragon’s Nest: gold papyrus dunes, clear light on crisp creases, framed by ruins.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 232,
+   "name": "The Paper Colossus",
+   "chapter": 5,
+   "brief": "A giant folded guardian.",
+   "description": "A giant folded guardian. Epic and enormous, Paper Colossus is seen at night, built from kraft, sugar, corrugated paper in sandstone and lapis blue.",
+   "layout": "temple",
+   "tone": "epic",
+   "size": "enormous",
+   "timeOfDay": "night",
+   "terrain": "stepped-temple, courtyard, pillars",
+   "landmarks": [
+    "Paper Colossus: the page's centrepiece, folded at towering scale",
+    "a pop-up signpost of kraft paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "sandstone",
+     "lapis blue",
+     "gold",
+     "saffron"
+    ],
+    "types": [
+     "kraft",
+     "sugar",
+     "corrugated"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Bahollo",
+     "role": "scribe",
+     "personality": "cheerful",
+     "story": "Bahollo the scribe is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Orikai",
+     "role": "water-keeper",
+     "personality": "mischievous",
+     "story": "Orikai knows a secret of Paper Colossus but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "eagle",
+    "falcon",
+    "camel"
+   ],
+   "activities": [
+    "Solve the temple seals",
+    "Climb the stepped faces"
+   ],
+   "quests": [
+    {
+     "id": "p232-main",
+     "title": "Restore Paper Colossus",
+     "giver": "Bahollo",
+     "kind": "deliver",
+     "summary": "Help Bahollo restore the creases of Paper Colossus."
+    },
+    {
+     "id": "p232-side",
+     "title": "Orikai's request",
+     "giver": "Orikai",
+     "kind": "talk",
+     "summary": "A small favour for Orikai the water-keeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Tiny seal of Paper Colossus"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p232-main"
+    ],
+    "opens": [
+     233
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 133,
+    "instruments": [
+     "parchment frame drums",
+     "rolled-scroll reed pipes"
+    ],
+    "mood": "epic",
+    "ambience": "fluttering sheets with eagle calls"
+   },
+   "visualIdentity": "Night over Paper Colossus: sandstone kraft stepped temple, lantern-lit paper glowing from inside, framed by courtyard.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 233,
+   "name": "The Thousand Lanterns Desert",
+   "chapter": 5,
+   "brief": "A glowing desert night.",
+   "description": "A glowing desert night. Playful and large, Thousand Lanterns Desert is seen at night, built from sugar, corrugated, kraft paper in lantern amber and sandstone.",
+   "layout": "dunes",
+   "tone": "playful",
+   "size": "large",
+   "timeOfDay": "night",
+   "terrain": "dunes, ruins, oasis",
+   "landmarks": [
+    "Thousand Lanterns Desert: the page's centrepiece, folded at grand scale",
+    "a pop-up well of sugar paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "lantern amber",
+     "sandstone",
+     "terracotta",
+     "lapis blue"
+    ],
+    "types": [
+     "sugar",
+     "corrugated",
+     "kraft"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Marlo",
+     "role": "water-keeper",
+     "personality": "forgetful",
+     "story": "Marlo the water-keeper is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Zankai",
+     "role": "potter",
+     "personality": "patient",
+     "story": "Zankai knows a secret of Thousand Lanterns Desert but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "jerboa",
+    "fennec fox",
+    "eagle"
+   ],
+   "activities": [
+    "Cross the dunes",
+    "Uncover buried ruins"
+   ],
+   "quests": [
+    {
+     "id": "p233-main",
+     "title": "Restore Thousand Lanterns Desert",
+     "giver": "Marlo",
+     "kind": "use-fold",
+     "summary": "Help Marlo restore the creases of Thousand Lanterns Desert."
+    },
+    {
+     "id": "p233-side",
+     "title": "Zankai's request",
+     "giver": "Zankai",
+     "kind": "deliver",
+     "summary": "A small favour for Zankai the potter."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Tiny pattern card of Thousand Lanterns Desert"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p233-main"
+    ],
+    "opens": [
+     234
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 108,
+    "instruments": [
+     "plucked card-string lute",
+     "parchment frame drums"
+    ],
+    "mood": "playful",
+    "ambience": "distant page-turns with jerboa calls"
+   },
+   "visualIdentity": "Night over Thousand Lanterns Desert: lantern amber sugar dunes, lantern-lit paper glowing from inside, framed by ruins.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 234,
+   "name": "The Ancient Water Clock",
+   "chapter": 5,
+   "brief": "A puzzle built around water.",
+   "description": "A puzzle built around water. Mysterious and medium, Ancient Water Clock is seen at night, built from papyrus, corrugated, parchment paper in lapis blue and saffron.",
+   "layout": "dunes",
+   "tone": "mysterious",
+   "size": "medium",
+   "timeOfDay": "night",
+   "terrain": "dunes, ruins, oasis",
+   "landmarks": [
+    "Ancient Water Clock: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of papyrus paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "lapis blue",
+     "saffron",
+     "sandstone",
+     "gold"
+    ],
+    "types": [
+     "papyrus",
+     "corrugated",
+     "parchment"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Linpell",
+     "role": "caravan leader",
+     "personality": "shy",
+     "story": "Linpell the caravan leader is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Linpell",
+     "role": "astronomer",
+     "personality": "chatty",
+     "story": "Linpell knows a secret of Ancient Water Clock but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "lizard",
+    "eagle",
+    "camel"
+   ],
+   "activities": [
+    "Cross the dunes",
+    "Uncover buried ruins"
+   ],
+   "quests": [
+    {
+     "id": "p234-main",
+     "title": "Restore Ancient Water Clock",
+     "giver": "Linpell",
+     "kind": "collect",
+     "summary": "Help Linpell restore the creases of Ancient Water Clock."
+    },
+    {
+     "id": "p234-side",
+     "title": "Linpell's request",
+     "giver": "Linpell",
+     "kind": "deliver",
+     "summary": "A small favour for Linpell the astronomer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 11,
+    "goldenCrease": 1,
+    "special": "Printed pattern card of Ancient Water Clock"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p234-main"
+    ],
+    "opens": [
+     235
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 87,
+    "instruments": [
+     "rolled-scroll reed pipes",
+     "sand-shaker gourds of card"
+    ],
+    "mood": "mysterious",
+    "ambience": "paper rustle with lizard calls"
+   },
+   "visualIdentity": "Night over Ancient Water Clock: lapis blue papyrus dunes, lantern-lit paper glowing from inside, framed by ruins.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 235,
+   "name": "The Lost King’s Garden",
+   "chapter": 5,
+   "brief": "An abandoned royal garden.",
+   "description": "An abandoned royal garden. Mysterious and small, Lost King’s Garden is seen in the morning, built from papyrus, sugar, corrugated paper in sandstone and gold.",
+   "layout": "garden",
+   "tone": "mysterious",
+   "size": "small",
+   "timeOfDay": "morning",
+   "terrain": "beds, paths, giant-flowers; water as layered blue tissue strips",
+   "landmarks": [
+    "Lost King’s Garden: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of papyrus paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "sandstone",
+     "gold",
+     "saffron",
+     "lapis blue"
+    ],
+    "types": [
+     "papyrus",
+     "sugar",
+     "corrugated"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Ginell",
+     "role": "archaeologist",
+     "personality": "grumpy but kind",
+     "story": "Ginell the archaeologist is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Fenbri",
+     "role": "astronomer",
+     "personality": "gentle",
+     "story": "Fenbri knows a secret of Lost King’s Garden but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "fennec fox",
+    "camel",
+    "eagle"
+   ],
+   "activities": [
+    "Tend the giant paper flowers",
+    "Petal-platforming"
+   ],
+   "quests": [
+    {
+     "id": "p235-main",
+     "title": "Restore Lost King’s Garden",
+     "giver": "Ginell",
+     "kind": "use-fold",
+     "summary": "Help Ginell restore the creases of Lost King’s Garden."
+    },
+    {
+     "id": "p235-side",
+     "title": "Fenbri's request",
+     "giver": "Fenbri",
+     "kind": "collect",
+     "summary": "A small favour for Fenbri the astronomer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 11,
+    "goldenCrease": 1,
+    "special": "Tiny ribbon of Lost King’s Garden"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p235-main"
+    ],
+    "opens": [
+     236
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 99,
+    "instruments": [
+     "parchment frame drums",
+     "sand-shaker gourds of card"
+    ],
+    "mood": "mysterious",
+    "ambience": "distant page-turns with fennec fox calls"
+   },
+   "visualIdentity": "Morning over Lost King’s Garden: sandstone papyrus beds, clear light on crisp creases, framed by paths.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 236,
+   "name": "The Red Dune Maze",
+   "chapter": 5,
+   "brief": "A twisting sand maze.",
+   "description": "A twisting sand maze. Playful and small, Red Dune Maze is seen under an aurora, built from sugar, parchment, papyrus paper in scarlet and saffron.",
+   "layout": "maze",
+   "tone": "playful",
+   "size": "small",
+   "timeOfDay": "aurora",
+   "terrain": "maze-walls, centre-goal",
+   "landmarks": [
+    "Red Dune Maze: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of sugar paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "scarlet",
+     "saffron",
+     "terracotta",
+     "gold"
+    ],
+    "types": [
+     "sugar",
+     "parchment",
+     "papyrus"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Fensora",
+     "role": "guard",
+     "personality": "brave",
+     "story": "Fensora the guard is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Ginmar",
+     "role": "caravan leader",
+     "personality": "nervous",
+     "story": "Ginmar knows a secret of Red Dune Maze but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "lizard",
+    "camel",
+    "falcon"
+   ],
+   "activities": [
+    "Find the centre of Red Dune Maze",
+    "Fold-pattern doors that open in sequence"
+   ],
+   "quests": [
+    {
+     "id": "p236-main",
+     "title": "Restore Red Dune Maze",
+     "giver": "Fensora",
+     "kind": "use-fold",
+     "summary": "Help Fensora restore the creases of Red Dune Maze."
+    },
+    {
+     "id": "p236-side",
+     "title": "Ginmar's request",
+     "giver": "Ginmar",
+     "kind": "talk",
+     "summary": "A small favour for Ginmar the caravan leader."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Pressed stamp of Red Dune Maze"
+   },
+   "secrets": [
+    "A hidden fold leads to secret page 240."
+   ],
+   "secretOpens": [
+    240
+   ],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p236-main"
+    ],
+    "opens": [
+     237
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 106,
+    "instruments": [
+     "parchment frame drums",
+     "rolled-scroll reed pipes"
+    ],
+    "mood": "playful",
+    "ambience": "paper rustle with lizard calls"
+   },
+   "visualIdentity": "Aurora over Red Dune Maze: scarlet sugar maze walls, ribbons of tissue aurora, framed by centre goal.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 237,
+   "name": "The Canyon Train Station",
+   "chapter": 5,
+   "brief": "A station carved into paper cliffs.",
+   "description": "A station carved into paper cliffs. Cosy and medium, Canyon Train Station is seen under an overcast sky, built from sugar, kraft, parchment paper in gold and lapis blue.",
+   "layout": "canyon",
+   "tone": "cosy",
+   "size": "medium",
+   "timeOfDay": "overcast",
+   "terrain": "trench, walls, arches; water as layered blue tissue strips",
+   "landmarks": [
+    "Canyon Train Station: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of sugar paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "gold",
+     "lapis blue",
+     "sandstone",
+     "terracotta"
+    ],
+    "types": [
+     "sugar",
+     "kraft",
+     "parchment"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Zanash",
+     "role": "archaeologist",
+     "personality": "wise",
+     "story": "Zanash the archaeologist is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Brimar",
+     "role": "potter",
+     "personality": "mischievous",
+     "story": "Brimar knows a secret of Canyon Train Station but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "falcon",
+    "fennec fox",
+    "jerboa"
+   ],
+   "activities": [
+    "Cross the trench",
+    "Swing between arches"
+   ],
+   "quests": [
+    {
+     "id": "p237-main",
+     "title": "Restore Canyon Train Station",
+     "giver": "Zanash",
+     "kind": "use-fold",
+     "summary": "Help Zanash restore the creases of Canyon Train Station."
+    },
+    {
+     "id": "p237-side",
+     "title": "Brimar's request",
+     "giver": "Brimar",
+     "kind": "talk",
+     "summary": "A small favour for Brimar the potter."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Sparkling ribbon of Canyon Train Station"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p237-main"
+    ],
+    "opens": [
+     238
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 80,
+    "instruments": [
+     "plucked card-string lute",
+     "rolled-scroll reed pipes"
+    ],
+    "mood": "cosy",
+    "ambience": "soft creasing with falcon calls"
+   },
+   "visualIdentity": "Overcast over Canyon Train Station: gold sugar trench, soft grey light with no harsh shadows, framed by walls.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 238,
+   "name": "The Desert Library Tower",
+   "chapter": 5,
+   "brief": "A tower full of ancient knowledge.",
+   "description": "A tower full of ancient knowledge. Eerie and medium, Desert Library Tower is seen in the morning, built from kraft, sugar, papyrus paper in lapis blue and sandstone.",
+   "layout": "tower",
+   "tone": "eerie",
+   "size": "medium",
+   "timeOfDay": "morning",
+   "terrain": "central-tower, spiral-platforms",
+   "landmarks": [
+    "Desert Library Tower: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of kraft paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "lapis blue",
+     "sandstone",
+     "gold",
+     "saffron"
+    ],
+    "types": [
+     "kraft",
+     "sugar",
+     "papyrus"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Oakhollo",
+     "role": "guard",
+     "personality": "shy",
+     "story": "Oakhollo the guard is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Misab",
+     "role": "potter",
+     "personality": "nervous",
+     "story": "Misab knows a secret of Desert Library Tower but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "scorpion",
+    "eagle",
+    "lizard"
+   ],
+   "activities": [
+    "Climb to the top",
+    "Restore the light or mechanism at the summit"
+   ],
+   "quests": [
+    {
+     "id": "p238-main",
+     "title": "Restore Desert Library Tower",
+     "giver": "Oakhollo",
+     "kind": "talk",
+     "summary": "Help Oakhollo restore the creases of Desert Library Tower."
+    },
+    {
+     "id": "p238-side",
+     "title": "Misab's request",
+     "giver": "Misab",
+     "kind": "talk",
+     "summary": "A small favour for Misab the potter."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Tiny pattern card of Desert Library Tower"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p238-main"
+    ],
+    "opens": [
+     239
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 116,
+    "instruments": [
+     "plucked card-string lute",
+     "sand-shaker gourds of card"
+    ],
+    "mood": "eerie",
+    "ambience": "fluttering sheets with scorpion calls"
+   },
+   "visualIdentity": "Morning over Desert Library Tower: lapis blue kraft central tower, clear light on crisp creases, framed by spiral platforms.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 239,
+   "name": "The Golden Beetle Race",
+   "chapter": 5,
+   "brief": "A desert racing challenge.",
+   "description": "A desert racing challenge. Challenging and large, Golden Beetle Race is seen under an overcast sky, built from corrugated, parchment, kraft paper in gold and lapis blue.",
+   "layout": "raceway",
+   "tone": "challenging",
+   "size": "large",
+   "timeOfDay": "overcast",
+   "terrain": "loop-track, checkpoints, jumps",
+   "landmarks": [
+    "Golden Beetle Race: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of corrugated paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "gold",
+     "lapis blue",
+     "saffron",
+     "terracotta"
+    ],
+    "types": [
+     "corrugated",
+     "parchment",
+     "kraft"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Ashell",
+     "role": "guard",
+     "personality": "dramatic",
+     "story": "Ashell the guard is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Ellmar",
+     "role": "spice merchant",
+     "personality": "mischievous",
+     "story": "Ellmar knows a secret of Golden Beetle Race but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "camel",
+    "fennec fox",
+    "jerboa"
+   ],
+   "activities": [
+    "Timed race against a local champion",
+    "Shortcut-hunting"
+   ],
+   "quests": [
+    {
+     "id": "p239-main",
+     "title": "Restore Golden Beetle Race",
+     "giver": "Ashell",
+     "kind": "reach",
+     "summary": "Help Ashell restore the creases of Golden Beetle Race."
+    },
+    {
+     "id": "p239-side",
+     "title": "Ellmar's request",
+     "giver": "Ellmar",
+     "kind": "deliver",
+     "summary": "A small favour for Ellmar the spice merchant."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Antique pattern card of Golden Beetle Race"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p239-main"
+    ],
+    "opens": [
+     241
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 146,
+    "instruments": [
+     "parchment frame drums",
+     "sand-shaker gourds of card"
+    ],
+    "mood": "challenging",
+    "ambience": "distant page-turns with camel calls"
+   },
+   "visualIdentity": "Overcast over Golden Beetle Race: gold corrugated loop track, soft grey light with no harsh shadows, framed by checkpoints.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 240,
+   "name": "The Temple of Hidden Doors",
+   "chapter": 5,
+   "brief": "A secret-door puzzle.",
+   "description": "A secret-door puzzle. Mysterious and large, Temple of Hidden Doors is seen at dusk, built from corrugated, sugar, papyrus paper in lapis blue and sandstone.",
+   "layout": "maze",
+   "tone": "mysterious",
+   "size": "large",
+   "timeOfDay": "dusk",
+   "terrain": "maze-walls, centre-goal",
+   "landmarks": [
+    "Temple of Hidden Doors: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of corrugated paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "lapis blue",
+     "sandstone",
+     "gold",
+     "terracotta"
+    ],
+    "types": [
+     "corrugated",
+     "sugar",
+     "papyrus"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Orirue",
+     "role": "guard",
+     "personality": "forgetful",
+     "story": "Orirue the guard is losing a song to the Unfolding."
+    },
+    {
+     "name": "Velquil",
+     "role": "caravan leader",
+     "personality": "patient",
+     "story": "Velquil knows a secret of Temple of Hidden Doors but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "fennec fox",
+    "jerboa",
+    "camel"
+   ],
+   "activities": [
+    "Find the centre of Temple of Hidden Doors",
+    "Fold-pattern doors that open in sequence"
+   ],
+   "quests": [
+    {
+     "id": "p240-main",
+     "title": "Restore Temple of Hidden Doors",
+     "giver": "Orirue",
+     "kind": "talk",
+     "summary": "Help Orirue restore the creases of Temple of Hidden Doors."
+    },
+    {
+     "id": "p240-side",
+     "title": "Velquil's request",
+     "giver": "Velquil",
+     "kind": "reach",
+     "summary": "A small favour for Velquil the caravan leader."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Antique charm of Temple of Hidden Doors"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p240-main"
+    ],
+    "opens": [
+     241
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 101,
+    "instruments": [
+     "plucked card-string lute",
+     "parchment frame drums"
+    ],
+    "mood": "mysterious",
+    "ambience": "fluttering sheets with fennec fox calls"
+   },
+   "visualIdentity": "Dusk over Temple of Hidden Doors: lapis blue corrugated maze walls, purple sky of layered sheets, framed by centre goal.",
+   "cinematic": true,
+   "secretPage": true,
+   "secretFrom": 236,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 241,
+   "name": "The Desert Whale",
+   "chapter": 5,
+   "brief": "A gigantic buried creature.",
+   "description": "A gigantic buried creature. Eerie and large, Desert Whale is seen under an aurora, built from parchment, papyrus, corrugated paper in terracotta and lapis blue.",
+   "layout": "dunes",
+   "tone": "eerie",
+   "size": "large",
+   "timeOfDay": "aurora",
+   "terrain": "dunes, ruins, oasis",
+   "landmarks": [
+    "Desert Whale: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of parchment paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "terracotta",
+     "lapis blue",
+     "saffron",
+     "sandstone"
+    ],
+    "types": [
+     "parchment",
+     "papyrus",
+     "corrugated"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Rabri",
+     "role": "spice merchant",
+     "personality": "dramatic",
+     "story": "Rabri the spice merchant is losing a song to the Unfolding."
+    },
+    {
+     "name": "Orivel",
+     "role": "astronomer",
+     "personality": "gentle",
+     "story": "Orivel knows a secret of Desert Whale but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "eagle",
+    "jerboa",
+    "fennec fox"
+   ],
+   "activities": [
+    "Cross the dunes",
+    "Uncover buried ruins"
+   ],
+   "quests": [
+    {
+     "id": "p241-main",
+     "title": "Restore Desert Whale",
+     "giver": "Rabri",
+     "kind": "talk",
+     "summary": "Help Rabri restore the creases of Desert Whale."
+    },
+    {
+     "id": "p241-side",
+     "title": "Orivel's request",
+     "giver": "Orivel",
+     "kind": "talk",
+     "summary": "A small favour for Orivel the astronomer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Pressed bookmark of Desert Whale"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p241-main"
+    ],
+    "opens": [
+     242
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 111,
+    "instruments": [
+     "sand-shaker gourds of card",
+     "plucked card-string lute"
+    ],
+    "mood": "eerie",
+    "ambience": "paper rustle with eagle calls"
+   },
+   "visualIdentity": "Aurora over Desert Whale: terracotta parchment dunes, ribbons of tissue aurora, framed by ruins.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 242,
+   "name": "The Paper Falcon Sanctuary",
+   "chapter": 5,
+   "brief": "A bird sanctuary.",
+   "description": "A bird sanctuary. Cosy and medium, Paper Falcon Sanctuary is seen under an overcast sky, built from papyrus, sugar, kraft paper in gold and sandstone.",
+   "layout": "meadow",
+   "tone": "cosy",
+   "size": "medium",
+   "timeOfDay": "overcast",
+   "terrain": "rolling-hills, flower-patches, hollow",
+   "landmarks": [
+    "Paper Falcon Sanctuary: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of papyrus paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "gold",
+     "sandstone",
+     "lapis blue",
+     "saffron"
+    ],
+    "types": [
+     "papyrus",
+     "sugar",
+     "kraft"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Quilba",
+     "role": "archaeologist",
+     "personality": "dramatic",
+     "story": "Quilba the archaeologist is losing a song to the Unfolding."
+    },
+    {
+     "name": "Daxoak",
+     "role": "water-keeper",
+     "personality": "mischievous",
+     "story": "Daxoak knows a secret of Paper Falcon Sanctuary but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "falcon",
+    "scorpion",
+    "fennec fox"
+   ],
+   "activities": [
+    "Explore the open meadow",
+    "Gather scattered fold-notes"
+   ],
+   "quests": [
+    {
+     "id": "p242-main",
+     "title": "Restore Paper Falcon Sanctuary",
+     "giver": "Quilba",
+     "kind": "reach",
+     "summary": "Help Quilba restore the creases of Paper Falcon Sanctuary."
+    },
+    {
+     "id": "p242-side",
+     "title": "Daxoak's request",
+     "giver": "Daxoak",
+     "kind": "deliver",
+     "summary": "A small favour for Daxoak the water-keeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Pressed seal of Paper Falcon Sanctuary"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p242-main"
+    ],
+    "opens": [
+     243
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 79,
+    "instruments": [
+     "plucked card-string lute",
+     "sand-shaker gourds of card"
+    ],
+    "mood": "cosy",
+    "ambience": "fluttering sheets with falcon calls"
+   },
+   "visualIdentity": "Overcast over Paper Falcon Sanctuary: gold papyrus rolling hills, soft grey light with no harsh shadows, framed by flower patches.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 243,
+   "name": "The Forgotten Royal Road",
+   "chapter": 5,
+   "brief": "An ancient travel route.",
+   "description": "An ancient travel route. Mysterious and small, Forgotten Royal Road is seen under an aurora, built from sugar, corrugated, parchment paper in sandstone and gold.",
+   "layout": "dunes",
+   "tone": "mysterious",
+   "size": "small",
+   "timeOfDay": "aurora",
+   "terrain": "dunes, ruins, oasis",
+   "landmarks": [
+    "Forgotten Royal Road: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of sugar paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "sandstone",
+     "gold",
+     "lapis blue",
+     "terracotta"
+    ],
+    "types": [
+     "sugar",
+     "corrugated",
+     "parchment"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Pellhollo",
+     "role": "archaeologist",
+     "personality": "grumpy but kind",
+     "story": "Pellhollo the archaeologist is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Daxtob",
+     "role": "caravan leader",
+     "personality": "chatty",
+     "story": "Daxtob knows a secret of Forgotten Royal Road but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "lizard",
+    "fennec fox",
+    "eagle"
+   ],
+   "activities": [
+    "Cross the dunes",
+    "Uncover buried ruins"
+   ],
+   "quests": [
+    {
+     "id": "p243-main",
+     "title": "Restore Forgotten Royal Road",
+     "giver": "Pellhollo",
+     "kind": "deliver",
+     "summary": "Help Pellhollo restore the creases of Forgotten Royal Road."
+    },
+    {
+     "id": "p243-side",
+     "title": "Daxtob's request",
+     "giver": "Daxtob",
+     "kind": "reach",
+     "summary": "A small favour for Daxtob the caravan leader."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Sparkling ribbon of Forgotten Royal Road"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p243-main"
+    ],
+    "opens": [
+     244
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 93,
+    "instruments": [
+     "sand-shaker gourds of card",
+     "plucked card-string lute"
+    ],
+    "mood": "mysterious",
+    "ambience": "fluttering sheets with lizard calls"
+   },
+   "visualIdentity": "Aurora over Forgotten Royal Road: sandstone sugar dunes, ribbons of tissue aurora, framed by ruins.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 244,
+   "name": "The Starfall Pyramid",
+   "chapter": 5,
+   "brief": "A pyramid beneath a starry sky.",
+   "description": "A pyramid beneath a starry sky. Cosy and medium, Starfall Pyramid is seen at night, built from kraft, parchment, corrugated paper in terracotta and gold.",
+   "layout": "caves",
+   "tone": "cosy",
+   "size": "medium",
+   "timeOfDay": "night",
+   "terrain": "tunnels, chambers, roof",
+   "landmarks": [
+    "Starfall Pyramid: the page's centrepiece, folded at grand scale",
+    "a pop-up well of kraft paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "terracotta",
+     "gold",
+     "sandstone",
+     "lapis blue"
+    ],
+    "types": [
+     "kraft",
+     "parchment",
+     "corrugated"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Marpell",
+     "role": "astronomer",
+     "personality": "dramatic",
+     "story": "Marpell the astronomer is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Oriba",
+     "role": "archaeologist",
+     "personality": "proud",
+     "story": "Oriba knows a secret of Starfall Pyramid but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "lizard",
+    "jerboa",
+    "scorpion"
+   ],
+   "activities": [
+    "Light the dark tunnels",
+    "Squeeze through narrow folds"
+   ],
+   "quests": [
+    {
+     "id": "p244-main",
+     "title": "Restore Starfall Pyramid",
+     "giver": "Marpell",
+     "kind": "talk",
+     "summary": "Help Marpell restore the creases of Starfall Pyramid."
+    },
+    {
+     "id": "p244-side",
+     "title": "Oriba's request",
+     "giver": "Oriba",
+     "kind": "deliver",
+     "summary": "A small favour for Oriba the archaeologist."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 11,
+    "goldenCrease": 1,
+    "special": "Sparkling seal of Starfall Pyramid"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p244-main"
+    ],
+    "opens": [
+     245
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 84,
+    "instruments": [
+     "sand-shaker gourds of card",
+     "plucked card-string lute"
+    ],
+    "mood": "cosy",
+    "ambience": "soft creasing with lizard calls"
+   },
+   "visualIdentity": "Night over Starfall Pyramid: terracotta kraft tunnels, lantern-lit paper glowing from inside, framed by chambers.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 245,
+   "name": "The Sandcastle Kingdom",
+   "chapter": 5,
+   "brief": "An enormous paper castle world.",
+   "description": "An enormous paper castle world. Festive and large, Sandcastle Kingdom is seen in the afternoon, built from kraft, parchment, papyrus paper in saffron and terracotta.",
+   "layout": "temple",
+   "tone": "festive",
+   "size": "large",
+   "timeOfDay": "afternoon",
+   "terrain": "stepped-temple, courtyard, pillars",
+   "landmarks": [
+    "Sandcastle Kingdom: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of kraft paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "saffron",
+     "terracotta",
+     "sandstone",
+     "gold"
+    ],
+    "types": [
+     "kraft",
+     "parchment",
+     "papyrus"
+    ],
+    "pattern": "pinstripe"
+   },
+   "npcs": [
+    {
+     "name": "Midax",
+     "role": "archaeologist",
+     "personality": "brave",
+     "story": "Midax the archaeologist is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Nimkai",
+     "role": "scribe",
+     "personality": "gentle",
+     "story": "Nimkai knows a secret of Sandcastle Kingdom but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "fennec fox",
+    "lizard",
+    "scorpion"
+   ],
+   "activities": [
+    "Solve the temple seals",
+    "Climb the stepped faces"
+   ],
+   "quests": [
+    {
+     "id": "p245-main",
+     "title": "Restore Sandcastle Kingdom",
+     "giver": "Midax",
+     "kind": "reach",
+     "summary": "Help Midax restore the creases of Sandcastle Kingdom."
+    },
+    {
+     "id": "p245-side",
+     "title": "Nimkai's request",
+     "giver": "Nimkai",
+     "kind": "talk",
+     "summary": "A small favour for Nimkai the scribe."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Antique seal of Sandcastle Kingdom"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p245-main"
+    ],
+    "opens": [
+     246
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 87,
+    "instruments": [
+     "plucked card-string lute",
+     "sand-shaker gourds of card"
+    ],
+    "mood": "festive",
+    "ambience": "distant page-turns with fennec fox calls"
+   },
+   "visualIdentity": "Afternoon over Sandcastle Kingdom: saffron kraft stepped temple, warm side-light on every fold, framed by courtyard.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 246,
+   "name": "The Underground River",
+   "chapter": 5,
+   "brief": "A hidden river beneath the dunes.",
+   "description": "A hidden river beneath the dunes. Eerie and large, Underground River is seen in the mist, built from papyrus, sugar, parchment paper in gold and terracotta.",
+   "layout": "riverbank",
+   "tone": "eerie",
+   "size": "large",
+   "timeOfDay": "mist",
+   "terrain": "river, banks, island; water as layered blue tissue strips",
+   "landmarks": [
+    "Underground River: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of papyrus paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "gold",
+     "terracotta",
+     "sandstone",
+     "saffron"
+    ],
+    "types": [
+     "papyrus",
+     "sugar",
+     "parchment"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Zanash",
+     "role": "guard",
+     "personality": "forgetful",
+     "story": "Zanash the guard is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Orioak",
+     "role": "water-keeper",
+     "personality": "chatty",
+     "story": "Orioak knows a secret of Underground River but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "camel",
+    "eagle",
+    "scorpion"
+   ],
+   "activities": [
+    "Follow the river to its source",
+    "Ferry passengers"
+   ],
+   "quests": [
+    {
+     "id": "p246-main",
+     "title": "Restore Underground River",
+     "giver": "Zanash",
+     "kind": "reach",
+     "summary": "Help Zanash restore the creases of Underground River."
+    },
+    {
+     "id": "p246-side",
+     "title": "Orioak's request",
+     "giver": "Orioak",
+     "kind": "talk",
+     "summary": "A small favour for Orioak the water-keeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 11,
+    "goldenCrease": 1,
+    "special": "Pressed charm of Underground River"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p246-main"
+    ],
+    "opens": [
+     247
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 95,
+    "instruments": [
+     "plucked card-string lute",
+     "parchment frame drums"
+    ],
+    "mood": "eerie",
+    "ambience": "paper rustle with camel calls"
+   },
+   "visualIdentity": "Mist over Underground River: gold papyrus river, tracing-paper mist layers, framed by banks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 247,
+   "name": "The Palace of a Thousand Rooms",
+   "chapter": 5,
+   "brief": "A huge palace maze.",
+   "description": "A huge palace maze. Mysterious and enormous, Palace of a Thousand Rooms is seen at dawn, built from kraft, sugar, papyrus paper in terracotta and saffron.",
+   "layout": "maze",
+   "tone": "mysterious",
+   "size": "enormous",
+   "timeOfDay": "dawn",
+   "terrain": "maze-walls, centre-goal",
+   "landmarks": [
+    "Palace of a Thousand Rooms: the page's centrepiece, folded at towering scale",
+    "a pop-up well of kraft paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "terracotta",
+     "saffron",
+     "sandstone",
+     "gold"
+    ],
+    "types": [
+     "kraft",
+     "sugar",
+     "papyrus"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Zanell",
+     "role": "potter",
+     "personality": "wise",
+     "story": "Zanell the potter is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Sorahollo",
+     "role": "caravan leader",
+     "personality": "gentle",
+     "story": "Sorahollo knows a secret of Palace of a Thousand Rooms but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "lizard",
+    "eagle",
+    "falcon"
+   ],
+   "activities": [
+    "Find the centre of Palace of a Thousand Rooms",
+    "Fold-pattern doors that open in sequence"
+   ],
+   "quests": [
+    {
+     "id": "p247-main",
+     "title": "Restore Palace of a Thousand Rooms",
+     "giver": "Zanell",
+     "kind": "reach",
+     "summary": "Help Zanell restore the creases of Palace of a Thousand Rooms."
+    },
+    {
+     "id": "p247-side",
+     "title": "Sorahollo's request",
+     "giver": "Sorahollo",
+     "kind": "collect",
+     "summary": "A small favour for Sorahollo the caravan leader."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Printed seal of Palace of a Thousand Rooms"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p247-main"
+    ],
+    "opens": [
+     248
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 107,
+    "instruments": [
+     "sand-shaker gourds of card",
+     "plucked card-string lute"
+    ],
+    "mood": "mysterious",
+    "ambience": "soft creasing with lizard calls"
+   },
+   "visualIdentity": "Dawn over Palace of a Thousand Rooms: terracotta kraft maze walls, pink light through tissue clouds, framed by centre goal.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 248,
+   "name": "The Desert’s Edge",
+   "chapter": 5,
+   "brief": "A dramatic cliffside world.",
+   "description": "A dramatic cliffside world. Cosy and small, Desert’s Edge is seen under an overcast sky, built from parchment, kraft, sugar paper in gold and terracotta.",
+   "layout": "cliffs",
+   "tone": "cosy",
+   "size": "small",
+   "timeOfDay": "overcast",
+   "terrain": "terraces, cliff-drop, ledges",
+   "landmarks": [
+    "Desert’s Edge: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of parchment paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "gold",
+     "terracotta",
+     "saffron",
+     "sandstone"
+    ],
+    "types": [
+     "parchment",
+     "kraft",
+     "sugar"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Balo",
+     "role": "archaeologist",
+     "personality": "curious",
+     "story": "Balo the archaeologist is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Velell",
+     "role": "scribe",
+     "personality": "chatty",
+     "story": "Velell knows a secret of Desert’s Edge but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "jerboa",
+    "scarab",
+    "fennec fox"
+   ],
+   "activities": [
+    "Scale the ledges",
+    "Leap from cliff to cliff"
+   ],
+   "quests": [
+    {
+     "id": "p248-main",
+     "title": "Restore Desert’s Edge",
+     "giver": "Balo",
+     "kind": "use-fold",
+     "summary": "Help Balo restore the creases of Desert’s Edge."
+    },
+    {
+     "id": "p248-side",
+     "title": "Velell's request",
+     "giver": "Velell",
+     "kind": "talk",
+     "summary": "A small favour for Velell the scribe."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Printed charm of Desert’s Edge"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p248-main"
+    ],
+    "opens": [
+     249
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 75,
+    "instruments": [
+     "sand-shaker gourds of card",
+     "plucked card-string lute"
+    ],
+    "mood": "cosy",
+    "ambience": "fluttering sheets with jerboa calls"
+   },
+   "visualIdentity": "Overcast over Desert’s Edge: gold parchment terraces, soft grey light with no harsh shadows, framed by cliff drop.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 249,
+   "name": "The Ancient King’s Trial",
+   "chapter": 5,
+   "brief": "A final royal challenge.",
+   "description": "A final royal challenge. Mysterious and medium, Ancient King’s Trial is seen in a storm, built from papyrus, kraft, corrugated paper in saffron and sandstone.",
+   "layout": "arena",
+   "tone": "mysterious",
+   "size": "medium",
+   "timeOfDay": "storm",
+   "terrain": "ring, stands, centre-stage",
+   "landmarks": [
+    "Ancient King’s Trial: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of papyrus paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "saffron",
+     "sandstone",
+     "terracotta",
+     "gold"
+    ],
+    "types": [
+     "papyrus",
+     "kraft",
+     "corrugated"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Daxtem",
+     "role": "scribe",
+     "personality": "forgetful",
+     "story": "Daxtem the scribe is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Holloito",
+     "role": "astronomer",
+     "personality": "proud",
+     "story": "Holloito knows a secret of Ancient King’s Trial but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "lizard",
+    "scarab",
+    "falcon"
+   ],
+   "activities": [
+    "Face the page's trial",
+    "Cross the turning page"
+   ],
+   "quests": [
+    {
+     "id": "p249-main",
+     "title": "Restore Ancient King’s Trial",
+     "giver": "Daxtem",
+     "kind": "reach",
+     "summary": "Help Daxtem restore the creases of Ancient King’s Trial."
+    },
+    {
+     "id": "p249-side",
+     "title": "Holloito's request",
+     "giver": "Holloito",
+     "kind": "deliver",
+     "summary": "A small favour for Holloito the astronomer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Tiny pattern card of Ancient King’s Trial"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "lantern"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p249-main"
+    ],
+    "opens": [
+     250
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 99,
+    "instruments": [
+     "plucked card-string lute",
+     "sand-shaker gourds of card"
+    ],
+    "mood": "mysterious",
+    "ambience": "fluttering sheets with lizard calls"
+   },
+   "visualIdentity": "Storm over Ancient King’s Trial: saffron papyrus ring, flickering paper lightning, framed by stands.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 250,
+   "name": "The Golden Book Gateway",
+   "chapter": 5,
+   "brief": "The desert chapter’s grand exit.",
+   "description": "The desert chapter’s grand exit. Epic and large, Golden Book Gateway is seen in the mist, built from sugar, papyrus, kraft paper in gold and lapis blue.",
+   "layout": "arena",
+   "tone": "epic",
+   "size": "large",
+   "timeOfDay": "mist",
+   "terrain": "ring, stands, centre-stage",
+   "landmarks": [
+    "Golden Book Gateway: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of sugar paper",
+    "the page exit: a great turning page"
+   ],
+   "paper": {
+    "palette": [
+     "gold",
+     "lapis blue",
+     "terracotta",
+     "sandstone"
+    ],
+    "types": [
+     "sugar",
+     "papyrus",
+     "kraft"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Oritem",
+     "role": "archaeologist",
+     "personality": "forgetful",
+     "story": "Oritem the archaeologist is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Quilell",
+     "role": "scribe",
+     "personality": "patient",
+     "story": "Quilell knows a secret of Golden Book Gateway but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "eagle",
+    "fennec fox",
+    "lizard"
+   ],
+   "activities": [
+    "Face the page's trial",
+    "Cross the turning page"
+   ],
+   "quests": [
+    {
+     "id": "p250-main",
+     "title": "Restore Golden Book Gateway",
+     "giver": "Oritem",
+     "kind": "deliver",
+     "summary": "Help Oritem restore the creases of Golden Book Gateway."
+    },
+    {
+     "id": "p250-side",
+     "title": "Quilell's request",
+     "giver": "Quilell",
+     "kind": "deliver",
+     "summary": "A small favour for Quilell the scribe."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Antique charm of Golden Book Gateway"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "major-turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p250-main"
+    ],
+    "opens": [
+     251
+    ]
+   },
+   "music": {
+    "scale": "phrygian dominant",
+    "tempo": 123,
+    "instruments": [
+     "sand-shaker gourds of card",
+     "plucked card-string lute"
+    ],
+    "mood": "epic",
+    "ambience": "fluttering sheets with eagle calls"
+   },
+   "visualIdentity": "Mist over Golden Book Gateway: gold sugar ring, tracing-paper mist layers, framed by stands.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  }
+ ]
+}

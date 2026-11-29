@@ -1,0 +1,16 @@
+{
+  "notes": "Cinematic text. 'intro' plays on first arrival (letterboxed, skippable), 'outro' when the page's main quest completes. Chapter openers (pages 1, 51, 101, ...) use 'chapters'. Other cinematic pages get a title card from their catalogue entry.",
+  "pages": {
+    "1": {"intro": ["Somewhere, an enormous book lies open.", "Five hundred pages. Five hundred worlds, folded by a hand no one remembers.", "On the very first page, a small sheet of paper begins to unfold..."],
+          "outro": ["The meadow rustles. Its creases hold again.", "But far away, deeper in the book, other pages are going quiet."]},
+    "2": {"intro": ["Page Two: The Whispering Forest.", "Here the trees remember a shape older than any other."], "outro": ["Corner to corner. Petal. Pull the wings.", "For the first time, Pip feels the wind as a crane does."]},
+    "3": {"intro": ["Page Three: Origami Riverbank.", "Paper and deep water have never been friends."], "outro": ["A boat is just a sheet that decided to float."]},
+    "4": {"intro": ["Page Four: The Little Folded Village.", "A village is a story many people tell together. If they forget who lives where, it comes apart."], "outro": ["Every letter delivered. Every house remembers its name."]},
+    "5": {"intro": ["Page Five: Butterfly Garden.", "Where wingbeats sound like turning pages."], "outro": ["Beyond the Great Rose, the edge of the page curls up, waiting.", "Pages Six to Fifty are only sketched so far. The Book is still being folded."]}
+  },
+  "chapters": {
+    "1": "Chapter One: The First Folds", "2": "Chapter Two: The Wild Paper Lands", "3": "Chapter Three: The Paper Seas", "4": "Chapter Four: The Frozen Folds",
+    "5": "Chapter Five: The Deserts and Ancient Kingdoms", "6": "Chapter Six: The Great Paper Cities", "7": "Chapter Seven: The Impossible Worlds",
+    "8": "Chapter Eight: The Sky and Space", "9": "Chapter Nine: The Ancient Paper Mysteries", "10": "Chapter Ten: The Final Folds"
+  }
+}

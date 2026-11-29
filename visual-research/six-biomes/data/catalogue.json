@@ -1,0 +1,77 @@
+{
+  "note": "The six biomes and 36 mini-levels exactly as approved by the user. Queries are search terms used to find references; they are not part of the catalogue.",
+  "biomes": [
+    {
+      "id": "whispering-woods", "name": "The Whispering Woods",
+      "queries": ["low poly forest", "low poly fantasy forest", "lowpoly forest scene", "low poly enchanted forest", "stylized low poly woods"],
+      "levels": [
+        { "id": "little-acorn-village", "name": "Little Acorn Village", "queries": ["low poly village", "low poly cottage", "low poly fantasy house", "low poly tree house village"] },
+        { "id": "mushroom-hollow", "name": "Mushroom Hollow", "queries": ["low poly mushroom", "low poly mushroom house", "low poly mushroom forest", "lowpoly giant mushrooms"] },
+        { "id": "crystal-waterfalls", "name": "Crystal Waterfalls", "queries": ["low poly waterfall", "low poly crystal", "lowpoly waterfall island", "low poly crystals cave"] },
+        { "id": "forgotten-temple", "name": "Forgotten Temple", "queries": ["low poly temple", "low poly ruins", "low poly forest temple", "low poly shrine"] },
+        { "id": "breezy-meadow", "name": "Breezy Meadow", "queries": ["low poly meadow", "low poly windmill", "low poly flowers field", "low poly grass hills"] },
+        { "id": "the-hollow-tree", "name": "The Hollow Tree", "queries": ["low poly big tree", "low poly tree house", "low poly giant tree", "low poly hollow tree"] }
+      ]
+    },
+    {
+      "id": "lost-wilds", "name": "The Lost Wilds",
+      "queries": ["low poly jungle", "low poly tropical island", "lowpoly jungle scene", "low poly dinosaur", "low poly rainforest"],
+      "levels": [
+        { "id": "giant-fern-valley", "name": "Giant Fern Valley", "queries": ["low poly fern", "low poly prehistoric", "low poly valley", "low poly jungle plants"] },
+        { "id": "ancient-nesting-grounds", "name": "Ancient Nesting Grounds", "queries": ["low poly nest", "low poly dinosaur egg", "low poly pterodactyl", "low poly bird nest"] },
+        { "id": "the-vine-bridges", "name": "The Vine Bridges", "queries": ["low poly rope bridge", "low poly bridge jungle", "low poly hanging bridge", "low poly wooden bridge"] },
+        { "id": "sunken-ruins", "name": "Sunken Ruins", "queries": ["low poly underwater ruins", "low poly sunken", "low poly ruins water", "low poly atlantis"] },
+        { "id": "the-sleeping-giant-tree", "name": "The Sleeping Giant Tree", "queries": ["low poly giant tree", "low poly ancient tree", "low poly tree of life", "low poly world tree"] },
+        { "id": "the-hidden-lagoon", "name": "The Hidden Lagoon", "queries": ["low poly lagoon", "low poly beach island", "low poly tropical lagoon", "low poly island water"] }
+      ]
+    },
+    {
+      "id": "frozen-hours", "name": "The Frozen Hours",
+      "queries": ["low poly snow", "low poly winter", "low poly snowy mountains", "lowpoly winter scene", "low poly ice"],
+      "levels": [
+        { "id": "snowflake-village", "name": "Snowflake Village", "queries": ["low poly winter village", "low poly snow house", "low poly winter cabin", "low poly christmas village"] },
+        { "id": "frozen-lake", "name": "Frozen Lake", "queries": ["low poly frozen lake", "low poly ice lake", "low poly winter lake", "low poly ice fishing"] },
+        { "id": "crystal-ice-caves", "name": "Crystal Ice Caves", "queries": ["low poly ice cave", "low poly ice crystal", "low poly cave", "low poly crystal cave"] },
+        { "id": "the-windy-peaks", "name": "The Windy Peaks", "queries": ["low poly mountain", "low poly snowy peak", "low poly mountains", "low poly cliff snow"] },
+        { "id": "the-forgotten-observatory", "name": "The Forgotten Observatory", "queries": ["low poly observatory", "low poly telescope", "low poly tower", "low poly astronomy"] },
+        { "id": "the-frozen-forest", "name": "The Frozen Forest", "queries": ["low poly snow forest", "low poly pine trees snow", "low poly winter forest", "low poly snowy trees"] }
+      ]
+    },
+    {
+      "id": "forgotten-sands", "name": "The Forgotten Sands",
+      "queries": ["low poly desert", "low poly desert scene", "lowpoly desert canyon", "low poly egypt", "low poly pyramid"],
+      "levels": [
+        { "id": "golden-dunes", "name": "Golden Dunes", "queries": ["low poly dunes", "low poly sand dunes", "low poly desert landscape", "low poly camel"] },
+        { "id": "sunstone-oasis", "name": "Sunstone Oasis", "queries": ["low poly oasis", "low poly palm tree", "low poly desert oasis", "low poly well desert"] },
+        { "id": "buried-city", "name": "Buried City", "queries": ["low poly desert city", "low poly arabian city", "low poly desert town", "low poly ancient city"] },
+        { "id": "the-glass-canyon", "name": "The Glass Canyon", "queries": ["low poly canyon", "low poly rocks canyon", "low poly mesa", "low poly crystal rock"] },
+        { "id": "ancient-clockwork-temple", "name": "Ancient Clockwork Temple", "queries": ["low poly clockwork", "low poly gears", "low poly clock tower", "low poly steampunk"] },
+        { "id": "the-underground-kingdom", "name": "The Underground Kingdom", "queries": ["low poly underground", "low poly dwarf city", "low poly mine", "low poly cave city"] }
+      ]
+    },
+    {
+      "id": "broken-future", "name": "The Broken Future",
+      "queries": ["low poly city", "low poly futuristic city", "low poly sci-fi city", "lowpoly post apocalyptic", "low poly overgrown city"],
+      "levels": [
+        { "id": "overgrown-city", "name": "Overgrown City", "queries": ["low poly overgrown", "low poly abandoned city", "low poly ruined city", "low poly post apocalyptic city"] },
+        { "id": "skybridge-district", "name": "Skybridge District", "queries": ["low poly skyscraper", "low poly futuristic building", "low poly sci-fi bridge", "low poly floating city"] },
+        { "id": "abandoned-transit-station", "name": "Abandoned Transit Station", "queries": ["low poly train station", "low poly subway", "low poly train", "low poly monorail"] },
+        { "id": "the-energy-gardens", "name": "The Energy Gardens", "queries": ["low poly solar panel", "low poly greenhouse", "low poly wind turbine", "low poly sci-fi garden"] },
+        { "id": "broken-time-tower", "name": "Broken Time Tower", "queries": ["low poly clock tower", "low poly sci-fi tower", "low poly tower ruins", "low poly broken tower"] },
+        { "id": "the-research-archives", "name": "The Research Archives", "queries": ["low poly library", "low poly server room", "low poly bookshelf", "low poly archive"] }
+      ]
+    },
+    {
+      "id": "hidden-laboratory", "name": "The Hidden Laboratory",
+      "queries": ["low poly laboratory", "low poly sci-fi lab", "low poly lab", "lowpoly sci-fi interior", "low poly science"],
+      "levels": [
+        { "id": "forgotten-entrance", "name": "Forgotten Entrance", "queries": ["low poly bunker", "low poly sci-fi door", "low poly entrance", "low poly hatch"] },
+        { "id": "experiment-chambers", "name": "Experiment Chambers", "queries": ["low poly lab equipment", "low poly test tube", "low poly chemistry", "low poly capsule"] },
+        { "id": "the-observation-wing", "name": "The Observation Wing", "queries": ["low poly sci-fi room", "low poly control room", "low poly window room", "low poly space station interior"] },
+        { "id": "the-corrupted-storage", "name": "The Corrupted Storage", "queries": ["low poly warehouse", "low poly crates", "low poly storage room", "low poly glowing crystal"] },
+        { "id": "the-underground-facility", "name": "The Underground Facility", "queries": ["low poly facility", "low poly underground base", "low poly sci-fi corridor", "low poly industrial"] },
+        { "id": "the-original-experiment-room", "name": "The Original Experiment Room", "queries": ["low poly reactor", "low poly portal", "low poly time machine", "low poly machine"] }
+      ]
+    }
+  ]
+}

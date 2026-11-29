@@ -1,0 +1,54 @@
+{
+ "chapters": [
+  {
+   "n": 1,
+   "title": "The First Folds",
+   "theme": "The beginning of the adventure."
+  },
+  {
+   "n": 2,
+   "title": "The Wild Paper Lands",
+   "theme": "Forests, wildlife and untamed nature."
+  },
+  {
+   "n": 3,
+   "title": "The Paper Seas",
+   "theme": "Oceans, islands and underwater worlds."
+  },
+  {
+   "n": 4,
+   "title": "The Frozen Folds",
+   "theme": "Snow, ice and winter kingdoms."
+  },
+  {
+   "n": 5,
+   "title": "The Deserts and Ancient Kingdoms",
+   "theme": "Deserts, pyramids and lost civilizations."
+  },
+  {
+   "n": 6,
+   "title": "The Great Paper Cities",
+   "theme": "Huge settlements and civilizations."
+  },
+  {
+   "n": 7,
+   "title": "The Impossible Worlds",
+   "theme": "Surreal, magical and physics-bending worlds."
+  },
+  {
+   "n": 8,
+   "title": "The Sky and Space",
+   "theme": "Clouds, stars, planets and flight."
+  },
+  {
+   "n": 9,
+   "title": "The Ancient Paper Mysteries",
+   "theme": "Legends, secrets and forgotten history."
+  },
+  {
+   "n": 10,
+   "title": "The Final Folds",
+   "theme": "Endgame worlds, ultimate discoveries and the book’s secrets."
+  }
+ ]
+}

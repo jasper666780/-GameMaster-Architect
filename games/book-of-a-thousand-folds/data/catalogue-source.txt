@@ -1,0 +1,511 @@
+# Source catalogue: exactly as given in the brief. Format: number|name|description. Chapters: "## n|title|theme".
+## 1|The First Folds|The beginning of the adventure.
+1|Paperwood Meadow|A peaceful folded-paper meadow.
+2|The Whispering Forest|Trees that rustle like paper.
+3|Origami Riverbank|A winding blue-paper river.
+4|The Little Folded Village|A village of paper houses.
+5|Butterfly Garden|Giant colourful paper butterflies.
+6|The Windmill Hills|Folded windmills on rolling hills.
+7|The Paper Rabbit Fields|A rabbit-filled landscape.
+8|The Sunflower Maze|Enormous folded sunflowers.
+9|The Floating Leaf Lake|Giant floating paper leaves.
+10|The First Bridge|A world of folded crossings.
+11|The Paper Mushroom Grove|Oversized paper mushrooms.
+12|The Acorn Village|Tiny paper homes beneath trees.
+13|The Whispering Waterfall|A layered-paper waterfall.
+14|The Origami Orchard|Trees bearing paper fruit.
+15|The Cloud Meadow|Puffy folded-paper clouds.
+16|The Foxglove Trail|A winding flower-covered path.
+17|The Singing Bird Cliffs|Paper birds nesting on cliffs.
+18|The Folded Wind Caves|Wind-filled paper caves.
+19|The Golden Wheat Fields|Waves of golden paper.
+20|The Hidden Garden Gate|A secret garden entrance.
+21|The Paper Pond|A peaceful pond with paper fish.
+22|The Sleeping Giant Tree|A gigantic folded tree.
+23|The Rabbit Burrows|A network of paper tunnels.
+24|The Little Clock Tower|A village built around a clock.
+25|The Rainbow Hill|A colourful layered-paper mountain.
+26|The Lost Picnic|A giant abandoned picnic scene.
+27|The Origami Farm|A farm run by paper humans.
+28|The Lantern Woods|Glowing folded-paper lanterns.
+29|The Paper Windstorm|A world of powerful gusts.
+30|The Three Bridges|A puzzle of connected crossings.
+31|The Deer Sanctuary|A peaceful paper wildlife reserve.
+32|The Forgotten Playground|A paper playground.
+33|The Paper Train Station|A tiny folded railway.
+34|The Honeycomb Village|Hexagonal paper buildings.
+35|The Bluebell Forest|A forest of blue paper flowers.
+36|The Falling Petal Valley|A valley of drifting petals.
+37|The Paper Kite Cliffs|A windy kite-flying landscape.
+38|The Old Storybook Shop|A shop full of mysterious books.
+39|The Sleeping Butterfly|A giant folded butterfly.
+40|The Crooked Path|A maze of twisting paper trails.
+41|The Paper Lighthouse|A lighthouse overlooking the sea.
+42|The Forgotten Footbridge|A broken bridge puzzle.
+43|The Origami Picnic Park|A lively paper recreation area.
+44|The Moonflower Garden|Flowers that glow at night.
+45|The Little Paper Castle|A small castle with secrets.
+46|The Meadow of a Thousand Folds|A landscape of intricate folds.
+47|The Hidden Burrow Kingdom|A subterranean animal settlement.
+48|The Paper Wind Festival|A village festival.
+49|The First Great Page Turn|The first major page transition.
+50|The Gateway to the Next Chapter|A mysterious paper doorway.
+## 2|The Wild Paper Lands|Forests, wildlife and untamed nature.
+51|The Emerald Fold Forest|A vast green-paper forest.
+52|The Fox Kingdom|A woodland ruled by paper foxes.
+53|The Deerheart Mountains|Mountain paths and wildlife.
+54|The Thousand-Bird Canopy|A forest above the clouds.
+55|The Paper Bear Territory|A wilderness of giant bears.
+56|The Butterfly Kingdom|A colourful butterfly civilization.
+57|The Hollow Tree City|A city inside a folded tree.
+58|The Mossy Paper Ravine|A deep green-paper canyon.
+59|The Rabbit Queen’s Garden|A royal animal garden.
+60|The Lost Wolf Trail|A mysterious woodland route.
+61|The Giant Fern Jungle|Enormous folded ferns.
+62|The Sleeping Turtle Island|An island shaped like a turtle.
+63|The Paper Elephant Plains|Wide wildlife grasslands.
+64|The Crane Migration|A sky filled with flying cranes.
+65|The Crocodile Marsh|A folded-paper swamp.
+66|The Secret Bird Library|A library hidden in a tree.
+67|The Red Panda Forest|A forest of paper red pandas.
+68|The Hanging Vine World|A vertical jungle.
+69|The Owl’s Observatory|A tree-top stargazing tower.
+70|The Ancient Root Maze|A maze beneath giant trees.
+71|The Paper Tiger Sanctuary|A protected tiger wilderness.
+72|The Rainforest of Folded Leaves|A dense tropical forest.
+73|The Golden Ant Colony|A miniature underground civilization.
+74|The Giant Snail Garden|A world of enormous paper snails.
+75|The Singing Frog Swamp|A musical wetland.
+76|The Paper Peacock Palace|A palace with feather-like folds.
+77|The Wildflower Ocean|A sea of paper flowers.
+78|The Mountain Goat Pass|Steep climbing challenges.
+79|The Sleeping Dragonwood|A mysterious dragon forest.
+80|The Paper Bee Kingdom|A world of paper hives.
+81|The Firefly Valley|A glowing night-time valley.
+82|The Lost Animal Caravan|A travelling animal settlement.
+83|The Crystal-Free Caverns|Colourful layered-paper caves.
+84|The Giant Nest City|A city built from paper nests.
+85|The Snowy Fox Woods|A snowy woodland.
+86|The Ancient Stag Temple|A shrine guarded by deer.
+87|The Spiderweb Canopy|A world of delicate paper webs.
+88|The Wild River Gorge|A dangerous river crossing.
+89|The Hidden Panther Valley|A secret animal habitat.
+90|The Paper Dinosaur Reserve|A prehistoric paper wilderness.
+91|The Featherfall Mountains|Mountains covered in paper feathers.
+92|The Butterfly Observatory|A research station.
+93|The Forgotten Forest Temple|An ancient woodland temple.
+94|The Wild Animal Market|A bustling animal settlement.
+95|The Great Nesting Grounds|A huge bird habitat.
+96|The Whispering Animal Woods|A forest full of talking creatures.
+97|The Giant Flower Jungle|Oversized folded flowers.
+98|The Forest of Moving Trees|Trees that rearrange themselves.
+99|The Wild Kingdom Summit|A challenging mountain peak.
+100|The Heart of the Wild|A legendary wildlife sanctuary.
+## 3|The Paper Seas|Oceans, islands and underwater worlds.
+101|The Folded Ocean|An endless blue-paper sea.
+102|The Thousand-Island Sea|Hundreds of tiny paper islands.
+103|The Coral Paper Kingdom|Layered coral structures.
+104|The Lighthouse Archipelago|Islands linked by lighthouses.
+105|The Paper Pirate Cove|A pirate settlement.
+106|The Sunken Storybook|A submerged giant book.
+107|The Seahorse Gardens|Gardens filled with paper seahorses.
+108|The Great Whale Passage|A route through giant whale-shaped cliffs.
+109|The Paper Jellyfish Deep|A glowing underwater world.
+110|The Pearl Palace|A palace made of layered paper shells.
+111|The Lost Shipyard|An abandoned paper shipbuilding town.
+112|The Floating Market|A market of drifting paper boats.
+113|The Stormy Paper Sea|A world of giant paper waves.
+114|The Turtleback Islands|Islands shaped like turtles.
+115|The Underwater City|A complete paper ocean civilization.
+116|The Mermaid Fold Lagoon|A lagoon inhabited by paper merfolk.
+117|The Sunken Clock Tower|A submerged clock tower.
+118|The Sea Dragon Trench|A deep-sea dragon habitat.
+119|The Floating Lantern Sea|A glowing night-time ocean.
+120|The Paper Submarine Station|An underwater exploration base.
+121|The Blue Whale Cathedral|A vast whale-shaped structure.
+122|The Seaweed Forest|A forest of folded paper plants.
+123|The Lost Treasure Reef|A treasure-filled reef.
+124|The Paper Dolphin Bay|A dolphin-filled bay.
+125|The Shipwreck Maze|A maze of sunken ships.
+126|The Giant Crab Fortress|A fortress guarded by paper crabs.
+127|The Moonlit Coast|A silver-paper shoreline.
+128|The Frozen Sea|An ocean covered in folded ice.
+129|The Coral Maze|A twisting coral labyrinth.
+130|The Sea Turtle Sanctuary|A protected marine world.
+131|The Floating City of Sails|A city of paper sailing vessels.
+132|The Ocean Observatory|A giant underwater research dome.
+133|The Deep Blue Library|A submerged library.
+134|The Whirlpool Islands|Islands surrounded by spinning paper waves.
+135|The Rainbow Reef|A colourful coral world.
+136|The Paper Kraken’s Graveyard|A mysterious giant-creature landscape.
+137|The Sea Glass-Free Shore|A shoreline of coloured paper fragments.
+138|The Hidden Underwater Tunnel|A secret ocean passage.
+139|The Great Wave Arena|A surfing and traversal challenge.
+140|The Lighthouse Keeper’s Island|A lonely island with a story.
+141|The Floating Forest|Trees growing on paper rafts.
+142|The Sunken Royal Fleet|A fleet of lost paper ships.
+143|The Ocean’s Paper Heart|A mysterious deep-sea chamber.
+144|The Pearl Diver Village|An underwater settlement.
+145|The Singing Shell Caverns|Musical shell-shaped caves.
+146|The Great Paper Current|A fast-moving water challenge.
+147|The Island of a Thousand Boats|A boat-filled island.
+148|The Sea Dragon’s Nest|A legendary creature’s home.
+149|The Last Lighthouse|A remote final beacon.
+150|The Ocean Page Gateway|A grand ocean exit.
+## 4|The Frozen Folds|Snow, ice and winter kingdoms.
+151|Snowflake Valley|A valley of giant folded snowflakes.
+152|The Paper Glacier|A towering layered-paper glacier.
+153|The Frozen Village|A snowy paper settlement.
+154|The Ice Palace|A magnificent folded palace.
+155|The Penguin Kingdom|A penguin civilization.
+156|The Northern Lights|A glowing folded-sky world.
+157|The Snow Rabbit Woods|A snowy animal forest.
+158|The Frozen Waterfall|A waterfall frozen into paper layers.
+159|The Ice Bridge Labyrinth|A slippery bridge puzzle.
+160|The Snowflake Cathedral|A gigantic snowflake-shaped temple.
+161|The Polar Bear Coast|A frozen wildlife coastline.
+162|The Frosted Pine Forest|A forest of snow-covered paper trees.
+163|The Winter Festival Town|A lively snowy village.
+164|The Crystal Paper Caves|Glittering folded caves.
+165|The Snowboard Mountains|A mountain sports world.
+166|The Frozen Shipwreck|A trapped paper ship.
+167|The Iceberg Kingdom|A kingdom built on icebergs.
+168|The Arctic Bird Sanctuary|A polar bird habitat.
+169|The Snowstorm Passage|A dangerous blizzard route.
+170|The Frost Dragon’s Mountain|A dragon’s icy home.
+171|The Frozen Clockwork Village|A mechanical winter town.
+172|The Snowman Workshop|A workshop full of paper snowmen.
+173|The Ice Lantern Forest|A forest of glowing ice lanterns.
+174|The White Fox Sanctuary|A snowy animal reserve.
+175|The Frozen Underground City|A city beneath the ice.
+176|The Giant Icicle Cavern|A cave of hanging paper icicles.
+177|The Snowfall Observatory|A mountain observatory.
+178|The Polar Train|A train journey across frozen terrain.
+179|The Frozen Lake Arena|A skating and puzzle world.
+180|The Blizzard Castle|A castle in a permanent snowstorm.
+181|The Snowy Owl Kingdom|A snowy owl habitat.
+182|The Ice Sculpture Gardens|A garden of folded sculptures.
+183|The Frozen Waterways|A network of icy canals.
+184|The Winter Carnival|A snowy amusement festival.
+185|The Hidden Snow Temple|An ancient frozen temple.
+186|The Aurora Bridge|A bridge beneath glowing lights.
+187|The Ice Cave Village|A village inside an ice cave.
+188|The Frozen Flower Fields|Flowers trapped in paper ice.
+189|The Snow Leopard Peaks|A mountain wildlife world.
+190|The Great Sled Race|A racing challenge.
+191|The Frozen Lighthouse|A lighthouse buried in snow.
+192|The Iceberg Maze|A maze of floating icebergs.
+193|The Paper Yeti Highlands|A mysterious creature’s territory.
+194|The Winter Garden|A magical frozen garden.
+195|The Snowflake Factory|A factory producing paper snowflakes.
+196|The Frozen Library|A library trapped in ice.
+197|The Ice Dragon’s Trial|A challenging dragon encounter.
+198|The Great Northern Summit|A towering snowy peak.
+199|The Last Winter Village|A hidden settlement.
+200|The Heart of Winter|A legendary frozen world.
+## 5|The Deserts and Ancient Kingdoms|Deserts, pyramids and lost civilizations.
+201|The Golden Paper Desert|Endless golden-paper dunes.
+202|The Folded Sandstone City|A city of layered-paper buildings.
+203|The Pyramid of a Thousand Folds|A giant folded pyramid.
+204|The Oasis Garden|A peaceful desert oasis.
+205|The Camel Caravan|A travelling paper caravan.
+206|The Buried Library|A library beneath the dunes.
+207|The Sun Temple|A temple dedicated to the paper sun.
+208|The Desert Fox Kingdom|A desert animal settlement.
+209|The Mirage City|A city that appears and disappears.
+210|The Sandstorm Passage|A dangerous wind-filled desert.
+211|The Ancient Paper Pharaoh’s Tomb|A royal tomb.
+212|The Golden Scorpion Valley|A desert creature habitat.
+213|The Lost Caravanserai|An abandoned traveller’s inn.
+214|The Moonlit Dunes|A silver desert at night.
+215|The Paper Sphinx|A giant puzzle guardian.
+216|The Underground Oasis|A hidden underground paradise.
+217|The Forgotten Observatory|An ancient star-watching tower.
+218|The Temple of Folded Suns|A solar puzzle temple.
+219|The Desert Waterways|A network of paper canals.
+220|The Royal Sand Gardens|A palace garden.
+221|The Canyon of Red Paper|A deep red canyon.
+222|The Ancient Market|A busy historical marketplace.
+223|The Buried City|A lost civilization beneath the sand.
+224|The Giant Scarab Temple|A temple shaped like a beetle.
+225|The Paper Mummy’s Maze|A mysterious tomb labyrinth.
+226|The Desert Airship Port|An airship settlement.
+227|The Sunken Sand Palace|A buried royal palace.
+228|The Golden Eagle Cliffs|High desert cliffs.
+229|The Oasis Festival|A lively desert celebration.
+230|The Valley of Giant Fossils|Prehistoric paper remains.
+231|The Desert Dragon’s Nest|A hidden dragon habitat.
+232|The Paper Colossus|A giant folded guardian.
+233|The Thousand Lanterns Desert|A glowing desert night.
+234|The Ancient Water Clock|A puzzle built around water.
+235|The Lost King’s Garden|An abandoned royal garden.
+236|The Red Dune Maze|A twisting sand maze.
+237|The Canyon Train Station|A station carved into paper cliffs.
+238|The Desert Library Tower|A tower full of ancient knowledge.
+239|The Golden Beetle Race|A desert racing challenge.
+240|The Temple of Hidden Doors|A secret-door puzzle.
+241|The Desert Whale|A gigantic buried creature.
+242|The Paper Falcon Sanctuary|A bird sanctuary.
+243|The Forgotten Royal Road|An ancient travel route.
+244|The Starfall Pyramid|A pyramid beneath a starry sky.
+245|The Sandcastle Kingdom|An enormous paper castle world.
+246|The Underground River|A hidden river beneath the dunes.
+247|The Palace of a Thousand Rooms|A huge palace maze.
+248|The Desert’s Edge|A dramatic cliffside world.
+249|The Ancient King’s Trial|A final royal challenge.
+250|The Golden Book Gateway|The desert chapter’s grand exit.
+## 6|The Great Paper Cities|Huge settlements and civilizations.
+251|Origami Capital|A giant paper metropolis.
+252|The Clockwork City|A city of folded machinery.
+253|The Skybridge District|Buildings connected by high bridges.
+254|The Paper Royal Palace|A grand royal residence.
+255|The Inventors’ Quarter|Workshops and experiments.
+256|The Floating Market City|A city of floating shops.
+257|The Paper Theatre District|A city of performances.
+258|The Grand Library City|A city-sized library.
+259|The Train Network|A railway world.
+260|The Paper Airship Port|A city of flying vessels.
+261|The Underground Metro|A folded underground transport system.
+262|The Towering Skyscrapers|A vertical paper metropolis.
+263|The Old Town|Narrow streets and old buildings.
+264|The Festival City|A city that never stops celebrating.
+265|The Paper University|A place of learning.
+266|The Royal Garden District|A city of gardens.
+267|The Canal City|A network of paper waterways.
+268|The Mechanical Workshop City|An industrial paper settlement.
+269|The Rooftop Kingdom|A world above the city.
+270|The Hidden Alleyways|A secret maze of streets.
+271|The Grand Museum|A museum of mysterious artifacts.
+272|The Paper Hospital|A city healing centre.
+273|The Grand Bakery Town|A food-themed paper city.
+274|The Artist’s Quarter|A district of creative workshops.
+275|The Paper Fashion District|A world of paper clothing.
+276|The Grand Clock Tower City|A city built around a huge clock.
+277|The Floating Rooftop Gardens|Gardens above the skyline.
+278|The Paper Harbor City|A major port.
+279|The Royal Guard Academy|A training city.
+280|The Great Marketplace|A gigantic trading district.
+281|The Lantern City|A glowing night-time metropolis.
+282|The Paper Circus City|A city of acrobats and performers.
+283|The Invented Machines Expo|A showcase of paper inventions.
+284|The Library of Lost Maps|A map-filled city.
+285|The Paper Cinema District|A world of animated stories.
+286|The Grand Bridge City|A city built around crossings.
+287|The Paper Parliament|A city of rulers and decisions.
+288|The Clockmaker’s City|A town of timekeeping inventors.
+289|The Paper Garden City|A metropolis overtaken by plants.
+290|The Rooftop Railway|A train route above the city.
+291|The Grand Paper Hotel|A huge hotel with hidden rooms.
+292|The Floating Palace District|A palace suspended above the city.
+293|The Forgotten Suburb|An abandoned neighbourhood.
+294|The City Beneath the City|A secret underground settlement.
+295|The Thousand-Window Tower|A giant vertical exploration world.
+296|The Paper Festival Grounds|A huge celebration arena.
+297|The Great City Race|A city-wide traversal challenge.
+298|The Royal City Mystery|A mystery across multiple districts.
+299|The Capital’s Hidden Heart|A secret beneath the metropolis.
+300|The Great City Page Turn|A spectacular transition.
+## 7|The Impossible Worlds|Surreal, magical and physics-bending worlds.
+301|The Upside-Down Forest|A forest growing from the sky.
+302|The Floating Mountains|Mountains suspended in the air.
+303|The Infinite Staircase|A staircase with impossible geometry.
+304|The World of Giant Hands|A landscape of folded hands.
+305|The Paper Mirror Maze|A maze of reflective paper.
+306|The Backwards River|A river flowing uphill.
+307|The World of Tiny Giants|Tiny characters in huge environments.
+308|The Giant Paper Playground|An enormous impossible playground.
+309|The Folded Sky Islands|Islands floating in the sky.
+310|The Endless Corridor|A shifting corridor world.
+311|The World Inside a Paper Box|A hidden box universe.
+312|The Paper Planetarium|A universe of folded stars.
+313|The Moving Mountain|A mountain that changes shape.
+314|The Invisible Bridge World|A puzzle of hidden crossings.
+315|The Upside-Down City|A city hanging overhead.
+316|The Paper Maze of Doors|Doors leading to strange places.
+317|The Giant Origami Clock|A world inside a clock.
+318|The World of Endless Rain|A landscape of folded rainfall.
+319|The Colourless Page|A world waiting to be coloured.
+320|The Paper Gravity Garden|A place with changing gravity.
+321|The Giant Folded Labyrinth|A massive paper maze.
+322|The World of Floating Islands|A chain of drifting lands.
+323|The Infinite Bookshop|A bookshop with endless shelves.
+324|The Paper Dream World|A surreal dream landscape.
+325|The Vanishing Forest|Trees that disappear and reappear.
+326|The Folded Dimension|A world folded into itself.
+327|The World of Paper Shadows|Living paper silhouettes.
+328|The Giant Origami Machine|An enormous transforming machine.
+329|The Moving Page City|A city on a shifting page.
+330|The Paper Time Garden|A landscape where seasons change rapidly.
+331|The World Beneath the Fold|A secret world under a crease.
+332|The Upside-Down Ocean|An ocean suspended overhead.
+333|The Infinite Staircase Library|A vertical library maze.
+334|The Paper Puzzle Universe|A world built from puzzles.
+335|The Giant Origami Animal|A landscape-sized creature.
+336|The World of Broken Pages|A shattered paper landscape.
+337|The Floating Castle|A castle drifting in the sky.
+338|The Paper Dimension Train|A train crossing impossible worlds.
+339|The World of Giant Shadows|A strange shadow-filled land.
+340|The Folded Moon World|A world built from lunar folds.
+341|The Infinite Garden|A garden with endless paths.
+342|The World of Changing Seasons|A landscape that transforms.
+343|The Paper Portal Network|A world of interconnected portals.
+344|The Upside-Down Waterfall|A waterfall rising into the sky.
+345|The World Inside a Folded Flower|A miniature flower universe.
+346|The Infinite Hall of Mirrors|A reflection maze.
+347|The Moving Island World|Islands that drift and rearrange.
+348|The Paper Labyrinth of Time|A time-based puzzle world.
+349|The Great Reality Fold|A world where dimensions overlap.
+350|The Impossible Page Gateway|A gateway to stranger worlds.
+## 8|The Sky and Space|Clouds, stars, planets and flight.
+351|The Cloud Kingdom|A kingdom built on paper clouds.
+352|The Sky Pirate Islands|Floating islands with pirate settlements.
+353|The Paper Airship Armada|A fleet of flying vessels.
+354|The Rainbow Skyway|A colourful aerial route.
+355|The Sun Palace|A palace surrounding a paper sun.
+356|The Moon Kingdom|A silver-paper lunar world.
+357|The Starfield Gardens|Gardens among the stars.
+358|The Planet of Paper Rings|A ringed paper planet.
+359|The Comet Chase|A high-speed flying challenge.
+360|The Cloud Whale Sanctuary|Floating whale habitats.
+361|The Sky Train Network|Railways across the clouds.
+362|The Floating Observatory|A sky-based research station.
+363|The Paper Rocket Port|A space travel station.
+364|The Planet of Folded Mountains|A mountainous paper planet.
+365|The Starship Graveyard|Lost paper spacecraft.
+366|The Moon Rabbit Village|A lunar animal settlement.
+367|The Giant Telescope|A huge astronomical structure.
+368|The Paper Saturn Kingdom|A planet with layered rings.
+369|The Meteor Shower Valley|A valley beneath paper meteors.
+370|The Cloud Castle|A palace among clouds.
+371|The Sky Garden City|A floating city of gardens.
+372|The Aurora Sky Palace|A palace beneath folded lights.
+373|The Paper Galaxy|A miniature paper galaxy.
+374|The Planet of Tiny Moons|A world with many satellites.
+375|The Sunflower Sun Station|A solar-themed space station.
+376|The Great Star Bridge|A bridge between floating planets.
+377|The Paper Asteroid Belt|A dangerous space traversal world.
+378|The Moonlight Ocean|A lunar sea.
+379|The Planet of Paper Forests|A forest-covered planet.
+380|The Dragon Constellation|A world of star-shaped dragons.
+381|The Space Library|A library among the stars.
+382|The Floating Planet Market|A trading settlement in space.
+383|The Paper Black Hole|A mysterious folded-space puzzle.
+384|The Comet Garden|A garden on a travelling comet.
+385|The Sky Whale’s Back|A world on a giant flying creature.
+386|The Starship Workshop|A spacecraft-building world.
+387|The Planet of Endless Clouds|A cloud-covered planet.
+388|The Lunar Clock Tower|A clock tower on the moon.
+389|The Galaxy Railway|A train across the stars.
+390|The Paper Nebula|A colourful cloud of folded paper.
+391|The Solar System Museum|A miniature planetary museum.
+392|The Sky Dragon’s Nest|A dragon’s home above the clouds.
+393|The Floating Lighthouse|A beacon in the sky.
+394|The Planet of Paper Oceans|A world of blue-paper seas.
+395|The Great Moon Race|A lunar traversal challenge.
+396|The Starfall Palace|A palace beneath falling stars.
+397|The Edge of the Galaxy|A distant frontier.
+398|The Forgotten Star Kingdom|An abandoned celestial civilization.
+399|The Heart of the Universe|A mysterious cosmic chamber.
+400|The Celestial Page Gateway|A grand space-world exit.
+## 9|The Ancient Paper Mysteries|Legends, secrets and forgotten history.
+401|The First Fold Temple|The birthplace of origami.
+402|The Ancient Paper Kingdom|A forgotten civilization.
+403|The Library of All Stories|A library of every known tale.
+404|The Lost Origami Masters|A world of ancient folding teachers.
+405|The Paper Dragon Empire|An ancient dragon civilization.
+406|The Temple Beneath the Spine|A secret beneath the book’s spine.
+407|The Forgotten Page Keepers|A hidden order of guardians.
+408|The Ancient Folded Forest|A primeval forest.
+409|The Kingdom of the First Crane|A legendary bird kingdom.
+410|The Paper Crown Vault|A chamber of royal treasures.
+411|The Lost Chapter|A page missing from history.
+412|The Temple of a Thousand Doors|A complex ancient puzzle.
+413|The Forgotten Paper Gods|Mythical folded beings.
+414|The Great Origami Workshop|An ancient invention centre.
+415|The Ruined Paper Citadel|A collapsed fortress.
+416|The Hall of Living Stories|Stories that come alive.
+417|The Ancient Map Chamber|A hidden map archive.
+418|The Paper Phoenix Temple|A legendary bird sanctuary.
+419|The Lost Kingdom of Folds|A vanished civilization.
+420|The First Page Garden|An ancient garden.
+421|The Paper Titan’s Grave|A landscape surrounding a giant.
+422|The Forgotten Dragon Library|A dragon-guarded archive.
+423|The Temple of Hidden Transformations|A transformation shrine.
+424|The Ancient Paper Arena|A legendary challenge arena.
+425|The Ruins of the Old Book|Remains of a previous book.
+426|The Paper King’s Labyrinth|A royal maze.
+427|The Forgotten Page Train|An ancient transport route.
+428|The Chamber of Unwritten Stories|A mysterious blank world.
+429|The Ancient Folded Ocean|A prehistoric sea.
+430|The Lost Paper Kingdom’s Crown|A royal treasure hunt.
+431|The Temple of the Moving Spine|A shrine inside the book’s spine.
+432|The Great Paper Archive|A vast historical archive.
+433|The World of Forgotten Characters|Lost story characters.
+434|The Ancient Paper Colosseum|A legendary battle arena.
+435|The Paper Phoenix Rebirth|A world of renewal.
+436|The Secret of the First Book|An ancient mystery.
+437|The Hall of a Million Folds|An enormous folding chamber.
+438|The Forgotten Master Builder|A world of ancient construction.
+439|The Paper Guardian’s Fortress|A guardian’s stronghold.
+440|The Lost World Between Pages|A hidden in-between world.
+441|The Ancient Origami Garden|A garden of legendary folds.
+442|The Royal Story Vault|A vault of forgotten stories.
+443|The Temple of Endless Paper|A sacred paper sanctuary.
+444|The First Dragon’s Domain|The oldest dragon territory.
+445|The Forgotten Page Masters|A world of ancient teachers.
+446|The Book’s Secret Heart|A hidden central chamber.
+447|The Final Ancient Trial|A legendary challenge.
+448|The Last Page Keeper|A meeting with the final guardian.
+449|The Truth Behind the Book|A major story revelation.
+450|The Ancient Chapter’s End|The gateway to the final chapter.
+## 10|The Final Folds|Endgame worlds, ultimate discoveries and the book’s secrets.
+451|The Shattered Paper Kingdom|A broken world needing restoration.
+452|The Great Folded Storm|A massive paper storm.
+453|The Kingdom of Lost Pages|A world of missing pages.
+454|The Paper Dragon Citadel|A powerful dragon fortress.
+455|The Endless Paper Sea|An enormous final ocean.
+456|The World of Forgotten Folds|Lost transformations return.
+457|The Great Page Tower|A tower connecting many worlds.
+458|The Kingdom Above the Book|A world above the physical book.
+459|The Spine of the World|An enormous exploration route along the spine.
+460|The Paper Titan’s Kingdom|A world ruled by giants.
+461|The Last Floating City|A city near the end of the book.
+462|The Realm of Living Ink|A world of animated paper illustrations.
+463|The Great Origami Battlefield|A large-scale paper conflict.
+464|The Lost Transformation Kingdom|A collection of rare folds.
+465|The Final Dragon Forest|A legendary forest.
+466|The World of Endless Pages|A strange page-filled dimension.
+467|The Great Paper Cathedral|A monumental folded structure.
+468|The Kingdom of the First Story|The origin of the book’s story.
+469|The Last Paper Ocean|A final oceanic world.
+470|The Realm of Giant Folds|A world of enormous paper geometry.
+471|The Forgotten Final Chapter|A hidden chapter.
+472|The World Beneath All Pages|A secret underneath the book.
+473|The Great Paper Machine|A machine controlling the book.
+474|The Realm of Unfinished Stories|A world of incomplete tales.
+475|The Paper Phoenix Kingdom|A legendary final kingdom.
+476|The Last Page Train|A railway to the final worlds.
+477|The Great Folded Palace|A palace of impossible architecture.
+478|The World of All Animals|A sanctuary for every paper creature.
+479|The Kingdom of All Transformations|A transformation collection world.
+480|The Final Sky Islands|The last floating island chain.
+481|The Great Book Garden|A garden connecting all chapters.
+482|The Realm of Forgotten Memories|A world of story memories.
+483|The Last Guardian’s World|A final guardian encounter.
+484|The Paper Universe Observatory|A view of the entire book universe.
+485|The World Between Covers|A hidden world inside the covers.
+486|The Secret of the Book Spine|The deepest spine mystery.
+487|The First and Last Page|A world connecting the beginning and end.
+488|The Final Origami Workshop|A place to master every fold.
+489|The Great Paper Dragon|An ultimate dragon encounter.
+490|The World of Infinite Possibilities|A world of changing environments.
+491|The Last Hidden Page|A secret world.
+492|The Book’s Living Heart|The heart of the entire book.
+493|The Final Page Keeper’s Trial|The ultimate challenge.
+494|The World That Writes Itself|A world that creates new landscapes.
+495|The Last Great Page Turn|A final cinematic transition.
+496|The Origin of Every Fold|The source of origami.
+497|The True Storybook World|The book’s deepest reality.
+498|The Final Fold|The ultimate transformation challenge.
+499|The Last Page|The final main story world.
+500|The World Beyond the Book|The ultimate ending and a doorway to further adventures.

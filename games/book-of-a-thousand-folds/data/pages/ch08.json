@@ -1,0 +1,5409 @@
+{
+ "chapter": 8,
+ "title": "The Sky and Space",
+ "theme": "Clouds, stars, planets and flight.",
+ "pages": [
+  {
+   "page": 351,
+   "name": "The Cloud Kingdom",
+   "chapter": 8,
+   "brief": "A kingdom built on paper clouds.",
+   "description": "A kingdom built on paper clouds. Epic and medium, Cloud Kingdom is seen in the afternoon, built from vellum, washi, tissue paper in moon silver and sun orange.",
+   "layout": "sky",
+   "tone": "epic",
+   "size": "medium",
+   "timeOfDay": "afternoon",
+   "terrain": "floating-islands, cloud-steps, void",
+   "landmarks": [
+    "Cloud Kingdom: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of vellum paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "moon silver",
+     "sun orange",
+     "starlight white",
+     "nebula pink"
+    ],
+    "types": [
+     "vellum",
+     "washi",
+     "tissue"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Itogin",
+     "role": "moon gardener",
+     "personality": "curious",
+     "story": "Itogin the moon gardener is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Rabri",
+     "role": "astronomer",
+     "personality": "mischievous",
+     "story": "Rabri knows a secret of Cloud Kingdom but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "cloud whale",
+    "jellyfish",
+    "star crane"
+   ],
+   "activities": [
+    "Glide between floating islands",
+    "Ride updrafts"
+   ],
+   "quests": [
+    {
+     "id": "p351-main",
+     "title": "Restore Cloud Kingdom",
+     "giver": "Itogin",
+     "kind": "deliver",
+     "summary": "Help Itogin restore the creases of Cloud Kingdom."
+    },
+    {
+     "id": "p351-side",
+     "title": "Rabri's request",
+     "giver": "Rabri",
+     "kind": "collect",
+     "summary": "A small favour for Rabri the astronomer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Pressed bookmark of Cloud Kingdom"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p351-main"
+    ],
+    "opens": [
+     352
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 123,
+    "instruments": [
+     "theremin-like tissue whistles",
+     "star-chime card bells"
+    ],
+    "mood": "epic",
+    "ambience": "soft creasing with cloud whale calls"
+   },
+   "visualIdentity": "Afternoon over Cloud Kingdom: moon silver vellum floating islands, warm side-light on every fold, framed by cloud steps.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 352,
+   "name": "The Sky Pirate Islands",
+   "chapter": 8,
+   "brief": "Floating islands with pirate settlements.",
+   "description": "Floating islands with pirate settlements. Cosy and small, Sky Pirate Islands is seen in the afternoon, built from foil, washi, tracing paper in sun orange and nebula pink.",
+   "layout": "islands",
+   "tone": "cosy",
+   "size": "small",
+   "timeOfDay": "afternoon",
+   "terrain": "island-chain, sea, shallows; water as layered blue tissue strips",
+   "landmarks": [
+    "Sky Pirate Islands: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of foil paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "sun orange",
+     "nebula pink",
+     "starlight white",
+     "indigo"
+    ],
+    "types": [
+     "foil",
+     "washi",
+     "tracing"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Oripell",
+     "role": "sky pirate",
+     "personality": "grumpy but kind",
+     "story": "Oripell the sky pirate is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Tesstob",
+     "role": "star-mapper",
+     "personality": "gentle",
+     "story": "Tesstob knows a secret of Sky Pirate Islands but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "sky ray",
+    "star crane",
+    "cloud whale"
+   ],
+   "activities": [
+    "Island-hop by boat",
+    "Chart each island for the cartographer"
+   ],
+   "quests": [
+    {
+     "id": "p352-main",
+     "title": "Restore Sky Pirate Islands",
+     "giver": "Oripell",
+     "kind": "deliver",
+     "summary": "Help Oripell restore the creases of Sky Pirate Islands."
+    },
+    {
+     "id": "p352-side",
+     "title": "Tesstob's request",
+     "giver": "Tesstob",
+     "kind": "deliver",
+     "summary": "A small favour for Tesstob the star-mapper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Pressed stamp of Sky Pirate Islands"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p352-main"
+    ],
+    "opens": [
+     353
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 75,
+    "instruments": [
+     "deep cardboard tubes",
+     "theremin-like tissue whistles"
+    ],
+    "mood": "cosy",
+    "ambience": "soft creasing with sky ray calls"
+   },
+   "visualIdentity": "Afternoon over Sky Pirate Islands: sun orange foil island chain, warm side-light on every fold, framed by sea.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 353,
+   "name": "The Paper Airship Armada",
+   "chapter": 8,
+   "brief": "A fleet of flying vessels.",
+   "description": "A fleet of flying vessels. Peaceful and medium, Paper Airship Armada is seen by starlight, built from vellum, tissue, tracing paper in nebula pink and starlight white.",
+   "layout": "ocean",
+   "tone": "peaceful",
+   "size": "medium",
+   "timeOfDay": "starlight",
+   "terrain": "open-sea, rafts, waves; water as layered blue tissue strips",
+   "landmarks": [
+    "Paper Airship Armada: the page's centrepiece, folded at grand scale",
+    "a pop-up well of vellum paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "nebula pink",
+     "starlight white",
+     "sun orange",
+     "moon silver"
+    ],
+    "types": [
+     "vellum",
+     "tissue",
+     "tracing"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Miell",
+     "role": "rocket engineer",
+     "personality": "shy",
+     "story": "Miell the rocket engineer is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Sablin",
+     "role": "cloud farmer",
+     "personality": "mischievous",
+     "story": "Sablin knows a secret of Paper Airship Armada but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "moon rabbit",
+    "sky ray",
+    "jellyfish"
+   ],
+   "activities": [
+    "Sail the open paper sea",
+    "Ride paper waves"
+   ],
+   "quests": [
+    {
+     "id": "p353-main",
+     "title": "Restore Paper Airship Armada",
+     "giver": "Miell",
+     "kind": "deliver",
+     "summary": "Help Miell restore the creases of Paper Airship Armada."
+    },
+    {
+     "id": "p353-side",
+     "title": "Sablin's request",
+     "giver": "Sablin",
+     "kind": "talk",
+     "summary": "A small favour for Sablin the cloud farmer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Antique seal of Paper Airship Armada"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p353-main"
+    ],
+    "opens": [
+     354
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 65,
+    "instruments": [
+     "airship-propeller rustles",
+     "deep cardboard tubes"
+    ],
+    "mood": "peaceful",
+    "ambience": "distant page-turns with moon rabbit calls"
+   },
+   "visualIdentity": "Starlight over Paper Airship Armada: nebula pink vellum open sea, pin-pricked star sheets overhead, framed by rafts.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 354,
+   "name": "The Rainbow Skyway",
+   "chapter": 8,
+   "brief": "A colourful aerial route.",
+   "description": "A colourful aerial route. Playful and small, Rainbow Skyway is seen in the afternoon, built from foil, tissue, washi paper in rainbow stripes and starlight white.",
+   "layout": "sky",
+   "tone": "playful",
+   "size": "small",
+   "timeOfDay": "afternoon",
+   "terrain": "floating-islands, cloud-steps, void",
+   "landmarks": [
+    "Rainbow Skyway: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of foil paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "rainbow stripes",
+     "starlight white",
+     "nebula pink",
+     "sun orange"
+    ],
+    "types": [
+     "foil",
+     "tissue",
+     "washi"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Pelloak",
+     "role": "cloud farmer",
+     "personality": "forgetful",
+     "story": "Pelloak the cloud farmer is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Itosab",
+     "role": "sky pirate",
+     "personality": "gentle",
+     "story": "Itosab knows a secret of Rainbow Skyway but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "sky ray",
+    "cloud whale",
+    "moon rabbit"
+   ],
+   "activities": [
+    "Glide between floating islands",
+    "Ride updrafts"
+   ],
+   "quests": [
+    {
+     "id": "p354-main",
+     "title": "Restore Rainbow Skyway",
+     "giver": "Pelloak",
+     "kind": "reach",
+     "summary": "Help Pelloak restore the creases of Rainbow Skyway."
+    },
+    {
+     "id": "p354-side",
+     "title": "Itosab's request",
+     "giver": "Itosab",
+     "kind": "talk",
+     "summary": "A small favour for Itosab the sky pirate."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Sparkling seal of Rainbow Skyway"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p354-main"
+    ],
+    "opens": [
+     355
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 116,
+    "instruments": [
+     "theremin-like tissue whistles",
+     "star-chime card bells"
+    ],
+    "mood": "playful",
+    "ambience": "soft creasing with sky ray calls"
+   },
+   "visualIdentity": "Afternoon over Rainbow Skyway: rainbow stripes foil floating islands, warm side-light on every fold, framed by cloud steps.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 355,
+   "name": "The Sun Palace",
+   "chapter": 8,
+   "brief": "A palace surrounding a paper sun.",
+   "description": "A palace surrounding a paper sun. Cosy and medium, Sun Palace is seen in the mist, built from foil, vellum, washi paper in sunflower yellow and sun orange.",
+   "layout": "temple",
+   "tone": "cosy",
+   "size": "medium",
+   "timeOfDay": "mist",
+   "terrain": "stepped-temple, courtyard, pillars",
+   "landmarks": [
+    "Sun Palace: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of foil paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "sunflower yellow",
+     "sun orange",
+     "nebula pink",
+     "moon silver"
+    ],
+    "types": [
+     "foil",
+     "vellum",
+     "washi"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Fenwren",
+     "role": "sky pilot",
+     "personality": "grumpy but kind",
+     "story": "Fenwren the sky pilot is losing a song to the Unfolding."
+    },
+    {
+     "name": "Wrenzan",
+     "role": "star-mapper",
+     "personality": "chatty",
+     "story": "Wrenzan knows a secret of Sun Palace but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "sky ray",
+    "cloud whale",
+    "star crane"
+   ],
+   "activities": [
+    "Solve the temple seals",
+    "Climb the stepped faces"
+   ],
+   "quests": [
+    {
+     "id": "p355-main",
+     "title": "Restore Sun Palace",
+     "giver": "Fenwren",
+     "kind": "collect",
+     "summary": "Help Fenwren restore the creases of Sun Palace."
+    },
+    {
+     "id": "p355-side",
+     "title": "Wrenzan's request",
+     "giver": "Wrenzan",
+     "kind": "collect",
+     "summary": "A small favour for Wrenzan the star-mapper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Antique bookmark of Sun Palace"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p355-main"
+    ],
+    "opens": [
+     356
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 75,
+    "instruments": [
+     "deep cardboard tubes",
+     "theremin-like tissue whistles"
+    ],
+    "mood": "cosy",
+    "ambience": "distant page-turns with sky ray calls"
+   },
+   "visualIdentity": "Mist over Sun Palace: sunflower yellow foil stepped temple, tracing-paper mist layers, framed by courtyard.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 356,
+   "name": "The Moon Kingdom",
+   "chapter": 8,
+   "brief": "A silver-paper lunar world.",
+   "description": "A silver-paper lunar world. Festive and small, Moon Kingdom is seen under an overcast sky, built from vellum, tissue, foil paper in silver and sun orange.",
+   "layout": "space",
+   "tone": "festive",
+   "size": "small",
+   "timeOfDay": "overcast",
+   "terrain": "planetoids, star-field, low-gravity",
+   "landmarks": [
+    "Moon Kingdom: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of vellum paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "silver",
+     "sun orange",
+     "moon silver",
+     "nebula pink"
+    ],
+    "types": [
+     "vellum",
+     "tissue",
+     "foil"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Daxtem",
+     "role": "moon gardener",
+     "personality": "curious",
+     "story": "Daxtem the moon gardener is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Tesswren",
+     "role": "astronomer",
+     "personality": "patient",
+     "story": "Tesswren knows a secret of Moon Kingdom but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "moon rabbit",
+    "jellyfish",
+    "sky ray"
+   ],
+   "activities": [
+    "Low-gravity leaps between planetoids",
+    "Star-map puzzle"
+   ],
+   "quests": [
+    {
+     "id": "p356-main",
+     "title": "Restore Moon Kingdom",
+     "giver": "Daxtem",
+     "kind": "use-fold",
+     "summary": "Help Daxtem restore the creases of Moon Kingdom."
+    },
+    {
+     "id": "p356-side",
+     "title": "Tesswren's request",
+     "giver": "Tesswren",
+     "kind": "reach",
+     "summary": "A small favour for Tesswren the astronomer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Antique ribbon of Moon Kingdom"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p356-main"
+    ],
+    "opens": [
+     357
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 112,
+    "instruments": [
+     "star-chime card bells",
+     "theremin-like tissue whistles"
+    ],
+    "mood": "festive",
+    "ambience": "fluttering sheets with moon rabbit calls"
+   },
+   "visualIdentity": "Overcast over Moon Kingdom: silver vellum planetoids, soft grey light with no harsh shadows, framed by star field.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 357,
+   "name": "The Starfield Gardens",
+   "chapter": 8,
+   "brief": "Gardens among the stars.",
+   "description": "Gardens among the stars. Eerie and medium, Starfield Gardens is seen by starlight, built from tracing, tissue, vellum paper in starlight white and indigo.",
+   "layout": "space",
+   "tone": "eerie",
+   "size": "medium",
+   "timeOfDay": "starlight",
+   "terrain": "planetoids, star-field, low-gravity",
+   "landmarks": [
+    "Starfield Gardens: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of tracing paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "starlight white",
+     "indigo",
+     "moon silver",
+     "sun orange"
+    ],
+    "types": [
+     "tracing",
+     "tissue",
+     "vellum"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Brilo",
+     "role": "astronomer",
+     "personality": "cheerful",
+     "story": "Brilo the astronomer is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Rakai",
+     "role": "star-mapper",
+     "personality": "gentle",
+     "story": "Rakai knows a secret of Starfield Gardens but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "star crane",
+    "moon rabbit",
+    "sky ray"
+   ],
+   "activities": [
+    "Low-gravity leaps between planetoids",
+    "Star-map puzzle"
+   ],
+   "quests": [
+    {
+     "id": "p357-main",
+     "title": "Restore Starfield Gardens",
+     "giver": "Brilo",
+     "kind": "reach",
+     "summary": "Help Brilo restore the creases of Starfield Gardens."
+    },
+    {
+     "id": "p357-side",
+     "title": "Rakai's request",
+     "giver": "Rakai",
+     "kind": "talk",
+     "summary": "A small favour for Rakai the star-mapper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Printed bookmark of Starfield Gardens"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p357-main"
+    ],
+    "opens": [
+     358
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 92,
+    "instruments": [
+     "theremin-like tissue whistles",
+     "star-chime card bells"
+    ],
+    "mood": "eerie",
+    "ambience": "soft creasing with star crane calls"
+   },
+   "visualIdentity": "Starlight over Starfield Gardens: starlight white tracing planetoids, pin-pricked star sheets overhead, framed by star field.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 358,
+   "name": "The Planet of Paper Rings",
+   "chapter": 8,
+   "brief": "A ringed paper planet.",
+   "description": "A ringed paper planet. Playful and large, Planet of Paper Rings is seen in the golden hour, built from washi, tracing, vellum paper in moon silver and indigo.",
+   "layout": "space",
+   "tone": "playful",
+   "size": "large",
+   "timeOfDay": "golden hour",
+   "terrain": "planetoids, star-field, low-gravity",
+   "landmarks": [
+    "Planet of Paper Rings: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of washi paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "moon silver",
+     "indigo",
+     "nebula pink",
+     "starlight white"
+    ],
+    "types": [
+     "washi",
+     "tracing",
+     "vellum"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Itoori",
+     "role": "astronomer",
+     "personality": "forgetful",
+     "story": "Itoori the astronomer is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Veltess",
+     "role": "sky pirate",
+     "personality": "proud",
+     "story": "Veltess knows a secret of Planet of Paper Rings but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "comet fox",
+    "jellyfish",
+    "sky ray"
+   ],
+   "activities": [
+    "Low-gravity leaps between planetoids",
+    "Star-map puzzle"
+   ],
+   "quests": [
+    {
+     "id": "p358-main",
+     "title": "Restore Planet of Paper Rings",
+     "giver": "Itoori",
+     "kind": "reach",
+     "summary": "Help Itoori restore the creases of Planet of Paper Rings."
+    },
+    {
+     "id": "p358-side",
+     "title": "Veltess's request",
+     "giver": "Veltess",
+     "kind": "deliver",
+     "summary": "A small favour for Veltess the sky pirate."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Tiny stamp of Planet of Paper Rings"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p358-main"
+    ],
+    "opens": [
+     359
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 109,
+    "instruments": [
+     "airship-propeller rustles",
+     "deep cardboard tubes"
+    ],
+    "mood": "playful",
+    "ambience": "distant page-turns with comet fox calls"
+   },
+   "visualIdentity": "Golden hour over Planet of Paper Rings: moon silver washi planetoids, long amber shadows from each fold, framed by star field.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 359,
+   "name": "The Comet Chase",
+   "chapter": 8,
+   "brief": "A high-speed flying challenge.",
+   "description": "A high-speed flying challenge. Challenging and small, Comet Chase is seen at dawn, built from washi, foil, vellum paper in sun orange and indigo.",
+   "layout": "raceway",
+   "tone": "challenging",
+   "size": "small",
+   "timeOfDay": "dawn",
+   "terrain": "loop-track, checkpoints, jumps",
+   "landmarks": [
+    "Comet Chase: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of washi paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "sun orange",
+     "indigo",
+     "nebula pink",
+     "starlight white"
+    ],
+    "types": [
+     "washi",
+     "foil",
+     "vellum"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Linlo",
+     "role": "sky pirate",
+     "personality": "grumpy but kind",
+     "story": "Linlo the sky pirate is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Ginsab",
+     "role": "star-mapper",
+     "personality": "patient",
+     "story": "Ginsab knows a secret of Comet Chase but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "comet fox",
+    "moon rabbit",
+    "cloud whale"
+   ],
+   "activities": [
+    "Timed race against a local champion",
+    "Shortcut-hunting"
+   ],
+   "quests": [
+    {
+     "id": "p359-main",
+     "title": "Restore Comet Chase",
+     "giver": "Linlo",
+     "kind": "talk",
+     "summary": "Help Linlo restore the creases of Comet Chase."
+    },
+    {
+     "id": "p359-side",
+     "title": "Ginsab's request",
+     "giver": "Ginsab",
+     "kind": "talk",
+     "summary": "A small favour for Ginsab the star-mapper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Sparkling bookmark of Comet Chase"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "boat"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p359-main"
+    ],
+    "opens": [
+     360
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 142,
+    "instruments": [
+     "theremin-like tissue whistles",
+     "deep cardboard tubes"
+    ],
+    "mood": "challenging",
+    "ambience": "paper rustle with comet fox calls"
+   },
+   "visualIdentity": "Dawn over Comet Chase: sun orange washi loop track, pink light through tissue clouds, framed by checkpoints.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 360,
+   "name": "The Cloud Whale Sanctuary",
+   "chapter": 8,
+   "brief": "Floating whale habitats.",
+   "description": "Floating whale habitats. Cosy and large, Cloud Whale Sanctuary is seen at dawn, built from vellum, foil, tracing paper in starlight white and nebula pink.",
+   "layout": "sky",
+   "tone": "cosy",
+   "size": "large",
+   "timeOfDay": "dawn",
+   "terrain": "floating-islands, cloud-steps, void",
+   "landmarks": [
+    "Cloud Whale Sanctuary: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of vellum paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "starlight white",
+     "nebula pink",
+     "sun orange",
+     "moon silver"
+    ],
+    "types": [
+     "vellum",
+     "foil",
+     "tracing"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Itopip",
+     "role": "cloud farmer",
+     "personality": "brave",
+     "story": "Itopip the cloud farmer is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Hollohollo",
+     "role": "astronomer",
+     "personality": "mischievous",
+     "story": "Hollohollo knows a secret of Cloud Whale Sanctuary but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "cloud whale",
+    "sky ray",
+    "star crane"
+   ],
+   "activities": [
+    "Glide between floating islands",
+    "Ride updrafts"
+   ],
+   "quests": [
+    {
+     "id": "p360-main",
+     "title": "Restore Cloud Whale Sanctuary",
+     "giver": "Itopip",
+     "kind": "collect",
+     "summary": "Help Itopip restore the creases of Cloud Whale Sanctuary."
+    },
+    {
+     "id": "p360-side",
+     "title": "Hollohollo's request",
+     "giver": "Hollohollo",
+     "kind": "deliver",
+     "summary": "A small favour for Hollohollo the astronomer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Tiny seal of Cloud Whale Sanctuary"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p360-main"
+    ],
+    "opens": [
+     361
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 81,
+    "instruments": [
+     "star-chime card bells",
+     "theremin-like tissue whistles"
+    ],
+    "mood": "cosy",
+    "ambience": "paper rustle with cloud whale calls"
+   },
+   "visualIdentity": "Dawn over Cloud Whale Sanctuary: starlight white vellum floating islands, pink light through tissue clouds, framed by cloud steps.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 361,
+   "name": "The Sky Train Network",
+   "chapter": 8,
+   "brief": "Railways across the clouds.",
+   "description": "Railways across the clouds. Challenging and medium, Sky Train Network is seen under an aurora, built from tissue, washi, vellum paper in starlight white and moon silver.",
+   "layout": "sky",
+   "tone": "challenging",
+   "size": "medium",
+   "timeOfDay": "aurora",
+   "terrain": "floating-islands, cloud-steps, void",
+   "landmarks": [
+    "Sky Train Network: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of tissue paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "starlight white",
+     "moon silver",
+     "sun orange",
+     "nebula pink"
+    ],
+    "types": [
+     "tissue",
+     "washi",
+     "vellum"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Ashkai",
+     "role": "sky pilot",
+     "personality": "grumpy but kind",
+     "story": "Ashkai the sky pilot is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Linwren",
+     "role": "cloud farmer",
+     "personality": "proud",
+     "story": "Linwren knows a secret of Sky Train Network but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "cloud whale",
+    "comet fox",
+    "swallow"
+   ],
+   "activities": [
+    "Glide between floating islands",
+    "Ride updrafts"
+   ],
+   "quests": [
+    {
+     "id": "p361-main",
+     "title": "Restore Sky Train Network",
+     "giver": "Ashkai",
+     "kind": "reach",
+     "summary": "Help Ashkai restore the creases of Sky Train Network."
+    },
+    {
+     "id": "p361-side",
+     "title": "Linwren's request",
+     "giver": "Linwren",
+     "kind": "collect",
+     "summary": "A small favour for Linwren the cloud farmer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Sparkling stamp of Sky Train Network"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p361-main"
+    ],
+    "opens": [
+     362
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 148,
+    "instruments": [
+     "airship-propeller rustles",
+     "star-chime card bells"
+    ],
+    "mood": "challenging",
+    "ambience": "paper rustle with cloud whale calls"
+   },
+   "visualIdentity": "Aurora over Sky Train Network: starlight white tissue floating islands, ribbons of tissue aurora, framed by cloud steps.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 362,
+   "name": "The Floating Observatory",
+   "chapter": 8,
+   "brief": "A sky-based research station.",
+   "description": "A sky-based research station. Eerie and medium, Floating Observatory is seen at dawn, built from vellum, tissue, foil paper in indigo and sun orange.",
+   "layout": "sky",
+   "tone": "eerie",
+   "size": "medium",
+   "timeOfDay": "dawn",
+   "terrain": "floating-islands, cloud-steps, void",
+   "landmarks": [
+    "Floating Observatory: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of vellum paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "indigo",
+     "sun orange",
+     "nebula pink",
+     "starlight white"
+    ],
+    "types": [
+     "vellum",
+     "tissue",
+     "foil"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Velmi",
+     "role": "rocket engineer",
+     "personality": "grumpy but kind",
+     "story": "Velmi the rocket engineer is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Quilpip",
+     "role": "moon gardener",
+     "personality": "patient",
+     "story": "Quilpip knows a secret of Floating Observatory but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "sky ray",
+    "jellyfish",
+    "moon rabbit"
+   ],
+   "activities": [
+    "Glide between floating islands",
+    "Ride updrafts"
+   ],
+   "quests": [
+    {
+     "id": "p362-main",
+     "title": "Restore Floating Observatory",
+     "giver": "Velmi",
+     "kind": "talk",
+     "summary": "Help Velmi restore the creases of Floating Observatory."
+    },
+    {
+     "id": "p362-side",
+     "title": "Quilpip's request",
+     "giver": "Quilpip",
+     "kind": "reach",
+     "summary": "A small favour for Quilpip the moon gardener."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Tiny charm of Floating Observatory"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p362-main"
+    ],
+    "opens": [
+     363
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 108,
+    "instruments": [
+     "star-chime card bells",
+     "deep cardboard tubes"
+    ],
+    "mood": "eerie",
+    "ambience": "soft creasing with sky ray calls"
+   },
+   "visualIdentity": "Dawn over Floating Observatory: indigo vellum floating islands, pink light through tissue clouds, framed by cloud steps.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 363,
+   "name": "The Paper Rocket Port",
+   "chapter": 8,
+   "brief": "A space travel station.",
+   "description": "A space travel station. Eerie and medium, Paper Rocket Port is seen in the mist, built from foil, tracing, washi paper in sun orange and indigo.",
+   "layout": "space",
+   "tone": "eerie",
+   "size": "medium",
+   "timeOfDay": "mist",
+   "terrain": "planetoids, star-field, low-gravity",
+   "landmarks": [
+    "Paper Rocket Port: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of foil paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "sun orange",
+     "indigo",
+     "starlight white",
+     "moon silver"
+    ],
+    "types": [
+     "foil",
+     "tracing",
+     "washi"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Tobori",
+     "role": "cloud farmer",
+     "personality": "forgetful",
+     "story": "Tobori the cloud farmer is losing a song to the Unfolding."
+    },
+    {
+     "name": "Ellash",
+     "role": "astronomer",
+     "personality": "patient",
+     "story": "Ellash knows a secret of Paper Rocket Port but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "comet fox",
+    "moon rabbit",
+    "cloud whale"
+   ],
+   "activities": [
+    "Low-gravity leaps between planetoids",
+    "Star-map puzzle"
+   ],
+   "quests": [
+    {
+     "id": "p363-main",
+     "title": "Restore Paper Rocket Port",
+     "giver": "Tobori",
+     "kind": "use-fold",
+     "summary": "Help Tobori restore the creases of Paper Rocket Port."
+    },
+    {
+     "id": "p363-side",
+     "title": "Ellash's request",
+     "giver": "Ellash",
+     "kind": "talk",
+     "summary": "A small favour for Ellash the astronomer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Antique stamp of Paper Rocket Port"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p363-main"
+    ],
+    "opens": [
+     364
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 113,
+    "instruments": [
+     "theremin-like tissue whistles",
+     "star-chime card bells"
+    ],
+    "mood": "eerie",
+    "ambience": "soft creasing with comet fox calls"
+   },
+   "visualIdentity": "Mist over Paper Rocket Port: sun orange foil planetoids, tracing-paper mist layers, framed by star field.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 364,
+   "name": "The Planet of Folded Mountains",
+   "chapter": 8,
+   "brief": "A mountainous paper planet.",
+   "description": "A mountainous paper planet. Peaceful and medium, Planet of Folded Mountains is seen in a storm, built from foil, vellum, washi paper in nebula pink and indigo.",
+   "layout": "space",
+   "tone": "peaceful",
+   "size": "medium",
+   "timeOfDay": "storm",
+   "terrain": "planetoids, star-field, low-gravity",
+   "landmarks": [
+    "Planet of Folded Mountains: the page's centrepiece, folded at grand scale",
+    "a pop-up well of foil paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "nebula pink",
+     "indigo",
+     "sun orange",
+     "starlight white"
+    ],
+    "types": [
+     "foil",
+     "vellum",
+     "washi"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Linzan",
+     "role": "moon gardener",
+     "personality": "wise",
+     "story": "Linzan the moon gardener is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Pellvel",
+     "role": "sky pilot",
+     "personality": "chatty",
+     "story": "Pellvel knows a secret of Planet of Folded Mountains but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "moon rabbit",
+    "sky ray",
+    "star crane"
+   ],
+   "activities": [
+    "Low-gravity leaps between planetoids",
+    "Star-map puzzle"
+   ],
+   "quests": [
+    {
+     "id": "p364-main",
+     "title": "Restore Planet of Folded Mountains",
+     "giver": "Linzan",
+     "kind": "collect",
+     "summary": "Help Linzan restore the creases of Planet of Folded Mountains."
+    },
+    {
+     "id": "p364-side",
+     "title": "Pellvel's request",
+     "giver": "Pellvel",
+     "kind": "reach",
+     "summary": "A small favour for Pellvel the sky pilot."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Sparkling ribbon of Planet of Folded Mountains"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p364-main"
+    ],
+    "opens": [
+     365
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 73,
+    "instruments": [
+     "theremin-like tissue whistles",
+     "star-chime card bells"
+    ],
+    "mood": "peaceful",
+    "ambience": "soft creasing with moon rabbit calls"
+   },
+   "visualIdentity": "Storm over Planet of Folded Mountains: nebula pink foil planetoids, flickering paper lightning, framed by star field.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 365,
+   "name": "The Starship Graveyard",
+   "chapter": 8,
+   "brief": "Lost paper spacecraft.",
+   "description": "Lost paper spacecraft. Eerie and small, Starship Graveyard is seen by starlight, built from foil, vellum, tracing paper in moon silver and starlight white.",
+   "layout": "space",
+   "tone": "eerie",
+   "size": "small",
+   "timeOfDay": "starlight",
+   "terrain": "planetoids, star-field, low-gravity",
+   "landmarks": [
+    "Starship Graveyard: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of foil paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "moon silver",
+     "starlight white",
+     "indigo",
+     "sun orange"
+    ],
+    "types": [
+     "foil",
+     "vellum",
+     "tracing"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Sabnim",
+     "role": "sky pilot",
+     "personality": "curious",
+     "story": "Sabnim the sky pilot is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Sorabri",
+     "role": "star-mapper",
+     "personality": "patient",
+     "story": "Sorabri knows a secret of Starship Graveyard but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "star crane",
+    "jellyfish",
+    "cloud whale"
+   ],
+   "activities": [
+    "Low-gravity leaps between planetoids",
+    "Star-map puzzle"
+   ],
+   "quests": [
+    {
+     "id": "p365-main",
+     "title": "Restore Starship Graveyard",
+     "giver": "Sabnim",
+     "kind": "reach",
+     "summary": "Help Sabnim restore the creases of Starship Graveyard."
+    },
+    {
+     "id": "p365-side",
+     "title": "Sorabri's request",
+     "giver": "Sorabri",
+     "kind": "deliver",
+     "summary": "A small favour for Sorabri the star-mapper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Sparkling bookmark of Starship Graveyard"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p365-main"
+    ],
+    "opens": [
+     366
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 90,
+    "instruments": [
+     "theremin-like tissue whistles",
+     "star-chime card bells"
+    ],
+    "mood": "eerie",
+    "ambience": "distant page-turns with star crane calls"
+   },
+   "visualIdentity": "Starlight over Starship Graveyard: moon silver foil planetoids, pin-pricked star sheets overhead, framed by star field.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 366,
+   "name": "The Moon Rabbit Village",
+   "chapter": 8,
+   "brief": "A lunar animal settlement.",
+   "description": "A lunar animal settlement. Challenging and small, Moon Rabbit Village is seen under an overcast sky, built from tracing, foil, washi paper in silver and indigo.",
+   "layout": "space",
+   "tone": "challenging",
+   "size": "small",
+   "timeOfDay": "overcast",
+   "terrain": "planetoids, star-field, low-gravity",
+   "landmarks": [
+    "Moon Rabbit Village: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of tracing paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "silver",
+     "indigo",
+     "sun orange",
+     "nebula pink"
+    ],
+    "types": [
+     "tracing",
+     "foil",
+     "washi"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Fenwren",
+     "role": "sky pilot",
+     "personality": "cheerful",
+     "story": "Fenwren the sky pilot is losing a song to the Unfolding."
+    },
+    {
+     "name": "Ginbri",
+     "role": "sky pirate",
+     "personality": "patient",
+     "story": "Ginbri knows a secret of Moon Rabbit Village but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "moon rabbit",
+    "swallow",
+    "comet fox"
+   ],
+   "activities": [
+    "Low-gravity leaps between planetoids",
+    "Star-map puzzle"
+   ],
+   "quests": [
+    {
+     "id": "p366-main",
+     "title": "Restore Moon Rabbit Village",
+     "giver": "Fenwren",
+     "kind": "deliver",
+     "summary": "Help Fenwren restore the creases of Moon Rabbit Village."
+    },
+    {
+     "id": "p366-side",
+     "title": "Ginbri's request",
+     "giver": "Ginbri",
+     "kind": "talk",
+     "summary": "A small favour for Ginbri the sky pirate."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Printed seal of Moon Rabbit Village"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p366-main"
+    ],
+    "opens": [
+     367
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 120,
+    "instruments": [
+     "deep cardboard tubes",
+     "theremin-like tissue whistles"
+    ],
+    "mood": "challenging",
+    "ambience": "paper rustle with moon rabbit calls"
+   },
+   "visualIdentity": "Overcast over Moon Rabbit Village: silver tracing planetoids, soft grey light with no harsh shadows, framed by star field.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 367,
+   "name": "The Giant Telescope",
+   "chapter": 8,
+   "brief": "A huge astronomical structure.",
+   "description": "A huge astronomical structure. Peaceful and large, Giant Telescope is seen under an overcast sky, built from washi, tissue, vellum paper in indigo and sun orange.",
+   "layout": "tower",
+   "tone": "peaceful",
+   "size": "large",
+   "timeOfDay": "overcast",
+   "terrain": "central-tower, spiral-platforms",
+   "landmarks": [
+    "Giant Telescope: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of washi paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "indigo",
+     "sun orange",
+     "nebula pink",
+     "starlight white"
+    ],
+    "types": [
+     "washi",
+     "tissue",
+     "vellum"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Velell",
+     "role": "astronomer",
+     "personality": "dramatic",
+     "story": "Velell the astronomer is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Sabbri",
+     "role": "cloud farmer",
+     "personality": "gentle",
+     "story": "Sabbri knows a secret of Giant Telescope but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "star crane",
+    "comet fox",
+    "sky ray"
+   ],
+   "activities": [
+    "Climb to the top",
+    "Restore the light or mechanism at the summit"
+   ],
+   "quests": [
+    {
+     "id": "p367-main",
+     "title": "Restore Giant Telescope",
+     "giver": "Velell",
+     "kind": "deliver",
+     "summary": "Help Velell restore the creases of Giant Telescope."
+    },
+    {
+     "id": "p367-side",
+     "title": "Sabbri's request",
+     "giver": "Sabbri",
+     "kind": "talk",
+     "summary": "A small favour for Sabbri the cloud farmer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Antique seal of Giant Telescope"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p367-main"
+    ],
+    "opens": [
+     368
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 68,
+    "instruments": [
+     "airship-propeller rustles",
+     "star-chime card bells"
+    ],
+    "mood": "peaceful",
+    "ambience": "fluttering sheets with star crane calls"
+   },
+   "visualIdentity": "Overcast over Giant Telescope: indigo washi central tower, soft grey light with no harsh shadows, framed by spiral platforms.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 368,
+   "name": "The Paper Saturn Kingdom",
+   "chapter": 8,
+   "brief": "A planet with layered rings.",
+   "description": "A planet with layered rings. Playful and medium, Paper Saturn Kingdom is seen under an overcast sky, built from tracing, tissue, foil paper in scarlet and sun orange.",
+   "layout": "space",
+   "tone": "playful",
+   "size": "medium",
+   "timeOfDay": "overcast",
+   "terrain": "planetoids, star-field, low-gravity",
+   "landmarks": [
+    "Paper Saturn Kingdom: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of tracing paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "scarlet",
+     "sun orange",
+     "nebula pink",
+     "moon silver"
+    ],
+    "types": [
+     "tracing",
+     "tissue",
+     "foil"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Pelltem",
+     "role": "sky pilot",
+     "personality": "brave",
+     "story": "Pelltem the sky pilot is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Ashmar",
+     "role": "star-mapper",
+     "personality": "chatty",
+     "story": "Ashmar knows a secret of Paper Saturn Kingdom but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "cloud whale",
+    "star crane",
+    "swallow"
+   ],
+   "activities": [
+    "Low-gravity leaps between planetoids",
+    "Star-map puzzle"
+   ],
+   "quests": [
+    {
+     "id": "p368-main",
+     "title": "Restore Paper Saturn Kingdom",
+     "giver": "Pelltem",
+     "kind": "reach",
+     "summary": "Help Pelltem restore the creases of Paper Saturn Kingdom."
+    },
+    {
+     "id": "p368-side",
+     "title": "Ashmar's request",
+     "giver": "Ashmar",
+     "kind": "deliver",
+     "summary": "A small favour for Ashmar the star-mapper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Pressed charm of Paper Saturn Kingdom"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p368-main"
+    ],
+    "opens": [
+     369
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 86,
+    "instruments": [
+     "theremin-like tissue whistles",
+     "airship-propeller rustles"
+    ],
+    "mood": "playful",
+    "ambience": "fluttering sheets with cloud whale calls"
+   },
+   "visualIdentity": "Overcast over Paper Saturn Kingdom: scarlet tracing planetoids, soft grey light with no harsh shadows, framed by star field.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 369,
+   "name": "The Meteor Shower Valley",
+   "chapter": 8,
+   "brief": "A valley beneath paper meteors.",
+   "description": "A valley beneath paper meteors. Epic and medium, Meteor Shower Valley is seen in the golden hour, built from tissue, tracing, washi paper in moon silver and indigo.",
+   "layout": "caves",
+   "tone": "epic",
+   "size": "medium",
+   "timeOfDay": "golden hour",
+   "terrain": "tunnels, chambers, roof",
+   "landmarks": [
+    "Meteor Shower Valley: the page's centrepiece, folded at grand scale",
+    "a pop-up well of tissue paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "moon silver",
+     "indigo",
+     "nebula pink",
+     "sun orange"
+    ],
+    "types": [
+     "tissue",
+     "tracing",
+     "washi"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Fenrue",
+     "role": "sky pirate",
+     "personality": "cheerful",
+     "story": "Fenrue the sky pirate is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Marlo",
+     "role": "moon gardener",
+     "personality": "chatty",
+     "story": "Marlo knows a secret of Meteor Shower Valley but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "comet fox",
+    "cloud whale",
+    "swallow"
+   ],
+   "activities": [
+    "Light the dark tunnels",
+    "Squeeze through narrow folds"
+   ],
+   "quests": [
+    {
+     "id": "p369-main",
+     "title": "Restore Meteor Shower Valley",
+     "giver": "Fenrue",
+     "kind": "use-fold",
+     "summary": "Help Fenrue restore the creases of Meteor Shower Valley."
+    },
+    {
+     "id": "p369-side",
+     "title": "Marlo's request",
+     "giver": "Marlo",
+     "kind": "reach",
+     "summary": "A small favour for Marlo the moon gardener."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Tiny ribbon of Meteor Shower Valley"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p369-main"
+    ],
+    "opens": [
+     370
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 135,
+    "instruments": [
+     "theremin-like tissue whistles",
+     "deep cardboard tubes"
+    ],
+    "mood": "epic",
+    "ambience": "fluttering sheets with comet fox calls"
+   },
+   "visualIdentity": "Golden hour over Meteor Shower Valley: moon silver tissue tunnels, long amber shadows from each fold, framed by chambers.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 370,
+   "name": "The Cloud Castle",
+   "chapter": 8,
+   "brief": "A palace among clouds.",
+   "description": "A palace among clouds. Festive and medium, Cloud Castle is seen in the golden hour, built from vellum, tissue, foil paper in sun orange and indigo.",
+   "layout": "sky",
+   "tone": "festive",
+   "size": "medium",
+   "timeOfDay": "golden hour",
+   "terrain": "floating-islands, cloud-steps, void",
+   "landmarks": [
+    "Cloud Castle: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of vellum paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "sun orange",
+     "indigo",
+     "moon silver",
+     "starlight white"
+    ],
+    "types": [
+     "vellum",
+     "tissue",
+     "foil"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Quiltess",
+     "role": "rocket engineer",
+     "personality": "cheerful",
+     "story": "Quiltess the rocket engineer is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Linnim",
+     "role": "astronomer",
+     "personality": "gentle",
+     "story": "Linnim knows a secret of Cloud Castle but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "cloud whale",
+    "jellyfish",
+    "star crane"
+   ],
+   "activities": [
+    "Glide between floating islands",
+    "Ride updrafts"
+   ],
+   "quests": [
+    {
+     "id": "p370-main",
+     "title": "Restore Cloud Castle",
+     "giver": "Quiltess",
+     "kind": "collect",
+     "summary": "Help Quiltess restore the creases of Cloud Castle."
+    },
+    {
+     "id": "p370-side",
+     "title": "Linnim's request",
+     "giver": "Linnim",
+     "kind": "talk",
+     "summary": "A small favour for Linnim the astronomer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Sparkling bookmark of Cloud Castle"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p370-main"
+    ],
+    "opens": [
+     371
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 110,
+    "instruments": [
+     "deep cardboard tubes",
+     "theremin-like tissue whistles"
+    ],
+    "mood": "festive",
+    "ambience": "fluttering sheets with cloud whale calls"
+   },
+   "visualIdentity": "Golden hour over Cloud Castle: sun orange vellum floating islands, long amber shadows from each fold, framed by cloud steps.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 371,
+   "name": "The Sky Garden City",
+   "chapter": 8,
+   "brief": "A floating city of gardens.",
+   "description": "A floating city of gardens. Mysterious and small, Sky Garden City is seen under an overcast sky, built from foil, washi, tracing paper in nebula pink and indigo.",
+   "layout": "sky",
+   "tone": "mysterious",
+   "size": "small",
+   "timeOfDay": "overcast",
+   "terrain": "floating-islands, cloud-steps, void",
+   "landmarks": [
+    "Sky Garden City: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of foil paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "nebula pink",
+     "indigo",
+     "starlight white",
+     "moon silver"
+    ],
+    "types": [
+     "foil",
+     "washi",
+     "tracing"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Velell",
+     "role": "sky pirate",
+     "personality": "forgetful",
+     "story": "Velell the sky pirate is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Wrentess",
+     "role": "astronomer",
+     "personality": "chatty",
+     "story": "Wrentess knows a secret of Sky Garden City but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "sky ray",
+    "swallow",
+    "cloud whale"
+   ],
+   "activities": [
+    "Glide between floating islands",
+    "Ride updrafts"
+   ],
+   "quests": [
+    {
+     "id": "p371-main",
+     "title": "Restore Sky Garden City",
+     "giver": "Velell",
+     "kind": "collect",
+     "summary": "Help Velell restore the creases of Sky Garden City."
+    },
+    {
+     "id": "p371-side",
+     "title": "Wrentess's request",
+     "giver": "Wrentess",
+     "kind": "talk",
+     "summary": "A small favour for Wrentess the astronomer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Sparkling ribbon of Sky Garden City"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p371-main"
+    ],
+    "opens": [
+     372
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 116,
+    "instruments": [
+     "deep cardboard tubes",
+     "airship-propeller rustles"
+    ],
+    "mood": "mysterious",
+    "ambience": "soft creasing with sky ray calls"
+   },
+   "visualIdentity": "Overcast over Sky Garden City: nebula pink foil floating islands, soft grey light with no harsh shadows, framed by cloud steps.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 372,
+   "name": "The Aurora Sky Palace",
+   "chapter": 8,
+   "brief": "A palace beneath folded lights.",
+   "description": "A palace beneath folded lights. Epic and medium, Aurora Sky Palace is seen under an aurora, built from tracing, tissue, vellum paper in nebula pink and starlight white.",
+   "layout": "caves",
+   "tone": "epic",
+   "size": "medium",
+   "timeOfDay": "aurora",
+   "terrain": "tunnels, chambers, roof",
+   "landmarks": [
+    "Aurora Sky Palace: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of tracing paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "nebula pink",
+     "starlight white",
+     "moon silver",
+     "indigo"
+    ],
+    "types": [
+     "tracing",
+     "tissue",
+     "vellum"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Nimoak",
+     "role": "astronomer",
+     "personality": "cheerful",
+     "story": "Nimoak the astronomer is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Fenlin",
+     "role": "sky pirate",
+     "personality": "chatty",
+     "story": "Fenlin knows a secret of Aurora Sky Palace but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "sky ray",
+    "moon rabbit",
+    "jellyfish"
+   ],
+   "activities": [
+    "Light the dark tunnels",
+    "Squeeze through narrow folds"
+   ],
+   "quests": [
+    {
+     "id": "p372-main",
+     "title": "Restore Aurora Sky Palace",
+     "giver": "Nimoak",
+     "kind": "talk",
+     "summary": "Help Nimoak restore the creases of Aurora Sky Palace."
+    },
+    {
+     "id": "p372-side",
+     "title": "Fenlin's request",
+     "giver": "Fenlin",
+     "kind": "collect",
+     "summary": "A small favour for Fenlin the sky pirate."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Sparkling pattern card of Aurora Sky Palace"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p372-main"
+    ],
+    "opens": [
+     373
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 150,
+    "instruments": [
+     "theremin-like tissue whistles",
+     "star-chime card bells"
+    ],
+    "mood": "epic",
+    "ambience": "distant page-turns with sky ray calls"
+   },
+   "visualIdentity": "Aurora over Aurora Sky Palace: nebula pink tracing tunnels, ribbons of tissue aurora, framed by chambers.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 373,
+   "name": "The Paper Galaxy",
+   "chapter": 8,
+   "brief": "A miniature paper galaxy.",
+   "description": "A miniature paper galaxy. Festive and tiny, Paper Galaxy is seen by starlight, built from washi, vellum, foil paper in starlight white and sun orange.",
+   "layout": "space",
+   "tone": "festive",
+   "size": "tiny",
+   "timeOfDay": "starlight",
+   "terrain": "planetoids, star-field, low-gravity",
+   "landmarks": [
+    "Paper Galaxy: the page's centrepiece, folded at miniature scale",
+    "a pop-up statue of washi paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "starlight white",
+     "sun orange",
+     "moon silver",
+     "indigo"
+    ],
+    "types": [
+     "washi",
+     "vellum",
+     "foil"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Quillin",
+     "role": "moon gardener",
+     "personality": "grumpy but kind",
+     "story": "Quillin the moon gardener is losing a song to the Unfolding."
+    },
+    {
+     "name": "Tobdax",
+     "role": "cloud farmer",
+     "personality": "mischievous",
+     "story": "Tobdax knows a secret of Paper Galaxy but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "comet fox",
+    "star crane",
+    "sky ray"
+   ],
+   "activities": [
+    "Low-gravity leaps between planetoids",
+    "Star-map puzzle"
+   ],
+   "quests": [
+    {
+     "id": "p373-main",
+     "title": "Restore Paper Galaxy",
+     "giver": "Quillin",
+     "kind": "collect",
+     "summary": "Help Quillin restore the creases of Paper Galaxy."
+    },
+    {
+     "id": "p373-side",
+     "title": "Tobdax's request",
+     "giver": "Tobdax",
+     "kind": "talk",
+     "summary": "A small favour for Tobdax the cloud farmer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Tiny stamp of Paper Galaxy"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p373-main"
+    ],
+    "opens": [
+     374
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 103,
+    "instruments": [
+     "airship-propeller rustles",
+     "deep cardboard tubes"
+    ],
+    "mood": "festive",
+    "ambience": "fluttering sheets with comet fox calls"
+   },
+   "visualIdentity": "Starlight over Paper Galaxy: starlight white washi planetoids, pin-pricked star sheets overhead, framed by star field.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 374,
+   "name": "The Planet of Tiny Moons",
+   "chapter": 8,
+   "brief": "A world with many satellites.",
+   "description": "A world with many satellites. Festive and tiny, Planet of Tiny Moons is seen under an overcast sky, built from washi, tissue, tracing paper in silver and nebula pink.",
+   "layout": "space",
+   "tone": "festive",
+   "size": "tiny",
+   "timeOfDay": "overcast",
+   "terrain": "planetoids, star-field, low-gravity",
+   "landmarks": [
+    "Planet of Tiny Moons: the page's centrepiece, folded at miniature scale",
+    "a pop-up beacon of washi paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "silver",
+     "nebula pink",
+     "moon silver",
+     "indigo"
+    ],
+    "types": [
+     "washi",
+     "tissue",
+     "tracing"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Tessash",
+     "role": "star-mapper",
+     "personality": "shy",
+     "story": "Tessash the star-mapper is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Quilori",
+     "role": "rocket engineer",
+     "personality": "mischievous",
+     "story": "Quilori knows a secret of Planet of Tiny Moons but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "moon rabbit",
+    "sky ray",
+    "star crane"
+   ],
+   "activities": [
+    "Low-gravity leaps between planetoids",
+    "Star-map puzzle"
+   ],
+   "quests": [
+    {
+     "id": "p374-main",
+     "title": "Restore Planet of Tiny Moons",
+     "giver": "Tessash",
+     "kind": "deliver",
+     "summary": "Help Tessash restore the creases of Planet of Tiny Moons."
+    },
+    {
+     "id": "p374-side",
+     "title": "Quilori's request",
+     "giver": "Quilori",
+     "kind": "collect",
+     "summary": "A small favour for Quilori the rocket engineer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Antique seal of Planet of Tiny Moons"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p374-main"
+    ],
+    "opens": [
+     375
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 87,
+    "instruments": [
+     "theremin-like tissue whistles",
+     "deep cardboard tubes"
+    ],
+    "mood": "festive",
+    "ambience": "distant page-turns with moon rabbit calls"
+   },
+   "visualIdentity": "Overcast over Planet of Tiny Moons: silver washi planetoids, soft grey light with no harsh shadows, framed by star field.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 375,
+   "name": "The Sunflower Sun Station",
+   "chapter": 8,
+   "brief": "A solar-themed space station.",
+   "description": "A solar-themed space station. Festive and large, Sunflower Sun Station is seen at dawn, built from foil, tracing, vellum paper in sunflower yellow and sun orange.",
+   "layout": "space",
+   "tone": "festive",
+   "size": "large",
+   "timeOfDay": "dawn",
+   "terrain": "planetoids, star-field, low-gravity",
+   "landmarks": [
+    "Sunflower Sun Station: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of foil paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "sunflower yellow",
+     "sun orange",
+     "nebula pink",
+     "moon silver"
+    ],
+    "types": [
+     "foil",
+     "tracing",
+     "vellum"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Daxzan",
+     "role": "sky pirate",
+     "personality": "brave",
+     "story": "Daxzan the sky pirate is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Sorasora",
+     "role": "sky pilot",
+     "personality": "chatty",
+     "story": "Sorasora knows a secret of Sunflower Sun Station but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "comet fox",
+    "star crane",
+    "sky ray"
+   ],
+   "activities": [
+    "Low-gravity leaps between planetoids",
+    "Star-map puzzle"
+   ],
+   "quests": [
+    {
+     "id": "p375-main",
+     "title": "Restore Sunflower Sun Station",
+     "giver": "Daxzan",
+     "kind": "use-fold",
+     "summary": "Help Daxzan restore the creases of Sunflower Sun Station."
+    },
+    {
+     "id": "p375-side",
+     "title": "Sorasora's request",
+     "giver": "Sorasora",
+     "kind": "reach",
+     "summary": "A small favour for Sorasora the sky pilot."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Pressed stamp of Sunflower Sun Station"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p375-main"
+    ],
+    "opens": [
+     376
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 90,
+    "instruments": [
+     "star-chime card bells",
+     "deep cardboard tubes"
+    ],
+    "mood": "festive",
+    "ambience": "distant page-turns with comet fox calls"
+   },
+   "visualIdentity": "Dawn over Sunflower Sun Station: sunflower yellow foil planetoids, pink light through tissue clouds, framed by star field.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 376,
+   "name": "The Great Star Bridge",
+   "chapter": 8,
+   "brief": "A bridge between floating planets.",
+   "description": "A bridge between floating planets. Cosy and large, Great Star Bridge is seen by starlight, built from foil, tissue, vellum paper in indigo and moon silver.",
+   "layout": "bridges",
+   "tone": "cosy",
+   "size": "large",
+   "timeOfDay": "starlight",
+   "terrain": "gaps, bridges, pillars; water as layered blue tissue strips",
+   "landmarks": [
+    "Great Star Bridge: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of foil paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "indigo",
+     "moon silver",
+     "starlight white",
+     "sun orange"
+    ],
+    "types": [
+     "foil",
+     "tissue",
+     "vellum"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Oaksora",
+     "role": "astronomer",
+     "personality": "grumpy but kind",
+     "story": "Oaksora the astronomer is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Ellmar",
+     "role": "sky pilot",
+     "personality": "proud",
+     "story": "Ellmar knows a secret of Great Star Bridge but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "star crane",
+    "jellyfish",
+    "cloud whale"
+   ],
+   "activities": [
+    "Repair broken crossings with folded planks",
+    "Balance across swaying paper spans"
+   ],
+   "quests": [
+    {
+     "id": "p376-main",
+     "title": "Restore Great Star Bridge",
+     "giver": "Oaksora",
+     "kind": "collect",
+     "summary": "Help Oaksora restore the creases of Great Star Bridge."
+    },
+    {
+     "id": "p376-side",
+     "title": "Ellmar's request",
+     "giver": "Ellmar",
+     "kind": "deliver",
+     "summary": "A small favour for Ellmar the sky pilot."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Sparkling ribbon of Great Star Bridge"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p376-main"
+    ],
+    "opens": [
+     377
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 70,
+    "instruments": [
+     "theremin-like tissue whistles",
+     "airship-propeller rustles"
+    ],
+    "mood": "cosy",
+    "ambience": "fluttering sheets with star crane calls"
+   },
+   "visualIdentity": "Starlight over Great Star Bridge: indigo foil gaps, pin-pricked star sheets overhead, framed by bridges.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 377,
+   "name": "The Paper Asteroid Belt",
+   "chapter": 8,
+   "brief": "A dangerous space traversal world.",
+   "description": "A dangerous space traversal world. Challenging and medium, Paper Asteroid Belt is seen at night, built from washi, foil, tissue paper in indigo and starlight white.",
+   "layout": "space",
+   "tone": "challenging",
+   "size": "medium",
+   "timeOfDay": "night",
+   "terrain": "planetoids, star-field, low-gravity",
+   "landmarks": [
+    "Paper Asteroid Belt: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of washi paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "indigo",
+     "starlight white",
+     "sun orange",
+     "nebula pink"
+    ],
+    "types": [
+     "washi",
+     "foil",
+     "tissue"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Temzan",
+     "role": "sky pilot",
+     "personality": "wise",
+     "story": "Temzan the sky pilot is losing a song to the Unfolding."
+    },
+    {
+     "name": "Fenell",
+     "role": "cloud farmer",
+     "personality": "mischievous",
+     "story": "Fenell knows a secret of Paper Asteroid Belt but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "cloud whale",
+    "moon rabbit",
+    "sky ray"
+   ],
+   "activities": [
+    "Low-gravity leaps between planetoids",
+    "Star-map puzzle"
+   ],
+   "quests": [
+    {
+     "id": "p377-main",
+     "title": "Restore Paper Asteroid Belt",
+     "giver": "Temzan",
+     "kind": "use-fold",
+     "summary": "Help Temzan restore the creases of Paper Asteroid Belt."
+    },
+    {
+     "id": "p377-side",
+     "title": "Fenell's request",
+     "giver": "Fenell",
+     "kind": "deliver",
+     "summary": "A small favour for Fenell the cloud farmer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Tiny bookmark of Paper Asteroid Belt"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p377-main"
+    ],
+    "opens": [
+     378
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 141,
+    "instruments": [
+     "star-chime card bells",
+     "theremin-like tissue whistles"
+    ],
+    "mood": "challenging",
+    "ambience": "soft creasing with cloud whale calls"
+   },
+   "visualIdentity": "Night over Paper Asteroid Belt: indigo washi planetoids, lantern-lit paper glowing from inside, framed by star field.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 378,
+   "name": "The Moonlight Ocean",
+   "chapter": 8,
+   "brief": "A lunar sea.",
+   "description": "A lunar sea. Challenging and large, Moonlight Ocean is seen at dawn, built from foil, washi, tracing paper in silver and sun orange.",
+   "layout": "ocean",
+   "tone": "challenging",
+   "size": "large",
+   "timeOfDay": "dawn",
+   "terrain": "open-sea, rafts, waves; water as layered blue tissue strips",
+   "landmarks": [
+    "Moonlight Ocean: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of foil paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "silver",
+     "sun orange",
+     "indigo",
+     "nebula pink"
+    ],
+    "types": [
+     "foil",
+     "washi",
+     "tracing"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Temmi",
+     "role": "moon gardener",
+     "personality": "shy",
+     "story": "Temmi the moon gardener is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Marito",
+     "role": "sky pirate",
+     "personality": "chatty",
+     "story": "Marito knows a secret of Moonlight Ocean but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "moon rabbit",
+    "sky ray",
+    "swallow"
+   ],
+   "activities": [
+    "Sail the open paper sea",
+    "Ride paper waves"
+   ],
+   "quests": [
+    {
+     "id": "p378-main",
+     "title": "Restore Moonlight Ocean",
+     "giver": "Temmi",
+     "kind": "collect",
+     "summary": "Help Temmi restore the creases of Moonlight Ocean."
+    },
+    {
+     "id": "p378-side",
+     "title": "Marito's request",
+     "giver": "Marito",
+     "kind": "collect",
+     "summary": "A small favour for Marito the sky pirate."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Printed seal of Moonlight Ocean"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p378-main"
+    ],
+    "opens": [
+     379
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 133,
+    "instruments": [
+     "star-chime card bells",
+     "deep cardboard tubes"
+    ],
+    "mood": "challenging",
+    "ambience": "paper rustle with moon rabbit calls"
+   },
+   "visualIdentity": "Dawn over Moonlight Ocean: silver foil open sea, pink light through tissue clouds, framed by rafts.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 379,
+   "name": "The Planet of Paper Forests",
+   "chapter": 8,
+   "brief": "A forest-covered planet.",
+   "description": "A forest-covered planet. Peaceful and medium, Planet of Paper Forests is seen at noon, built from washi, foil, tissue paper in scarlet and indigo.",
+   "layout": "ocean",
+   "tone": "peaceful",
+   "size": "medium",
+   "timeOfDay": "noon",
+   "terrain": "open-sea, rafts, waves; water as layered blue tissue strips",
+   "landmarks": [
+    "Planet of Paper Forests: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of washi paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "scarlet",
+     "indigo",
+     "nebula pink",
+     "sun orange"
+    ],
+    "types": [
+     "washi",
+     "foil",
+     "tissue"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Itogin",
+     "role": "sky pirate",
+     "personality": "grumpy but kind",
+     "story": "Itogin the sky pirate is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Marfen",
+     "role": "astronomer",
+     "personality": "chatty",
+     "story": "Marfen knows a secret of Planet of Paper Forests but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "jellyfish",
+    "swallow",
+    "sky ray"
+   ],
+   "activities": [
+    "Sail the open paper sea",
+    "Ride paper waves"
+   ],
+   "quests": [
+    {
+     "id": "p379-main",
+     "title": "Restore Planet of Paper Forests",
+     "giver": "Itogin",
+     "kind": "reach",
+     "summary": "Help Itogin restore the creases of Planet of Paper Forests."
+    },
+    {
+     "id": "p379-side",
+     "title": "Marfen's request",
+     "giver": "Marfen",
+     "kind": "deliver",
+     "summary": "A small favour for Marfen the astronomer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Sparkling pattern card of Planet of Paper Forests"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p379-main"
+    ],
+    "opens": [
+     380
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 70,
+    "instruments": [
+     "airship-propeller rustles",
+     "deep cardboard tubes"
+    ],
+    "mood": "peaceful",
+    "ambience": "distant page-turns with jellyfish calls"
+   },
+   "visualIdentity": "Noon over Planet of Paper Forests: scarlet washi open sea, flat bright light and short cut-paper shadows, framed by rafts.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 380,
+   "name": "The Dragon Constellation",
+   "chapter": 8,
+   "brief": "A world of star-shaped dragons.",
+   "description": "A world of star-shaped dragons. Challenging and large, Dragon Constellation is seen at night, built from vellum, foil, tracing paper in indigo and nebula pink.",
+   "layout": "space",
+   "tone": "challenging",
+   "size": "large",
+   "timeOfDay": "night",
+   "terrain": "planetoids, star-field, low-gravity",
+   "landmarks": [
+    "Dragon Constellation: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of vellum paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "indigo",
+     "nebula pink",
+     "sun orange",
+     "starlight white"
+    ],
+    "types": [
+     "vellum",
+     "foil",
+     "tracing"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Itogin",
+     "role": "star-mapper",
+     "personality": "dramatic",
+     "story": "Itogin the star-mapper is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Daxito",
+     "role": "moon gardener",
+     "personality": "nervous",
+     "story": "Daxito knows a secret of Dragon Constellation but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "star crane",
+    "cloud whale",
+    "comet fox"
+   ],
+   "activities": [
+    "Low-gravity leaps between planetoids",
+    "Star-map puzzle"
+   ],
+   "quests": [
+    {
+     "id": "p380-main",
+     "title": "Restore Dragon Constellation",
+     "giver": "Itogin",
+     "kind": "deliver",
+     "summary": "Help Itogin restore the creases of Dragon Constellation."
+    },
+    {
+     "id": "p380-side",
+     "title": "Daxito's request",
+     "giver": "Daxito",
+     "kind": "reach",
+     "summary": "A small favour for Daxito the moon gardener."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Pressed charm of Dragon Constellation"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p380-main"
+    ],
+    "opens": [
+     381
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 135,
+    "instruments": [
+     "airship-propeller rustles",
+     "star-chime card bells"
+    ],
+    "mood": "challenging",
+    "ambience": "paper rustle with star crane calls"
+   },
+   "visualIdentity": "Night over Dragon Constellation: indigo vellum planetoids, lantern-lit paper glowing from inside, framed by star field.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 381,
+   "name": "The Space Library",
+   "chapter": 8,
+   "brief": "A library among the stars.",
+   "description": "A library among the stars. Challenging and medium, Space Library is seen at dusk, built from vellum, washi, foil paper in starlight white and nebula pink.",
+   "layout": "space",
+   "tone": "challenging",
+   "size": "medium",
+   "timeOfDay": "dusk",
+   "terrain": "planetoids, star-field, low-gravity",
+   "landmarks": [
+    "Space Library: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of vellum paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "starlight white",
+     "nebula pink",
+     "sun orange",
+     "moon silver"
+    ],
+    "types": [
+     "vellum",
+     "washi",
+     "foil"
+    ],
+    "pattern": "pinstripe"
+   },
+   "npcs": [
+    {
+     "name": "Wrentem",
+     "role": "cloud farmer",
+     "personality": "curious",
+     "story": "Wrentem the cloud farmer is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Marlin",
+     "role": "moon gardener",
+     "personality": "gentle",
+     "story": "Marlin knows a secret of Space Library but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "star crane",
+    "swallow",
+    "sky ray"
+   ],
+   "activities": [
+    "Low-gravity leaps between planetoids",
+    "Star-map puzzle"
+   ],
+   "quests": [
+    {
+     "id": "p381-main",
+     "title": "Restore Space Library",
+     "giver": "Wrentem",
+     "kind": "collect",
+     "summary": "Help Wrentem restore the creases of Space Library."
+    },
+    {
+     "id": "p381-side",
+     "title": "Marlin's request",
+     "giver": "Marlin",
+     "kind": "talk",
+     "summary": "A small favour for Marlin the moon gardener."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Antique charm of Space Library"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p381-main"
+    ],
+    "opens": [
+     382
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 135,
+    "instruments": [
+     "airship-propeller rustles",
+     "theremin-like tissue whistles"
+    ],
+    "mood": "challenging",
+    "ambience": "soft creasing with star crane calls"
+   },
+   "visualIdentity": "Dusk over Space Library: starlight white vellum planetoids, purple sky of layered sheets, framed by star field.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 382,
+   "name": "The Floating Planet Market",
+   "chapter": 8,
+   "brief": "A trading settlement in space.",
+   "description": "A trading settlement in space. Festive and medium, Floating Planet Market is seen in the morning, built from foil, tissue, washi paper in indigo and sun orange.",
+   "layout": "space",
+   "tone": "festive",
+   "size": "medium",
+   "timeOfDay": "morning",
+   "terrain": "planetoids, star-field, low-gravity",
+   "landmarks": [
+    "Floating Planet Market: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of foil paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "indigo",
+     "sun orange",
+     "starlight white",
+     "moon silver"
+    ],
+    "types": [
+     "foil",
+     "tissue",
+     "washi"
+    ],
+    "pattern": "pinstripe"
+   },
+   "npcs": [
+    {
+     "name": "Oakgin",
+     "role": "cloud farmer",
+     "personality": "shy",
+     "story": "Oakgin the cloud farmer is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Pipzan",
+     "role": "rocket engineer",
+     "personality": "proud",
+     "story": "Pipzan knows a secret of Floating Planet Market but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "moon rabbit",
+    "jellyfish",
+    "comet fox"
+   ],
+   "activities": [
+    "Low-gravity leaps between planetoids",
+    "Star-map puzzle"
+   ],
+   "quests": [
+    {
+     "id": "p382-main",
+     "title": "Restore Floating Planet Market",
+     "giver": "Oakgin",
+     "kind": "reach",
+     "summary": "Help Oakgin restore the creases of Floating Planet Market."
+    },
+    {
+     "id": "p382-side",
+     "title": "Pipzan's request",
+     "giver": "Pipzan",
+     "kind": "talk",
+     "summary": "A small favour for Pipzan the rocket engineer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Pressed stamp of Floating Planet Market"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p382-main"
+    ],
+    "opens": [
+     383
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 102,
+    "instruments": [
+     "airship-propeller rustles",
+     "deep cardboard tubes"
+    ],
+    "mood": "festive",
+    "ambience": "fluttering sheets with moon rabbit calls"
+   },
+   "visualIdentity": "Morning over Floating Planet Market: indigo foil planetoids, clear light on crisp creases, framed by star field.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 383,
+   "name": "The Paper Black Hole",
+   "chapter": 8,
+   "brief": "A mysterious folded-space puzzle.",
+   "description": "A mysterious folded-space puzzle. Peaceful and small, Paper Black Hole is seen by starlight, built from washi, tissue, vellum paper in midnight ink and nebula pink.",
+   "layout": "space",
+   "tone": "peaceful",
+   "size": "small",
+   "timeOfDay": "starlight",
+   "terrain": "planetoids, star-field, low-gravity",
+   "landmarks": [
+    "Paper Black Hole: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of washi paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "midnight ink",
+     "nebula pink",
+     "indigo",
+     "sun orange"
+    ],
+    "types": [
+     "washi",
+     "tissue",
+     "vellum"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Batem",
+     "role": "moon gardener",
+     "personality": "cheerful",
+     "story": "Batem the moon gardener is losing a song to the Unfolding."
+    },
+    {
+     "name": "Soraash",
+     "role": "sky pilot",
+     "personality": "proud",
+     "story": "Soraash knows a secret of Paper Black Hole but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "swallow",
+    "star crane",
+    "moon rabbit"
+   ],
+   "activities": [
+    "Low-gravity leaps between planetoids",
+    "Star-map puzzle"
+   ],
+   "quests": [
+    {
+     "id": "p383-main",
+     "title": "Restore Paper Black Hole",
+     "giver": "Batem",
+     "kind": "deliver",
+     "summary": "Help Batem restore the creases of Paper Black Hole."
+    },
+    {
+     "id": "p383-side",
+     "title": "Soraash's request",
+     "giver": "Soraash",
+     "kind": "talk",
+     "summary": "A small favour for Soraash the sky pilot."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Sparkling charm of Paper Black Hole"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p383-main"
+    ],
+    "opens": [
+     384
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 73,
+    "instruments": [
+     "star-chime card bells",
+     "deep cardboard tubes"
+    ],
+    "mood": "peaceful",
+    "ambience": "distant page-turns with swallow calls"
+   },
+   "visualIdentity": "Starlight over Paper Black Hole: midnight ink washi planetoids, pin-pricked star sheets overhead, framed by star field.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 384,
+   "name": "The Comet Garden",
+   "chapter": 8,
+   "brief": "A garden on a travelling comet.",
+   "description": "A garden on a travelling comet. Festive and small, Comet Garden is seen in the mist, built from tissue, tracing, vellum paper in indigo and starlight white.",
+   "layout": "space",
+   "tone": "festive",
+   "size": "small",
+   "timeOfDay": "mist",
+   "terrain": "planetoids, star-field, low-gravity",
+   "landmarks": [
+    "Comet Garden: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of tissue paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "indigo",
+     "starlight white",
+     "moon silver",
+     "sun orange"
+    ],
+    "types": [
+     "tissue",
+     "tracing",
+     "vellum"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Tobrue",
+     "role": "star-mapper",
+     "personality": "wise",
+     "story": "Tobrue the star-mapper is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Ellash",
+     "role": "moon gardener",
+     "personality": "gentle",
+     "story": "Ellash knows a secret of Comet Garden but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "comet fox",
+    "swallow",
+    "cloud whale"
+   ],
+   "activities": [
+    "Low-gravity leaps between planetoids",
+    "Star-map puzzle"
+   ],
+   "quests": [
+    {
+     "id": "p384-main",
+     "title": "Restore Comet Garden",
+     "giver": "Tobrue",
+     "kind": "talk",
+     "summary": "Help Tobrue restore the creases of Comet Garden."
+    },
+    {
+     "id": "p384-side",
+     "title": "Ellash's request",
+     "giver": "Ellash",
+     "kind": "deliver",
+     "summary": "A small favour for Ellash the moon gardener."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Tiny seal of Comet Garden"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p384-main"
+    ],
+    "opens": [
+     385
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 90,
+    "instruments": [
+     "deep cardboard tubes",
+     "airship-propeller rustles"
+    ],
+    "mood": "festive",
+    "ambience": "distant page-turns with comet fox calls"
+   },
+   "visualIdentity": "Mist over Comet Garden: indigo tissue planetoids, tracing-paper mist layers, framed by star field.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 385,
+   "name": "The Sky Whale’s Back",
+   "chapter": 8,
+   "brief": "A world on a giant flying creature.",
+   "description": "A world on a giant flying creature. Mysterious and enormous, Sky Whale’s Back is seen at dawn, built from foil, washi, tissue paper in sun orange and nebula pink.",
+   "layout": "sky",
+   "tone": "mysterious",
+   "size": "enormous",
+   "timeOfDay": "dawn",
+   "terrain": "floating-islands, cloud-steps, void",
+   "landmarks": [
+    "Sky Whale’s Back: the page's centrepiece, folded at towering scale",
+    "a pop-up monument of foil paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "sun orange",
+     "nebula pink",
+     "indigo",
+     "starlight white"
+    ],
+    "types": [
+     "foil",
+     "washi",
+     "tissue"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Bapip",
+     "role": "cloud farmer",
+     "personality": "wise",
+     "story": "Bapip the cloud farmer is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Velgin",
+     "role": "star-mapper",
+     "personality": "chatty",
+     "story": "Velgin knows a secret of Sky Whale’s Back but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "sky ray",
+    "moon rabbit",
+    "cloud whale"
+   ],
+   "activities": [
+    "Glide between floating islands",
+    "Ride updrafts"
+   ],
+   "quests": [
+    {
+     "id": "p385-main",
+     "title": "Restore Sky Whale’s Back",
+     "giver": "Bapip",
+     "kind": "collect",
+     "summary": "Help Bapip restore the creases of Sky Whale’s Back."
+    },
+    {
+     "id": "p385-side",
+     "title": "Velgin's request",
+     "giver": "Velgin",
+     "kind": "deliver",
+     "summary": "A small favour for Velgin the star-mapper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 11,
+    "goldenCrease": 1,
+    "special": "Printed charm of Sky Whale’s Back"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p385-main"
+    ],
+    "opens": [
+     386
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 106,
+    "instruments": [
+     "deep cardboard tubes",
+     "star-chime card bells"
+    ],
+    "mood": "mysterious",
+    "ambience": "distant page-turns with sky ray calls"
+   },
+   "visualIdentity": "Dawn over Sky Whale’s Back: sun orange foil floating islands, pink light through tissue clouds, framed by cloud steps.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 386,
+   "name": "The Starship Workshop",
+   "chapter": 8,
+   "brief": "A spacecraft-building world.",
+   "description": "A spacecraft-building world. Playful and small, Starship Workshop is seen at night, built from foil, tracing, vellum paper in nebula pink and starlight white.",
+   "layout": "space",
+   "tone": "playful",
+   "size": "small",
+   "timeOfDay": "night",
+   "terrain": "planetoids, star-field, low-gravity",
+   "landmarks": [
+    "Starship Workshop: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of foil paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "nebula pink",
+     "starlight white",
+     "sun orange",
+     "indigo"
+    ],
+    "types": [
+     "foil",
+     "tracing",
+     "vellum"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Lintem",
+     "role": "moon gardener",
+     "personality": "wise",
+     "story": "Lintem the moon gardener is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Ashoak",
+     "role": "cloud farmer",
+     "personality": "gentle",
+     "story": "Ashoak knows a secret of Starship Workshop but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "star crane",
+    "cloud whale",
+    "jellyfish"
+   ],
+   "activities": [
+    "Low-gravity leaps between planetoids",
+    "Star-map puzzle"
+   ],
+   "quests": [
+    {
+     "id": "p386-main",
+     "title": "Restore Starship Workshop",
+     "giver": "Lintem",
+     "kind": "collect",
+     "summary": "Help Lintem restore the creases of Starship Workshop."
+    },
+    {
+     "id": "p386-side",
+     "title": "Ashoak's request",
+     "giver": "Ashoak",
+     "kind": "talk",
+     "summary": "A small favour for Ashoak the cloud farmer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 11,
+    "goldenCrease": 1,
+    "special": "Tiny ribbon of Starship Workshop"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p386-main"
+    ],
+    "opens": [
+     387
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 109,
+    "instruments": [
+     "airship-propeller rustles",
+     "star-chime card bells"
+    ],
+    "mood": "playful",
+    "ambience": "soft creasing with star crane calls"
+   },
+   "visualIdentity": "Night over Starship Workshop: nebula pink foil planetoids, lantern-lit paper glowing from inside, framed by star field.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 387,
+   "name": "The Planet of Endless Clouds",
+   "chapter": 8,
+   "brief": "A cloud-covered planet.",
+   "description": "A cloud-covered planet. Playful and large, Planet of Endless Clouds is seen under an overcast sky, built from washi, tracing, vellum paper in scarlet and sun orange.",
+   "layout": "ocean",
+   "tone": "playful",
+   "size": "large",
+   "timeOfDay": "overcast",
+   "terrain": "open-sea, rafts, waves; water as layered blue tissue strips",
+   "landmarks": [
+    "Planet of Endless Clouds: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of washi paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "scarlet",
+     "sun orange",
+     "moon silver",
+     "indigo"
+    ],
+    "types": [
+     "washi",
+     "tracing",
+     "vellum"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Kaivel",
+     "role": "cloud farmer",
+     "personality": "grumpy but kind",
+     "story": "Kaivel the cloud farmer is losing a song to the Unfolding."
+    },
+    {
+     "name": "Vellin",
+     "role": "sky pirate",
+     "personality": "mischievous",
+     "story": "Vellin knows a secret of Planet of Endless Clouds but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "cloud whale",
+    "star crane",
+    "jellyfish"
+   ],
+   "activities": [
+    "Sail the open paper sea",
+    "Ride paper waves"
+   ],
+   "quests": [
+    {
+     "id": "p387-main",
+     "title": "Restore Planet of Endless Clouds",
+     "giver": "Kaivel",
+     "kind": "collect",
+     "summary": "Help Kaivel restore the creases of Planet of Endless Clouds."
+    },
+    {
+     "id": "p387-side",
+     "title": "Vellin's request",
+     "giver": "Vellin",
+     "kind": "reach",
+     "summary": "A small favour for Vellin the sky pirate."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Tiny pattern card of Planet of Endless Clouds"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p387-main"
+    ],
+    "opens": [
+     388
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 95,
+    "instruments": [
+     "star-chime card bells",
+     "theremin-like tissue whistles"
+    ],
+    "mood": "playful",
+    "ambience": "fluttering sheets with cloud whale calls"
+   },
+   "visualIdentity": "Overcast over Planet of Endless Clouds: scarlet washi open sea, soft grey light with no harsh shadows, framed by rafts.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 388,
+   "name": "The Lunar Clock Tower",
+   "chapter": 8,
+   "brief": "A clock tower on the moon.",
+   "description": "A clock tower on the moon. Epic and large, Lunar Clock Tower is seen in the morning, built from washi, vellum, foil paper in silver and sun orange.",
+   "layout": "space",
+   "tone": "epic",
+   "size": "large",
+   "timeOfDay": "morning",
+   "terrain": "planetoids, star-field, low-gravity",
+   "landmarks": [
+    "Lunar Clock Tower: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of washi paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "silver",
+     "sun orange",
+     "indigo",
+     "starlight white"
+    ],
+    "types": [
+     "washi",
+     "vellum",
+     "foil"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Kaihollo",
+     "role": "sky pilot",
+     "personality": "shy",
+     "story": "Kaihollo the sky pilot is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Tobkai",
+     "role": "moon gardener",
+     "personality": "nervous",
+     "story": "Tobkai knows a secret of Lunar Clock Tower but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "moon rabbit",
+    "comet fox",
+    "swallow"
+   ],
+   "activities": [
+    "Low-gravity leaps between planetoids",
+    "Star-map puzzle"
+   ],
+   "quests": [
+    {
+     "id": "p388-main",
+     "title": "Restore Lunar Clock Tower",
+     "giver": "Kaihollo",
+     "kind": "use-fold",
+     "summary": "Help Kaihollo restore the creases of Lunar Clock Tower."
+    },
+    {
+     "id": "p388-side",
+     "title": "Tobkai's request",
+     "giver": "Tobkai",
+     "kind": "collect",
+     "summary": "A small favour for Tobkai the moon gardener."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Pressed charm of Lunar Clock Tower"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p388-main"
+    ],
+    "opens": [
+     389
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 122,
+    "instruments": [
+     "star-chime card bells",
+     "deep cardboard tubes"
+    ],
+    "mood": "epic",
+    "ambience": "distant page-turns with moon rabbit calls"
+   },
+   "visualIdentity": "Morning over Lunar Clock Tower: silver washi planetoids, clear light on crisp creases, framed by star field.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 389,
+   "name": "The Galaxy Railway",
+   "chapter": 8,
+   "brief": "A train across the stars.",
+   "description": "A train across the stars. Cosy and small, Galaxy Railway is seen at dusk, built from tracing, foil, vellum paper in nebula pink and indigo.",
+   "layout": "space",
+   "tone": "cosy",
+   "size": "small",
+   "timeOfDay": "dusk",
+   "terrain": "planetoids, star-field, low-gravity",
+   "landmarks": [
+    "Galaxy Railway: the page's centrepiece, folded at grand scale",
+    "a pop-up well of tracing paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "nebula pink",
+     "indigo",
+     "starlight white",
+     "moon silver"
+    ],
+    "types": [
+     "tracing",
+     "foil",
+     "vellum"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Fentess",
+     "role": "astronomer",
+     "personality": "forgetful",
+     "story": "Fentess the astronomer is losing a song to the Unfolding."
+    },
+    {
+     "name": "Soralo",
+     "role": "sky pilot",
+     "personality": "nervous",
+     "story": "Soralo knows a secret of Galaxy Railway but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "star crane",
+    "moon rabbit",
+    "cloud whale"
+   ],
+   "activities": [
+    "Low-gravity leaps between planetoids",
+    "Star-map puzzle"
+   ],
+   "quests": [
+    {
+     "id": "p389-main",
+     "title": "Restore Galaxy Railway",
+     "giver": "Fentess",
+     "kind": "collect",
+     "summary": "Help Fentess restore the creases of Galaxy Railway."
+    },
+    {
+     "id": "p389-side",
+     "title": "Soralo's request",
+     "giver": "Soralo",
+     "kind": "reach",
+     "summary": "A small favour for Soralo the sky pilot."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Antique seal of Galaxy Railway"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p389-main"
+    ],
+    "opens": [
+     390
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 81,
+    "instruments": [
+     "star-chime card bells",
+     "theremin-like tissue whistles"
+    ],
+    "mood": "cosy",
+    "ambience": "distant page-turns with star crane calls"
+   },
+   "visualIdentity": "Dusk over Galaxy Railway: nebula pink tracing planetoids, purple sky of layered sheets, framed by star field.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 390,
+   "name": "The Paper Nebula",
+   "chapter": 8,
+   "brief": "A colourful cloud of folded paper.",
+   "description": "A colourful cloud of folded paper. Playful and large, Paper Nebula is seen under an aurora, built from foil, washi, tracing paper in moon silver and indigo.",
+   "layout": "space",
+   "tone": "playful",
+   "size": "large",
+   "timeOfDay": "aurora",
+   "terrain": "planetoids, star-field, low-gravity",
+   "landmarks": [
+    "Paper Nebula: the page's centrepiece, folded at grand scale",
+    "a pop-up well of foil paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "moon silver",
+     "indigo",
+     "starlight white",
+     "nebula pink"
+    ],
+    "types": [
+     "foil",
+     "washi",
+     "tracing"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Batem",
+     "role": "astronomer",
+     "personality": "brave",
+     "story": "Batem the astronomer is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Miell",
+     "role": "star-mapper",
+     "personality": "chatty",
+     "story": "Miell knows a secret of Paper Nebula but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "cloud whale",
+    "comet fox",
+    "jellyfish"
+   ],
+   "activities": [
+    "Low-gravity leaps between planetoids",
+    "Star-map puzzle"
+   ],
+   "quests": [
+    {
+     "id": "p390-main",
+     "title": "Restore Paper Nebula",
+     "giver": "Batem",
+     "kind": "deliver",
+     "summary": "Help Batem restore the creases of Paper Nebula."
+    },
+    {
+     "id": "p390-side",
+     "title": "Miell's request",
+     "giver": "Miell",
+     "kind": "deliver",
+     "summary": "A small favour for Miell the star-mapper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Antique ribbon of Paper Nebula"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p390-main"
+    ],
+    "opens": [
+     391
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 93,
+    "instruments": [
+     "star-chime card bells",
+     "theremin-like tissue whistles"
+    ],
+    "mood": "playful",
+    "ambience": "distant page-turns with cloud whale calls"
+   },
+   "visualIdentity": "Aurora over Paper Nebula: moon silver foil planetoids, ribbons of tissue aurora, framed by star field.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 391,
+   "name": "The Solar System Museum",
+   "chapter": 8,
+   "brief": "A miniature planetary museum.",
+   "description": "A miniature planetary museum. Festive and small, Solar System Museum is seen in the golden hour, built from washi, foil, tracing paper in sunflower yellow and indigo.",
+   "layout": "space",
+   "tone": "festive",
+   "size": "small",
+   "timeOfDay": "golden hour",
+   "terrain": "planetoids, star-field, low-gravity",
+   "landmarks": [
+    "Solar System Museum: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of washi paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "sunflower yellow",
+     "indigo",
+     "nebula pink",
+     "starlight white"
+    ],
+    "types": [
+     "washi",
+     "foil",
+     "tracing"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Ellba",
+     "role": "rocket engineer",
+     "personality": "dramatic",
+     "story": "Ellba the rocket engineer is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Quilori",
+     "role": "moon gardener",
+     "personality": "nervous",
+     "story": "Quilori knows a secret of Solar System Museum but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "swallow",
+    "moon rabbit",
+    "jellyfish"
+   ],
+   "activities": [
+    "Low-gravity leaps between planetoids",
+    "Star-map puzzle"
+   ],
+   "quests": [
+    {
+     "id": "p391-main",
+     "title": "Restore Solar System Museum",
+     "giver": "Ellba",
+     "kind": "talk",
+     "summary": "Help Ellba restore the creases of Solar System Museum."
+    },
+    {
+     "id": "p391-side",
+     "title": "Quilori's request",
+     "giver": "Quilori",
+     "kind": "collect",
+     "summary": "A small favour for Quilori the moon gardener."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Tiny ribbon of Solar System Museum"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p391-main"
+    ],
+    "opens": [
+     392
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 107,
+    "instruments": [
+     "star-chime card bells",
+     "theremin-like tissue whistles"
+    ],
+    "mood": "festive",
+    "ambience": "distant page-turns with swallow calls"
+   },
+   "visualIdentity": "Golden hour over Solar System Museum: sunflower yellow washi planetoids, long amber shadows from each fold, framed by star field.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 392,
+   "name": "The Sky Dragon’s Nest",
+   "chapter": 8,
+   "brief": "A dragon’s home above the clouds.",
+   "description": "A dragon’s home above the clouds. Challenging and medium, Sky Dragon’s Nest is seen at dusk, built from washi, foil, tissue paper in moon silver and sun orange.",
+   "layout": "sky",
+   "tone": "challenging",
+   "size": "medium",
+   "timeOfDay": "dusk",
+   "terrain": "floating-islands, cloud-steps, void",
+   "landmarks": [
+    "Sky Dragon’s Nest: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of washi paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "moon silver",
+     "sun orange",
+     "starlight white",
+     "indigo"
+    ],
+    "types": [
+     "washi",
+     "foil",
+     "tissue"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Mibri",
+     "role": "astronomer",
+     "personality": "cheerful",
+     "story": "Mibri the astronomer is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Wrenlin",
+     "role": "sky pirate",
+     "personality": "mischievous",
+     "story": "Wrenlin knows a secret of Sky Dragon’s Nest but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "cloud whale",
+    "jellyfish",
+    "swallow"
+   ],
+   "activities": [
+    "Glide between floating islands",
+    "Ride updrafts"
+   ],
+   "quests": [
+    {
+     "id": "p392-main",
+     "title": "Restore Sky Dragon’s Nest",
+     "giver": "Mibri",
+     "kind": "reach",
+     "summary": "Help Mibri restore the creases of Sky Dragon’s Nest."
+    },
+    {
+     "id": "p392-side",
+     "title": "Wrenlin's request",
+     "giver": "Wrenlin",
+     "kind": "reach",
+     "summary": "A small favour for Wrenlin the sky pirate."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Printed stamp of Sky Dragon’s Nest"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "dragon"
+   ],
+   "grantsFolds": [
+    "dragon"
+   ],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p392-main"
+    ],
+    "opens": [
+     393
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 125,
+    "instruments": [
+     "airship-propeller rustles",
+     "theremin-like tissue whistles"
+    ],
+    "mood": "challenging",
+    "ambience": "soft creasing with cloud whale calls"
+   },
+   "visualIdentity": "Dusk over Sky Dragon’s Nest: moon silver washi floating islands, purple sky of layered sheets, framed by cloud steps.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 393,
+   "name": "The Floating Lighthouse",
+   "chapter": 8,
+   "brief": "A beacon in the sky.",
+   "description": "A beacon in the sky. Mysterious and large, Floating Lighthouse is seen by starlight, built from washi, foil, vellum paper in nebula pink and sun orange.",
+   "layout": "sky",
+   "tone": "mysterious",
+   "size": "large",
+   "timeOfDay": "starlight",
+   "terrain": "floating-islands, cloud-steps, void",
+   "landmarks": [
+    "Floating Lighthouse: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of washi paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "nebula pink",
+     "sun orange",
+     "moon silver",
+     "indigo"
+    ],
+    "types": [
+     "washi",
+     "foil",
+     "vellum"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Marwren",
+     "role": "cloud farmer",
+     "personality": "dramatic",
+     "story": "Marwren the cloud farmer is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Itofen",
+     "role": "astronomer",
+     "personality": "chatty",
+     "story": "Itofen knows a secret of Floating Lighthouse but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "sky ray",
+    "comet fox",
+    "swallow"
+   ],
+   "activities": [
+    "Glide between floating islands",
+    "Ride updrafts"
+   ],
+   "quests": [
+    {
+     "id": "p393-main",
+     "title": "Restore Floating Lighthouse",
+     "giver": "Marwren",
+     "kind": "reach",
+     "summary": "Help Marwren restore the creases of Floating Lighthouse."
+    },
+    {
+     "id": "p393-side",
+     "title": "Itofen's request",
+     "giver": "Itofen",
+     "kind": "talk",
+     "summary": "A small favour for Itofen the astronomer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 11,
+    "goldenCrease": 1,
+    "special": "Pressed pattern card of Floating Lighthouse"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "dragon"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p393-main"
+    ],
+    "opens": [
+     394
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 109,
+    "instruments": [
+     "star-chime card bells",
+     "airship-propeller rustles"
+    ],
+    "mood": "mysterious",
+    "ambience": "fluttering sheets with sky ray calls"
+   },
+   "visualIdentity": "Starlight over Floating Lighthouse: nebula pink washi floating islands, pin-pricked star sheets overhead, framed by cloud steps.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 394,
+   "name": "The Planet of Paper Oceans",
+   "chapter": 8,
+   "brief": "A world of blue-paper seas.",
+   "description": "A world of blue-paper seas. Peaceful and large, Planet of Paper Oceans is seen at night, built from foil, tracing, washi paper in cornflower blue and indigo.",
+   "layout": "ocean",
+   "tone": "peaceful",
+   "size": "large",
+   "timeOfDay": "night",
+   "terrain": "open-sea, rafts, waves; water as layered blue tissue strips",
+   "landmarks": [
+    "Planet of Paper Oceans: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of foil paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "cornflower blue",
+     "indigo",
+     "starlight white",
+     "nebula pink"
+    ],
+    "types": [
+     "foil",
+     "tracing",
+     "washi"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Hollolo",
+     "role": "star-mapper",
+     "personality": "dramatic",
+     "story": "Hollolo the star-mapper is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Temsab",
+     "role": "rocket engineer",
+     "personality": "chatty",
+     "story": "Temsab knows a secret of Planet of Paper Oceans but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "star crane",
+    "comet fox",
+    "sky ray"
+   ],
+   "activities": [
+    "Sail the open paper sea",
+    "Ride paper waves"
+   ],
+   "quests": [
+    {
+     "id": "p394-main",
+     "title": "Restore Planet of Paper Oceans",
+     "giver": "Hollolo",
+     "kind": "deliver",
+     "summary": "Help Hollolo restore the creases of Planet of Paper Oceans."
+    },
+    {
+     "id": "p394-side",
+     "title": "Temsab's request",
+     "giver": "Temsab",
+     "kind": "talk",
+     "summary": "A small favour for Temsab the rocket engineer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Tiny charm of Planet of Paper Oceans"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p394-main"
+    ],
+    "opens": [
+     395
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 65,
+    "instruments": [
+     "theremin-like tissue whistles",
+     "deep cardboard tubes"
+    ],
+    "mood": "peaceful",
+    "ambience": "paper rustle with star crane calls"
+   },
+   "visualIdentity": "Night over Planet of Paper Oceans: cornflower blue foil open sea, lantern-lit paper glowing from inside, framed by rafts.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 395,
+   "name": "The Great Moon Race",
+   "chapter": 8,
+   "brief": "A lunar traversal challenge.",
+   "description": "A lunar traversal challenge. Challenging and large, Great Moon Race is seen in the golden hour, built from foil, tissue, tracing paper in silver and moon silver.",
+   "layout": "raceway",
+   "tone": "challenging",
+   "size": "large",
+   "timeOfDay": "golden hour",
+   "terrain": "loop-track, checkpoints, jumps",
+   "landmarks": [
+    "Great Moon Race: the page's centrepiece, folded at grand scale",
+    "a pop-up well of foil paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "silver",
+     "moon silver",
+     "indigo",
+     "starlight white"
+    ],
+    "types": [
+     "foil",
+     "tissue",
+     "tracing"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Loell",
+     "role": "moon gardener",
+     "personality": "wise",
+     "story": "Loell the moon gardener is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Nimsab",
+     "role": "sky pirate",
+     "personality": "gentle",
+     "story": "Nimsab knows a secret of Great Moon Race but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "moon rabbit",
+    "jellyfish",
+    "star crane"
+   ],
+   "activities": [
+    "Timed race against a local champion",
+    "Shortcut-hunting"
+   ],
+   "quests": [
+    {
+     "id": "p395-main",
+     "title": "Restore Great Moon Race",
+     "giver": "Loell",
+     "kind": "reach",
+     "summary": "Help Loell restore the creases of Great Moon Race."
+    },
+    {
+     "id": "p395-side",
+     "title": "Nimsab's request",
+     "giver": "Nimsab",
+     "kind": "talk",
+     "summary": "A small favour for Nimsab the sky pirate."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Sparkling ribbon of Great Moon Race"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "sled"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p395-main"
+    ],
+    "opens": [
+     396
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 126,
+    "instruments": [
+     "airship-propeller rustles",
+     "theremin-like tissue whistles"
+    ],
+    "mood": "challenging",
+    "ambience": "fluttering sheets with moon rabbit calls"
+   },
+   "visualIdentity": "Golden hour over Great Moon Race: silver foil loop track, long amber shadows from each fold, framed by checkpoints.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 396,
+   "name": "The Starfall Palace",
+   "chapter": 8,
+   "brief": "A palace beneath falling stars.",
+   "description": "A palace beneath falling stars. Festive and small, Starfall Palace is seen at night, built from washi, vellum, tissue paper in nebula pink and moon silver.",
+   "layout": "caves",
+   "tone": "festive",
+   "size": "small",
+   "timeOfDay": "night",
+   "terrain": "tunnels, chambers, roof",
+   "landmarks": [
+    "Starfall Palace: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of washi paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "nebula pink",
+     "moon silver",
+     "starlight white",
+     "indigo"
+    ],
+    "types": [
+     "washi",
+     "vellum",
+     "tissue"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Ellito",
+     "role": "moon gardener",
+     "personality": "wise",
+     "story": "Ellito the moon gardener is losing a song to the Unfolding."
+    },
+    {
+     "name": "Barue",
+     "role": "rocket engineer",
+     "personality": "nervous",
+     "story": "Barue knows a secret of Starfall Palace but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "star crane",
+    "swallow",
+    "moon rabbit"
+   ],
+   "activities": [
+    "Light the dark tunnels",
+    "Squeeze through narrow folds"
+   ],
+   "quests": [
+    {
+     "id": "p396-main",
+     "title": "Restore Starfall Palace",
+     "giver": "Ellito",
+     "kind": "reach",
+     "summary": "Help Ellito restore the creases of Starfall Palace."
+    },
+    {
+     "id": "p396-side",
+     "title": "Barue's request",
+     "giver": "Barue",
+     "kind": "reach",
+     "summary": "A small favour for Barue the rocket engineer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Antique seal of Starfall Palace"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p396-main"
+    ],
+    "opens": [
+     397
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 113,
+    "instruments": [
+     "deep cardboard tubes",
+     "theremin-like tissue whistles"
+    ],
+    "mood": "festive",
+    "ambience": "soft creasing with star crane calls"
+   },
+   "visualIdentity": "Night over Starfall Palace: nebula pink washi tunnels, lantern-lit paper glowing from inside, framed by chambers.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 397,
+   "name": "The Edge of the Galaxy",
+   "chapter": 8,
+   "brief": "A distant frontier.",
+   "description": "A distant frontier. Mysterious and medium, Edge of the Galaxy is seen in the golden hour, built from foil, washi, tracing paper in starlight white and moon silver.",
+   "layout": "space",
+   "tone": "mysterious",
+   "size": "medium",
+   "timeOfDay": "golden hour",
+   "terrain": "planetoids, star-field, low-gravity",
+   "landmarks": [
+    "Edge of the Galaxy: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of foil paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "starlight white",
+     "moon silver",
+     "indigo",
+     "nebula pink"
+    ],
+    "types": [
+     "foil",
+     "washi",
+     "tracing"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Pellpip",
+     "role": "astronomer",
+     "personality": "shy",
+     "story": "Pellpip the astronomer is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Pellpell",
+     "role": "sky pilot",
+     "personality": "nervous",
+     "story": "Pellpell knows a secret of Edge of the Galaxy but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "cloud whale",
+    "swallow",
+    "jellyfish"
+   ],
+   "activities": [
+    "Low-gravity leaps between planetoids",
+    "Star-map puzzle"
+   ],
+   "quests": [
+    {
+     "id": "p397-main",
+     "title": "Restore Edge of the Galaxy",
+     "giver": "Pellpip",
+     "kind": "talk",
+     "summary": "Help Pellpip restore the creases of Edge of the Galaxy."
+    },
+    {
+     "id": "p397-side",
+     "title": "Pellpell's request",
+     "giver": "Pellpell",
+     "kind": "deliver",
+     "summary": "A small favour for Pellpell the sky pilot."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Antique stamp of Edge of the Galaxy"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "dragon"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p397-main"
+    ],
+    "opens": [
+     398
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 90,
+    "instruments": [
+     "theremin-like tissue whistles",
+     "airship-propeller rustles"
+    ],
+    "mood": "mysterious",
+    "ambience": "soft creasing with cloud whale calls"
+   },
+   "visualIdentity": "Golden hour over Edge of the Galaxy: starlight white foil planetoids, long amber shadows from each fold, framed by star field.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 398,
+   "name": "The Forgotten Star Kingdom",
+   "chapter": 8,
+   "brief": "An abandoned celestial civilization.",
+   "description": "An abandoned celestial civilization. Mysterious and medium, Forgotten Star Kingdom is seen by starlight, built from foil, tracing, washi paper in nebula pink and indigo.",
+   "layout": "space",
+   "tone": "mysterious",
+   "size": "medium",
+   "timeOfDay": "starlight",
+   "terrain": "planetoids, star-field, low-gravity",
+   "landmarks": [
+    "Forgotten Star Kingdom: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of foil paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "nebula pink",
+     "indigo",
+     "sun orange",
+     "starlight white"
+    ],
+    "types": [
+     "foil",
+     "tracing",
+     "washi"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Quilell",
+     "role": "astronomer",
+     "personality": "cheerful",
+     "story": "Quilell the astronomer is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Orira",
+     "role": "star-mapper",
+     "personality": "patient",
+     "story": "Orira knows a secret of Forgotten Star Kingdom but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "star crane",
+    "jellyfish",
+    "cloud whale"
+   ],
+   "activities": [
+    "Low-gravity leaps between planetoids",
+    "Star-map puzzle"
+   ],
+   "quests": [
+    {
+     "id": "p398-main",
+     "title": "Restore Forgotten Star Kingdom",
+     "giver": "Quilell",
+     "kind": "reach",
+     "summary": "Help Quilell restore the creases of Forgotten Star Kingdom."
+    },
+    {
+     "id": "p398-side",
+     "title": "Orira's request",
+     "giver": "Orira",
+     "kind": "deliver",
+     "summary": "A small favour for Orira the star-mapper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Pressed stamp of Forgotten Star Kingdom"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "dragon"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p398-main"
+    ],
+    "opens": [
+     399
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 94,
+    "instruments": [
+     "deep cardboard tubes",
+     "airship-propeller rustles"
+    ],
+    "mood": "mysterious",
+    "ambience": "fluttering sheets with star crane calls"
+   },
+   "visualIdentity": "Starlight over Forgotten Star Kingdom: nebula pink foil planetoids, pin-pricked star sheets overhead, framed by star field.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 399,
+   "name": "The Heart of the Universe",
+   "chapter": 8,
+   "brief": "A mysterious cosmic chamber.",
+   "description": "A mysterious cosmic chamber. Cosy and small, Heart of the Universe is seen under an overcast sky, built from washi, vellum, tissue paper in starlight white and indigo.",
+   "layout": "space",
+   "tone": "cosy",
+   "size": "small",
+   "timeOfDay": "overcast",
+   "terrain": "planetoids, star-field, low-gravity",
+   "landmarks": [
+    "Heart of the Universe: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of washi paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "starlight white",
+     "indigo",
+     "nebula pink",
+     "moon silver"
+    ],
+    "types": [
+     "washi",
+     "vellum",
+     "tissue"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Hollotem",
+     "role": "sky pirate",
+     "personality": "shy",
+     "story": "Hollotem the sky pirate is losing a song to the Unfolding."
+    },
+    {
+     "name": "Orilo",
+     "role": "star-mapper",
+     "personality": "patient",
+     "story": "Orilo knows a secret of Heart of the Universe but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "moon rabbit",
+    "star crane",
+    "jellyfish"
+   ],
+   "activities": [
+    "Low-gravity leaps between planetoids",
+    "Star-map puzzle"
+   ],
+   "quests": [
+    {
+     "id": "p399-main",
+     "title": "Restore Heart of the Universe",
+     "giver": "Hollotem",
+     "kind": "collect",
+     "summary": "Help Hollotem restore the creases of Heart of the Universe."
+    },
+    {
+     "id": "p399-side",
+     "title": "Orilo's request",
+     "giver": "Orilo",
+     "kind": "reach",
+     "summary": "A small favour for Orilo the star-mapper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Antique charm of Heart of the Universe"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "dragon"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p399-main"
+    ],
+    "opens": [
+     400
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 77,
+    "instruments": [
+     "deep cardboard tubes",
+     "star-chime card bells"
+    ],
+    "mood": "cosy",
+    "ambience": "fluttering sheets with moon rabbit calls"
+   },
+   "visualIdentity": "Overcast over Heart of the Universe: starlight white washi planetoids, soft grey light with no harsh shadows, framed by star field.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 400,
+   "name": "The Celestial Page Gateway",
+   "chapter": 8,
+   "brief": "A grand space-world exit.",
+   "description": "A grand space-world exit. Epic and large, Celestial Page Gateway is seen in the mist, built from tissue, foil, washi paper in nebula pink and indigo.",
+   "layout": "arena",
+   "tone": "epic",
+   "size": "large",
+   "timeOfDay": "mist",
+   "terrain": "ring, stands, centre-stage",
+   "landmarks": [
+    "Celestial Page Gateway: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of tissue paper",
+    "the page exit: a great turning page"
+   ],
+   "paper": {
+    "palette": [
+     "nebula pink",
+     "indigo",
+     "moon silver",
+     "sun orange"
+    ],
+    "types": [
+     "tissue",
+     "foil",
+     "washi"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Ginmar",
+     "role": "star-mapper",
+     "personality": "wise",
+     "story": "Ginmar the star-mapper is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Rueito",
+     "role": "moon gardener",
+     "personality": "gentle",
+     "story": "Rueito knows a secret of Celestial Page Gateway but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "moon rabbit",
+    "sky ray",
+    "cloud whale"
+   ],
+   "activities": [
+    "Face the page's trial",
+    "Cross the turning page"
+   ],
+   "quests": [
+    {
+     "id": "p400-main",
+     "title": "Restore Celestial Page Gateway",
+     "giver": "Ginmar",
+     "kind": "deliver",
+     "summary": "Help Ginmar restore the creases of Celestial Page Gateway."
+    },
+    {
+     "id": "p400-side",
+     "title": "Rueito's request",
+     "giver": "Rueito",
+     "kind": "deliver",
+     "summary": "A small favour for Rueito the moon gardener."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Pressed seal of Celestial Page Gateway"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "bridge"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "major-turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p400-main"
+    ],
+    "opens": [
+     401
+    ]
+   },
+   "music": {
+    "scale": "lydian",
+    "tempo": 150,
+    "instruments": [
+     "deep cardboard tubes",
+     "airship-propeller rustles"
+    ],
+    "mood": "epic",
+    "ambience": "fluttering sheets with moon rabbit calls"
+   },
+   "visualIdentity": "Mist over Celestial Page Gateway: nebula pink tissue ring, tracing-paper mist layers, framed by stands.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  }
+ ]
+}

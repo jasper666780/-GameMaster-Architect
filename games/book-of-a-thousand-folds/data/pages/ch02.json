@@ -1,0 +1,5415 @@
+{
+ "chapter": 2,
+ "title": "The Wild Paper Lands",
+ "theme": "Forests, wildlife and untamed nature.",
+ "pages": [
+  {
+   "page": 51,
+   "name": "The Emerald Fold Forest",
+   "chapter": 2,
+   "brief": "A vast green-paper forest.",
+   "description": "A vast green-paper forest. Challenging and enormous, Emerald Fold Forest is seen in the afternoon, built from rice, blotting, washi paper in emerald and amber.",
+   "layout": "forest",
+   "tone": "challenging",
+   "size": "enormous",
+   "timeOfDay": "afternoon",
+   "terrain": "tree-clusters, clearings, ridge",
+   "landmarks": [
+    "Emerald Fold Forest: the page's centrepiece, folded at towering scale",
+    "a pop-up statue of rice paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "emerald",
+     "amber",
+     "moss",
+     "bark brown"
+    ],
+    "types": [
+     "rice",
+     "blotting",
+     "washi"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Soralo",
+     "role": "herbalist",
+     "personality": "dramatic",
+     "story": "Soralo the herbalist is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Daxhollo",
+     "role": "storyteller",
+     "personality": "mischievous",
+     "story": "Daxhollo knows a secret of Emerald Fold Forest but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "beetle",
+    "squirrel",
+    "tiger"
+   ],
+   "activities": [
+    "Track animals through the trees",
+    "Find the oldest tree"
+   ],
+   "quests": [
+    {
+     "id": "p51-main",
+     "title": "Restore Emerald Fold Forest",
+     "giver": "Soralo",
+     "kind": "deliver",
+     "summary": "Help Soralo restore the creases of Emerald Fold Forest."
+    },
+    {
+     "id": "p51-side",
+     "title": "Daxhollo's request",
+     "giver": "Daxhollo",
+     "kind": "talk",
+     "summary": "A small favour for Daxhollo the storyteller."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 11,
+    "goldenCrease": 1,
+    "special": "Tiny ribbon of Emerald Fold Forest"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p51-main"
+    ],
+    "opens": [
+     52
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 144,
+    "instruments": [
+     "tissue-reed pipes",
+     "leaf rattles"
+    ],
+    "mood": "challenging",
+    "ambience": "paper rustle with beetle calls"
+   },
+   "visualIdentity": "Afternoon over Emerald Fold Forest: emerald rice tree clusters, warm side-light on every fold, framed by clearings.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 52,
+   "name": "The Fox Kingdom",
+   "chapter": 2,
+   "brief": "A woodland ruled by paper foxes.",
+   "description": "A woodland ruled by paper foxes. Mysterious and small, Fox Kingdom is seen at night, built from rice, blotting, washi paper in bark brown and moss.",
+   "layout": "city",
+   "tone": "mysterious",
+   "size": "small",
+   "timeOfDay": "night",
+   "terrain": "grid-streets, blocks, plaza, rooftops",
+   "landmarks": [
+    "Fox Kingdom: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of rice paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "bark brown",
+     "moss",
+     "amber",
+     "fern green"
+    ],
+    "types": [
+     "rice",
+     "blotting",
+     "washi"
+    ],
+    "pattern": "pinstripe"
+   },
+   "npcs": [
+    {
+     "name": "Marsab",
+     "role": "storyteller",
+     "personality": "forgetful",
+     "story": "Marsab the storyteller is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Ruefen",
+     "role": "herbalist",
+     "personality": "chatty",
+     "story": "Ruefen knows a secret of Fox Kingdom but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "fox",
+    "squirrel",
+    "beetle"
+   ],
+   "activities": [
+    "Help residents across districts",
+    "Rooftop route"
+   ],
+   "quests": [
+    {
+     "id": "p52-main",
+     "title": "Restore Fox Kingdom",
+     "giver": "Marsab",
+     "kind": "use-fold",
+     "summary": "Help Marsab restore the creases of Fox Kingdom."
+    },
+    {
+     "id": "p52-side",
+     "title": "Ruefen's request",
+     "giver": "Ruefen",
+     "kind": "talk",
+     "summary": "A small favour for Ruefen the herbalist."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Tiny pattern card of Fox Kingdom"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "lantern"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p52-main"
+    ],
+    "opens": [
+     53
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 109,
+    "instruments": [
+     "hollow-tube paper flutes",
+     "leaf rattles"
+    ],
+    "mood": "mysterious",
+    "ambience": "soft creasing with fox calls"
+   },
+   "visualIdentity": "Night over Fox Kingdom: bark brown rice grid streets, lantern-lit paper glowing from inside, framed by blocks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 53,
+   "name": "The Deerheart Mountains",
+   "chapter": 2,
+   "brief": "Mountain paths and wildlife.",
+   "description": "Mountain paths and wildlife. Peaceful and medium, Deerheart Mountains is seen in the morning, built from crepe, kraft, blotting paper in moss and emerald.",
+   "layout": "interior",
+   "tone": "peaceful",
+   "size": "medium",
+   "timeOfDay": "morning",
+   "terrain": "rooms, shelves, walls",
+   "landmarks": [
+    "Deerheart Mountains: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of crepe paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "moss",
+     "emerald",
+     "bark brown",
+     "amber"
+    ],
+    "types": [
+     "crepe",
+     "kraft",
+     "blotting"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Fenvel",
+     "role": "explorer",
+     "personality": "shy",
+     "story": "Fenvel the explorer is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Lovel",
+     "role": "scout",
+     "personality": "nervous",
+     "story": "Lovel knows a secret of Deerheart Mountains but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "deer",
+    "bear",
+    "squirrel"
+   ],
+   "activities": [
+    "Search shelves and rooms",
+    "Unfold the hidden room"
+   ],
+   "quests": [
+    {
+     "id": "p53-main",
+     "title": "Restore Deerheart Mountains",
+     "giver": "Fenvel",
+     "kind": "use-fold",
+     "summary": "Help Fenvel restore the creases of Deerheart Mountains."
+    },
+    {
+     "id": "p53-side",
+     "title": "Lovel's request",
+     "giver": "Lovel",
+     "kind": "reach",
+     "summary": "A small favour for Lovel the scout."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Sparkling charm of Deerheart Mountains"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "ball"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p53-main"
+    ],
+    "opens": [
+     54
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 70,
+    "instruments": [
+     "hollow-tube paper flutes",
+     "tissue-reed pipes"
+    ],
+    "mood": "peaceful",
+    "ambience": "paper rustle with deer calls"
+   },
+   "visualIdentity": "Morning over Deerheart Mountains: moss crepe rooms, clear light on crisp creases, framed by shelves.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 54,
+   "name": "The Thousand-Bird Canopy",
+   "chapter": 2,
+   "brief": "A forest above the clouds.",
+   "description": "A forest above the clouds. Cosy and enormous, Thousand-Bird Canopy is seen at dusk, built from washi, blotting, kraft paper in amber and moss.",
+   "layout": "sky",
+   "tone": "cosy",
+   "size": "enormous",
+   "timeOfDay": "dusk",
+   "terrain": "floating-islands, cloud-steps, void",
+   "landmarks": [
+    "Thousand-Bird Canopy: the page's centrepiece, folded at towering scale",
+    "a pop-up monument of washi paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "amber",
+     "moss",
+     "bark brown",
+     "emerald"
+    ],
+    "types": [
+     "washi",
+     "blotting",
+     "kraft"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Ratob",
+     "role": "naturalist",
+     "personality": "dramatic",
+     "story": "Ratob the naturalist is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Bara",
+     "role": "ranger",
+     "personality": "patient",
+     "story": "Bara knows a secret of Thousand-Bird Canopy but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "deer",
+    "red panda",
+    "beetle"
+   ],
+   "activities": [
+    "Glide between floating islands",
+    "Ride updrafts"
+   ],
+   "quests": [
+    {
+     "id": "p54-main",
+     "title": "Restore Thousand-Bird Canopy",
+     "giver": "Ratob",
+     "kind": "use-fold",
+     "summary": "Help Ratob restore the creases of Thousand-Bird Canopy."
+    },
+    {
+     "id": "p54-side",
+     "title": "Bara's request",
+     "giver": "Bara",
+     "kind": "talk",
+     "summary": "A small favour for Bara the ranger."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Pressed ribbon of Thousand-Bird Canopy"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p54-main"
+    ],
+    "opens": [
+     55
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 75,
+    "instruments": [
+     "leaf rattles",
+     "hollow-tube paper flutes"
+    ],
+    "mood": "cosy",
+    "ambience": "soft creasing with deer calls"
+   },
+   "visualIdentity": "Dusk over Thousand-Bird Canopy: amber washi floating islands, purple sky of layered sheets, framed by cloud steps.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 55,
+   "name": "The Paper Bear Territory",
+   "chapter": 2,
+   "brief": "A wilderness of giant bears.",
+   "description": "A wilderness of giant bears. Cosy and enormous, Paper Bear Territory is seen at noon, built from rice, kraft, washi paper in fern green and bark brown.",
+   "layout": "forest",
+   "tone": "cosy",
+   "size": "enormous",
+   "timeOfDay": "noon",
+   "terrain": "tree-clusters, clearings, ridge",
+   "landmarks": [
+    "Paper Bear Territory: the page's centrepiece, folded at towering scale",
+    "a pop-up signpost of rice paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "fern green",
+     "bark brown",
+     "moss",
+     "emerald"
+    ],
+    "types": [
+     "rice",
+     "kraft",
+     "washi"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Miori",
+     "role": "naturalist",
+     "personality": "forgetful",
+     "story": "Miori the naturalist is losing a song to the Unfolding."
+    },
+    {
+     "name": "Oritem",
+     "role": "tracker",
+     "personality": "patient",
+     "story": "Oritem knows a secret of Paper Bear Territory but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "bear",
+    "owl",
+    "wolf"
+   ],
+   "activities": [
+    "Track animals through the trees",
+    "Find the oldest tree"
+   ],
+   "quests": [
+    {
+     "id": "p55-main",
+     "title": "Restore Paper Bear Territory",
+     "giver": "Miori",
+     "kind": "use-fold",
+     "summary": "Help Miori restore the creases of Paper Bear Territory."
+    },
+    {
+     "id": "p55-side",
+     "title": "Oritem's request",
+     "giver": "Oritem",
+     "kind": "collect",
+     "summary": "A small favour for Oritem the tracker."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Sparkling stamp of Paper Bear Territory"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p55-main"
+    ],
+    "opens": [
+     56
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 82,
+    "instruments": [
+     "card-box drums",
+     "hollow-tube paper flutes"
+    ],
+    "mood": "cosy",
+    "ambience": "fluttering sheets with bear calls"
+   },
+   "visualIdentity": "Noon over Paper Bear Territory: fern green rice tree clusters, flat bright light and short cut-paper shadows, framed by clearings.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 56,
+   "name": "The Butterfly Kingdom",
+   "chapter": 2,
+   "brief": "A colourful butterfly civilization.",
+   "description": "A colourful butterfly civilization. Cosy and small, Butterfly Kingdom is seen in the morning, built from blotting, washi, rice paper in amber and moss.",
+   "layout": "city",
+   "tone": "cosy",
+   "size": "small",
+   "timeOfDay": "morning",
+   "terrain": "grid-streets, blocks, plaza, rooftops",
+   "landmarks": [
+    "Butterfly Kingdom: the page's centrepiece, folded at grand scale",
+    "a pop-up well of blotting paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "amber",
+     "moss",
+     "emerald",
+     "fern green"
+    ],
+    "types": [
+     "blotting",
+     "washi",
+     "rice"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Pellmar",
+     "role": "naturalist",
+     "personality": "forgetful",
+     "story": "Pellmar the naturalist is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Daxtob",
+     "role": "tracker",
+     "personality": "mischievous",
+     "story": "Daxtob knows a secret of Butterfly Kingdom but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "tiger",
+    "owl",
+    "bear"
+   ],
+   "activities": [
+    "Help residents across districts",
+    "Rooftop route"
+   ],
+   "quests": [
+    {
+     "id": "p56-main",
+     "title": "Restore Butterfly Kingdom",
+     "giver": "Pellmar",
+     "kind": "collect",
+     "summary": "Help Pellmar restore the creases of Butterfly Kingdom."
+    },
+    {
+     "id": "p56-side",
+     "title": "Daxtob's request",
+     "giver": "Daxtob",
+     "kind": "deliver",
+     "summary": "A small favour for Daxtob the tracker."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 11,
+    "goldenCrease": 1,
+    "special": "Antique ribbon of Butterfly Kingdom"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fan"
+   ],
+   "grantsFolds": [
+    "butterfly"
+   ],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p56-main"
+    ],
+    "opens": [
+     57
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 84,
+    "instruments": [
+     "leaf rattles",
+     "tissue-reed pipes"
+    ],
+    "mood": "cosy",
+    "ambience": "fluttering sheets with tiger calls"
+   },
+   "visualIdentity": "Morning over Butterfly Kingdom: amber blotting grid streets, clear light on crisp creases, framed by blocks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 57,
+   "name": "The Hollow Tree City",
+   "chapter": 2,
+   "brief": "A city inside a folded tree.",
+   "description": "A city inside a folded tree. Festive and large, Hollow Tree City is seen under an aurora, built from blotting, kraft, crepe paper in fern green and amber.",
+   "layout": "city",
+   "tone": "festive",
+   "size": "large",
+   "timeOfDay": "aurora",
+   "terrain": "grid-streets, blocks, plaza, rooftops",
+   "landmarks": [
+    "Hollow Tree City: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of blotting paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "fern green",
+     "amber",
+     "bark brown",
+     "emerald"
+    ],
+    "types": [
+     "blotting",
+     "kraft",
+     "crepe"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Brizan",
+     "role": "ranger",
+     "personality": "brave",
+     "story": "Brizan the ranger is losing a song to the Unfolding."
+    },
+    {
+     "name": "Oaklo",
+     "role": "explorer",
+     "personality": "patient",
+     "story": "Oaklo knows a secret of Hollow Tree City but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "tiger",
+    "owl",
+    "beetle"
+   ],
+   "activities": [
+    "Help residents across districts",
+    "Rooftop route"
+   ],
+   "quests": [
+    {
+     "id": "p57-main",
+     "title": "Restore Hollow Tree City",
+     "giver": "Brizan",
+     "kind": "collect",
+     "summary": "Help Brizan restore the creases of Hollow Tree City."
+    },
+    {
+     "id": "p57-side",
+     "title": "Oaklo's request",
+     "giver": "Oaklo",
+     "kind": "collect",
+     "summary": "A small favour for Oaklo the explorer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Pressed pattern card of Hollow Tree City"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "swan"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p57-main"
+    ],
+    "opens": [
+     58
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 111,
+    "instruments": [
+     "card-box drums",
+     "hollow-tube paper flutes"
+    ],
+    "mood": "festive",
+    "ambience": "fluttering sheets with tiger calls"
+   },
+   "visualIdentity": "Aurora over Hollow Tree City: fern green blotting grid streets, ribbons of tissue aurora, framed by blocks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 58,
+   "name": "The Mossy Paper Ravine",
+   "chapter": 2,
+   "brief": "A deep green-paper canyon.",
+   "description": "A deep green-paper canyon. Playful and large, Mossy Paper Ravine is seen in the mist, built from blotting, kraft, rice paper in emerald and amber.",
+   "layout": "canyon",
+   "tone": "playful",
+   "size": "large",
+   "timeOfDay": "mist",
+   "terrain": "trench, walls, arches; water as layered blue tissue strips",
+   "landmarks": [
+    "Mossy Paper Ravine: the page's centrepiece, folded at grand scale",
+    "a pop-up well of blotting paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "emerald",
+     "amber",
+     "fern green",
+     "bark brown"
+    ],
+    "types": [
+     "blotting",
+     "kraft",
+     "rice"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Marpip",
+     "role": "herbalist",
+     "personality": "grumpy but kind",
+     "story": "Marpip the herbalist is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Pelltob",
+     "role": "tracker",
+     "personality": "chatty",
+     "story": "Pelltob knows a secret of Mossy Paper Ravine but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "deer",
+    "tiger",
+    "bear"
+   ],
+   "activities": [
+    "Cross the trench",
+    "Swing between arches"
+   ],
+   "quests": [
+    {
+     "id": "p58-main",
+     "title": "Restore Mossy Paper Ravine",
+     "giver": "Marpip",
+     "kind": "talk",
+     "summary": "Help Marpip restore the creases of Mossy Paper Ravine."
+    },
+    {
+     "id": "p58-side",
+     "title": "Pelltob's request",
+     "giver": "Pelltob",
+     "kind": "reach",
+     "summary": "A small favour for Pelltob the tracker."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Antique pattern card of Mossy Paper Ravine"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "bridge"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p58-main"
+    ],
+    "opens": [
+     59
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 111,
+    "instruments": [
+     "card-box drums",
+     "leaf rattles"
+    ],
+    "mood": "playful",
+    "ambience": "fluttering sheets with deer calls"
+   },
+   "visualIdentity": "Mist over Mossy Paper Ravine: emerald blotting trench, tracing-paper mist layers, framed by walls.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 59,
+   "name": "The Rabbit Queen’s Garden",
+   "chapter": 2,
+   "brief": "A royal animal garden.",
+   "description": "A royal animal garden. Mysterious and large, Rabbit Queen’s Garden is seen in a storm, built from kraft, crepe, washi paper in amber and fern green.",
+   "layout": "garden",
+   "tone": "mysterious",
+   "size": "large",
+   "timeOfDay": "storm",
+   "terrain": "beds, paths, giant-flowers; water as layered blue tissue strips",
+   "landmarks": [
+    "Rabbit Queen’s Garden: the page's centrepiece, folded at grand scale",
+    "a pop-up well of kraft paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "amber",
+     "fern green",
+     "bark brown",
+     "emerald"
+    ],
+    "types": [
+     "kraft",
+     "crepe",
+     "washi"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Elltem",
+     "role": "naturalist",
+     "personality": "dramatic",
+     "story": "Elltem the naturalist is losing a song to the Unfolding."
+    },
+    {
+     "name": "Daxgin",
+     "role": "herbalist",
+     "personality": "nervous",
+     "story": "Daxgin knows a secret of Rabbit Queen’s Garden but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "tiger",
+    "wolf",
+    "bear"
+   ],
+   "activities": [
+    "Tend the giant paper flowers",
+    "Petal-platforming"
+   ],
+   "quests": [
+    {
+     "id": "p59-main",
+     "title": "Restore Rabbit Queen’s Garden",
+     "giver": "Elltem",
+     "kind": "deliver",
+     "summary": "Help Elltem restore the creases of Rabbit Queen’s Garden."
+    },
+    {
+     "id": "p59-side",
+     "title": "Daxgin's request",
+     "giver": "Daxgin",
+     "kind": "talk",
+     "summary": "A small favour for Daxgin the herbalist."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Sparkling ribbon of Rabbit Queen’s Garden"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p59-main"
+    ],
+    "opens": [
+     60
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 98,
+    "instruments": [
+     "hollow-tube paper flutes",
+     "tissue-reed pipes"
+    ],
+    "mood": "mysterious",
+    "ambience": "distant page-turns with tiger calls"
+   },
+   "visualIdentity": "Storm over Rabbit Queen’s Garden: amber kraft beds, flickering paper lightning, framed by paths.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 60,
+   "name": "The Lost Wolf Trail",
+   "chapter": 2,
+   "brief": "A mysterious woodland route.",
+   "description": "A mysterious woodland route. Eerie and small, Lost Wolf Trail is seen in the afternoon, built from blotting, rice, crepe paper in emerald and amber.",
+   "layout": "forest",
+   "tone": "eerie",
+   "size": "small",
+   "timeOfDay": "afternoon",
+   "terrain": "tree-clusters, clearings, ridge",
+   "landmarks": [
+    "Lost Wolf Trail: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of blotting paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "emerald",
+     "amber",
+     "fern green",
+     "bark brown"
+    ],
+    "types": [
+     "blotting",
+     "rice",
+     "crepe"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Nimsora",
+     "role": "scout",
+     "personality": "curious",
+     "story": "Nimsora the scout is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Ashlo",
+     "role": "herbalist",
+     "personality": "nervous",
+     "story": "Ashlo knows a secret of Lost Wolf Trail but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "wolf",
+    "bear",
+    "snail"
+   ],
+   "activities": [
+    "Track animals through the trees",
+    "Find the oldest tree"
+   ],
+   "quests": [
+    {
+     "id": "p60-main",
+     "title": "Restore Lost Wolf Trail",
+     "giver": "Nimsora",
+     "kind": "collect",
+     "summary": "Help Nimsora restore the creases of Lost Wolf Trail."
+    },
+    {
+     "id": "p60-side",
+     "title": "Ashlo's request",
+     "giver": "Ashlo",
+     "kind": "talk",
+     "summary": "A small favour for Ashlo the herbalist."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Sparkling ribbon of Lost Wolf Trail"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p60-main"
+    ],
+    "opens": [
+     61
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 116,
+    "instruments": [
+     "card-box drums",
+     "tissue-reed pipes"
+    ],
+    "mood": "eerie",
+    "ambience": "paper rustle with wolf calls"
+   },
+   "visualIdentity": "Afternoon over Lost Wolf Trail: emerald blotting tree clusters, warm side-light on every fold, framed by clearings.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 61,
+   "name": "The Giant Fern Jungle",
+   "chapter": 2,
+   "brief": "Enormous folded ferns.",
+   "description": "Enormous folded ferns. Eerie and enormous, Giant Fern Jungle is seen in the mist, built from crepe, kraft, blotting paper in emerald and amber.",
+   "layout": "forest",
+   "tone": "eerie",
+   "size": "enormous",
+   "timeOfDay": "mist",
+   "terrain": "tree-clusters, clearings, ridge",
+   "landmarks": [
+    "Giant Fern Jungle: the page's centrepiece, folded at towering scale",
+    "a pop-up monument of crepe paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "emerald",
+     "amber",
+     "fern green",
+     "moss"
+    ],
+    "types": [
+     "crepe",
+     "kraft",
+     "blotting"
+    ],
+    "pattern": "pinstripe"
+   },
+   "npcs": [
+    {
+     "name": "Ashtob",
+     "role": "ranger",
+     "personality": "grumpy but kind",
+     "story": "Ashtob the ranger is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Temfen",
+     "role": "tracker",
+     "personality": "chatty",
+     "story": "Temfen knows a secret of Giant Fern Jungle but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "fox",
+    "beetle",
+    "squirrel"
+   ],
+   "activities": [
+    "Track animals through the trees",
+    "Find the oldest tree"
+   ],
+   "quests": [
+    {
+     "id": "p61-main",
+     "title": "Restore Giant Fern Jungle",
+     "giver": "Ashtob",
+     "kind": "collect",
+     "summary": "Help Ashtob restore the creases of Giant Fern Jungle."
+    },
+    {
+     "id": "p61-side",
+     "title": "Temfen's request",
+     "giver": "Temfen",
+     "kind": "deliver",
+     "summary": "A small favour for Temfen the tracker."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Antique charm of Giant Fern Jungle"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p61-main"
+    ],
+    "opens": [
+     62
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 110,
+    "instruments": [
+     "card-box drums",
+     "tissue-reed pipes"
+    ],
+    "mood": "eerie",
+    "ambience": "distant page-turns with fox calls"
+   },
+   "visualIdentity": "Mist over Giant Fern Jungle: emerald crepe tree clusters, tracing-paper mist layers, framed by clearings.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 62,
+   "name": "The Sleeping Turtle Island",
+   "chapter": 2,
+   "brief": "An island shaped like a turtle.",
+   "description": "An island shaped like a turtle. Eerie and small, Sleeping Turtle Island is seen at dusk, built from kraft, blotting, rice paper in amber and moss.",
+   "layout": "islands",
+   "tone": "eerie",
+   "size": "small",
+   "timeOfDay": "dusk",
+   "terrain": "island-chain, sea, shallows; water as layered blue tissue strips",
+   "landmarks": [
+    "Sleeping Turtle Island: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of kraft paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "amber",
+     "moss",
+     "bark brown",
+     "fern green"
+    ],
+    "types": [
+     "kraft",
+     "blotting",
+     "rice"
+    ],
+    "pattern": "pinstripe"
+   },
+   "npcs": [
+    {
+     "name": "Quilsab",
+     "role": "explorer",
+     "personality": "curious",
+     "story": "Quilsab the explorer is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Pipwren",
+     "role": "herbalist",
+     "personality": "patient",
+     "story": "Pipwren knows a secret of Sleeping Turtle Island but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "bear",
+    "squirrel",
+    "red panda"
+   ],
+   "activities": [
+    "Island-hop by boat",
+    "Chart each island for the cartographer"
+   ],
+   "quests": [
+    {
+     "id": "p62-main",
+     "title": "Restore Sleeping Turtle Island",
+     "giver": "Quilsab",
+     "kind": "collect",
+     "summary": "Help Quilsab restore the creases of Sleeping Turtle Island."
+    },
+    {
+     "id": "p62-side",
+     "title": "Pipwren's request",
+     "giver": "Pipwren",
+     "kind": "reach",
+     "summary": "A small favour for Pipwren the herbalist."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Antique seal of Sleeping Turtle Island"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p62-main"
+    ],
+    "opens": [
+     63
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 104,
+    "instruments": [
+     "leaf rattles",
+     "tissue-reed pipes"
+    ],
+    "mood": "eerie",
+    "ambience": "distant page-turns with bear calls"
+   },
+   "visualIdentity": "Dusk over Sleeping Turtle Island: amber kraft island chain, purple sky of layered sheets, framed by sea.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 63,
+   "name": "The Paper Elephant Plains",
+   "chapter": 2,
+   "brief": "Wide wildlife grasslands.",
+   "description": "Wide wildlife grasslands. Festive and medium, Paper Elephant Plains is seen at night, built from rice, kraft, blotting paper in moss and amber.",
+   "layout": "meadow",
+   "tone": "festive",
+   "size": "medium",
+   "timeOfDay": "night",
+   "terrain": "rolling-hills, flower-patches, hollow",
+   "landmarks": [
+    "Paper Elephant Plains: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of rice paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "moss",
+     "amber",
+     "fern green",
+     "emerald"
+    ],
+    "types": [
+     "rice",
+     "kraft",
+     "blotting"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Tobfen",
+     "role": "storyteller",
+     "personality": "dramatic",
+     "story": "Tobfen the storyteller is losing a song to the Unfolding."
+    },
+    {
+     "name": "Miito",
+     "role": "naturalist",
+     "personality": "mischievous",
+     "story": "Miito knows a secret of Paper Elephant Plains but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "beetle",
+    "tiger",
+    "bear"
+   ],
+   "activities": [
+    "Explore the open meadow",
+    "Gather scattered fold-notes"
+   ],
+   "quests": [
+    {
+     "id": "p63-main",
+     "title": "Restore Paper Elephant Plains",
+     "giver": "Tobfen",
+     "kind": "deliver",
+     "summary": "Help Tobfen restore the creases of Paper Elephant Plains."
+    },
+    {
+     "id": "p63-side",
+     "title": "Miito's request",
+     "giver": "Miito",
+     "kind": "talk",
+     "summary": "A small favour for Miito the naturalist."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Antique pattern card of Paper Elephant Plains"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p63-main"
+    ],
+    "opens": [
+     64
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 116,
+    "instruments": [
+     "card-box drums",
+     "hollow-tube paper flutes"
+    ],
+    "mood": "festive",
+    "ambience": "soft creasing with beetle calls"
+   },
+   "visualIdentity": "Night over Paper Elephant Plains: moss rice rolling hills, lantern-lit paper glowing from inside, framed by flower patches.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 64,
+   "name": "The Crane Migration",
+   "chapter": 2,
+   "brief": "A sky filled with flying cranes.",
+   "description": "A sky filled with flying cranes. Cosy and small, Crane Migration is seen under an overcast sky, built from rice, washi, kraft paper in moss and bark brown.",
+   "layout": "sky",
+   "tone": "cosy",
+   "size": "small",
+   "timeOfDay": "overcast",
+   "terrain": "floating-islands, cloud-steps, void",
+   "landmarks": [
+    "Crane Migration: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of rice paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "moss",
+     "bark brown",
+     "fern green",
+     "amber"
+    ],
+    "types": [
+     "rice",
+     "washi",
+     "kraft"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Kaimi",
+     "role": "tracker",
+     "personality": "wise",
+     "story": "Kaimi the tracker is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Nimsab",
+     "role": "storyteller",
+     "personality": "chatty",
+     "story": "Nimsab knows a secret of Crane Migration but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "fox",
+    "tiger",
+    "snail"
+   ],
+   "activities": [
+    "Glide between floating islands",
+    "Ride updrafts"
+   ],
+   "quests": [
+    {
+     "id": "p64-main",
+     "title": "Restore Crane Migration",
+     "giver": "Kaimi",
+     "kind": "use-fold",
+     "summary": "Help Kaimi restore the creases of Crane Migration."
+    },
+    {
+     "id": "p64-side",
+     "title": "Nimsab's request",
+     "giver": "Nimsab",
+     "kind": "collect",
+     "summary": "A small favour for Nimsab the storyteller."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Antique stamp of Crane Migration"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p64-main"
+    ],
+    "opens": [
+     65
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 84,
+    "instruments": [
+     "card-box drums",
+     "tissue-reed pipes"
+    ],
+    "mood": "cosy",
+    "ambience": "soft creasing with fox calls"
+   },
+   "visualIdentity": "Overcast over Crane Migration: moss rice floating islands, soft grey light with no harsh shadows, framed by cloud steps.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 65,
+   "name": "The Crocodile Marsh",
+   "chapter": 2,
+   "brief": "A folded-paper swamp.",
+   "description": "A folded-paper swamp. Playful and medium, Crocodile Marsh is seen in a storm, built from blotting, kraft, washi paper in bark brown and amber.",
+   "layout": "lake",
+   "tone": "playful",
+   "size": "medium",
+   "timeOfDay": "storm",
+   "terrain": "lake, floating-pads, shore; water as layered blue tissue strips",
+   "landmarks": [
+    "Crocodile Marsh: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of blotting paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "bark brown",
+     "amber",
+     "emerald",
+     "moss"
+    ],
+    "types": [
+     "blotting",
+     "kraft",
+     "washi"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Holloell",
+     "role": "herbalist",
+     "personality": "shy",
+     "story": "Holloell the herbalist is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Zanzan",
+     "role": "tracker",
+     "personality": "mischievous",
+     "story": "Zanzan knows a secret of Crocodile Marsh but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "deer",
+    "red panda",
+    "bear"
+   ],
+   "activities": [
+    "Hop across floating pads",
+    "Fish with a paper line"
+   ],
+   "quests": [
+    {
+     "id": "p65-main",
+     "title": "Restore Crocodile Marsh",
+     "giver": "Holloell",
+     "kind": "talk",
+     "summary": "Help Holloell restore the creases of Crocodile Marsh."
+    },
+    {
+     "id": "p65-side",
+     "title": "Zanzan's request",
+     "giver": "Zanzan",
+     "kind": "talk",
+     "summary": "A small favour for Zanzan the tracker."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Pressed pattern card of Crocodile Marsh"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p65-main"
+    ],
+    "opens": [
+     66
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 114,
+    "instruments": [
+     "card-box drums",
+     "hollow-tube paper flutes"
+    ],
+    "mood": "playful",
+    "ambience": "fluttering sheets with deer calls"
+   },
+   "visualIdentity": "Storm over Crocodile Marsh: bark brown blotting lake, flickering paper lightning, framed by floating pads.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 66,
+   "name": "The Secret Bird Library",
+   "chapter": 2,
+   "brief": "A library hidden in a tree.",
+   "description": "A library hidden in a tree. Mysterious and large, Secret Bird Library is seen by starlight, built from rice, kraft, washi paper in amber and fern green.",
+   "layout": "interior",
+   "tone": "mysterious",
+   "size": "large",
+   "timeOfDay": "starlight",
+   "terrain": "rooms, shelves, walls",
+   "landmarks": [
+    "Secret Bird Library: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of rice paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "amber",
+     "fern green",
+     "moss",
+     "bark brown"
+    ],
+    "types": [
+     "rice",
+     "kraft",
+     "washi"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Pipzan",
+     "role": "ranger",
+     "personality": "curious",
+     "story": "Pipzan the ranger is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Pellpip",
+     "role": "herbalist",
+     "personality": "gentle",
+     "story": "Pellpip knows a secret of Secret Bird Library but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "beetle",
+    "bear",
+    "wolf"
+   ],
+   "activities": [
+    "Search shelves and rooms",
+    "Unfold the hidden room"
+   ],
+   "quests": [
+    {
+     "id": "p66-main",
+     "title": "Restore Secret Bird Library",
+     "giver": "Pipzan",
+     "kind": "use-fold",
+     "summary": "Help Pipzan restore the creases of Secret Bird Library."
+    },
+    {
+     "id": "p66-side",
+     "title": "Pellpip's request",
+     "giver": "Pellpip",
+     "kind": "collect",
+     "summary": "A small favour for Pellpip the herbalist."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Antique ribbon of Secret Bird Library"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "ball"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p66-main"
+    ],
+    "opens": [
+     67
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 90,
+    "instruments": [
+     "hollow-tube paper flutes",
+     "tissue-reed pipes"
+    ],
+    "mood": "mysterious",
+    "ambience": "paper rustle with beetle calls"
+   },
+   "visualIdentity": "Starlight over Secret Bird Library: amber rice rooms, pin-pricked star sheets overhead, framed by shelves.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 67,
+   "name": "The Red Panda Forest",
+   "chapter": 2,
+   "brief": "A forest of paper red pandas.",
+   "description": "A forest of paper red pandas. Challenging and large, Red Panda Forest is seen under an aurora, built from crepe, rice, washi paper in scarlet and amber.",
+   "layout": "forest",
+   "tone": "challenging",
+   "size": "large",
+   "timeOfDay": "aurora",
+   "terrain": "tree-clusters, clearings, ridge",
+   "landmarks": [
+    "Red Panda Forest: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of crepe paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "scarlet",
+     "amber",
+     "emerald",
+     "bark brown"
+    ],
+    "types": [
+     "crepe",
+     "rice",
+     "washi"
+    ],
+    "pattern": "pinstripe"
+   },
+   "npcs": [
+    {
+     "name": "Fenash",
+     "role": "scout",
+     "personality": "curious",
+     "story": "Fenash the scout is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Pellsora",
+     "role": "explorer",
+     "personality": "gentle",
+     "story": "Pellsora knows a secret of Red Panda Forest but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "red panda",
+    "squirrel",
+    "wolf"
+   ],
+   "activities": [
+    "Track animals through the trees",
+    "Find the oldest tree"
+   ],
+   "quests": [
+    {
+     "id": "p67-main",
+     "title": "Restore Red Panda Forest",
+     "giver": "Fenash",
+     "kind": "deliver",
+     "summary": "Help Fenash restore the creases of Red Panda Forest."
+    },
+    {
+     "id": "p67-side",
+     "title": "Pellsora's request",
+     "giver": "Pellsora",
+     "kind": "collect",
+     "summary": "A small favour for Pellsora the explorer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Pressed seal of Red Panda Forest"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p67-main"
+    ],
+    "opens": [
+     68
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 147,
+    "instruments": [
+     "leaf rattles",
+     "hollow-tube paper flutes"
+    ],
+    "mood": "challenging",
+    "ambience": "fluttering sheets with red panda calls"
+   },
+   "visualIdentity": "Aurora over Red Panda Forest: scarlet crepe tree clusters, ribbons of tissue aurora, framed by clearings.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 68,
+   "name": "The Hanging Vine World",
+   "chapter": 2,
+   "brief": "A vertical jungle.",
+   "description": "A vertical jungle. Cosy and small, Hanging Vine World is seen under an overcast sky, built from kraft, rice, crepe paper in fern green and moss.",
+   "layout": "forest",
+   "tone": "cosy",
+   "size": "small",
+   "timeOfDay": "overcast",
+   "terrain": "tree-clusters, clearings, ridge",
+   "landmarks": [
+    "Hanging Vine World: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of kraft paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "fern green",
+     "moss",
+     "emerald",
+     "amber"
+    ],
+    "types": [
+     "kraft",
+     "rice",
+     "crepe"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Ashra",
+     "role": "beekeeper",
+     "personality": "dramatic",
+     "story": "Ashra the beekeeper is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Linell",
+     "role": "explorer",
+     "personality": "gentle",
+     "story": "Linell knows a secret of Hanging Vine World but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "red panda",
+    "owl",
+    "bear"
+   ],
+   "activities": [
+    "Track animals through the trees",
+    "Find the oldest tree"
+   ],
+   "quests": [
+    {
+     "id": "p68-main",
+     "title": "Restore Hanging Vine World",
+     "giver": "Ashra",
+     "kind": "use-fold",
+     "summary": "Help Ashra restore the creases of Hanging Vine World."
+    },
+    {
+     "id": "p68-side",
+     "title": "Linell's request",
+     "giver": "Linell",
+     "kind": "deliver",
+     "summary": "A small favour for Linell the explorer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Pressed bookmark of Hanging Vine World"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [
+    "hook"
+   ],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p68-main"
+    ],
+    "opens": [
+     69
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 84,
+    "instruments": [
+     "card-box drums",
+     "leaf rattles"
+    ],
+    "mood": "cosy",
+    "ambience": "fluttering sheets with red panda calls"
+   },
+   "visualIdentity": "Overcast over Hanging Vine World: fern green kraft tree clusters, soft grey light with no harsh shadows, framed by clearings.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 69,
+   "name": "The Owl’s Observatory",
+   "chapter": 2,
+   "brief": "A tree-top stargazing tower.",
+   "description": "A tree-top stargazing tower. Playful and small, Owl’s Observatory is seen at dusk, built from crepe, kraft, blotting paper in emerald and fern green.",
+   "layout": "space",
+   "tone": "playful",
+   "size": "small",
+   "timeOfDay": "dusk",
+   "terrain": "planetoids, star-field, low-gravity",
+   "landmarks": [
+    "Owl’s Observatory: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of crepe paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "emerald",
+     "fern green",
+     "moss",
+     "amber"
+    ],
+    "types": [
+     "crepe",
+     "kraft",
+     "blotting"
+    ],
+    "pattern": "pinstripe"
+   },
+   "npcs": [
+    {
+     "name": "Pipito",
+     "role": "naturalist",
+     "personality": "dramatic",
+     "story": "Pipito the naturalist is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Itoito",
+     "role": "beekeeper",
+     "personality": "chatty",
+     "story": "Itoito knows a secret of Owl’s Observatory but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "owl",
+    "tiger",
+    "deer"
+   ],
+   "activities": [
+    "Low-gravity leaps between planetoids",
+    "Star-map puzzle"
+   ],
+   "quests": [
+    {
+     "id": "p69-main",
+     "title": "Restore Owl’s Observatory",
+     "giver": "Pipito",
+     "kind": "talk",
+     "summary": "Help Pipito restore the creases of Owl’s Observatory."
+    },
+    {
+     "id": "p69-side",
+     "title": "Itoito's request",
+     "giver": "Itoito",
+     "kind": "collect",
+     "summary": "A small favour for Itoito the beekeeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Sparkling ribbon of Owl’s Observatory"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p69-main"
+    ],
+    "opens": [
+     70
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 107,
+    "instruments": [
+     "leaf rattles",
+     "card-box drums"
+    ],
+    "mood": "playful",
+    "ambience": "distant page-turns with owl calls"
+   },
+   "visualIdentity": "Dusk over Owl’s Observatory: emerald crepe planetoids, purple sky of layered sheets, framed by star field.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 70,
+   "name": "The Ancient Root Maze",
+   "chapter": 2,
+   "brief": "A maze beneath giant trees.",
+   "description": "A maze beneath giant trees. Eerie and enormous, Ancient Root Maze is seen in the golden hour, built from rice, blotting, washi paper in fern green and moss.",
+   "layout": "maze",
+   "tone": "eerie",
+   "size": "enormous",
+   "timeOfDay": "golden hour",
+   "terrain": "maze-walls, centre-goal",
+   "landmarks": [
+    "Ancient Root Maze: the page's centrepiece, folded at towering scale",
+    "a pop-up monument of rice paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "fern green",
+     "moss",
+     "amber",
+     "bark brown"
+    ],
+    "types": [
+     "rice",
+     "blotting",
+     "washi"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Pipito",
+     "role": "ranger",
+     "personality": "curious",
+     "story": "Pipito the ranger is losing a song to the Unfolding."
+    },
+    {
+     "name": "Marwren",
+     "role": "scout",
+     "personality": "patient",
+     "story": "Marwren knows a secret of Ancient Root Maze but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "tiger",
+    "wolf",
+    "squirrel"
+   ],
+   "activities": [
+    "Find the centre of Ancient Root Maze",
+    "Fold-pattern doors that open in sequence"
+   ],
+   "quests": [
+    {
+     "id": "p70-main",
+     "title": "Restore Ancient Root Maze",
+     "giver": "Pipito",
+     "kind": "deliver",
+     "summary": "Help Pipito restore the creases of Ancient Root Maze."
+    },
+    {
+     "id": "p70-side",
+     "title": "Marwren's request",
+     "giver": "Marwren",
+     "kind": "deliver",
+     "summary": "A small favour for Marwren the scout."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Tiny stamp of Ancient Root Maze"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "ball"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p70-main"
+    ],
+    "opens": [
+     71
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 86,
+    "instruments": [
+     "leaf rattles",
+     "card-box drums"
+    ],
+    "mood": "eerie",
+    "ambience": "fluttering sheets with tiger calls"
+   },
+   "visualIdentity": "Golden hour over Ancient Root Maze: fern green rice maze walls, long amber shadows from each fold, framed by centre goal.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 71,
+   "name": "The Paper Tiger Sanctuary",
+   "chapter": 2,
+   "brief": "A protected tiger wilderness.",
+   "description": "A protected tiger wilderness. Eerie and small, Paper Tiger Sanctuary is seen in the afternoon, built from crepe, blotting, kraft paper in moss and bark brown.",
+   "layout": "meadow",
+   "tone": "eerie",
+   "size": "small",
+   "timeOfDay": "afternoon",
+   "terrain": "rolling-hills, flower-patches, hollow",
+   "landmarks": [
+    "Paper Tiger Sanctuary: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of crepe paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "moss",
+     "bark brown",
+     "emerald",
+     "fern green"
+    ],
+    "types": [
+     "crepe",
+     "blotting",
+     "kraft"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Tessori",
+     "role": "scout",
+     "personality": "dramatic",
+     "story": "Tessori the scout is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Linsora",
+     "role": "storyteller",
+     "personality": "patient",
+     "story": "Linsora knows a secret of Paper Tiger Sanctuary but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "tiger",
+    "wolf",
+    "fox"
+   ],
+   "activities": [
+    "Explore the open meadow",
+    "Gather scattered fold-notes"
+   ],
+   "quests": [
+    {
+     "id": "p71-main",
+     "title": "Restore Paper Tiger Sanctuary",
+     "giver": "Tessori",
+     "kind": "reach",
+     "summary": "Help Tessori restore the creases of Paper Tiger Sanctuary."
+    },
+    {
+     "id": "p71-side",
+     "title": "Linsora's request",
+     "giver": "Linsora",
+     "kind": "reach",
+     "summary": "A small favour for Linsora the storyteller."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Tiny bookmark of Paper Tiger Sanctuary"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p71-main"
+    ],
+    "opens": [
+     72
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 99,
+    "instruments": [
+     "hollow-tube paper flutes",
+     "card-box drums"
+    ],
+    "mood": "eerie",
+    "ambience": "soft creasing with tiger calls"
+   },
+   "visualIdentity": "Afternoon over Paper Tiger Sanctuary: moss crepe rolling hills, warm side-light on every fold, framed by flower patches.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 72,
+   "name": "The Rainforest of Folded Leaves",
+   "chapter": 2,
+   "brief": "A dense tropical forest.",
+   "description": "A dense tropical forest. Cosy and large, Rainforest of Folded Leaves is seen in a storm, built from crepe, blotting, washi paper in fern green and moss.",
+   "layout": "forest",
+   "tone": "cosy",
+   "size": "large",
+   "timeOfDay": "storm",
+   "terrain": "tree-clusters, clearings, ridge",
+   "landmarks": [
+    "Rainforest of Folded Leaves: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of crepe paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "fern green",
+     "moss",
+     "emerald",
+     "bark brown"
+    ],
+    "types": [
+     "crepe",
+     "blotting",
+     "washi"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Ginrue",
+     "role": "beekeeper",
+     "personality": "grumpy but kind",
+     "story": "Ginrue the beekeeper is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Linell",
+     "role": "herbalist",
+     "personality": "mischievous",
+     "story": "Linell knows a secret of Rainforest of Folded Leaves but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "bear",
+    "owl",
+    "tiger"
+   ],
+   "activities": [
+    "Track animals through the trees",
+    "Find the oldest tree"
+   ],
+   "quests": [
+    {
+     "id": "p72-main",
+     "title": "Restore Rainforest of Folded Leaves",
+     "giver": "Ginrue",
+     "kind": "reach",
+     "summary": "Help Ginrue restore the creases of Rainforest of Folded Leaves."
+    },
+    {
+     "id": "p72-side",
+     "title": "Linell's request",
+     "giver": "Linell",
+     "kind": "reach",
+     "summary": "A small favour for Linell the herbalist."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Printed charm of Rainforest of Folded Leaves"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p72-main"
+    ],
+    "opens": [
+     73
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 70,
+    "instruments": [
+     "card-box drums",
+     "leaf rattles"
+    ],
+    "mood": "cosy",
+    "ambience": "paper rustle with bear calls"
+   },
+   "visualIdentity": "Storm over Rainforest of Folded Leaves: fern green crepe tree clusters, flickering paper lightning, framed by clearings.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 73,
+   "name": "The Golden Ant Colony",
+   "chapter": 2,
+   "brief": "A miniature underground civilization.",
+   "description": "A miniature underground civilization. Playful and tiny, Golden Ant Colony is seen by starlight, built from kraft, blotting, washi paper in gold and fern green.",
+   "layout": "caves",
+   "tone": "playful",
+   "size": "tiny",
+   "timeOfDay": "starlight",
+   "terrain": "tunnels, chambers, roof",
+   "landmarks": [
+    "Golden Ant Colony: the page's centrepiece, folded at miniature scale",
+    "a pop-up statue of kraft paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "gold",
+     "fern green",
+     "moss",
+     "amber"
+    ],
+    "types": [
+     "kraft",
+     "blotting",
+     "washi"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Rueori",
+     "role": "scout",
+     "personality": "curious",
+     "story": "Rueori the scout is losing a song to the Unfolding."
+    },
+    {
+     "name": "Nimba",
+     "role": "explorer",
+     "personality": "patient",
+     "story": "Nimba knows a secret of Golden Ant Colony but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "tiger",
+    "red panda",
+    "wolf"
+   ],
+   "activities": [
+    "Light the dark tunnels",
+    "Squeeze through narrow folds"
+   ],
+   "quests": [
+    {
+     "id": "p73-main",
+     "title": "Restore Golden Ant Colony",
+     "giver": "Rueori",
+     "kind": "reach",
+     "summary": "Help Rueori restore the creases of Golden Ant Colony."
+    },
+    {
+     "id": "p73-side",
+     "title": "Nimba's request",
+     "giver": "Nimba",
+     "kind": "talk",
+     "summary": "A small favour for Nimba the explorer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Printed stamp of Golden Ant Colony"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [
+    "beetle"
+   ],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p73-main"
+    ],
+    "opens": [
+     74
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 92,
+    "instruments": [
+     "tissue-reed pipes",
+     "leaf rattles"
+    ],
+    "mood": "playful",
+    "ambience": "soft creasing with tiger calls"
+   },
+   "visualIdentity": "Starlight over Golden Ant Colony: gold kraft tunnels, pin-pricked star sheets overhead, framed by chambers.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 74,
+   "name": "The Giant Snail Garden",
+   "chapter": 2,
+   "brief": "A world of enormous paper snails.",
+   "description": "A world of enormous paper snails. Challenging and large, Giant Snail Garden is seen by starlight, built from blotting, kraft, washi paper in moss and emerald.",
+   "layout": "garden",
+   "tone": "challenging",
+   "size": "large",
+   "timeOfDay": "starlight",
+   "terrain": "beds, paths, giant-flowers; water as layered blue tissue strips",
+   "landmarks": [
+    "Giant Snail Garden: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of blotting paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "moss",
+     "emerald",
+     "bark brown",
+     "fern green"
+    ],
+    "types": [
+     "blotting",
+     "kraft",
+     "washi"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Marsora",
+     "role": "herbalist",
+     "personality": "grumpy but kind",
+     "story": "Marsora the herbalist is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Kaikai",
+     "role": "beekeeper",
+     "personality": "gentle",
+     "story": "Kaikai knows a secret of Giant Snail Garden but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "snail",
+    "red panda",
+    "beetle"
+   ],
+   "activities": [
+    "Tend the giant paper flowers",
+    "Petal-platforming"
+   ],
+   "quests": [
+    {
+     "id": "p74-main",
+     "title": "Restore Giant Snail Garden",
+     "giver": "Marsora",
+     "kind": "reach",
+     "summary": "Help Marsora restore the creases of Giant Snail Garden."
+    },
+    {
+     "id": "p74-side",
+     "title": "Kaikai's request",
+     "giver": "Kaikai",
+     "kind": "collect",
+     "summary": "A small favour for Kaikai the beekeeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Printed seal of Giant Snail Garden"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p74-main"
+    ],
+    "opens": [
+     75
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 122,
+    "instruments": [
+     "hollow-tube paper flutes",
+     "leaf rattles"
+    ],
+    "mood": "challenging",
+    "ambience": "distant page-turns with snail calls"
+   },
+   "visualIdentity": "Starlight over Giant Snail Garden: moss blotting beds, pin-pricked star sheets overhead, framed by paths.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 75,
+   "name": "The Singing Frog Swamp",
+   "chapter": 2,
+   "brief": "A musical wetland.",
+   "description": "A musical wetland. Mysterious and medium, Singing Frog Swamp is seen in a storm, built from washi, blotting, rice paper in moss and emerald.",
+   "layout": "lake",
+   "tone": "mysterious",
+   "size": "medium",
+   "timeOfDay": "storm",
+   "terrain": "lake, floating-pads, shore; water as layered blue tissue strips",
+   "landmarks": [
+    "Singing Frog Swamp: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of washi paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "moss",
+     "emerald",
+     "fern green",
+     "bark brown"
+    ],
+    "types": [
+     "washi",
+     "blotting",
+     "rice"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Lohollo",
+     "role": "tracker",
+     "personality": "cheerful",
+     "story": "Lohollo the tracker is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Wrenmi",
+     "role": "ranger",
+     "personality": "nervous",
+     "story": "Wrenmi knows a secret of Singing Frog Swamp but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "deer",
+    "red panda",
+    "owl"
+   ],
+   "activities": [
+    "Hop across floating pads",
+    "Fish with a paper line"
+   ],
+   "quests": [
+    {
+     "id": "p75-main",
+     "title": "Restore Singing Frog Swamp",
+     "giver": "Lohollo",
+     "kind": "collect",
+     "summary": "Help Lohollo restore the creases of Singing Frog Swamp."
+    },
+    {
+     "id": "p75-side",
+     "title": "Wrenmi's request",
+     "giver": "Wrenmi",
+     "kind": "reach",
+     "summary": "A small favour for Wrenmi the ranger."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Tiny charm of Singing Frog Swamp"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p75-main"
+    ],
+    "opens": [
+     76
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 111,
+    "instruments": [
+     "card-box drums",
+     "leaf rattles"
+    ],
+    "mood": "mysterious",
+    "ambience": "fluttering sheets with deer calls"
+   },
+   "visualIdentity": "Storm over Singing Frog Swamp: moss washi lake, flickering paper lightning, framed by floating pads.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 76,
+   "name": "The Paper Peacock Palace",
+   "chapter": 2,
+   "brief": "A palace with feather-like folds.",
+   "description": "A palace with feather-like folds. Playful and medium, Paper Peacock Palace is seen in a storm, built from rice, crepe, washi paper in fern green and emerald.",
+   "layout": "temple",
+   "tone": "playful",
+   "size": "medium",
+   "timeOfDay": "storm",
+   "terrain": "stepped-temple, courtyard, pillars",
+   "landmarks": [
+    "Paper Peacock Palace: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of rice paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "fern green",
+     "emerald",
+     "moss",
+     "bark brown"
+    ],
+    "types": [
+     "rice",
+     "crepe",
+     "washi"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Temtem",
+     "role": "naturalist",
+     "personality": "wise",
+     "story": "Temtem the naturalist is losing a song to the Unfolding."
+    },
+    {
+     "name": "Nimhollo",
+     "role": "tracker",
+     "personality": "gentle",
+     "story": "Nimhollo knows a secret of Paper Peacock Palace but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "tiger",
+    "red panda",
+    "deer"
+   ],
+   "activities": [
+    "Solve the temple seals",
+    "Climb the stepped faces"
+   ],
+   "quests": [
+    {
+     "id": "p76-main",
+     "title": "Restore Paper Peacock Palace",
+     "giver": "Temtem",
+     "kind": "talk",
+     "summary": "Help Temtem restore the creases of Paper Peacock Palace."
+    },
+    {
+     "id": "p76-side",
+     "title": "Nimhollo's request",
+     "giver": "Nimhollo",
+     "kind": "deliver",
+     "summary": "A small favour for Nimhollo the tracker."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Printed seal of Paper Peacock Palace"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p76-main"
+    ],
+    "opens": [
+     77
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 105,
+    "instruments": [
+     "card-box drums",
+     "hollow-tube paper flutes"
+    ],
+    "mood": "playful",
+    "ambience": "paper rustle with tiger calls"
+   },
+   "visualIdentity": "Storm over Paper Peacock Palace: fern green rice stepped temple, flickering paper lightning, framed by courtyard.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 77,
+   "name": "The Wildflower Ocean",
+   "chapter": 2,
+   "brief": "A sea of paper flowers.",
+   "description": "A sea of paper flowers. Mysterious and medium, Wildflower Ocean is seen by starlight, built from rice, blotting, kraft paper in amber and bark brown.",
+   "layout": "ocean",
+   "tone": "mysterious",
+   "size": "medium",
+   "timeOfDay": "starlight",
+   "terrain": "open-sea, rafts, waves; water as layered blue tissue strips",
+   "landmarks": [
+    "Wildflower Ocean: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of rice paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "amber",
+     "bark brown",
+     "emerald",
+     "fern green"
+    ],
+    "types": [
+     "rice",
+     "blotting",
+     "kraft"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Ruevel",
+     "role": "ranger",
+     "personality": "curious",
+     "story": "Ruevel the ranger is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Linrue",
+     "role": "storyteller",
+     "personality": "patient",
+     "story": "Linrue knows a secret of Wildflower Ocean but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "snail",
+    "red panda",
+    "tiger"
+   ],
+   "activities": [
+    "Sail the open paper sea",
+    "Ride paper waves"
+   ],
+   "quests": [
+    {
+     "id": "p77-main",
+     "title": "Restore Wildflower Ocean",
+     "giver": "Ruevel",
+     "kind": "collect",
+     "summary": "Help Ruevel restore the creases of Wildflower Ocean."
+    },
+    {
+     "id": "p77-side",
+     "title": "Linrue's request",
+     "giver": "Linrue",
+     "kind": "talk",
+     "summary": "A small favour for Linrue the storyteller."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Antique stamp of Wildflower Ocean"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p77-main"
+    ],
+    "opens": [
+     78
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 92,
+    "instruments": [
+     "hollow-tube paper flutes",
+     "leaf rattles"
+    ],
+    "mood": "mysterious",
+    "ambience": "soft creasing with snail calls"
+   },
+   "visualIdentity": "Starlight over Wildflower Ocean: amber rice open sea, pin-pricked star sheets overhead, framed by rafts.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 78,
+   "name": "The Mountain Goat Pass",
+   "chapter": 2,
+   "brief": "Steep climbing challenges.",
+   "description": "Steep climbing challenges. Challenging and medium, Mountain Goat Pass is seen by starlight, built from crepe, blotting, rice paper in fern green and bark brown.",
+   "layout": "mountain",
+   "tone": "challenging",
+   "size": "medium",
+   "timeOfDay": "starlight",
+   "terrain": "peak, switchbacks, ledges",
+   "landmarks": [
+    "Mountain Goat Pass: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of crepe paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "fern green",
+     "bark brown",
+     "moss",
+     "emerald"
+    ],
+    "types": [
+     "crepe",
+     "blotting",
+     "rice"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Tesstem",
+     "role": "beekeeper",
+     "personality": "forgetful",
+     "story": "Tesstem the beekeeper is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Pellra",
+     "role": "naturalist",
+     "personality": "mischievous",
+     "story": "Pellra knows a secret of Mountain Goat Pass but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "squirrel",
+    "owl",
+    "red panda"
+   ],
+   "activities": [
+    "Climb the switchbacks",
+    "Glide down from the peak"
+   ],
+   "quests": [
+    {
+     "id": "p78-main",
+     "title": "Restore Mountain Goat Pass",
+     "giver": "Tesstem",
+     "kind": "use-fold",
+     "summary": "Help Tesstem restore the creases of Mountain Goat Pass."
+    },
+    {
+     "id": "p78-side",
+     "title": "Pellra's request",
+     "giver": "Pellra",
+     "kind": "reach",
+     "summary": "A small favour for Pellra the naturalist."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Tiny ribbon of Mountain Goat Pass"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p78-main"
+    ],
+    "opens": [
+     79
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 131,
+    "instruments": [
+     "tissue-reed pipes",
+     "card-box drums"
+    ],
+    "mood": "challenging",
+    "ambience": "soft creasing with squirrel calls"
+   },
+   "visualIdentity": "Starlight over Mountain Goat Pass: fern green crepe peak, pin-pricked star sheets overhead, framed by switchbacks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 79,
+   "name": "The Sleeping Dragonwood",
+   "chapter": 2,
+   "brief": "A mysterious dragon forest.",
+   "description": "A mysterious dragon forest. Eerie and large, Sleeping Dragonwood is seen in the morning, built from washi, blotting, kraft paper in bark brown and amber.",
+   "layout": "forest",
+   "tone": "eerie",
+   "size": "large",
+   "timeOfDay": "morning",
+   "terrain": "tree-clusters, clearings, ridge",
+   "landmarks": [
+    "Sleeping Dragonwood: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of washi paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "bark brown",
+     "amber",
+     "emerald",
+     "moss"
+    ],
+    "types": [
+     "washi",
+     "blotting",
+     "kraft"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Velkai",
+     "role": "storyteller",
+     "personality": "shy",
+     "story": "Velkai the storyteller is losing a song to the Unfolding."
+    },
+    {
+     "name": "Marrue",
+     "role": "naturalist",
+     "personality": "nervous",
+     "story": "Marrue knows a secret of Sleeping Dragonwood but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "owl",
+    "red panda",
+    "snail"
+   ],
+   "activities": [
+    "Track animals through the trees",
+    "Find the oldest tree"
+   ],
+   "quests": [
+    {
+     "id": "p79-main",
+     "title": "Restore Sleeping Dragonwood",
+     "giver": "Velkai",
+     "kind": "reach",
+     "summary": "Help Velkai restore the creases of Sleeping Dragonwood."
+    },
+    {
+     "id": "p79-side",
+     "title": "Marrue's request",
+     "giver": "Marrue",
+     "kind": "talk",
+     "summary": "A small favour for Marrue the naturalist."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Sparkling bookmark of Sleeping Dragonwood"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p79-main"
+    ],
+    "opens": [
+     80
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 94,
+    "instruments": [
+     "tissue-reed pipes",
+     "hollow-tube paper flutes"
+    ],
+    "mood": "eerie",
+    "ambience": "soft creasing with owl calls"
+   },
+   "visualIdentity": "Morning over Sleeping Dragonwood: bark brown washi tree clusters, clear light on crisp creases, framed by clearings.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 80,
+   "name": "The Paper Bee Kingdom",
+   "chapter": 2,
+   "brief": "A world of paper hives.",
+   "description": "A world of paper hives. Festive and small, Paper Bee Kingdom is seen in a storm, built from kraft, washi, crepe paper in moss and emerald.",
+   "layout": "city",
+   "tone": "festive",
+   "size": "small",
+   "timeOfDay": "storm",
+   "terrain": "grid-streets, blocks, plaza, rooftops",
+   "landmarks": [
+    "Paper Bee Kingdom: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of kraft paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "moss",
+     "emerald",
+     "amber",
+     "bark brown"
+    ],
+    "types": [
+     "kraft",
+     "washi",
+     "crepe"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Pipito",
+     "role": "tracker",
+     "personality": "grumpy but kind",
+     "story": "Pipito the tracker is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Ellmar",
+     "role": "beekeeper",
+     "personality": "patient",
+     "story": "Ellmar knows a secret of Paper Bee Kingdom but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "squirrel",
+    "owl",
+    "snail"
+   ],
+   "activities": [
+    "Help residents across districts",
+    "Rooftop route"
+   ],
+   "quests": [
+    {
+     "id": "p80-main",
+     "title": "Restore Paper Bee Kingdom",
+     "giver": "Pipito",
+     "kind": "reach",
+     "summary": "Help Pipito restore the creases of Paper Bee Kingdom."
+    },
+    {
+     "id": "p80-side",
+     "title": "Ellmar's request",
+     "giver": "Ellmar",
+     "kind": "talk",
+     "summary": "A small favour for Ellmar the beekeeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Printed seal of Paper Bee Kingdom"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "lantern"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p80-main"
+    ],
+    "opens": [
+     81
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 112,
+    "instruments": [
+     "tissue-reed pipes",
+     "leaf rattles"
+    ],
+    "mood": "festive",
+    "ambience": "distant page-turns with squirrel calls"
+   },
+   "visualIdentity": "Storm over Paper Bee Kingdom: moss kraft grid streets, flickering paper lightning, framed by blocks.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 81,
+   "name": "The Firefly Valley",
+   "chapter": 2,
+   "brief": "A glowing night-time valley.",
+   "description": "A glowing night-time valley. Cosy and small, Firefly Valley is seen at night, built from crepe, washi, blotting paper in lantern amber and moss.",
+   "layout": "impossible",
+   "tone": "cosy",
+   "size": "small",
+   "timeOfDay": "night",
+   "terrain": "floating-inverted, stairs, portals",
+   "landmarks": [
+    "Firefly Valley: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of crepe paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "lantern amber",
+     "moss",
+     "fern green",
+     "amber"
+    ],
+    "types": [
+     "crepe",
+     "washi",
+     "blotting"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Ralin",
+     "role": "tracker",
+     "personality": "shy",
+     "story": "Ralin the tracker is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Marvel",
+     "role": "beekeeper",
+     "personality": "nervous",
+     "story": "Marvel knows a secret of Firefly Valley but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "red panda",
+    "squirrel",
+    "bear"
+   ],
+   "activities": [
+    "Solve a geometry-bending puzzle",
+    "Find the way when up becomes down"
+   ],
+   "quests": [
+    {
+     "id": "p81-main",
+     "title": "Restore Firefly Valley",
+     "giver": "Ralin",
+     "kind": "talk",
+     "summary": "Help Ralin restore the creases of Firefly Valley."
+    },
+    {
+     "id": "p81-side",
+     "title": "Marvel's request",
+     "giver": "Marvel",
+     "kind": "reach",
+     "summary": "A small favour for Marvel the beekeeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Pressed ribbon of Firefly Valley"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p81-main"
+    ],
+    "opens": [
+     82
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 72,
+    "instruments": [
+     "leaf rattles",
+     "card-box drums"
+    ],
+    "mood": "cosy",
+    "ambience": "soft creasing with red panda calls"
+   },
+   "visualIdentity": "Night over Firefly Valley: lantern amber crepe floating inverted, lantern-lit paper glowing from inside, framed by stairs.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 82,
+   "name": "The Lost Animal Caravan",
+   "chapter": 2,
+   "brief": "A travelling animal settlement.",
+   "description": "A travelling animal settlement. Mysterious and large, Lost Animal Caravan is seen under an overcast sky, built from kraft, crepe, rice paper in amber and fern green.",
+   "layout": "village",
+   "tone": "mysterious",
+   "size": "large",
+   "timeOfDay": "overcast",
+   "terrain": "streets, houses, square",
+   "landmarks": [
+    "Lost Animal Caravan: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of kraft paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "amber",
+     "fern green",
+     "emerald",
+     "moss"
+    ],
+    "types": [
+     "kraft",
+     "crepe",
+     "rice"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Ashpell",
+     "role": "tracker",
+     "personality": "wise",
+     "story": "Ashpell the tracker is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Temell",
+     "role": "beekeeper",
+     "personality": "patient",
+     "story": "Temell knows a secret of Lost Animal Caravan but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "wolf",
+    "tiger",
+    "fox"
+   ],
+   "activities": [
+    "Help the villagers",
+    "Deliveries"
+   ],
+   "quests": [
+    {
+     "id": "p82-main",
+     "title": "Restore Lost Animal Caravan",
+     "giver": "Ashpell",
+     "kind": "reach",
+     "summary": "Help Ashpell restore the creases of Lost Animal Caravan."
+    },
+    {
+     "id": "p82-side",
+     "title": "Temell's request",
+     "giver": "Temell",
+     "kind": "talk",
+     "summary": "A small favour for Temell the beekeeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Tiny ribbon of Lost Animal Caravan"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p82-main"
+    ],
+    "opens": [
+     83
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 94,
+    "instruments": [
+     "leaf rattles",
+     "hollow-tube paper flutes"
+    ],
+    "mood": "mysterious",
+    "ambience": "fluttering sheets with wolf calls"
+   },
+   "visualIdentity": "Overcast over Lost Animal Caravan: amber kraft streets, soft grey light with no harsh shadows, framed by houses.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 83,
+   "name": "The Crystal-Free Caverns",
+   "chapter": 2,
+   "brief": "Colourful layered-paper caves.",
+   "description": "Colourful layered-paper caves. Playful and small, Crystal-Free Caverns is seen in the mist, built from kraft, rice, crepe paper in scarlet and bark brown.",
+   "layout": "caves",
+   "tone": "playful",
+   "size": "small",
+   "timeOfDay": "mist",
+   "terrain": "tunnels, chambers, roof",
+   "landmarks": [
+    "Crystal-Free Caverns: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of kraft paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "scarlet",
+     "bark brown",
+     "amber",
+     "emerald"
+    ],
+    "types": [
+     "kraft",
+     "rice",
+     "crepe"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Sabgin",
+     "role": "tracker",
+     "personality": "wise",
+     "story": "Sabgin the tracker is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Ashkai",
+     "role": "beekeeper",
+     "personality": "patient",
+     "story": "Ashkai knows a secret of Crystal-Free Caverns but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "red panda",
+    "wolf",
+    "deer"
+   ],
+   "activities": [
+    "Light the dark tunnels",
+    "Squeeze through narrow folds"
+   ],
+   "quests": [
+    {
+     "id": "p83-main",
+     "title": "Restore Crystal-Free Caverns",
+     "giver": "Sabgin",
+     "kind": "talk",
+     "summary": "Help Sabgin restore the creases of Crystal-Free Caverns."
+    },
+    {
+     "id": "p83-side",
+     "title": "Ashkai's request",
+     "giver": "Ashkai",
+     "kind": "reach",
+     "summary": "A small favour for Ashkai the beekeeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 11,
+    "goldenCrease": 1,
+    "special": "Printed bookmark of Crystal-Free Caverns"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p83-main"
+    ],
+    "opens": [
+     84
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 94,
+    "instruments": [
+     "leaf rattles",
+     "hollow-tube paper flutes"
+    ],
+    "mood": "playful",
+    "ambience": "fluttering sheets with red panda calls"
+   },
+   "visualIdentity": "Mist over Crystal-Free Caverns: scarlet kraft tunnels, tracing-paper mist layers, framed by chambers.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 84,
+   "name": "The Giant Nest City",
+   "chapter": 2,
+   "brief": "A city built from paper nests.",
+   "description": "A city built from paper nests. Mysterious and enormous, Giant Nest City is seen at dusk, built from blotting, crepe, rice paper in fern green and emerald.",
+   "layout": "city",
+   "tone": "mysterious",
+   "size": "enormous",
+   "timeOfDay": "dusk",
+   "terrain": "grid-streets, blocks, plaza, rooftops",
+   "landmarks": [
+    "Giant Nest City: the page's centrepiece, folded at towering scale",
+    "a pop-up signpost of blotting paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "fern green",
+     "emerald",
+     "amber",
+     "bark brown"
+    ],
+    "types": [
+     "blotting",
+     "crepe",
+     "rice"
+    ],
+    "pattern": "pinstripe"
+   },
+   "npcs": [
+    {
+     "name": "Ashra",
+     "role": "tracker",
+     "personality": "dramatic",
+     "story": "Ashra the tracker is losing a song to the Unfolding."
+    },
+    {
+     "name": "Tesspell",
+     "role": "herbalist",
+     "personality": "chatty",
+     "story": "Tesspell knows a secret of Giant Nest City but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "bear",
+    "fox",
+    "owl"
+   ],
+   "activities": [
+    "Help residents across districts",
+    "Rooftop route"
+   ],
+   "quests": [
+    {
+     "id": "p84-main",
+     "title": "Restore Giant Nest City",
+     "giver": "Ashra",
+     "kind": "deliver",
+     "summary": "Help Ashra restore the creases of Giant Nest City."
+    },
+    {
+     "id": "p84-side",
+     "title": "Tesspell's request",
+     "giver": "Tesspell",
+     "kind": "talk",
+     "summary": "A small favour for Tesspell the herbalist."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Pressed seal of Giant Nest City"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "human"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p84-main"
+    ],
+    "opens": [
+     85
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 97,
+    "instruments": [
+     "leaf rattles",
+     "hollow-tube paper flutes"
+    ],
+    "mood": "mysterious",
+    "ambience": "distant page-turns with bear calls"
+   },
+   "visualIdentity": "Dusk over Giant Nest City: fern green blotting grid streets, purple sky of layered sheets, framed by blocks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 85,
+   "name": "The Snowy Fox Woods",
+   "chapter": 2,
+   "brief": "A snowy woodland.",
+   "description": "A snowy woodland. Challenging and small, Snowy Fox Woods is seen in the golden hour, built from crepe, rice, washi paper in snow white and moss.",
+   "layout": "forest",
+   "tone": "challenging",
+   "size": "small",
+   "timeOfDay": "golden hour",
+   "terrain": "tree-clusters, clearings, ridge",
+   "landmarks": [
+    "Snowy Fox Woods: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of crepe paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "snow white",
+     "moss",
+     "emerald",
+     "amber"
+    ],
+    "types": [
+     "crepe",
+     "rice",
+     "washi"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Raba",
+     "role": "naturalist",
+     "personality": "shy",
+     "story": "Raba the naturalist is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Ginell",
+     "role": "storyteller",
+     "personality": "gentle",
+     "story": "Ginell knows a secret of Snowy Fox Woods but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "fox",
+    "owl",
+    "wolf"
+   ],
+   "activities": [
+    "Track animals through the trees",
+    "Find the oldest tree"
+   ],
+   "quests": [
+    {
+     "id": "p85-main",
+     "title": "Restore Snowy Fox Woods",
+     "giver": "Raba",
+     "kind": "deliver",
+     "summary": "Help Raba restore the creases of Snowy Fox Woods."
+    },
+    {
+     "id": "p85-side",
+     "title": "Ginell's request",
+     "giver": "Ginell",
+     "kind": "reach",
+     "summary": "A small favour for Ginell the storyteller."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Tiny bookmark of Snowy Fox Woods"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p85-main"
+    ],
+    "opens": [
+     86
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 149,
+    "instruments": [
+     "tissue-reed pipes",
+     "card-box drums"
+    ],
+    "mood": "challenging",
+    "ambience": "soft creasing with fox calls"
+   },
+   "visualIdentity": "Golden hour over Snowy Fox Woods: snow white crepe tree clusters, long amber shadows from each fold, framed by clearings.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 86,
+   "name": "The Ancient Stag Temple",
+   "chapter": 2,
+   "brief": "A shrine guarded by deer.",
+   "description": "A shrine guarded by deer. Eerie and small, Ancient Stag Temple is seen at dawn, built from crepe, blotting, kraft paper in amber and bark brown.",
+   "layout": "temple",
+   "tone": "eerie",
+   "size": "small",
+   "timeOfDay": "dawn",
+   "terrain": "stepped-temple, courtyard, pillars",
+   "landmarks": [
+    "Ancient Stag Temple: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of crepe paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "amber",
+     "bark brown",
+     "emerald",
+     "moss"
+    ],
+    "types": [
+     "crepe",
+     "blotting",
+     "kraft"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Tobori",
+     "role": "beekeeper",
+     "personality": "forgetful",
+     "story": "Tobori the beekeeper is losing a song to the Unfolding."
+    },
+    {
+     "name": "Sabra",
+     "role": "herbalist",
+     "personality": "proud",
+     "story": "Sabra knows a secret of Ancient Stag Temple but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "deer",
+    "snail",
+    "wolf"
+   ],
+   "activities": [
+    "Solve the temple seals",
+    "Climb the stepped faces"
+   ],
+   "quests": [
+    {
+     "id": "p86-main",
+     "title": "Restore Ancient Stag Temple",
+     "giver": "Tobori",
+     "kind": "use-fold",
+     "summary": "Help Tobori restore the creases of Ancient Stag Temple."
+    },
+    {
+     "id": "p86-side",
+     "title": "Sabra's request",
+     "giver": "Sabra",
+     "kind": "collect",
+     "summary": "A small favour for Sabra the herbalist."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Tiny stamp of Ancient Stag Temple"
+   },
+   "secrets": [
+    "A hidden fold leads to secret page 89."
+   ],
+   "secretOpens": [
+    89
+   ],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p86-main"
+    ],
+    "opens": [
+     87
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 98,
+    "instruments": [
+     "tissue-reed pipes",
+     "hollow-tube paper flutes"
+    ],
+    "mood": "eerie",
+    "ambience": "fluttering sheets with deer calls"
+   },
+   "visualIdentity": "Dawn over Ancient Stag Temple: amber crepe stepped temple, pink light through tissue clouds, framed by courtyard.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 87,
+   "name": "The Spiderweb Canopy",
+   "chapter": 2,
+   "brief": "A world of delicate paper webs.",
+   "description": "A world of delicate paper webs. Challenging and small, Spiderweb Canopy is seen at noon, built from blotting, kraft, crepe paper in emerald and bark brown.",
+   "layout": "forest",
+   "tone": "challenging",
+   "size": "small",
+   "timeOfDay": "noon",
+   "terrain": "tree-clusters, clearings, ridge",
+   "landmarks": [
+    "Spiderweb Canopy: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of blotting paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "emerald",
+     "bark brown",
+     "moss",
+     "fern green"
+    ],
+    "types": [
+     "blotting",
+     "kraft",
+     "crepe"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Tesswren",
+     "role": "beekeeper",
+     "personality": "curious",
+     "story": "Tesswren the beekeeper is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Kaifen",
+     "role": "ranger",
+     "personality": "proud",
+     "story": "Kaifen knows a secret of Spiderweb Canopy but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "snail",
+    "wolf",
+    "deer"
+   ],
+   "activities": [
+    "Track animals through the trees",
+    "Find the oldest tree"
+   ],
+   "quests": [
+    {
+     "id": "p87-main",
+     "title": "Restore Spiderweb Canopy",
+     "giver": "Tesswren",
+     "kind": "collect",
+     "summary": "Help Tesswren restore the creases of Spiderweb Canopy."
+    },
+    {
+     "id": "p87-side",
+     "title": "Kaifen's request",
+     "giver": "Kaifen",
+     "kind": "deliver",
+     "summary": "A small favour for Kaifen the ranger."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Antique seal of Spiderweb Canopy"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p87-main"
+    ],
+    "opens": [
+     88
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 137,
+    "instruments": [
+     "hollow-tube paper flutes",
+     "tissue-reed pipes"
+    ],
+    "mood": "challenging",
+    "ambience": "soft creasing with snail calls"
+   },
+   "visualIdentity": "Noon over Spiderweb Canopy: emerald blotting tree clusters, flat bright light and short cut-paper shadows, framed by clearings.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 88,
+   "name": "The Wild River Gorge",
+   "chapter": 2,
+   "brief": "A dangerous river crossing.",
+   "description": "A dangerous river crossing. Challenging and small, Wild River Gorge is seen by starlight, built from washi, blotting, kraft paper in bark brown and emerald.",
+   "layout": "canyon",
+   "tone": "challenging",
+   "size": "small",
+   "timeOfDay": "starlight",
+   "terrain": "trench, walls, arches; water as layered blue tissue strips",
+   "landmarks": [
+    "Wild River Gorge: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of washi paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "bark brown",
+     "emerald",
+     "fern green",
+     "moss"
+    ],
+    "types": [
+     "washi",
+     "blotting",
+     "kraft"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Oakmi",
+     "role": "herbalist",
+     "personality": "curious",
+     "story": "Oakmi the herbalist is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Ashpell",
+     "role": "beekeeper",
+     "personality": "chatty",
+     "story": "Ashpell knows a secret of Wild River Gorge but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "wolf",
+    "tiger",
+    "fox"
+   ],
+   "activities": [
+    "Cross the trench",
+    "Swing between arches"
+   ],
+   "quests": [
+    {
+     "id": "p88-main",
+     "title": "Restore Wild River Gorge",
+     "giver": "Oakmi",
+     "kind": "use-fold",
+     "summary": "Help Oakmi restore the creases of Wild River Gorge."
+    },
+    {
+     "id": "p88-side",
+     "title": "Ashpell's request",
+     "giver": "Ashpell",
+     "kind": "deliver",
+     "summary": "A small favour for Ashpell the beekeeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Printed pattern card of Wild River Gorge"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p88-main"
+    ],
+    "opens": [
+     90
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 149,
+    "instruments": [
+     "tissue-reed pipes",
+     "card-box drums"
+    ],
+    "mood": "challenging",
+    "ambience": "soft creasing with wolf calls"
+   },
+   "visualIdentity": "Starlight over Wild River Gorge: bark brown washi trench, pin-pricked star sheets overhead, framed by walls.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 89,
+   "name": "The Hidden Panther Valley",
+   "chapter": 2,
+   "brief": "A secret animal habitat.",
+   "description": "A secret animal habitat. Eerie and small, Hidden Panther Valley is seen in a storm, built from washi, crepe, blotting paper in amber and emerald.",
+   "layout": "forest",
+   "tone": "eerie",
+   "size": "small",
+   "timeOfDay": "storm",
+   "terrain": "tree-clusters, clearings, ridge",
+   "landmarks": [
+    "Hidden Panther Valley: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of washi paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "amber",
+     "emerald",
+     "moss",
+     "bark brown"
+    ],
+    "types": [
+     "washi",
+     "crepe",
+     "blotting"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Sabtem",
+     "role": "scout",
+     "personality": "dramatic",
+     "story": "Sabtem the scout is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Nimtob",
+     "role": "explorer",
+     "personality": "mischievous",
+     "story": "Nimtob knows a secret of Hidden Panther Valley but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "snail",
+    "fox",
+    "tiger"
+   ],
+   "activities": [
+    "Track animals through the trees",
+    "Find the oldest tree"
+   ],
+   "quests": [
+    {
+     "id": "p89-main",
+     "title": "Restore Hidden Panther Valley",
+     "giver": "Sabtem",
+     "kind": "use-fold",
+     "summary": "Help Sabtem restore the creases of Hidden Panther Valley."
+    },
+    {
+     "id": "p89-side",
+     "title": "Nimtob's request",
+     "giver": "Nimtob",
+     "kind": "talk",
+     "summary": "A small favour for Nimtob the explorer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Printed charm of Hidden Panther Valley"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p89-main"
+    ],
+    "opens": [
+     90
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 106,
+    "instruments": [
+     "tissue-reed pipes",
+     "leaf rattles"
+    ],
+    "mood": "eerie",
+    "ambience": "distant page-turns with snail calls"
+   },
+   "visualIdentity": "Storm over Hidden Panther Valley: amber washi tree clusters, flickering paper lightning, framed by clearings.",
+   "cinematic": false,
+   "secretPage": true,
+   "secretFrom": 86,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 90,
+   "name": "The Paper Dinosaur Reserve",
+   "chapter": 2,
+   "brief": "A prehistoric paper wilderness.",
+   "description": "A prehistoric paper wilderness. Epic and large, Paper Dinosaur Reserve is seen at noon, built from rice, washi, blotting paper in emerald and bark brown.",
+   "layout": "meadow",
+   "tone": "epic",
+   "size": "large",
+   "timeOfDay": "noon",
+   "terrain": "rolling-hills, flower-patches, hollow",
+   "landmarks": [
+    "Paper Dinosaur Reserve: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of rice paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "emerald",
+     "bark brown",
+     "moss",
+     "amber"
+    ],
+    "types": [
+     "rice",
+     "washi",
+     "blotting"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Ashori",
+     "role": "naturalist",
+     "personality": "brave",
+     "story": "Ashori the naturalist is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Wrenash",
+     "role": "scout",
+     "personality": "gentle",
+     "story": "Wrenash knows a secret of Paper Dinosaur Reserve but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "bear",
+    "fox",
+    "snail"
+   ],
+   "activities": [
+    "Explore the open meadow",
+    "Gather scattered fold-notes"
+   ],
+   "quests": [
+    {
+     "id": "p90-main",
+     "title": "Restore Paper Dinosaur Reserve",
+     "giver": "Ashori",
+     "kind": "deliver",
+     "summary": "Help Ashori restore the creases of Paper Dinosaur Reserve."
+    },
+    {
+     "id": "p90-side",
+     "title": "Wrenash's request",
+     "giver": "Wrenash",
+     "kind": "talk",
+     "summary": "A small favour for Wrenash the scout."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Antique bookmark of Paper Dinosaur Reserve"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p90-main"
+    ],
+    "opens": [
+     91
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 122,
+    "instruments": [
+     "hollow-tube paper flutes",
+     "card-box drums"
+    ],
+    "mood": "epic",
+    "ambience": "soft creasing with bear calls"
+   },
+   "visualIdentity": "Noon over Paper Dinosaur Reserve: emerald rice rolling hills, flat bright light and short cut-paper shadows, framed by flower patches.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 91,
+   "name": "The Featherfall Mountains",
+   "chapter": 2,
+   "brief": "Mountains covered in paper feathers.",
+   "description": "Mountains covered in paper feathers. Epic and medium, Featherfall Mountains is seen under an aurora, built from washi, rice, kraft paper in scarlet and amber.",
+   "layout": "ocean",
+   "tone": "epic",
+   "size": "medium",
+   "timeOfDay": "aurora",
+   "terrain": "open-sea, rafts, waves; water as layered blue tissue strips",
+   "landmarks": [
+    "Featherfall Mountains: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of washi paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "scarlet",
+     "amber",
+     "bark brown",
+     "moss"
+    ],
+    "types": [
+     "washi",
+     "rice",
+     "kraft"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Linbri",
+     "role": "naturalist",
+     "personality": "cheerful",
+     "story": "Linbri the naturalist is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Tesshollo",
+     "role": "explorer",
+     "personality": "patient",
+     "story": "Tesshollo knows a secret of Featherfall Mountains but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "red panda",
+    "owl",
+    "bear"
+   ],
+   "activities": [
+    "Sail the open paper sea",
+    "Ride paper waves"
+   ],
+   "quests": [
+    {
+     "id": "p91-main",
+     "title": "Restore Featherfall Mountains",
+     "giver": "Linbri",
+     "kind": "use-fold",
+     "summary": "Help Linbri restore the creases of Featherfall Mountains."
+    },
+    {
+     "id": "p91-side",
+     "title": "Tesshollo's request",
+     "giver": "Tesshollo",
+     "kind": "collect",
+     "summary": "A small favour for Tesshollo the explorer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Antique seal of Featherfall Mountains"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p91-main"
+    ],
+    "opens": [
+     92
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 133,
+    "instruments": [
+     "hollow-tube paper flutes",
+     "tissue-reed pipes"
+    ],
+    "mood": "epic",
+    "ambience": "distant page-turns with red panda calls"
+   },
+   "visualIdentity": "Aurora over Featherfall Mountains: scarlet washi open sea, ribbons of tissue aurora, framed by rafts.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 92,
+   "name": "The Butterfly Observatory",
+   "chapter": 2,
+   "brief": "A research station.",
+   "description": "A research station. Epic and small, Butterfly Observatory is seen at dusk, built from blotting, washi, crepe paper in moss and emerald.",
+   "layout": "tower",
+   "tone": "epic",
+   "size": "small",
+   "timeOfDay": "dusk",
+   "terrain": "central-tower, spiral-platforms",
+   "landmarks": [
+    "Butterfly Observatory: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of blotting paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "moss",
+     "emerald",
+     "fern green",
+     "bark brown"
+    ],
+    "types": [
+     "blotting",
+     "washi",
+     "crepe"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Holloell",
+     "role": "beekeeper",
+     "personality": "dramatic",
+     "story": "Holloell the beekeeper is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Piptess",
+     "role": "ranger",
+     "personality": "chatty",
+     "story": "Piptess knows a secret of Butterfly Observatory but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "tiger",
+    "bear",
+    "red panda"
+   ],
+   "activities": [
+    "Climb to the top",
+    "Restore the light or mechanism at the summit"
+   ],
+   "quests": [
+    {
+     "id": "p92-main",
+     "title": "Restore Butterfly Observatory",
+     "giver": "Holloell",
+     "kind": "use-fold",
+     "summary": "Help Holloell restore the creases of Butterfly Observatory."
+    },
+    {
+     "id": "p92-side",
+     "title": "Piptess's request",
+     "giver": "Piptess",
+     "kind": "deliver",
+     "summary": "A small favour for Piptess the ranger."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Pressed bookmark of Butterfly Observatory"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "airplane"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p92-main"
+    ],
+    "opens": [
+     93
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 149,
+    "instruments": [
+     "leaf rattles",
+     "tissue-reed pipes"
+    ],
+    "mood": "epic",
+    "ambience": "distant page-turns with tiger calls"
+   },
+   "visualIdentity": "Dusk over Butterfly Observatory: moss blotting central tower, purple sky of layered sheets, framed by spiral platforms.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 93,
+   "name": "The Forgotten Forest Temple",
+   "chapter": 2,
+   "brief": "An ancient woodland temple.",
+   "description": "An ancient woodland temple. Eerie and medium, Forgotten Forest Temple is seen at night, built from kraft, rice, washi paper in fern green and emerald.",
+   "layout": "temple",
+   "tone": "eerie",
+   "size": "medium",
+   "timeOfDay": "night",
+   "terrain": "stepped-temple, courtyard, pillars",
+   "landmarks": [
+    "Forgotten Forest Temple: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of kraft paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "fern green",
+     "emerald",
+     "bark brown",
+     "moss"
+    ],
+    "types": [
+     "kraft",
+     "rice",
+     "washi"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Oaktob",
+     "role": "tracker",
+     "personality": "grumpy but kind",
+     "story": "Oaktob the tracker is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Orihollo",
+     "role": "ranger",
+     "personality": "mischievous",
+     "story": "Orihollo knows a secret of Forgotten Forest Temple but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "squirrel",
+    "beetle",
+    "wolf"
+   ],
+   "activities": [
+    "Solve the temple seals",
+    "Climb the stepped faces"
+   ],
+   "quests": [
+    {
+     "id": "p93-main",
+     "title": "Restore Forgotten Forest Temple",
+     "giver": "Oaktob",
+     "kind": "collect",
+     "summary": "Help Oaktob restore the creases of Forgotten Forest Temple."
+    },
+    {
+     "id": "p93-side",
+     "title": "Orihollo's request",
+     "giver": "Orihollo",
+     "kind": "collect",
+     "summary": "A small favour for Orihollo the ranger."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Sparkling seal of Forgotten Forest Temple"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p93-main"
+    ],
+    "opens": [
+     94
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 100,
+    "instruments": [
+     "hollow-tube paper flutes",
+     "card-box drums"
+    ],
+    "mood": "eerie",
+    "ambience": "soft creasing with squirrel calls"
+   },
+   "visualIdentity": "Night over Forgotten Forest Temple: fern green kraft stepped temple, lantern-lit paper glowing from inside, framed by courtyard.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 94,
+   "name": "The Wild Animal Market",
+   "chapter": 2,
+   "brief": "A bustling animal settlement.",
+   "description": "A bustling animal settlement. Festive and large, Wild Animal Market is seen in the afternoon, built from rice, washi, crepe paper in emerald and fern green.",
+   "layout": "city",
+   "tone": "festive",
+   "size": "large",
+   "timeOfDay": "afternoon",
+   "terrain": "grid-streets, blocks, plaza, rooftops",
+   "landmarks": [
+    "Wild Animal Market: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of rice paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "emerald",
+     "fern green",
+     "amber",
+     "moss"
+    ],
+    "types": [
+     "rice",
+     "washi",
+     "crepe"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Ruetem",
+     "role": "tracker",
+     "personality": "shy",
+     "story": "Ruetem the tracker is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Sabhollo",
+     "role": "storyteller",
+     "personality": "patient",
+     "story": "Sabhollo knows a secret of Wild Animal Market but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "deer",
+    "red panda",
+    "beetle"
+   ],
+   "activities": [
+    "Help residents across districts",
+    "Rooftop route"
+   ],
+   "quests": [
+    {
+     "id": "p94-main",
+     "title": "Restore Wild Animal Market",
+     "giver": "Ruetem",
+     "kind": "reach",
+     "summary": "Help Ruetem restore the creases of Wild Animal Market."
+    },
+    {
+     "id": "p94-side",
+     "title": "Sabhollo's request",
+     "giver": "Sabhollo",
+     "kind": "deliver",
+     "summary": "A small favour for Sabhollo the storyteller."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Tiny seal of Wild Animal Market"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "butterfly"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p94-main"
+    ],
+    "opens": [
+     95
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 87,
+    "instruments": [
+     "hollow-tube paper flutes",
+     "tissue-reed pipes"
+    ],
+    "mood": "festive",
+    "ambience": "soft creasing with deer calls"
+   },
+   "visualIdentity": "Afternoon over Wild Animal Market: emerald rice grid streets, warm side-light on every fold, framed by blocks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 95,
+   "name": "The Great Nesting Grounds",
+   "chapter": 2,
+   "brief": "A huge bird habitat.",
+   "description": "A huge bird habitat. Eerie and large, Great Nesting Grounds is seen in the afternoon, built from blotting, rice, washi paper in fern green and moss.",
+   "layout": "meadow",
+   "tone": "eerie",
+   "size": "large",
+   "timeOfDay": "afternoon",
+   "terrain": "rolling-hills, flower-patches, hollow",
+   "landmarks": [
+    "Great Nesting Grounds: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of blotting paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "fern green",
+     "moss",
+     "amber",
+     "emerald"
+    ],
+    "types": [
+     "blotting",
+     "rice",
+     "washi"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Lolin",
+     "role": "scout",
+     "personality": "grumpy but kind",
+     "story": "Lolin the scout is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Hollotess",
+     "role": "storyteller",
+     "personality": "patient",
+     "story": "Hollotess knows a secret of Great Nesting Grounds but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "red panda",
+    "deer",
+    "bear"
+   ],
+   "activities": [
+    "Explore the open meadow",
+    "Gather scattered fold-notes"
+   ],
+   "quests": [
+    {
+     "id": "p95-main",
+     "title": "Restore Great Nesting Grounds",
+     "giver": "Lolin",
+     "kind": "talk",
+     "summary": "Help Lolin restore the creases of Great Nesting Grounds."
+    },
+    {
+     "id": "p95-side",
+     "title": "Hollotess's request",
+     "giver": "Hollotess",
+     "kind": "deliver",
+     "summary": "A small favour for Hollotess the storyteller."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Printed seal of Great Nesting Grounds"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p95-main"
+    ],
+    "opens": [
+     96
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 89,
+    "instruments": [
+     "hollow-tube paper flutes",
+     "tissue-reed pipes"
+    ],
+    "mood": "eerie",
+    "ambience": "paper rustle with red panda calls"
+   },
+   "visualIdentity": "Afternoon over Great Nesting Grounds: fern green blotting rolling hills, warm side-light on every fold, framed by flower patches.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 96,
+   "name": "The Whispering Animal Woods",
+   "chapter": 2,
+   "brief": "A forest full of talking creatures.",
+   "description": "A forest full of talking creatures. Mysterious and small, Whispering Animal Woods is seen in the morning, built from crepe, kraft, rice paper in moss and emerald.",
+   "layout": "forest",
+   "tone": "mysterious",
+   "size": "small",
+   "timeOfDay": "morning",
+   "terrain": "tree-clusters, clearings, ridge",
+   "landmarks": [
+    "Whispering Animal Woods: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of crepe paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "moss",
+     "emerald",
+     "fern green",
+     "amber"
+    ],
+    "types": [
+     "crepe",
+     "kraft",
+     "rice"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Nimwren",
+     "role": "herbalist",
+     "personality": "cheerful",
+     "story": "Nimwren the herbalist is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Nimquil",
+     "role": "explorer",
+     "personality": "chatty",
+     "story": "Nimquil knows a secret of Whispering Animal Woods but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "bear",
+    "squirrel",
+    "snail"
+   ],
+   "activities": [
+    "Track animals through the trees",
+    "Find the oldest tree"
+   ],
+   "quests": [
+    {
+     "id": "p96-main",
+     "title": "Restore Whispering Animal Woods",
+     "giver": "Nimwren",
+     "kind": "use-fold",
+     "summary": "Help Nimwren restore the creases of Whispering Animal Woods."
+    },
+    {
+     "id": "p96-side",
+     "title": "Nimquil's request",
+     "giver": "Nimquil",
+     "kind": "talk",
+     "summary": "A small favour for Nimquil the explorer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Pressed charm of Whispering Animal Woods"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p96-main"
+    ],
+    "opens": [
+     97
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 92,
+    "instruments": [
+     "hollow-tube paper flutes",
+     "card-box drums"
+    ],
+    "mood": "mysterious",
+    "ambience": "fluttering sheets with bear calls"
+   },
+   "visualIdentity": "Morning over Whispering Animal Woods: moss crepe tree clusters, clear light on crisp creases, framed by clearings.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 97,
+   "name": "The Giant Flower Jungle",
+   "chapter": 2,
+   "brief": "Oversized folded flowers.",
+   "description": "Oversized folded flowers. Eerie and enormous, Giant Flower Jungle is seen in the mist, built from washi, crepe, kraft paper in fern green and bark brown.",
+   "layout": "garden",
+   "tone": "eerie",
+   "size": "enormous",
+   "timeOfDay": "mist",
+   "terrain": "beds, paths, giant-flowers; water as layered blue tissue strips",
+   "landmarks": [
+    "Giant Flower Jungle: the page's centrepiece, folded at towering scale",
+    "a pop-up archway of washi paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "fern green",
+     "bark brown",
+     "amber",
+     "emerald"
+    ],
+    "types": [
+     "washi",
+     "crepe",
+     "kraft"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Linsora",
+     "role": "storyteller",
+     "personality": "shy",
+     "story": "Linsora the storyteller is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Pellkai",
+     "role": "beekeeper",
+     "personality": "gentle",
+     "story": "Pellkai knows a secret of Giant Flower Jungle but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "tiger",
+    "deer",
+    "fox"
+   ],
+   "activities": [
+    "Tend the giant paper flowers",
+    "Petal-platforming"
+   ],
+   "quests": [
+    {
+     "id": "p97-main",
+     "title": "Restore Giant Flower Jungle",
+     "giver": "Linsora",
+     "kind": "use-fold",
+     "summary": "Help Linsora restore the creases of Giant Flower Jungle."
+    },
+    {
+     "id": "p97-side",
+     "title": "Pellkai's request",
+     "giver": "Pellkai",
+     "kind": "collect",
+     "summary": "A small favour for Pellkai the beekeeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 11,
+    "goldenCrease": 1,
+    "special": "Sparkling seal of Giant Flower Jungle"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p97-main"
+    ],
+    "opens": [
+     98
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 102,
+    "instruments": [
+     "tissue-reed pipes",
+     "leaf rattles"
+    ],
+    "mood": "eerie",
+    "ambience": "distant page-turns with tiger calls"
+   },
+   "visualIdentity": "Mist over Giant Flower Jungle: fern green washi beds, tracing-paper mist layers, framed by paths.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 98,
+   "name": "The Forest of Moving Trees",
+   "chapter": 2,
+   "brief": "Trees that rearrange themselves.",
+   "description": "Trees that rearrange themselves. Festive and large, Forest of Moving Trees is seen under an aurora, built from blotting, kraft, washi paper in bark brown and amber.",
+   "layout": "forest",
+   "tone": "festive",
+   "size": "large",
+   "timeOfDay": "aurora",
+   "terrain": "tree-clusters, clearings, ridge",
+   "landmarks": [
+    "Forest of Moving Trees: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of blotting paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "bark brown",
+     "amber",
+     "emerald",
+     "fern green"
+    ],
+    "types": [
+     "blotting",
+     "kraft",
+     "washi"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Baash",
+     "role": "naturalist",
+     "personality": "curious",
+     "story": "Baash the naturalist is losing a song to the Unfolding."
+    },
+    {
+     "name": "Sabsab",
+     "role": "herbalist",
+     "personality": "chatty",
+     "story": "Sabsab knows a secret of Forest of Moving Trees but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "squirrel",
+    "deer",
+    "wolf"
+   ],
+   "activities": [
+    "Track animals through the trees",
+    "Find the oldest tree"
+   ],
+   "quests": [
+    {
+     "id": "p98-main",
+     "title": "Restore Forest of Moving Trees",
+     "giver": "Baash",
+     "kind": "talk",
+     "summary": "Help Baash restore the creases of Forest of Moving Trees."
+    },
+    {
+     "id": "p98-side",
+     "title": "Sabsab's request",
+     "giver": "Sabsab",
+     "kind": "talk",
+     "summary": "A small favour for Sabsab the herbalist."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Sparkling ribbon of Forest of Moving Trees"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p98-main"
+    ],
+    "opens": [
+     99
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 107,
+    "instruments": [
+     "tissue-reed pipes",
+     "card-box drums"
+    ],
+    "mood": "festive",
+    "ambience": "soft creasing with squirrel calls"
+   },
+   "visualIdentity": "Aurora over Forest of Moving Trees: bark brown blotting tree clusters, ribbons of tissue aurora, framed by clearings.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 99,
+   "name": "The Wild Kingdom Summit",
+   "chapter": 2,
+   "brief": "A challenging mountain peak.",
+   "description": "A challenging mountain peak. Mysterious and large, Wild Kingdom Summit is seen by starlight, built from crepe, blotting, rice paper in emerald and amber.",
+   "layout": "city",
+   "tone": "mysterious",
+   "size": "large",
+   "timeOfDay": "starlight",
+   "terrain": "grid-streets, blocks, plaza, rooftops",
+   "landmarks": [
+    "Wild Kingdom Summit: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of crepe paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "emerald",
+     "amber",
+     "bark brown",
+     "fern green"
+    ],
+    "types": [
+     "crepe",
+     "blotting",
+     "rice"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Itoash",
+     "role": "scout",
+     "personality": "wise",
+     "story": "Itoash the scout is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Rara",
+     "role": "explorer",
+     "personality": "proud",
+     "story": "Rara knows a secret of Wild Kingdom Summit but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "fox",
+    "red panda",
+    "tiger"
+   ],
+   "activities": [
+    "Help residents across districts",
+    "Rooftop route"
+   ],
+   "quests": [
+    {
+     "id": "p99-main",
+     "title": "Restore Wild Kingdom Summit",
+     "giver": "Itoash",
+     "kind": "use-fold",
+     "summary": "Help Itoash restore the creases of Wild Kingdom Summit."
+    },
+    {
+     "id": "p99-side",
+     "title": "Rara's request",
+     "giver": "Rara",
+     "kind": "talk",
+     "summary": "A small favour for Rara the explorer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 11,
+    "goldenCrease": 1,
+    "special": "Antique seal of Wild Kingdom Summit"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "human"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p99-main"
+    ],
+    "opens": [
+     100
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 89,
+    "instruments": [
+     "hollow-tube paper flutes",
+     "leaf rattles"
+    ],
+    "mood": "mysterious",
+    "ambience": "distant page-turns with fox calls"
+   },
+   "visualIdentity": "Starlight over Wild Kingdom Summit: emerald crepe grid streets, pin-pricked star sheets overhead, framed by blocks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 100,
+   "name": "The Heart of the Wild",
+   "chapter": 2,
+   "brief": "A legendary wildlife sanctuary.",
+   "description": "A legendary wildlife sanctuary. Epic and small, Heart of the Wild is seen at dusk, built from kraft, rice, washi paper in fern green and bark brown.",
+   "layout": "interior",
+   "tone": "epic",
+   "size": "small",
+   "timeOfDay": "dusk",
+   "terrain": "rooms, shelves, walls",
+   "landmarks": [
+    "Heart of the Wild: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of kraft paper",
+    "the page exit: a great turning page"
+   ],
+   "paper": {
+    "palette": [
+     "fern green",
+     "bark brown",
+     "emerald",
+     "moss"
+    ],
+    "types": [
+     "kraft",
+     "rice",
+     "washi"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Ginlo",
+     "role": "explorer",
+     "personality": "curious",
+     "story": "Ginlo the explorer is losing a song to the Unfolding."
+    },
+    {
+     "name": "Nimfen",
+     "role": "ranger",
+     "personality": "patient",
+     "story": "Nimfen knows a secret of Heart of the Wild but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "deer",
+    "beetle",
+    "red panda"
+   ],
+   "activities": [
+    "Search shelves and rooms",
+    "Unfold the hidden room"
+   ],
+   "quests": [
+    {
+     "id": "p100-main",
+     "title": "Restore Heart of the Wild",
+     "giver": "Ginlo",
+     "kind": "deliver",
+     "summary": "Help Ginlo restore the creases of Heart of the Wild."
+    },
+    {
+     "id": "p100-side",
+     "title": "Nimfen's request",
+     "giver": "Nimfen",
+     "kind": "reach",
+     "summary": "A small favour for Nimfen the ranger."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Antique stamp of Heart of the Wild"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "major-turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p100-main"
+    ],
+    "opens": [
+     101
+    ]
+   },
+   "music": {
+    "scale": "dorian",
+    "tempo": 128,
+    "instruments": [
+     "card-box drums",
+     "tissue-reed pipes"
+    ],
+    "mood": "epic",
+    "ambience": "soft creasing with deer calls"
+   },
+   "visualIdentity": "Dusk over Heart of the Wild: fern green kraft rooms, purple sky of layered sheets, framed by shelves.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  }
+ ]
+}

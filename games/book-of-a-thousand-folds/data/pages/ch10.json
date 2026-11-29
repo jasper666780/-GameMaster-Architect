@@ -1,0 +1,5412 @@
+{
+ "chapter": 10,
+ "title": "The Final Folds",
+ "theme": "Endgame worlds, ultimate discoveries and the book’s secrets.",
+ "pages": [
+  {
+   "page": 451,
+   "name": "The Shattered Paper Kingdom",
+   "chapter": 10,
+   "brief": "A broken world needing restoration.",
+   "description": "A broken world needing restoration. Epic and medium, Shattered Paper Kingdom is seen in the golden hour, built from marbled, foil, parchment paper in scarlet and ink blue.",
+   "layout": "city",
+   "tone": "epic",
+   "size": "medium",
+   "timeOfDay": "golden hour",
+   "terrain": "grid-streets, blocks, plaza, rooftops",
+   "landmarks": [
+    "Shattered Paper Kingdom: the page's centrepiece, folded at grand scale",
+    "a pop-up well of marbled paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "scarlet",
+     "ink blue",
+     "every-chapter mosaic",
+     "blank white"
+    ],
+    "types": [
+     "marbled",
+     "foil",
+     "parchment"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Quiltess",
+     "role": "guardian",
+     "personality": "shy",
+     "story": "Quiltess the guardian is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Tobell",
+     "role": "master folder",
+     "personality": "chatty",
+     "story": "Tobell knows a secret of Shattered Paper Kingdom but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "titan tortoise",
+    "phoenix",
+    "great dragon"
+   ],
+   "activities": [
+    "Help residents across districts",
+    "Rooftop route"
+   ],
+   "quests": [
+    {
+     "id": "p451-main",
+     "title": "Restore Shattered Paper Kingdom",
+     "giver": "Quiltess",
+     "kind": "deliver",
+     "summary": "Help Quiltess restore the creases of Shattered Paper Kingdom."
+    },
+    {
+     "id": "p451-side",
+     "title": "Tobell's request",
+     "giver": "Tobell",
+     "kind": "collect",
+     "summary": "A small favour for Tobell the master folder."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Sparkling ribbon of Shattered Paper Kingdom"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p451-main"
+    ],
+    "opens": [
+     452
+    ]
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 126,
+    "instruments": [
+     "heartbeat of the book",
+     "every chapter's leitmotif"
+    ],
+    "mood": "epic",
+    "ambience": "fluttering sheets with titan tortoise calls"
+   },
+   "visualIdentity": "Golden hour over Shattered Paper Kingdom: scarlet marbled grid streets, long amber shadows from each fold, framed by blocks.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 452,
+   "name": "The Great Folded Storm",
+   "chapter": 10,
+   "brief": "A massive paper storm.",
+   "description": "A massive paper storm. Challenging and enormous, Great Folded Storm is seen at dawn, built from parchment, foil, cardstock paper in gold leaf and blank white.",
+   "layout": "impossible",
+   "tone": "challenging",
+   "size": "enormous",
+   "timeOfDay": "dawn",
+   "terrain": "floating-inverted, stairs, portals",
+   "landmarks": [
+    "Great Folded Storm: the page's centrepiece, folded at towering scale",
+    "a pop-up statue of parchment paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "gold leaf",
+     "blank white",
+     "every-chapter mosaic",
+     "ink blue"
+    ],
+    "types": [
+     "parchment",
+     "foil",
+     "cardstock"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Tesswren",
+     "role": "guardian",
+     "personality": "grumpy but kind",
+     "story": "Tesswren the guardian is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Elllo",
+     "role": "restorer",
+     "personality": "mischievous",
+     "story": "Elllo knows a secret of Great Folded Storm but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "great dragon",
+    "titan tortoise",
+    "phoenix"
+   ],
+   "activities": [
+    "Solve a geometry-bending puzzle",
+    "Find the way when up becomes down"
+   ],
+   "quests": [
+    {
+     "id": "p452-main",
+     "title": "Restore Great Folded Storm",
+     "giver": "Tesswren",
+     "kind": "use-fold",
+     "summary": "Help Tesswren restore the creases of Great Folded Storm."
+    },
+    {
+     "id": "p452-side",
+     "title": "Elllo's request",
+     "giver": "Elllo",
+     "kind": "collect",
+     "summary": "A small favour for Elllo the restorer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Sparkling charm of Great Folded Storm"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "kite",
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p452-main"
+    ],
+    "opens": [
+     453
+    ]
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 148,
+    "instruments": [
+     "full paper orchestra",
+     "heartbeat of the book"
+    ],
+    "mood": "challenging",
+    "ambience": "distant page-turns with great dragon calls"
+   },
+   "visualIdentity": "Dawn over Great Folded Storm: gold leaf parchment floating inverted, pink light through tissue clouds, framed by stairs.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 453,
+   "name": "The Kingdom of Lost Pages",
+   "chapter": 10,
+   "brief": "A world of missing pages.",
+   "description": "A world of missing pages. Eerie and small, Kingdom of Lost Pages is seen by starlight, built from foil, cardstock, washi paper in deep crimson and ink blue.",
+   "layout": "city",
+   "tone": "eerie",
+   "size": "small",
+   "timeOfDay": "starlight",
+   "terrain": "grid-streets, blocks, plaza, rooftops",
+   "landmarks": [
+    "Kingdom of Lost Pages: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of foil paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "deep crimson",
+     "ink blue",
+     "blank white",
+     "every-chapter mosaic"
+    ],
+    "types": [
+     "foil",
+     "cardstock",
+     "washi"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Bribri",
+     "role": "restorer",
+     "personality": "curious",
+     "story": "Bribri the restorer is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Itomi",
+     "role": "page keeper",
+     "personality": "proud",
+     "story": "Itomi knows a secret of Kingdom of Lost Pages but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "titan tortoise",
+    "first crane",
+    "great dragon"
+   ],
+   "activities": [
+    "Help residents across districts",
+    "Rooftop route"
+   ],
+   "quests": [
+    {
+     "id": "p453-main",
+     "title": "Restore Kingdom of Lost Pages",
+     "giver": "Bribri",
+     "kind": "use-fold",
+     "summary": "Help Bribri restore the creases of Kingdom of Lost Pages."
+    },
+    {
+     "id": "p453-side",
+     "title": "Itomi's request",
+     "giver": "Itomi",
+     "kind": "deliver",
+     "summary": "A small favour for Itomi the page keeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Printed seal of Kingdom of Lost Pages"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "turtle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p453-main"
+    ],
+    "opens": [
+     454
+    ]
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 89,
+    "instruments": [
+     "full paper orchestra",
+     "every chapter's leitmotif"
+    ],
+    "mood": "eerie",
+    "ambience": "distant page-turns with titan tortoise calls"
+   },
+   "visualIdentity": "Starlight over Kingdom of Lost Pages: deep crimson foil grid streets, pin-pricked star sheets overhead, framed by blocks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 454,
+   "name": "The Paper Dragon Citadel",
+   "chapter": 10,
+   "brief": "A powerful dragon fortress.",
+   "description": "A powerful dragon fortress. Challenging and medium, Paper Dragon Citadel is seen at noon, built from marbled, washi, cardstock paper in every-chapter mosaic and deep crimson.",
+   "layout": "temple",
+   "tone": "challenging",
+   "size": "medium",
+   "timeOfDay": "noon",
+   "terrain": "stepped-temple, courtyard, pillars",
+   "landmarks": [
+    "Paper Dragon Citadel: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of marbled paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "every-chapter mosaic",
+     "deep crimson",
+     "blank white",
+     "gold leaf"
+    ],
+    "types": [
+     "marbled",
+     "washi",
+     "cardstock"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Nimito",
+     "role": "guardian",
+     "personality": "grumpy but kind",
+     "story": "Nimito the guardian is losing a song to the Unfolding."
+    },
+    {
+     "name": "Temrue",
+     "role": "storyteller",
+     "personality": "proud",
+     "story": "Temrue knows a secret of Paper Dragon Citadel but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "every animal of the book",
+    "first crane",
+    "great dragon"
+   ],
+   "activities": [
+    "Solve the temple seals",
+    "Climb the stepped faces"
+   ],
+   "quests": [
+    {
+     "id": "p454-main",
+     "title": "Restore Paper Dragon Citadel",
+     "giver": "Nimito",
+     "kind": "collect",
+     "summary": "Help Nimito restore the creases of Paper Dragon Citadel."
+    },
+    {
+     "id": "p454-side",
+     "title": "Temrue's request",
+     "giver": "Temrue",
+     "kind": "talk",
+     "summary": "A small favour for Temrue the storyteller."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Printed seal of Paper Dragon Citadel"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p454-main"
+    ],
+    "opens": [
+     455
+    ]
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 120,
+    "instruments": [
+     "heartbeat of the book",
+     "choir of rustles"
+    ],
+    "mood": "challenging",
+    "ambience": "soft creasing with every animal of the book calls"
+   },
+   "visualIdentity": "Noon over Paper Dragon Citadel: every-chapter mosaic marbled stepped temple, flat bright light and short cut-paper shadows, framed by courtyard.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 455,
+   "name": "The Endless Paper Sea",
+   "chapter": 10,
+   "brief": "An enormous final ocean.",
+   "description": "An enormous final ocean. Epic and enormous, Endless Paper Sea is seen in the golden hour, built from cardstock, parchment, washi paper in ink blue and gold leaf.",
+   "layout": "ocean",
+   "tone": "epic",
+   "size": "enormous",
+   "timeOfDay": "golden hour",
+   "terrain": "open-sea, rafts, waves; water as layered blue tissue strips",
+   "landmarks": [
+    "Endless Paper Sea: the page's centrepiece, folded at towering scale",
+    "a pop-up well of cardstock paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "ink blue",
+     "gold leaf",
+     "blank white",
+     "every-chapter mosaic"
+    ],
+    "types": [
+     "cardstock",
+     "parchment",
+     "washi"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Daxvel",
+     "role": "last librarian",
+     "personality": "dramatic",
+     "story": "Daxvel the last librarian is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Sorami",
+     "role": "master folder",
+     "personality": "chatty",
+     "story": "Sorami knows a secret of Endless Paper Sea but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "first crane",
+    "great dragon",
+    "phoenix"
+   ],
+   "activities": [
+    "Sail the open paper sea",
+    "Ride paper waves"
+   ],
+   "quests": [
+    {
+     "id": "p455-main",
+     "title": "Restore Endless Paper Sea",
+     "giver": "Daxvel",
+     "kind": "collect",
+     "summary": "Help Daxvel restore the creases of Endless Paper Sea."
+    },
+    {
+     "id": "p455-side",
+     "title": "Sorami's request",
+     "giver": "Sorami",
+     "kind": "collect",
+     "summary": "A small favour for Sorami the master folder."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Pressed seal of Endless Paper Sea"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p455-main"
+    ],
+    "opens": [
+     456
+    ]
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 130,
+    "instruments": [
+     "full paper orchestra",
+     "every chapter's leitmotif"
+    ],
+    "mood": "epic",
+    "ambience": "distant page-turns with first crane calls"
+   },
+   "visualIdentity": "Golden hour over Endless Paper Sea: ink blue cardstock open sea, long amber shadows from each fold, framed by rafts.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 456,
+   "name": "The World of Forgotten Folds",
+   "chapter": 10,
+   "brief": "Lost transformations return.",
+   "description": "Lost transformations return. Mysterious and small, World of Forgotten Folds is seen in the afternoon, built from marbled, washi, parchment paper in blank white and every-chapter mosaic.",
+   "layout": "impossible",
+   "tone": "mysterious",
+   "size": "small",
+   "timeOfDay": "afternoon",
+   "terrain": "floating-inverted, stairs, portals",
+   "landmarks": [
+    "World of Forgotten Folds: the page's centrepiece, folded at grand scale",
+    "a pop-up well of marbled paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "blank white",
+     "every-chapter mosaic",
+     "deep crimson",
+     "gold leaf"
+    ],
+    "types": [
+     "marbled",
+     "washi",
+     "parchment"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Piptem",
+     "role": "master folder",
+     "personality": "dramatic",
+     "story": "Piptem the master folder is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Nimoak",
+     "role": "guardian",
+     "personality": "nervous",
+     "story": "Nimoak knows a secret of World of Forgotten Folds but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "every animal of the book",
+    "titan tortoise",
+    "phoenix"
+   ],
+   "activities": [
+    "Solve a geometry-bending puzzle",
+    "Find the way when up becomes down"
+   ],
+   "quests": [
+    {
+     "id": "p456-main",
+     "title": "Restore World of Forgotten Folds",
+     "giver": "Piptem",
+     "kind": "use-fold",
+     "summary": "Help Piptem restore the creases of World of Forgotten Folds."
+    },
+    {
+     "id": "p456-side",
+     "title": "Nimoak's request",
+     "giver": "Nimoak",
+     "kind": "collect",
+     "summary": "A small favour for Nimoak the guardian."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Printed seal of World of Forgotten Folds"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p456-main"
+    ],
+    "opens": [
+     457
+    ]
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 115,
+    "instruments": [
+     "every chapter's leitmotif",
+     "full paper orchestra"
+    ],
+    "mood": "mysterious",
+    "ambience": "soft creasing with every animal of the book calls"
+   },
+   "visualIdentity": "Afternoon over World of Forgotten Folds: blank white marbled floating inverted, warm side-light on every fold, framed by stairs.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 457,
+   "name": "The Great Page Tower",
+   "chapter": 10,
+   "brief": "A tower connecting many worlds.",
+   "description": "A tower connecting many worlds. Mysterious and large, Great Page Tower is seen in the golden hour, built from parchment, cardstock, washi paper in blank white and deep crimson.",
+   "layout": "tower",
+   "tone": "mysterious",
+   "size": "large",
+   "timeOfDay": "golden hour",
+   "terrain": "central-tower, spiral-platforms",
+   "landmarks": [
+    "Great Page Tower: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of parchment paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "blank white",
+     "deep crimson",
+     "every-chapter mosaic",
+     "ink blue"
+    ],
+    "types": [
+     "parchment",
+     "cardstock",
+     "washi"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Tobquil",
+     "role": "guardian",
+     "personality": "brave",
+     "story": "Tobquil the guardian is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Ruebri",
+     "role": "last librarian",
+     "personality": "patient",
+     "story": "Ruebri knows a secret of Great Page Tower but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "great dragon",
+    "titan tortoise",
+    "first crane"
+   ],
+   "activities": [
+    "Climb to the top",
+    "Restore the light or mechanism at the summit"
+   ],
+   "quests": [
+    {
+     "id": "p457-main",
+     "title": "Restore Great Page Tower",
+     "giver": "Tobquil",
+     "kind": "deliver",
+     "summary": "Help Tobquil restore the creases of Great Page Tower."
+    },
+    {
+     "id": "p457-side",
+     "title": "Ruebri's request",
+     "giver": "Ruebri",
+     "kind": "reach",
+     "summary": "A small favour for Ruebri the last librarian."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Tiny seal of Great Page Tower"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "dragon"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p457-main"
+    ],
+    "opens": [
+     458
+    ]
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 110,
+    "instruments": [
+     "every chapter's leitmotif",
+     "choir of rustles"
+    ],
+    "mood": "mysterious",
+    "ambience": "paper rustle with great dragon calls"
+   },
+   "visualIdentity": "Golden hour over Great Page Tower: blank white parchment central tower, long amber shadows from each fold, framed by spiral platforms.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 458,
+   "name": "The Kingdom Above the Book",
+   "chapter": 10,
+   "brief": "A world above the physical book.",
+   "description": "A world above the physical book. Peaceful and small, Kingdom Above the Book is seen in a storm, built from parchment, marbled, washi paper in every-chapter mosaic and deep crimson.",
+   "layout": "sky",
+   "tone": "peaceful",
+   "size": "small",
+   "timeOfDay": "storm",
+   "terrain": "floating-islands, cloud-steps, void",
+   "landmarks": [
+    "Kingdom Above the Book: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of parchment paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "every-chapter mosaic",
+     "deep crimson",
+     "blank white",
+     "gold leaf"
+    ],
+    "types": [
+     "parchment",
+     "marbled",
+     "washi"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Sabquil",
+     "role": "restorer",
+     "personality": "dramatic",
+     "story": "Sabquil the restorer is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Tobra",
+     "role": "guardian",
+     "personality": "patient",
+     "story": "Tobra knows a secret of Kingdom Above the Book but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "titan tortoise",
+    "first crane",
+    "every animal of the book"
+   ],
+   "activities": [
+    "Glide between floating islands",
+    "Ride updrafts"
+   ],
+   "quests": [
+    {
+     "id": "p458-main",
+     "title": "Restore Kingdom Above the Book",
+     "giver": "Sabquil",
+     "kind": "use-fold",
+     "summary": "Help Sabquil restore the creases of Kingdom Above the Book."
+    },
+    {
+     "id": "p458-side",
+     "title": "Tobra's request",
+     "giver": "Tobra",
+     "kind": "reach",
+     "summary": "A small favour for Tobra the guardian."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Pressed bookmark of Kingdom Above the Book"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "dragon"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p458-main"
+    ],
+    "opens": [
+     459
+    ]
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 66,
+    "instruments": [
+     "every chapter's leitmotif",
+     "full paper orchestra"
+    ],
+    "mood": "peaceful",
+    "ambience": "paper rustle with titan tortoise calls"
+   },
+   "visualIdentity": "Storm over Kingdom Above the Book: every-chapter mosaic parchment floating islands, flickering paper lightning, framed by cloud steps.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 459,
+   "name": "The Spine of the World",
+   "chapter": 10,
+   "brief": "An enormous exploration route along the spine.",
+   "description": "An enormous exploration route along the spine. Peaceful and enormous, Spine of the World is seen in the morning, built from washi, marbled, foil paper in blank white and ink blue.",
+   "layout": "mountain",
+   "tone": "peaceful",
+   "size": "enormous",
+   "timeOfDay": "morning",
+   "terrain": "peak, switchbacks, ledges",
+   "landmarks": [
+    "Spine of the World: the page's centrepiece, folded at towering scale",
+    "a pop-up well of washi paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "blank white",
+     "ink blue",
+     "gold leaf",
+     "deep crimson"
+    ],
+    "types": [
+     "washi",
+     "marbled",
+     "foil"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Piptob",
+     "role": "master folder",
+     "personality": "cheerful",
+     "story": "Piptob the master folder is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Wrenquil",
+     "role": "storyteller",
+     "personality": "mischievous",
+     "story": "Wrenquil knows a secret of Spine of the World but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "first crane",
+    "phoenix",
+    "titan tortoise"
+   ],
+   "activities": [
+    "Climb the switchbacks",
+    "Glide down from the peak"
+   ],
+   "quests": [
+    {
+     "id": "p459-main",
+     "title": "Restore Spine of the World",
+     "giver": "Piptob",
+     "kind": "talk",
+     "summary": "Help Piptob restore the creases of Spine of the World."
+    },
+    {
+     "id": "p459-side",
+     "title": "Wrenquil's request",
+     "giver": "Wrenquil",
+     "kind": "talk",
+     "summary": "A small favour for Wrenquil the storyteller."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Printed ribbon of Spine of the World"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "dragon"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p459-main"
+    ],
+    "opens": [
+     460
+    ]
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 66,
+    "instruments": [
+     "heartbeat of the book",
+     "every chapter's leitmotif"
+    ],
+    "mood": "peaceful",
+    "ambience": "distant page-turns with first crane calls"
+   },
+   "visualIdentity": "Morning over Spine of the World: blank white washi peak, clear light on crisp creases, framed by switchbacks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 460,
+   "name": "The Paper Titan’s Kingdom",
+   "chapter": 10,
+   "brief": "A world ruled by giants.",
+   "description": "A world ruled by giants. Epic and large, Paper Titan’s Kingdom is seen in a storm, built from foil, cardstock, washi paper in gold leaf and blank white.",
+   "layout": "city",
+   "tone": "epic",
+   "size": "large",
+   "timeOfDay": "storm",
+   "terrain": "grid-streets, blocks, plaza, rooftops",
+   "landmarks": [
+    "Paper Titan’s Kingdom: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of foil paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "gold leaf",
+     "blank white",
+     "deep crimson",
+     "every-chapter mosaic"
+    ],
+    "types": [
+     "foil",
+     "cardstock",
+     "washi"
+    ],
+    "pattern": "pinstripe"
+   },
+   "npcs": [
+    {
+     "name": "Marbri",
+     "role": "master folder",
+     "personality": "cheerful",
+     "story": "Marbri the master folder is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Kaira",
+     "role": "page keeper",
+     "personality": "nervous",
+     "story": "Kaira knows a secret of Paper Titan’s Kingdom but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "titan tortoise",
+    "great dragon",
+    "every animal of the book"
+   ],
+   "activities": [
+    "Help residents across districts",
+    "Rooftop route"
+   ],
+   "quests": [
+    {
+     "id": "p460-main",
+     "title": "Restore Paper Titan’s Kingdom",
+     "giver": "Marbri",
+     "kind": "use-fold",
+     "summary": "Help Marbri restore the creases of Paper Titan’s Kingdom."
+    },
+    {
+     "id": "p460-side",
+     "title": "Kaira's request",
+     "giver": "Kaira",
+     "kind": "collect",
+     "summary": "A small favour for Kaira the page keeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Tiny seal of Paper Titan’s Kingdom"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "boat"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p460-main"
+    ],
+    "opens": [
+     461
+    ]
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 123,
+    "instruments": [
+     "heartbeat of the book",
+     "full paper orchestra"
+    ],
+    "mood": "epic",
+    "ambience": "distant page-turns with titan tortoise calls"
+   },
+   "visualIdentity": "Storm over Paper Titan’s Kingdom: gold leaf foil grid streets, flickering paper lightning, framed by blocks.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 461,
+   "name": "The Last Floating City",
+   "chapter": 10,
+   "brief": "A city near the end of the book.",
+   "description": "A city near the end of the book. Playful and large, Last Floating City is seen in a storm, built from cardstock, marbled, foil paper in ink blue and every-chapter mosaic.",
+   "layout": "sky",
+   "tone": "playful",
+   "size": "large",
+   "timeOfDay": "storm",
+   "terrain": "floating-islands, cloud-steps, void",
+   "landmarks": [
+    "Last Floating City: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of cardstock paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "ink blue",
+     "every-chapter mosaic",
+     "deep crimson",
+     "gold leaf"
+    ],
+    "types": [
+     "cardstock",
+     "marbled",
+     "foil"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Fenquil",
+     "role": "master folder",
+     "personality": "brave",
+     "story": "Fenquil the master folder is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Soralin",
+     "role": "restorer",
+     "personality": "proud",
+     "story": "Soralin knows a secret of Last Floating City but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "phoenix",
+    "every animal of the book",
+    "first crane"
+   ],
+   "activities": [
+    "Glide between floating islands",
+    "Ride updrafts"
+   ],
+   "quests": [
+    {
+     "id": "p461-main",
+     "title": "Restore Last Floating City",
+     "giver": "Fenquil",
+     "kind": "talk",
+     "summary": "Help Fenquil restore the creases of Last Floating City."
+    },
+    {
+     "id": "p461-side",
+     "title": "Soralin's request",
+     "giver": "Soralin",
+     "kind": "talk",
+     "summary": "A small favour for Soralin the restorer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Tiny charm of Last Floating City"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "dragon"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p461-main"
+    ],
+    "opens": [
+     462
+    ]
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 114,
+    "instruments": [
+     "choir of rustles",
+     "every chapter's leitmotif"
+    ],
+    "mood": "playful",
+    "ambience": "soft creasing with phoenix calls"
+   },
+   "visualIdentity": "Storm over Last Floating City: ink blue cardstock floating islands, flickering paper lightning, framed by cloud steps.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 462,
+   "name": "The Realm of Living Ink",
+   "chapter": 10,
+   "brief": "A world of animated paper illustrations.",
+   "description": "A world of animated paper illustrations. Peaceful and medium, Realm of Living Ink is seen at dusk, built from parchment, foil, washi paper in blank white and gold leaf.",
+   "layout": "impossible",
+   "tone": "peaceful",
+   "size": "medium",
+   "timeOfDay": "dusk",
+   "terrain": "floating-inverted, stairs, portals",
+   "landmarks": [
+    "Realm of Living Ink: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of parchment paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "blank white",
+     "gold leaf",
+     "ink blue",
+     "every-chapter mosaic"
+    ],
+    "types": [
+     "parchment",
+     "foil",
+     "washi"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Lohollo",
+     "role": "page keeper",
+     "personality": "forgetful",
+     "story": "Lohollo the page keeper is losing a song to the Unfolding."
+    },
+    {
+     "name": "Sabkai",
+     "role": "restorer",
+     "personality": "nervous",
+     "story": "Sabkai knows a secret of Realm of Living Ink but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "phoenix",
+    "first crane",
+    "every animal of the book"
+   ],
+   "activities": [
+    "Solve a geometry-bending puzzle",
+    "Find the way when up becomes down"
+   ],
+   "quests": [
+    {
+     "id": "p462-main",
+     "title": "Restore Realm of Living Ink",
+     "giver": "Lohollo",
+     "kind": "reach",
+     "summary": "Help Lohollo restore the creases of Realm of Living Ink."
+    },
+    {
+     "id": "p462-side",
+     "title": "Sabkai's request",
+     "giver": "Sabkai",
+     "kind": "collect",
+     "summary": "A small favour for Sabkai the restorer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Sparkling pattern card of Realm of Living Ink"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p462-main"
+    ],
+    "opens": [
+     463
+    ]
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 79,
+    "instruments": [
+     "choir of rustles",
+     "full paper orchestra"
+    ],
+    "mood": "peaceful",
+    "ambience": "fluttering sheets with phoenix calls"
+   },
+   "visualIdentity": "Dusk over Realm of Living Ink: blank white parchment floating inverted, purple sky of layered sheets, framed by stairs.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 463,
+   "name": "The Great Origami Battlefield",
+   "chapter": 10,
+   "brief": "A large-scale paper conflict.",
+   "description": "A large-scale paper conflict. Mysterious and large, Great Origami Battlefield is seen in the afternoon, built from washi, cardstock, parchment paper in gold leaf and blank white.",
+   "layout": "arena",
+   "tone": "mysterious",
+   "size": "large",
+   "timeOfDay": "afternoon",
+   "terrain": "ring, stands, centre-stage",
+   "landmarks": [
+    "Great Origami Battlefield: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of washi paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "gold leaf",
+     "blank white",
+     "deep crimson",
+     "every-chapter mosaic"
+    ],
+    "types": [
+     "washi",
+     "cardstock",
+     "parchment"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Quilrue",
+     "role": "page keeper",
+     "personality": "shy",
+     "story": "Quilrue the page keeper is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Miori",
+     "role": "last librarian",
+     "personality": "proud",
+     "story": "Miori knows a secret of Great Origami Battlefield but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "great dragon",
+    "first crane",
+    "phoenix"
+   ],
+   "activities": [
+    "Face the page's trial",
+    "Cross the turning page"
+   ],
+   "quests": [
+    {
+     "id": "p463-main",
+     "title": "Restore Great Origami Battlefield",
+     "giver": "Quilrue",
+     "kind": "use-fold",
+     "summary": "Help Quilrue restore the creases of Great Origami Battlefield."
+    },
+    {
+     "id": "p463-side",
+     "title": "Miori's request",
+     "giver": "Miori",
+     "kind": "deliver",
+     "summary": "A small favour for Miori the last librarian."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Tiny ribbon of Great Origami Battlefield"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "phoenix"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p463-main"
+    ],
+    "opens": [
+     464
+    ]
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 105,
+    "instruments": [
+     "full paper orchestra",
+     "heartbeat of the book"
+    ],
+    "mood": "mysterious",
+    "ambience": "soft creasing with great dragon calls"
+   },
+   "visualIdentity": "Afternoon over Great Origami Battlefield: gold leaf washi ring, warm side-light on every fold, framed by stands.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 464,
+   "name": "The Lost Transformation Kingdom",
+   "chapter": 10,
+   "brief": "A collection of rare folds.",
+   "description": "A collection of rare folds. Eerie and large, Lost Transformation Kingdom is seen by starlight, built from marbled, parchment, foil paper in ink blue and gold leaf.",
+   "layout": "city",
+   "tone": "eerie",
+   "size": "large",
+   "timeOfDay": "starlight",
+   "terrain": "grid-streets, blocks, plaza, rooftops",
+   "landmarks": [
+    "Lost Transformation Kingdom: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of marbled paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "ink blue",
+     "gold leaf",
+     "deep crimson",
+     "every-chapter mosaic"
+    ],
+    "types": [
+     "marbled",
+     "parchment",
+     "foil"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Hollooak",
+     "role": "master folder",
+     "personality": "dramatic",
+     "story": "Hollooak the master folder is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Itolin",
+     "role": "last librarian",
+     "personality": "gentle",
+     "story": "Itolin knows a secret of Lost Transformation Kingdom but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "every animal of the book",
+    "phoenix",
+    "great dragon"
+   ],
+   "activities": [
+    "Help residents across districts",
+    "Rooftop route"
+   ],
+   "quests": [
+    {
+     "id": "p464-main",
+     "title": "Restore Lost Transformation Kingdom",
+     "giver": "Hollooak",
+     "kind": "reach",
+     "summary": "Help Hollooak restore the creases of Lost Transformation Kingdom."
+    },
+    {
+     "id": "p464-side",
+     "title": "Itolin's request",
+     "giver": "Itolin",
+     "kind": "collect",
+     "summary": "A small favour for Itolin the last librarian."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Pressed ribbon of Lost Transformation Kingdom"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "snowflake"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p464-main"
+    ],
+    "opens": [
+     465
+    ]
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 96,
+    "instruments": [
+     "every chapter's leitmotif",
+     "choir of rustles"
+    ],
+    "mood": "eerie",
+    "ambience": "distant page-turns with every animal of the book calls"
+   },
+   "visualIdentity": "Starlight over Lost Transformation Kingdom: ink blue marbled grid streets, pin-pricked star sheets overhead, framed by blocks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 465,
+   "name": "The Final Dragon Forest",
+   "chapter": 10,
+   "brief": "A legendary forest.",
+   "description": "A legendary forest. Challenging and large, Final Dragon Forest is seen under an overcast sky, built from parchment, washi, cardstock paper in gold leaf and every-chapter mosaic.",
+   "layout": "forest",
+   "tone": "challenging",
+   "size": "large",
+   "timeOfDay": "overcast",
+   "terrain": "tree-clusters, clearings, ridge",
+   "landmarks": [
+    "Final Dragon Forest: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of parchment paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "gold leaf",
+     "every-chapter mosaic",
+     "deep crimson",
+     "ink blue"
+    ],
+    "types": [
+     "parchment",
+     "washi",
+     "cardstock"
+    ],
+    "pattern": "pinstripe"
+   },
+   "npcs": [
+    {
+     "name": "Itopip",
+     "role": "guardian",
+     "personality": "grumpy but kind",
+     "story": "Itopip the guardian is losing a song to the Unfolding."
+    },
+    {
+     "name": "Soravel",
+     "role": "storyteller",
+     "personality": "patient",
+     "story": "Soravel knows a secret of Final Dragon Forest but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "titan tortoise",
+    "first crane",
+    "great dragon"
+   ],
+   "activities": [
+    "Track animals through the trees",
+    "Find the oldest tree"
+   ],
+   "quests": [
+    {
+     "id": "p465-main",
+     "title": "Restore Final Dragon Forest",
+     "giver": "Itopip",
+     "kind": "collect",
+     "summary": "Help Itopip restore the creases of Final Dragon Forest."
+    },
+    {
+     "id": "p465-side",
+     "title": "Soravel's request",
+     "giver": "Soravel",
+     "kind": "reach",
+     "summary": "A small favour for Soravel the storyteller."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Pressed bookmark of Final Dragon Forest"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p465-main"
+    ],
+    "opens": [
+     466
+    ]
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 137,
+    "instruments": [
+     "heartbeat of the book",
+     "choir of rustles"
+    ],
+    "mood": "challenging",
+    "ambience": "paper rustle with titan tortoise calls"
+   },
+   "visualIdentity": "Overcast over Final Dragon Forest: gold leaf parchment tree clusters, soft grey light with no harsh shadows, framed by clearings.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 466,
+   "name": "The World of Endless Pages",
+   "chapter": 10,
+   "brief": "A strange page-filled dimension.",
+   "description": "A strange page-filled dimension. Peaceful and enormous, World of Endless Pages is seen in the morning, built from cardstock, parchment, marbled paper in ink blue and every-chapter mosaic.",
+   "layout": "impossible",
+   "tone": "peaceful",
+   "size": "enormous",
+   "timeOfDay": "morning",
+   "terrain": "floating-inverted, stairs, portals",
+   "landmarks": [
+    "World of Endless Pages: the page's centrepiece, folded at towering scale",
+    "a pop-up statue of cardstock paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "ink blue",
+     "every-chapter mosaic",
+     "gold leaf",
+     "deep crimson"
+    ],
+    "types": [
+     "cardstock",
+     "parchment",
+     "marbled"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Pellnim",
+     "role": "master folder",
+     "personality": "cheerful",
+     "story": "Pellnim the master folder is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Pipwren",
+     "role": "storyteller",
+     "personality": "chatty",
+     "story": "Pipwren knows a secret of World of Endless Pages but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "every animal of the book",
+    "great dragon",
+    "first crane"
+   ],
+   "activities": [
+    "Solve a geometry-bending puzzle",
+    "Find the way when up becomes down"
+   ],
+   "quests": [
+    {
+     "id": "p466-main",
+     "title": "Restore World of Endless Pages",
+     "giver": "Pellnim",
+     "kind": "use-fold",
+     "summary": "Help Pellnim restore the creases of World of Endless Pages."
+    },
+    {
+     "id": "p466-side",
+     "title": "Pipwren's request",
+     "giver": "Pipwren",
+     "kind": "reach",
+     "summary": "A small favour for Pipwren the storyteller."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Antique ribbon of World of Endless Pages"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p466-main"
+    ],
+    "opens": [
+     467
+    ]
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 84,
+    "instruments": [
+     "every chapter's leitmotif",
+     "full paper orchestra"
+    ],
+    "mood": "peaceful",
+    "ambience": "distant page-turns with every animal of the book calls"
+   },
+   "visualIdentity": "Morning over World of Endless Pages: ink blue cardstock floating inverted, clear light on crisp creases, framed by stairs.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 467,
+   "name": "The Great Paper Cathedral",
+   "chapter": 10,
+   "brief": "A monumental folded structure.",
+   "description": "A monumental folded structure. Peaceful and enormous, Great Paper Cathedral is seen in the morning, built from cardstock, marbled, washi paper in blank white and ink blue.",
+   "layout": "temple",
+   "tone": "peaceful",
+   "size": "enormous",
+   "timeOfDay": "morning",
+   "terrain": "stepped-temple, courtyard, pillars",
+   "landmarks": [
+    "Great Paper Cathedral: the page's centrepiece, folded at towering scale",
+    "a pop-up beacon of cardstock paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "blank white",
+     "ink blue",
+     "gold leaf",
+     "deep crimson"
+    ],
+    "types": [
+     "cardstock",
+     "marbled",
+     "washi"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Pellhollo",
+     "role": "restorer",
+     "personality": "brave",
+     "story": "Pellhollo the restorer is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Quilfen",
+     "role": "last librarian",
+     "personality": "patient",
+     "story": "Quilfen knows a secret of Great Paper Cathedral but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "great dragon",
+    "phoenix",
+    "first crane"
+   ],
+   "activities": [
+    "Solve the temple seals",
+    "Climb the stepped faces"
+   ],
+   "quests": [
+    {
+     "id": "p467-main",
+     "title": "Restore Great Paper Cathedral",
+     "giver": "Pellhollo",
+     "kind": "collect",
+     "summary": "Help Pellhollo restore the creases of Great Paper Cathedral."
+    },
+    {
+     "id": "p467-side",
+     "title": "Quilfen's request",
+     "giver": "Quilfen",
+     "kind": "talk",
+     "summary": "A small favour for Quilfen the last librarian."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Tiny charm of Great Paper Cathedral"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p467-main"
+    ],
+    "opens": [
+     468
+    ]
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 68,
+    "instruments": [
+     "choir of rustles",
+     "heartbeat of the book"
+    ],
+    "mood": "peaceful",
+    "ambience": "soft creasing with great dragon calls"
+   },
+   "visualIdentity": "Morning over Great Paper Cathedral: blank white cardstock stepped temple, clear light on crisp creases, framed by courtyard.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 468,
+   "name": "The Kingdom of the First Story",
+   "chapter": 10,
+   "brief": "The origin of the book’s story.",
+   "description": "The origin of the book’s story. Peaceful and large, Kingdom of the First Story is seen in the morning, built from washi, parchment, marbled paper in ink blue and deep crimson.",
+   "layout": "city",
+   "tone": "peaceful",
+   "size": "large",
+   "timeOfDay": "morning",
+   "terrain": "grid-streets, blocks, plaza, rooftops",
+   "landmarks": [
+    "Kingdom of the First Story: the page's centrepiece, folded at grand scale",
+    "a pop-up well of washi paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "ink blue",
+     "deep crimson",
+     "blank white",
+     "every-chapter mosaic"
+    ],
+    "types": [
+     "washi",
+     "parchment",
+     "marbled"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Velpip",
+     "role": "storyteller",
+     "personality": "shy",
+     "story": "Velpip the storyteller is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Basora",
+     "role": "page keeper",
+     "personality": "patient",
+     "story": "Basora knows a secret of Kingdom of the First Story but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "first crane",
+    "every animal of the book",
+    "great dragon"
+   ],
+   "activities": [
+    "Help residents across districts",
+    "Rooftop route"
+   ],
+   "quests": [
+    {
+     "id": "p468-main",
+     "title": "Restore Kingdom of the First Story",
+     "giver": "Velpip",
+     "kind": "deliver",
+     "summary": "Help Velpip restore the creases of Kingdom of the First Story."
+    },
+    {
+     "id": "p468-side",
+     "title": "Basora's request",
+     "giver": "Basora",
+     "kind": "deliver",
+     "summary": "A small favour for Basora the page keeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Printed pattern card of Kingdom of the First Story"
+   },
+   "secrets": [
+    "A hidden fold leads to secret page 471."
+   ],
+   "secretOpens": [
+    471
+   ],
+   "requiredFolds": [
+    "phoenix"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p468-main"
+    ],
+    "opens": [
+     469
+    ]
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 66,
+    "instruments": [
+     "choir of rustles",
+     "heartbeat of the book"
+    ],
+    "mood": "peaceful",
+    "ambience": "fluttering sheets with first crane calls"
+   },
+   "visualIdentity": "Morning over Kingdom of the First Story: ink blue washi grid streets, clear light on crisp creases, framed by blocks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 469,
+   "name": "The Last Paper Ocean",
+   "chapter": 10,
+   "brief": "A final oceanic world.",
+   "description": "A final oceanic world. Cosy and large, Last Paper Ocean is seen at dawn, built from foil, washi, cardstock paper in ink blue and blank white.",
+   "layout": "ocean",
+   "tone": "cosy",
+   "size": "large",
+   "timeOfDay": "dawn",
+   "terrain": "open-sea, rafts, waves; water as layered blue tissue strips",
+   "landmarks": [
+    "Last Paper Ocean: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of foil paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "ink blue",
+     "blank white",
+     "deep crimson",
+     "gold leaf"
+    ],
+    "types": [
+     "foil",
+     "washi",
+     "cardstock"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Pipnim",
+     "role": "last librarian",
+     "personality": "grumpy but kind",
+     "story": "Pipnim the last librarian is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Ellzan",
+     "role": "guardian",
+     "personality": "patient",
+     "story": "Ellzan knows a secret of Last Paper Ocean but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "first crane",
+    "every animal of the book",
+    "titan tortoise"
+   ],
+   "activities": [
+    "Sail the open paper sea",
+    "Ride paper waves"
+   ],
+   "quests": [
+    {
+     "id": "p469-main",
+     "title": "Restore Last Paper Ocean",
+     "giver": "Pipnim",
+     "kind": "reach",
+     "summary": "Help Pipnim restore the creases of Last Paper Ocean."
+    },
+    {
+     "id": "p469-side",
+     "title": "Ellzan's request",
+     "giver": "Ellzan",
+     "kind": "reach",
+     "summary": "A small favour for Ellzan the guardian."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Tiny bookmark of Last Paper Ocean"
+   },
+   "secrets": [
+    "A hidden fold leads to secret page 472."
+   ],
+   "secretOpens": [
+    472
+   ],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p469-main"
+    ],
+    "opens": [
+     470
+    ]
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 65,
+    "instruments": [
+     "full paper orchestra",
+     "choir of rustles"
+    ],
+    "mood": "cosy",
+    "ambience": "paper rustle with first crane calls"
+   },
+   "visualIdentity": "Dawn over Last Paper Ocean: ink blue foil open sea, pink light through tissue clouds, framed by rafts.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 470,
+   "name": "The Realm of Giant Folds",
+   "chapter": 10,
+   "brief": "A world of enormous paper geometry.",
+   "description": "A world of enormous paper geometry. Mysterious and large, Realm of Giant Folds is seen at night, built from parchment, marbled, washi paper in gold leaf and blank white.",
+   "layout": "impossible",
+   "tone": "mysterious",
+   "size": "large",
+   "timeOfDay": "night",
+   "terrain": "floating-inverted, stairs, portals",
+   "landmarks": [
+    "Realm of Giant Folds: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of parchment paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "gold leaf",
+     "blank white",
+     "ink blue",
+     "deep crimson"
+    ],
+    "types": [
+     "parchment",
+     "marbled",
+     "washi"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Fentem",
+     "role": "guardian",
+     "personality": "brave",
+     "story": "Fentem the guardian is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Tessbri",
+     "role": "last librarian",
+     "personality": "mischievous",
+     "story": "Tessbri knows a secret of Realm of Giant Folds but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "phoenix",
+    "great dragon",
+    "first crane"
+   ],
+   "activities": [
+    "Solve a geometry-bending puzzle",
+    "Find the way when up becomes down"
+   ],
+   "quests": [
+    {
+     "id": "p470-main",
+     "title": "Restore Realm of Giant Folds",
+     "giver": "Fentem",
+     "kind": "talk",
+     "summary": "Help Fentem restore the creases of Realm of Giant Folds."
+    },
+    {
+     "id": "p470-side",
+     "title": "Tessbri's request",
+     "giver": "Tessbri",
+     "kind": "reach",
+     "summary": "A small favour for Tessbri the last librarian."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 11,
+    "goldenCrease": 1,
+    "special": "Sparkling seal of Realm of Giant Folds"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p470-main"
+    ],
+    "opens": [
+     473
+    ]
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 92,
+    "instruments": [
+     "choir of rustles",
+     "full paper orchestra"
+    ],
+    "mood": "mysterious",
+    "ambience": "soft creasing with phoenix calls"
+   },
+   "visualIdentity": "Night over Realm of Giant Folds: gold leaf parchment floating inverted, lantern-lit paper glowing from inside, framed by stairs.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 471,
+   "name": "The Forgotten Final Chapter",
+   "chapter": 10,
+   "brief": "A hidden chapter.",
+   "description": "A hidden chapter. Mysterious and large, Forgotten Final Chapter is seen in a storm, built from foil, parchment, cardstock paper in blank white and gold leaf.",
+   "layout": "impossible",
+   "tone": "mysterious",
+   "size": "large",
+   "timeOfDay": "storm",
+   "terrain": "floating-inverted, stairs, portals",
+   "landmarks": [
+    "Forgotten Final Chapter: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of foil paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "blank white",
+     "gold leaf",
+     "deep crimson",
+     "ink blue"
+    ],
+    "types": [
+     "foil",
+     "parchment",
+     "cardstock"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Mitem",
+     "role": "storyteller",
+     "personality": "dramatic",
+     "story": "Mitem the storyteller is losing a song to the Unfolding."
+    },
+    {
+     "name": "Kaiell",
+     "role": "restorer",
+     "personality": "proud",
+     "story": "Kaiell knows a secret of Forgotten Final Chapter but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "first crane",
+    "titan tortoise",
+    "phoenix"
+   ],
+   "activities": [
+    "Solve a geometry-bending puzzle",
+    "Find the way when up becomes down"
+   ],
+   "quests": [
+    {
+     "id": "p471-main",
+     "title": "Restore Forgotten Final Chapter",
+     "giver": "Mitem",
+     "kind": "deliver",
+     "summary": "Help Mitem restore the creases of Forgotten Final Chapter."
+    },
+    {
+     "id": "p471-side",
+     "title": "Kaiell's request",
+     "giver": "Kaiell",
+     "kind": "reach",
+     "summary": "A small favour for Kaiell the restorer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Sparkling seal of Forgotten Final Chapter"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p471-main"
+    ],
+    "opens": [
+     473
+    ]
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 98,
+    "instruments": [
+     "choir of rustles",
+     "full paper orchestra"
+    ],
+    "mood": "mysterious",
+    "ambience": "fluttering sheets with first crane calls"
+   },
+   "visualIdentity": "Storm over Forgotten Final Chapter: blank white foil floating inverted, flickering paper lightning, framed by stairs.",
+   "cinematic": false,
+   "secretPage": true,
+   "secretFrom": 468,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 472,
+   "name": "The World Beneath All Pages",
+   "chapter": 10,
+   "brief": "A secret underneath the book.",
+   "description": "A secret underneath the book. Mysterious and medium, World Beneath All Pages is seen in the morning, built from cardstock, parchment, washi paper in ink blue and blank white.",
+   "layout": "caves",
+   "tone": "mysterious",
+   "size": "medium",
+   "timeOfDay": "morning",
+   "terrain": "tunnels, chambers, roof",
+   "landmarks": [
+    "World Beneath All Pages: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of cardstock paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "ink blue",
+     "blank white",
+     "deep crimson",
+     "gold leaf"
+    ],
+    "types": [
+     "cardstock",
+     "parchment",
+     "washi"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Daxash",
+     "role": "last librarian",
+     "personality": "shy",
+     "story": "Daxash the last librarian is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Linrue",
+     "role": "master folder",
+     "personality": "chatty",
+     "story": "Linrue knows a secret of World Beneath All Pages but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "first crane",
+    "titan tortoise",
+    "every animal of the book"
+   ],
+   "activities": [
+    "Light the dark tunnels",
+    "Squeeze through narrow folds"
+   ],
+   "quests": [
+    {
+     "id": "p472-main",
+     "title": "Restore World Beneath All Pages",
+     "giver": "Daxash",
+     "kind": "deliver",
+     "summary": "Help Daxash restore the creases of World Beneath All Pages."
+    },
+    {
+     "id": "p472-side",
+     "title": "Linrue's request",
+     "giver": "Linrue",
+     "kind": "deliver",
+     "summary": "A small favour for Linrue the master folder."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Sparkling stamp of World Beneath All Pages"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p472-main"
+    ],
+    "opens": [
+     473
+    ]
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 112,
+    "instruments": [
+     "every chapter's leitmotif",
+     "full paper orchestra"
+    ],
+    "mood": "mysterious",
+    "ambience": "fluttering sheets with first crane calls"
+   },
+   "visualIdentity": "Morning over World Beneath All Pages: ink blue cardstock tunnels, clear light on crisp creases, framed by chambers.",
+   "cinematic": false,
+   "secretPage": true,
+   "secretFrom": 469,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 473,
+   "name": "The Great Paper Machine",
+   "chapter": 10,
+   "brief": "A machine controlling the book.",
+   "description": "A machine controlling the book. Playful and enormous, Great Paper Machine is seen under an overcast sky, built from parchment, marbled, foil paper in ink blue and blank white.",
+   "layout": "impossible",
+   "tone": "playful",
+   "size": "enormous",
+   "timeOfDay": "overcast",
+   "terrain": "floating-inverted, stairs, portals",
+   "landmarks": [
+    "Great Paper Machine: the page's centrepiece, folded at towering scale",
+    "a pop-up statue of parchment paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "ink blue",
+     "blank white",
+     "every-chapter mosaic",
+     "gold leaf"
+    ],
+    "types": [
+     "parchment",
+     "marbled",
+     "foil"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Oakkai",
+     "role": "page keeper",
+     "personality": "wise",
+     "story": "Oakkai the page keeper is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Linzan",
+     "role": "storyteller",
+     "personality": "gentle",
+     "story": "Linzan knows a secret of Great Paper Machine but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "great dragon",
+    "every animal of the book",
+    "first crane"
+   ],
+   "activities": [
+    "Solve a geometry-bending puzzle",
+    "Find the way when up becomes down"
+   ],
+   "quests": [
+    {
+     "id": "p473-main",
+     "title": "Restore Great Paper Machine",
+     "giver": "Oakkai",
+     "kind": "collect",
+     "summary": "Help Oakkai restore the creases of Great Paper Machine."
+    },
+    {
+     "id": "p473-side",
+     "title": "Linzan's request",
+     "giver": "Linzan",
+     "kind": "collect",
+     "summary": "A small favour for Linzan the storyteller."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Sparkling stamp of Great Paper Machine"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p473-main"
+    ],
+    "opens": [
+     474
+    ]
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 92,
+    "instruments": [
+     "full paper orchestra",
+     "choir of rustles"
+    ],
+    "mood": "playful",
+    "ambience": "paper rustle with great dragon calls"
+   },
+   "visualIdentity": "Overcast over Great Paper Machine: ink blue parchment floating inverted, soft grey light with no harsh shadows, framed by stairs.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 474,
+   "name": "The Realm of Unfinished Stories",
+   "chapter": 10,
+   "brief": "A world of incomplete tales.",
+   "description": "A world of incomplete tales. Festive and large, Realm of Unfinished Stories is seen at noon, built from marbled, cardstock, foil paper in blank white and ink blue.",
+   "layout": "impossible",
+   "tone": "festive",
+   "size": "large",
+   "timeOfDay": "noon",
+   "terrain": "floating-inverted, stairs, portals",
+   "landmarks": [
+    "Realm of Unfinished Stories: the page's centrepiece, folded at grand scale",
+    "a pop-up well of marbled paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "blank white",
+     "ink blue",
+     "gold leaf",
+     "deep crimson"
+    ],
+    "types": [
+     "marbled",
+     "cardstock",
+     "foil"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Soralo",
+     "role": "last librarian",
+     "personality": "cheerful",
+     "story": "Soralo the last librarian is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Daxori",
+     "role": "page keeper",
+     "personality": "chatty",
+     "story": "Daxori knows a secret of Realm of Unfinished Stories but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "titan tortoise",
+    "first crane",
+    "great dragon"
+   ],
+   "activities": [
+    "Solve a geometry-bending puzzle",
+    "Find the way when up becomes down"
+   ],
+   "quests": [
+    {
+     "id": "p474-main",
+     "title": "Restore Realm of Unfinished Stories",
+     "giver": "Soralo",
+     "kind": "use-fold",
+     "summary": "Help Soralo restore the creases of Realm of Unfinished Stories."
+    },
+    {
+     "id": "p474-side",
+     "title": "Daxori's request",
+     "giver": "Daxori",
+     "kind": "deliver",
+     "summary": "A small favour for Daxori the page keeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Pressed bookmark of Realm of Unfinished Stories"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p474-main"
+    ],
+    "opens": [
+     475
+    ]
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 86,
+    "instruments": [
+     "heartbeat of the book",
+     "choir of rustles"
+    ],
+    "mood": "festive",
+    "ambience": "fluttering sheets with titan tortoise calls"
+   },
+   "visualIdentity": "Noon over Realm of Unfinished Stories: blank white marbled floating inverted, flat bright light and short cut-paper shadows, framed by stairs.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 475,
+   "name": "The Paper Phoenix Kingdom",
+   "chapter": 10,
+   "brief": "A legendary final kingdom.",
+   "description": "A legendary final kingdom. Peaceful and medium, Paper Phoenix Kingdom is seen at dawn, built from cardstock, marbled, foil paper in ink blue and every-chapter mosaic.",
+   "layout": "city",
+   "tone": "peaceful",
+   "size": "medium",
+   "timeOfDay": "dawn",
+   "terrain": "grid-streets, blocks, plaza, rooftops",
+   "landmarks": [
+    "Paper Phoenix Kingdom: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of cardstock paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "ink blue",
+     "every-chapter mosaic",
+     "gold leaf",
+     "deep crimson"
+    ],
+    "types": [
+     "cardstock",
+     "marbled",
+     "foil"
+    ],
+    "pattern": "pinstripe"
+   },
+   "npcs": [
+    {
+     "name": "Mizan",
+     "role": "guardian",
+     "personality": "dramatic",
+     "story": "Mizan the guardian is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Rara",
+     "role": "page keeper",
+     "personality": "proud",
+     "story": "Rara knows a secret of Paper Phoenix Kingdom but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "phoenix",
+    "titan tortoise",
+    "first crane"
+   ],
+   "activities": [
+    "Help residents across districts",
+    "Rooftop route"
+   ],
+   "quests": [
+    {
+     "id": "p475-main",
+     "title": "Restore Paper Phoenix Kingdom",
+     "giver": "Mizan",
+     "kind": "talk",
+     "summary": "Help Mizan restore the creases of Paper Phoenix Kingdom."
+    },
+    {
+     "id": "p475-side",
+     "title": "Rara's request",
+     "giver": "Rara",
+     "kind": "talk",
+     "summary": "A small favour for Rara the page keeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 11,
+    "goldenCrease": 1,
+    "special": "Pressed ribbon of Paper Phoenix Kingdom"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "bridge"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p475-main"
+    ],
+    "opens": [
+     476
+    ]
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 76,
+    "instruments": [
+     "choir of rustles",
+     "every chapter's leitmotif"
+    ],
+    "mood": "peaceful",
+    "ambience": "soft creasing with phoenix calls"
+   },
+   "visualIdentity": "Dawn over Paper Phoenix Kingdom: ink blue cardstock grid streets, pink light through tissue clouds, framed by blocks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 476,
+   "name": "The Last Page Train",
+   "chapter": 10,
+   "brief": "A railway to the final worlds.",
+   "description": "A railway to the final worlds. Challenging and small, Last Page Train is seen at dawn, built from marbled, cardstock, foil paper in deep crimson and ink blue.",
+   "layout": "impossible",
+   "tone": "challenging",
+   "size": "small",
+   "timeOfDay": "dawn",
+   "terrain": "floating-inverted, stairs, portals",
+   "landmarks": [
+    "Last Page Train: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of marbled paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "deep crimson",
+     "ink blue",
+     "blank white",
+     "gold leaf"
+    ],
+    "types": [
+     "marbled",
+     "cardstock",
+     "foil"
+    ],
+    "pattern": "creased grid"
+   },
+   "npcs": [
+    {
+     "name": "Ellbri",
+     "role": "last librarian",
+     "personality": "wise",
+     "story": "Ellbri the last librarian is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Ruetem",
+     "role": "storyteller",
+     "personality": "chatty",
+     "story": "Ruetem knows a secret of Last Page Train but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "every animal of the book",
+    "titan tortoise",
+    "great dragon"
+   ],
+   "activities": [
+    "Solve a geometry-bending puzzle",
+    "Find the way when up becomes down"
+   ],
+   "quests": [
+    {
+     "id": "p476-main",
+     "title": "Restore Last Page Train",
+     "giver": "Ellbri",
+     "kind": "reach",
+     "summary": "Help Ellbri restore the creases of Last Page Train."
+    },
+    {
+     "id": "p476-side",
+     "title": "Ruetem's request",
+     "giver": "Ruetem",
+     "kind": "collect",
+     "summary": "A small favour for Ruetem the storyteller."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Antique ribbon of Last Page Train"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p476-main"
+    ],
+    "opens": [
+     477
+    ]
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 144,
+    "instruments": [
+     "choir of rustles",
+     "every chapter's leitmotif"
+    ],
+    "mood": "challenging",
+    "ambience": "soft creasing with every animal of the book calls"
+   },
+   "visualIdentity": "Dawn over Last Page Train: deep crimson marbled floating inverted, pink light through tissue clouds, framed by stairs.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 477,
+   "name": "The Great Folded Palace",
+   "chapter": 10,
+   "brief": "A palace of impossible architecture.",
+   "description": "A palace of impossible architecture. Challenging and large, Great Folded Palace is seen in the golden hour, built from parchment, marbled, washi paper in blank white and gold leaf.",
+   "layout": "impossible",
+   "tone": "challenging",
+   "size": "large",
+   "timeOfDay": "golden hour",
+   "terrain": "floating-inverted, stairs, portals",
+   "landmarks": [
+    "Great Folded Palace: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of parchment paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "blank white",
+     "gold leaf",
+     "every-chapter mosaic",
+     "deep crimson"
+    ],
+    "types": [
+     "parchment",
+     "marbled",
+     "washi"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Rueoak",
+     "role": "last librarian",
+     "personality": "curious",
+     "story": "Rueoak the last librarian is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Sabquil",
+     "role": "master folder",
+     "personality": "proud",
+     "story": "Sabquil knows a secret of Great Folded Palace but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "great dragon",
+    "first crane",
+    "every animal of the book"
+   ],
+   "activities": [
+    "Solve a geometry-bending puzzle",
+    "Find the way when up becomes down"
+   ],
+   "quests": [
+    {
+     "id": "p477-main",
+     "title": "Restore Great Folded Palace",
+     "giver": "Rueoak",
+     "kind": "deliver",
+     "summary": "Help Rueoak restore the creases of Great Folded Palace."
+    },
+    {
+     "id": "p477-side",
+     "title": "Sabquil's request",
+     "giver": "Sabquil",
+     "kind": "collect",
+     "summary": "A small favour for Sabquil the master folder."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 11,
+    "goldenCrease": 1,
+    "special": "Printed ribbon of Great Folded Palace"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p477-main"
+    ],
+    "opens": [
+     478
+    ]
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 141,
+    "instruments": [
+     "heartbeat of the book",
+     "choir of rustles"
+    ],
+    "mood": "challenging",
+    "ambience": "fluttering sheets with great dragon calls"
+   },
+   "visualIdentity": "Golden hour over Great Folded Palace: blank white parchment floating inverted, long amber shadows from each fold, framed by stairs.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 478,
+   "name": "The World of All Animals",
+   "chapter": 10,
+   "brief": "A sanctuary for every paper creature.",
+   "description": "A sanctuary for every paper creature. Mysterious and small, World of All Animals is seen at dawn, built from parchment, washi, marbled paper in deep crimson and gold leaf.",
+   "layout": "meadow",
+   "tone": "mysterious",
+   "size": "small",
+   "timeOfDay": "dawn",
+   "terrain": "rolling-hills, flower-patches, hollow",
+   "landmarks": [
+    "World of All Animals: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of parchment paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "deep crimson",
+     "gold leaf",
+     "ink blue",
+     "blank white"
+    ],
+    "types": [
+     "parchment",
+     "washi",
+     "marbled"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Temash",
+     "role": "storyteller",
+     "personality": "dramatic",
+     "story": "Temash the storyteller is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Ruetem",
+     "role": "guardian",
+     "personality": "proud",
+     "story": "Ruetem knows a secret of World of All Animals but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "every animal of the book",
+    "phoenix",
+    "first crane"
+   ],
+   "activities": [
+    "Explore the open meadow",
+    "Gather scattered fold-notes"
+   ],
+   "quests": [
+    {
+     "id": "p478-main",
+     "title": "Restore World of All Animals",
+     "giver": "Temash",
+     "kind": "reach",
+     "summary": "Help Temash restore the creases of World of All Animals."
+    },
+    {
+     "id": "p478-side",
+     "title": "Ruetem's request",
+     "giver": "Ruetem",
+     "kind": "reach",
+     "summary": "A small favour for Ruetem the guardian."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Pressed ribbon of World of All Animals"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p478-main"
+    ],
+    "opens": [
+     479
+    ]
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 96,
+    "instruments": [
+     "full paper orchestra",
+     "every chapter's leitmotif"
+    ],
+    "mood": "mysterious",
+    "ambience": "fluttering sheets with every animal of the book calls"
+   },
+   "visualIdentity": "Dawn over World of All Animals: deep crimson parchment rolling hills, pink light through tissue clouds, framed by flower patches.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 479,
+   "name": "The Kingdom of All Transformations",
+   "chapter": 10,
+   "brief": "A transformation collection world.",
+   "description": "A transformation collection world. Peaceful and medium, Kingdom of All Transformations is seen in the afternoon, built from parchment, foil, washi paper in every-chapter mosaic and deep crimson.",
+   "layout": "city",
+   "tone": "peaceful",
+   "size": "medium",
+   "timeOfDay": "afternoon",
+   "terrain": "grid-streets, blocks, plaza, rooftops",
+   "landmarks": [
+    "Kingdom of All Transformations: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of parchment paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "every-chapter mosaic",
+     "deep crimson",
+     "blank white",
+     "ink blue"
+    ],
+    "types": [
+     "parchment",
+     "foil",
+     "washi"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Sabfen",
+     "role": "guardian",
+     "personality": "forgetful",
+     "story": "Sabfen the guardian is losing a song to the Unfolding."
+    },
+    {
+     "name": "Hollokai",
+     "role": "page keeper",
+     "personality": "proud",
+     "story": "Hollokai knows a secret of Kingdom of All Transformations but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "first crane",
+    "phoenix",
+    "titan tortoise"
+   ],
+   "activities": [
+    "Help residents across districts",
+    "Rooftop route"
+   ],
+   "quests": [
+    {
+     "id": "p479-main",
+     "title": "Restore Kingdom of All Transformations",
+     "giver": "Sabfen",
+     "kind": "collect",
+     "summary": "Help Sabfen restore the creases of Kingdom of All Transformations."
+    },
+    {
+     "id": "p479-side",
+     "title": "Hollokai's request",
+     "giver": "Hollokai",
+     "kind": "collect",
+     "summary": "A small favour for Hollokai the page keeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 11,
+    "goldenCrease": 1,
+    "special": "Pressed ribbon of Kingdom of All Transformations"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "snowflake"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p479-main"
+    ],
+    "opens": [
+     480
+    ]
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 77,
+    "instruments": [
+     "choir of rustles",
+     "heartbeat of the book"
+    ],
+    "mood": "peaceful",
+    "ambience": "fluttering sheets with first crane calls"
+   },
+   "visualIdentity": "Afternoon over Kingdom of All Transformations: every-chapter mosaic parchment grid streets, warm side-light on every fold, framed by blocks.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 480,
+   "name": "The Final Sky Islands",
+   "chapter": 10,
+   "brief": "The last floating island chain.",
+   "description": "The last floating island chain. Epic and small, Final Sky Islands is seen under an overcast sky, built from cardstock, washi, marbled paper in ink blue and gold leaf.",
+   "layout": "islands",
+   "tone": "epic",
+   "size": "small",
+   "timeOfDay": "overcast",
+   "terrain": "island-chain, sea, shallows; water as layered blue tissue strips",
+   "landmarks": [
+    "Final Sky Islands: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of cardstock paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "ink blue",
+     "gold leaf",
+     "every-chapter mosaic",
+     "deep crimson"
+    ],
+    "types": [
+     "cardstock",
+     "washi",
+     "marbled"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Briito",
+     "role": "storyteller",
+     "personality": "forgetful",
+     "story": "Briito the storyteller is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Temnim",
+     "role": "restorer",
+     "personality": "proud",
+     "story": "Temnim knows a secret of Final Sky Islands but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "phoenix",
+    "every animal of the book",
+    "titan tortoise"
+   ],
+   "activities": [
+    "Island-hop by boat",
+    "Chart each island for the cartographer"
+   ],
+   "quests": [
+    {
+     "id": "p480-main",
+     "title": "Restore Final Sky Islands",
+     "giver": "Briito",
+     "kind": "collect",
+     "summary": "Help Briito restore the creases of Final Sky Islands."
+    },
+    {
+     "id": "p480-side",
+     "title": "Temnim's request",
+     "giver": "Temnim",
+     "kind": "collect",
+     "summary": "A small favour for Temnim the restorer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 11,
+    "goldenCrease": 1,
+    "special": "Pressed pattern card of Final Sky Islands"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p480-main"
+    ],
+    "opens": [
+     481
+    ]
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 142,
+    "instruments": [
+     "every chapter's leitmotif",
+     "heartbeat of the book"
+    ],
+    "mood": "epic",
+    "ambience": "soft creasing with phoenix calls"
+   },
+   "visualIdentity": "Overcast over Final Sky Islands: ink blue cardstock island chain, soft grey light with no harsh shadows, framed by sea.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 481,
+   "name": "The Great Book Garden",
+   "chapter": 10,
+   "brief": "A garden connecting all chapters.",
+   "description": "A garden connecting all chapters. Eerie and large, Great Book Garden is seen under an overcast sky, built from washi, cardstock, parchment paper in deep crimson and ink blue.",
+   "layout": "garden",
+   "tone": "eerie",
+   "size": "large",
+   "timeOfDay": "overcast",
+   "terrain": "beds, paths, giant-flowers; water as layered blue tissue strips",
+   "landmarks": [
+    "Great Book Garden: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of washi paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "deep crimson",
+     "ink blue",
+     "gold leaf",
+     "blank white"
+    ],
+    "types": [
+     "washi",
+     "cardstock",
+     "parchment"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Oritess",
+     "role": "restorer",
+     "personality": "brave",
+     "story": "Oritess the restorer is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Itoori",
+     "role": "last librarian",
+     "personality": "gentle",
+     "story": "Itoori knows a secret of Great Book Garden but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "great dragon",
+    "titan tortoise",
+    "every animal of the book"
+   ],
+   "activities": [
+    "Tend the giant paper flowers",
+    "Petal-platforming"
+   ],
+   "quests": [
+    {
+     "id": "p481-main",
+     "title": "Restore Great Book Garden",
+     "giver": "Oritess",
+     "kind": "collect",
+     "summary": "Help Oritess restore the creases of Great Book Garden."
+    },
+    {
+     "id": "p481-side",
+     "title": "Itoori's request",
+     "giver": "Itoori",
+     "kind": "collect",
+     "summary": "A small favour for Itoori the last librarian."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Tiny bookmark of Great Book Garden"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "frog"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p481-main"
+    ],
+    "opens": [
+     482
+    ]
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 104,
+    "instruments": [
+     "full paper orchestra",
+     "every chapter's leitmotif"
+    ],
+    "mood": "eerie",
+    "ambience": "fluttering sheets with great dragon calls"
+   },
+   "visualIdentity": "Overcast over Great Book Garden: deep crimson washi beds, soft grey light with no harsh shadows, framed by paths.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 482,
+   "name": "The Realm of Forgotten Memories",
+   "chapter": 10,
+   "brief": "A world of story memories.",
+   "description": "A world of story memories. Mysterious and medium, Realm of Forgotten Memories is seen in the golden hour, built from parchment, foil, washi paper in deep crimson and blank white.",
+   "layout": "impossible",
+   "tone": "mysterious",
+   "size": "medium",
+   "timeOfDay": "golden hour",
+   "terrain": "floating-inverted, stairs, portals",
+   "landmarks": [
+    "Realm of Forgotten Memories: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of parchment paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "deep crimson",
+     "blank white",
+     "every-chapter mosaic",
+     "ink blue"
+    ],
+    "types": [
+     "parchment",
+     "foil",
+     "washi"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Tobvel",
+     "role": "last librarian",
+     "personality": "forgetful",
+     "story": "Tobvel the last librarian is losing a song to the Unfolding."
+    },
+    {
+     "name": "Ruekai",
+     "role": "storyteller",
+     "personality": "nervous",
+     "story": "Ruekai knows a secret of Realm of Forgotten Memories but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "phoenix",
+    "first crane",
+    "every animal of the book"
+   ],
+   "activities": [
+    "Solve a geometry-bending puzzle",
+    "Find the way when up becomes down"
+   ],
+   "quests": [
+    {
+     "id": "p482-main",
+     "title": "Restore Realm of Forgotten Memories",
+     "giver": "Tobvel",
+     "kind": "talk",
+     "summary": "Help Tobvel restore the creases of Realm of Forgotten Memories."
+    },
+    {
+     "id": "p482-side",
+     "title": "Ruekai's request",
+     "giver": "Ruekai",
+     "kind": "reach",
+     "summary": "A small favour for Ruekai the storyteller."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Sparkling stamp of Realm of Forgotten Memories"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p482-main"
+    ],
+    "opens": [
+     483
+    ]
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 100,
+    "instruments": [
+     "every chapter's leitmotif",
+     "full paper orchestra"
+    ],
+    "mood": "mysterious",
+    "ambience": "paper rustle with phoenix calls"
+   },
+   "visualIdentity": "Golden hour over Realm of Forgotten Memories: deep crimson parchment floating inverted, long amber shadows from each fold, framed by stairs.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 483,
+   "name": "The Last Guardian’s World",
+   "chapter": 10,
+   "brief": "A final guardian encounter.",
+   "description": "A final guardian encounter. Festive and medium, Last Guardian’s World is seen in the golden hour, built from cardstock, parchment, foil paper in ink blue and every-chapter mosaic.",
+   "layout": "impossible",
+   "tone": "festive",
+   "size": "medium",
+   "timeOfDay": "golden hour",
+   "terrain": "floating-inverted, stairs, portals",
+   "landmarks": [
+    "Last Guardian’s World: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of cardstock paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "ink blue",
+     "every-chapter mosaic",
+     "blank white",
+     "deep crimson"
+    ],
+    "types": [
+     "cardstock",
+     "parchment",
+     "foil"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Zanori",
+     "role": "page keeper",
+     "personality": "grumpy but kind",
+     "story": "Zanori the page keeper is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Elldax",
+     "role": "last librarian",
+     "personality": "proud",
+     "story": "Elldax knows a secret of Last Guardian’s World but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "phoenix",
+    "first crane",
+    "titan tortoise"
+   ],
+   "activities": [
+    "Solve a geometry-bending puzzle",
+    "Find the way when up becomes down"
+   ],
+   "quests": [
+    {
+     "id": "p483-main",
+     "title": "Restore Last Guardian’s World",
+     "giver": "Zanori",
+     "kind": "use-fold",
+     "summary": "Help Zanori restore the creases of Last Guardian’s World."
+    },
+    {
+     "id": "p483-side",
+     "title": "Elldax's request",
+     "giver": "Elldax",
+     "kind": "deliver",
+     "summary": "A small favour for Elldax the last librarian."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Printed seal of Last Guardian’s World"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p483-main"
+    ],
+    "opens": [
+     484
+    ]
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 109,
+    "instruments": [
+     "full paper orchestra",
+     "heartbeat of the book"
+    ],
+    "mood": "festive",
+    "ambience": "distant page-turns with phoenix calls"
+   },
+   "visualIdentity": "Golden hour over Last Guardian’s World: ink blue cardstock floating inverted, long amber shadows from each fold, framed by stairs.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 484,
+   "name": "The Paper Universe Observatory",
+   "chapter": 10,
+   "brief": "A view of the entire book universe.",
+   "description": "A view of the entire book universe. Peaceful and small, Paper Universe Observatory is seen at dawn, built from foil, washi, marbled paper in blank white and deep crimson.",
+   "layout": "space",
+   "tone": "peaceful",
+   "size": "small",
+   "timeOfDay": "dawn",
+   "terrain": "planetoids, star-field, low-gravity",
+   "landmarks": [
+    "Paper Universe Observatory: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of foil paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "blank white",
+     "deep crimson",
+     "every-chapter mosaic",
+     "ink blue"
+    ],
+    "types": [
+     "foil",
+     "washi",
+     "marbled"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Ruemi",
+     "role": "last librarian",
+     "personality": "dramatic",
+     "story": "Ruemi the last librarian is losing a song to the Unfolding."
+    },
+    {
+     "name": "Loquil",
+     "role": "guardian",
+     "personality": "patient",
+     "story": "Loquil knows a secret of Paper Universe Observatory but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "first crane",
+    "phoenix",
+    "titan tortoise"
+   ],
+   "activities": [
+    "Low-gravity leaps between planetoids",
+    "Star-map puzzle"
+   ],
+   "quests": [
+    {
+     "id": "p484-main",
+     "title": "Restore Paper Universe Observatory",
+     "giver": "Ruemi",
+     "kind": "collect",
+     "summary": "Help Ruemi restore the creases of Paper Universe Observatory."
+    },
+    {
+     "id": "p484-side",
+     "title": "Loquil's request",
+     "giver": "Loquil",
+     "kind": "talk",
+     "summary": "A small favour for Loquil the guardian."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Sparkling seal of Paper Universe Observatory"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "dragon"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p484-main"
+    ],
+    "opens": [
+     485
+    ]
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 84,
+    "instruments": [
+     "full paper orchestra",
+     "every chapter's leitmotif"
+    ],
+    "mood": "peaceful",
+    "ambience": "soft creasing with first crane calls"
+   },
+   "visualIdentity": "Dawn over Paper Universe Observatory: blank white foil planetoids, pink light through tissue clouds, framed by star field.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 485,
+   "name": "The World Between Covers",
+   "chapter": 10,
+   "brief": "A hidden world inside the covers.",
+   "description": "A hidden world inside the covers. Mysterious and medium, World Between Covers is seen in a storm, built from foil, washi, parchment paper in deep crimson and gold leaf.",
+   "layout": "ocean",
+   "tone": "mysterious",
+   "size": "medium",
+   "timeOfDay": "storm",
+   "terrain": "open-sea, rafts, waves; water as layered blue tissue strips",
+   "landmarks": [
+    "World Between Covers: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of foil paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "deep crimson",
+     "gold leaf",
+     "ink blue",
+     "blank white"
+    ],
+    "types": [
+     "foil",
+     "washi",
+     "parchment"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Lohollo",
+     "role": "master folder",
+     "personality": "dramatic",
+     "story": "Lohollo the master folder is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Tesssab",
+     "role": "guardian",
+     "personality": "nervous",
+     "story": "Tesssab knows a secret of World Between Covers but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "every animal of the book",
+    "first crane",
+    "great dragon"
+   ],
+   "activities": [
+    "Sail the open paper sea",
+    "Ride paper waves"
+   ],
+   "quests": [
+    {
+     "id": "p485-main",
+     "title": "Restore World Between Covers",
+     "giver": "Lohollo",
+     "kind": "reach",
+     "summary": "Help Lohollo restore the creases of World Between Covers."
+    },
+    {
+     "id": "p485-side",
+     "title": "Tesssab's request",
+     "giver": "Tesssab",
+     "kind": "reach",
+     "summary": "A small favour for Tesssab the guardian."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 11,
+    "goldenCrease": 1,
+    "special": "Printed charm of World Between Covers"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "fish"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p485-main"
+    ],
+    "opens": [
+     486
+    ]
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 109,
+    "instruments": [
+     "full paper orchestra",
+     "choir of rustles"
+    ],
+    "mood": "mysterious",
+    "ambience": "fluttering sheets with every animal of the book calls"
+   },
+   "visualIdentity": "Storm over World Between Covers: deep crimson foil open sea, flickering paper lightning, framed by rafts.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 486,
+   "name": "The Secret of the Book Spine",
+   "chapter": 10,
+   "brief": "The deepest spine mystery.",
+   "description": "The deepest spine mystery. Mysterious and medium, Secret of the Book Spine is seen at dawn, built from foil, cardstock, washi paper in ink blue and blank white.",
+   "layout": "impossible",
+   "tone": "mysterious",
+   "size": "medium",
+   "timeOfDay": "dawn",
+   "terrain": "floating-inverted, stairs, portals",
+   "landmarks": [
+    "Secret of the Book Spine: the page's centrepiece, folded at grand scale",
+    "a pop-up well of foil paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "ink blue",
+     "blank white",
+     "deep crimson",
+     "every-chapter mosaic"
+    ],
+    "types": [
+     "foil",
+     "cardstock",
+     "washi"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Velquil",
+     "role": "guardian",
+     "personality": "shy",
+     "story": "Velquil the guardian is losing a song to the Unfolding."
+    },
+    {
+     "name": "Brimar",
+     "role": "storyteller",
+     "personality": "patient",
+     "story": "Brimar knows a secret of Secret of the Book Spine but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "titan tortoise",
+    "every animal of the book",
+    "first crane"
+   ],
+   "activities": [
+    "Solve a geometry-bending puzzle",
+    "Find the way when up becomes down"
+   ],
+   "quests": [
+    {
+     "id": "p486-main",
+     "title": "Restore Secret of the Book Spine",
+     "giver": "Velquil",
+     "kind": "use-fold",
+     "summary": "Help Velquil restore the creases of Secret of the Book Spine."
+    },
+    {
+     "id": "p486-side",
+     "title": "Brimar's request",
+     "giver": "Brimar",
+     "kind": "reach",
+     "summary": "A small favour for Brimar the storyteller."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Printed pattern card of Secret of the Book Spine"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p486-main"
+    ],
+    "opens": [
+     487
+    ]
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 114,
+    "instruments": [
+     "choir of rustles",
+     "heartbeat of the book"
+    ],
+    "mood": "mysterious",
+    "ambience": "distant page-turns with titan tortoise calls"
+   },
+   "visualIdentity": "Dawn over Secret of the Book Spine: ink blue foil floating inverted, pink light through tissue clouds, framed by stairs.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 487,
+   "name": "The First and Last Page",
+   "chapter": 10,
+   "brief": "A world connecting the beginning and end.",
+   "description": "A world connecting the beginning and end. Epic and medium, First and Last Page is seen in the golden hour, built from cardstock, marbled, foil paper in deep crimson and gold leaf.",
+   "layout": "impossible",
+   "tone": "epic",
+   "size": "medium",
+   "timeOfDay": "golden hour",
+   "terrain": "floating-inverted, stairs, portals",
+   "landmarks": [
+    "First and Last Page: the page's centrepiece, folded at grand scale",
+    "a pop-up monument of cardstock paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "deep crimson",
+     "gold leaf",
+     "ink blue",
+     "blank white"
+    ],
+    "types": [
+     "cardstock",
+     "marbled",
+     "foil"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Quilba",
+     "role": "restorer",
+     "personality": "wise",
+     "story": "Quilba the restorer is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Quilwren",
+     "role": "storyteller",
+     "personality": "patient",
+     "story": "Quilwren knows a secret of First and Last Page but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "first crane",
+    "titan tortoise",
+    "phoenix"
+   ],
+   "activities": [
+    "Solve a geometry-bending puzzle",
+    "Find the way when up becomes down"
+   ],
+   "quests": [
+    {
+     "id": "p487-main",
+     "title": "Restore First and Last Page",
+     "giver": "Quilba",
+     "kind": "deliver",
+     "summary": "Help Quilba restore the creases of First and Last Page."
+    },
+    {
+     "id": "p487-side",
+     "title": "Quilwren's request",
+     "giver": "Quilwren",
+     "kind": "reach",
+     "summary": "A small favour for Quilwren the storyteller."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Tiny stamp of First and Last Page"
+   },
+   "secrets": [
+    "A hidden fold leads to secret page 491."
+   ],
+   "secretOpens": [
+    491
+   ],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p487-main"
+    ],
+    "opens": [
+     488
+    ]
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 138,
+    "instruments": [
+     "full paper orchestra",
+     "choir of rustles"
+    ],
+    "mood": "epic",
+    "ambience": "fluttering sheets with first crane calls"
+   },
+   "visualIdentity": "Golden hour over First and Last Page: deep crimson cardstock floating inverted, long amber shadows from each fold, framed by stairs.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 488,
+   "name": "The Final Origami Workshop",
+   "chapter": 10,
+   "brief": "A place to master every fold.",
+   "description": "A place to master every fold. Playful and medium, Final Origami Workshop is seen at dawn, built from marbled, washi, parchment paper in deep crimson and ink blue.",
+   "layout": "interior",
+   "tone": "playful",
+   "size": "medium",
+   "timeOfDay": "dawn",
+   "terrain": "rooms, shelves, walls",
+   "landmarks": [
+    "Final Origami Workshop: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of marbled paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "deep crimson",
+     "ink blue",
+     "gold leaf",
+     "every-chapter mosaic"
+    ],
+    "types": [
+     "marbled",
+     "washi",
+     "parchment"
+    ],
+    "pattern": "pinstripe"
+   },
+   "npcs": [
+    {
+     "name": "Pelllin",
+     "role": "restorer",
+     "personality": "forgetful",
+     "story": "Pelllin the restorer is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Tesstob",
+     "role": "master folder",
+     "personality": "proud",
+     "story": "Tesstob knows a secret of Final Origami Workshop but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "every animal of the book",
+    "phoenix",
+    "great dragon"
+   ],
+   "activities": [
+    "Search shelves and rooms",
+    "Unfold the hidden room"
+   ],
+   "quests": [
+    {
+     "id": "p488-main",
+     "title": "Restore Final Origami Workshop",
+     "giver": "Pelllin",
+     "kind": "reach",
+     "summary": "Help Pelllin restore the creases of Final Origami Workshop."
+    },
+    {
+     "id": "p488-side",
+     "title": "Tesstob's request",
+     "giver": "Tesstob",
+     "kind": "talk",
+     "summary": "A small favour for Tesstob the master folder."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Pressed pattern card of Final Origami Workshop"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p488-main"
+    ],
+    "opens": [
+     489
+    ]
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 107,
+    "instruments": [
+     "heartbeat of the book",
+     "every chapter's leitmotif"
+    ],
+    "mood": "playful",
+    "ambience": "soft creasing with every animal of the book calls"
+   },
+   "visualIdentity": "Dawn over Final Origami Workshop: deep crimson marbled rooms, pink light through tissue clouds, framed by shelves.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 489,
+   "name": "The Great Paper Dragon",
+   "chapter": 10,
+   "brief": "An ultimate dragon encounter.",
+   "description": "An ultimate dragon encounter. Challenging and large, Great Paper Dragon is seen at dawn, built from cardstock, foil, marbled paper in every-chapter mosaic and blank white.",
+   "layout": "impossible",
+   "tone": "challenging",
+   "size": "large",
+   "timeOfDay": "dawn",
+   "terrain": "floating-inverted, stairs, portals",
+   "landmarks": [
+    "Great Paper Dragon: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of cardstock paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "every-chapter mosaic",
+     "blank white",
+     "gold leaf",
+     "ink blue"
+    ],
+    "types": [
+     "cardstock",
+     "foil",
+     "marbled"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Velzan",
+     "role": "last librarian",
+     "personality": "brave",
+     "story": "Velzan the last librarian is losing a song to the Unfolding."
+    },
+    {
+     "name": "Wrenbri",
+     "role": "restorer",
+     "personality": "mischievous",
+     "story": "Wrenbri knows a secret of Great Paper Dragon but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "great dragon",
+    "every animal of the book",
+    "first crane"
+   ],
+   "activities": [
+    "Solve a geometry-bending puzzle",
+    "Find the way when up becomes down"
+   ],
+   "quests": [
+    {
+     "id": "p489-main",
+     "title": "Restore Great Paper Dragon",
+     "giver": "Velzan",
+     "kind": "talk",
+     "summary": "Help Velzan restore the creases of Great Paper Dragon."
+    },
+    {
+     "id": "p489-side",
+     "title": "Wrenbri's request",
+     "giver": "Wrenbri",
+     "kind": "collect",
+     "summary": "A small favour for Wrenbri the restorer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Printed seal of Great Paper Dragon"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p489-main"
+    ],
+    "opens": [
+     490
+    ]
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 130,
+    "instruments": [
+     "choir of rustles",
+     "every chapter's leitmotif"
+    ],
+    "mood": "challenging",
+    "ambience": "distant page-turns with great dragon calls"
+   },
+   "visualIdentity": "Dawn over Great Paper Dragon: every-chapter mosaic cardstock floating inverted, pink light through tissue clouds, framed by stairs.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 490,
+   "name": "The World of Infinite Possibilities",
+   "chapter": 10,
+   "brief": "A world of changing environments.",
+   "description": "A world of changing environments. Mysterious and enormous, World of Infinite Possibilities is seen at night, built from marbled, parchment, cardstock paper in blank white and deep crimson.",
+   "layout": "impossible",
+   "tone": "mysterious",
+   "size": "enormous",
+   "timeOfDay": "night",
+   "terrain": "floating-inverted, stairs, portals",
+   "landmarks": [
+    "World of Infinite Possibilities: the page's centrepiece, folded at towering scale",
+    "a pop-up signpost of marbled paper",
+    "the page exit: a ribbon bookmark"
+   ],
+   "paper": {
+    "palette": [
+     "blank white",
+     "deep crimson",
+     "gold leaf",
+     "every-chapter mosaic"
+    ],
+    "types": [
+     "marbled",
+     "parchment",
+     "cardstock"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Fenmi",
+     "role": "storyteller",
+     "personality": "shy",
+     "story": "Fenmi the storyteller is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Rueash",
+     "role": "restorer",
+     "personality": "proud",
+     "story": "Rueash knows a secret of World of Infinite Possibilities but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "phoenix",
+    "great dragon",
+    "first crane"
+   ],
+   "activities": [
+    "Solve a geometry-bending puzzle",
+    "Find the way when up becomes down"
+   ],
+   "quests": [
+    {
+     "id": "p490-main",
+     "title": "Restore World of Infinite Possibilities",
+     "giver": "Fenmi",
+     "kind": "collect",
+     "summary": "Help Fenmi restore the creases of World of Infinite Possibilities."
+    },
+    {
+     "id": "p490-side",
+     "title": "Rueash's request",
+     "giver": "Rueash",
+     "kind": "deliver",
+     "summary": "A small favour for Rueash the restorer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Antique pattern card of World of Infinite Possibilities"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p490-main"
+    ],
+    "opens": [
+     492
+    ]
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 91,
+    "instruments": [
+     "full paper orchestra",
+     "every chapter's leitmotif"
+    ],
+    "mood": "mysterious",
+    "ambience": "soft creasing with phoenix calls"
+   },
+   "visualIdentity": "Night over World of Infinite Possibilities: blank white marbled floating inverted, lantern-lit paper glowing from inside, framed by stairs.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 491,
+   "name": "The Last Hidden Page",
+   "chapter": 10,
+   "brief": "A secret world.",
+   "description": "A secret world. Mysterious and small, Last Hidden Page is seen under an overcast sky, built from marbled, foil, cardstock paper in gold leaf and blank white.",
+   "layout": "impossible",
+   "tone": "mysterious",
+   "size": "small",
+   "timeOfDay": "overcast",
+   "terrain": "floating-inverted, stairs, portals",
+   "landmarks": [
+    "Last Hidden Page: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of marbled paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "gold leaf",
+     "blank white",
+     "deep crimson",
+     "every-chapter mosaic"
+    ],
+    "types": [
+     "marbled",
+     "foil",
+     "cardstock"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Oribri",
+     "role": "last librarian",
+     "personality": "grumpy but kind",
+     "story": "Oribri the last librarian is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Daxash",
+     "role": "master folder",
+     "personality": "mischievous",
+     "story": "Daxash knows a secret of Last Hidden Page but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "first crane",
+    "great dragon",
+    "titan tortoise"
+   ],
+   "activities": [
+    "Solve a geometry-bending puzzle",
+    "Find the way when up becomes down"
+   ],
+   "quests": [
+    {
+     "id": "p491-main",
+     "title": "Restore Last Hidden Page",
+     "giver": "Oribri",
+     "kind": "collect",
+     "summary": "Help Oribri restore the creases of Last Hidden Page."
+    },
+    {
+     "id": "p491-side",
+     "title": "Daxash's request",
+     "giver": "Daxash",
+     "kind": "collect",
+     "summary": "A small favour for Daxash the master folder."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Antique pattern card of Last Hidden Page"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p491-main"
+    ],
+    "opens": [
+     492
+    ]
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 98,
+    "instruments": [
+     "full paper orchestra",
+     "heartbeat of the book"
+    ],
+    "mood": "mysterious",
+    "ambience": "distant page-turns with first crane calls"
+   },
+   "visualIdentity": "Overcast over Last Hidden Page: gold leaf marbled floating inverted, soft grey light with no harsh shadows, framed by stairs.",
+   "cinematic": false,
+   "secretPage": true,
+   "secretFrom": 487,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 492,
+   "name": "The Book’s Living Heart",
+   "chapter": 10,
+   "brief": "The heart of the entire book.",
+   "description": "The heart of the entire book. Mysterious and small, Book’s Living Heart is seen in the afternoon, built from washi, foil, cardstock paper in gold leaf and deep crimson.",
+   "layout": "interior",
+   "tone": "mysterious",
+   "size": "small",
+   "timeOfDay": "afternoon",
+   "terrain": "rooms, shelves, walls",
+   "landmarks": [
+    "Book’s Living Heart: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of washi paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "gold leaf",
+     "deep crimson",
+     "ink blue",
+     "blank white"
+    ],
+    "types": [
+     "washi",
+     "foil",
+     "cardstock"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Hollosab",
+     "role": "page keeper",
+     "personality": "shy",
+     "story": "Hollosab the page keeper is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Wrensab",
+     "role": "restorer",
+     "personality": "nervous",
+     "story": "Wrensab knows a secret of Book’s Living Heart but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "first crane",
+    "titan tortoise",
+    "great dragon"
+   ],
+   "activities": [
+    "Search shelves and rooms",
+    "Unfold the hidden room"
+   ],
+   "quests": [
+    {
+     "id": "p492-main",
+     "title": "Restore Book’s Living Heart",
+     "giver": "Hollosab",
+     "kind": "collect",
+     "summary": "Help Hollosab restore the creases of Book’s Living Heart."
+    },
+    {
+     "id": "p492-side",
+     "title": "Wrensab's request",
+     "giver": "Wrensab",
+     "kind": "reach",
+     "summary": "A small favour for Wrensab the restorer."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 9,
+    "goldenCrease": 1,
+    "special": "Printed stamp of Book’s Living Heart"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "beetle"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "calm",
+    "requires": [
+     "complete:p492-main"
+    ],
+    "opens": [
+     493
+    ]
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 95,
+    "instruments": [
+     "choir of rustles",
+     "heartbeat of the book"
+    ],
+    "mood": "mysterious",
+    "ambience": "fluttering sheets with first crane calls"
+   },
+   "visualIdentity": "Afternoon over Book’s Living Heart: gold leaf washi rooms, warm side-light on every fold, framed by shelves.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 493,
+   "name": "The Final Page Keeper’s Trial",
+   "chapter": 10,
+   "brief": "The ultimate challenge.",
+   "description": "The ultimate challenge. Challenging and medium, Final Page Keeper’s Trial is seen at noon, built from cardstock, foil, marbled paper in ink blue and every-chapter mosaic.",
+   "layout": "arena",
+   "tone": "challenging",
+   "size": "medium",
+   "timeOfDay": "noon",
+   "terrain": "ring, stands, centre-stage",
+   "landmarks": [
+    "Final Page Keeper’s Trial: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of cardstock paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "ink blue",
+     "every-chapter mosaic",
+     "blank white",
+     "gold leaf"
+    ],
+    "types": [
+     "cardstock",
+     "foil",
+     "marbled"
+    ],
+    "pattern": "polka cut-outs"
+   },
+   "npcs": [
+    {
+     "name": "Pellpip",
+     "role": "storyteller",
+     "personality": "curious",
+     "story": "Pellpip the storyteller is losing a song to the Unfolding."
+    },
+    {
+     "name": "Pellquil",
+     "role": "master folder",
+     "personality": "nervous",
+     "story": "Pellquil knows a secret of Final Page Keeper’s Trial but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "titan tortoise",
+    "phoenix",
+    "every animal of the book"
+   ],
+   "activities": [
+    "Face the page's trial",
+    "Cross the turning page"
+   ],
+   "quests": [
+    {
+     "id": "p493-main",
+     "title": "Restore Final Page Keeper’s Trial",
+     "giver": "Pellpip",
+     "kind": "deliver",
+     "summary": "Help Pellpip restore the creases of Final Page Keeper’s Trial."
+    },
+    {
+     "id": "p493-side",
+     "title": "Pellquil's request",
+     "giver": "Pellquil",
+     "kind": "talk",
+     "summary": "A small favour for Pellquil the master folder."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Pressed seal of Final Page Keeper’s Trial"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "phoenix"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p493-main"
+    ],
+    "opens": [
+     494
+    ]
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 124,
+    "instruments": [
+     "choir of rustles",
+     "full paper orchestra"
+    ],
+    "mood": "challenging",
+    "ambience": "soft creasing with titan tortoise calls"
+   },
+   "visualIdentity": "Noon over Final Page Keeper’s Trial: ink blue cardstock ring, flat bright light and short cut-paper shadows, framed by stands.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 494,
+   "name": "The World That Writes Itself",
+   "chapter": 10,
+   "brief": "A world that creates new landscapes.",
+   "description": "A world that creates new landscapes. Challenging and large, World That Writes Itself is seen at noon, built from foil, washi, parchment paper in gold leaf and deep crimson.",
+   "layout": "impossible",
+   "tone": "challenging",
+   "size": "large",
+   "timeOfDay": "noon",
+   "terrain": "floating-inverted, stairs, portals",
+   "landmarks": [
+    "World That Writes Itself: the page's centrepiece, folded at grand scale",
+    "a pop-up well of foil paper",
+    "the page exit: a curled page corner"
+   ],
+   "paper": {
+    "palette": [
+     "gold leaf",
+     "deep crimson",
+     "blank white",
+     "ink blue"
+    ],
+    "types": [
+     "foil",
+     "washi",
+     "parchment"
+    ],
+    "pattern": "ink sketch lines"
+   },
+   "npcs": [
+    {
+     "name": "Mikai",
+     "role": "guardian",
+     "personality": "grumpy but kind",
+     "story": "Mikai the guardian is losing a fold to the Unfolding."
+    },
+    {
+     "name": "Tessvel",
+     "role": "last librarian",
+     "personality": "patient",
+     "story": "Tessvel knows a secret of World That Writes Itself but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "every animal of the book",
+    "titan tortoise",
+    "great dragon"
+   ],
+   "activities": [
+    "Solve a geometry-bending puzzle",
+    "Find the way when up becomes down"
+   ],
+   "quests": [
+    {
+     "id": "p494-main",
+     "title": "Restore World That Writes Itself",
+     "giver": "Mikai",
+     "kind": "reach",
+     "summary": "Help Mikai restore the creases of World That Writes Itself."
+    },
+    {
+     "id": "p494-side",
+     "title": "Tessvel's request",
+     "giver": "Tessvel",
+     "kind": "reach",
+     "summary": "A small favour for Tessvel the last librarian."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 5,
+    "goldenCrease": 1,
+    "special": "Antique pattern card of World That Writes Itself"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p494-main"
+    ],
+    "opens": [
+     495
+    ]
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 140,
+    "instruments": [
+     "heartbeat of the book",
+     "full paper orchestra"
+    ],
+    "mood": "challenging",
+    "ambience": "distant page-turns with every animal of the book calls"
+   },
+   "visualIdentity": "Noon over World That Writes Itself: gold leaf foil floating inverted, flat bright light and short cut-paper shadows, framed by stairs.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 495,
+   "name": "The Last Great Page Turn",
+   "chapter": 10,
+   "brief": "A final cinematic transition.",
+   "description": "A final cinematic transition. Epic and large, Last Great Page Turn is seen under an overcast sky, built from cardstock, foil, washi paper in ink blue and blank white.",
+   "layout": "arena",
+   "tone": "epic",
+   "size": "large",
+   "timeOfDay": "overcast",
+   "terrain": "ring, stands, centre-stage",
+   "landmarks": [
+    "Last Great Page Turn: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of cardstock paper",
+    "the page exit: a great turning page"
+   ],
+   "paper": {
+    "palette": [
+     "ink blue",
+     "blank white",
+     "every-chapter mosaic",
+     "deep crimson"
+    ],
+    "types": [
+     "cardstock",
+     "foil",
+     "washi"
+    ],
+    "pattern": "speckled fibres"
+   },
+   "npcs": [
+    {
+     "name": "Veltess",
+     "role": "storyteller",
+     "personality": "grumpy but kind",
+     "story": "Veltess the storyteller is losing a song to the Unfolding."
+    },
+    {
+     "name": "Fenvel",
+     "role": "last librarian",
+     "personality": "nervous",
+     "story": "Fenvel knows a secret of Last Great Page Turn but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "great dragon",
+    "every animal of the book",
+    "titan tortoise"
+   ],
+   "activities": [
+    "Face the page's trial",
+    "Cross the turning page"
+   ],
+   "quests": [
+    {
+     "id": "p495-main",
+     "title": "Restore Last Great Page Turn",
+     "giver": "Veltess",
+     "kind": "use-fold",
+     "summary": "Help Veltess restore the creases of Last Great Page Turn."
+    },
+    {
+     "id": "p495-side",
+     "title": "Fenvel's request",
+     "giver": "Fenvel",
+     "kind": "deliver",
+     "summary": "A small favour for Fenvel the last librarian."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 10,
+    "goldenCrease": 1,
+    "special": "Sparkling pattern card of Last Great Page Turn"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "pinwheel"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "major-turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p495-main"
+    ],
+    "opens": [
+     496
+    ]
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 140,
+    "instruments": [
+     "full paper orchestra",
+     "every chapter's leitmotif"
+    ],
+    "mood": "epic",
+    "ambience": "soft creasing with great dragon calls"
+   },
+   "visualIdentity": "Overcast over Last Great Page Turn: ink blue cardstock ring, soft grey light with no harsh shadows, framed by stands.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 496,
+   "name": "The Origin of Every Fold",
+   "chapter": 10,
+   "brief": "The source of origami.",
+   "description": "The source of origami. Challenging and large, Origin of Every Fold is seen in the morning, built from cardstock, marbled, foil paper in every-chapter mosaic and deep crimson.",
+   "layout": "impossible",
+   "tone": "challenging",
+   "size": "large",
+   "timeOfDay": "morning",
+   "terrain": "floating-inverted, stairs, portals",
+   "landmarks": [
+    "Origin of Every Fold: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of cardstock paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "every-chapter mosaic",
+     "deep crimson",
+     "blank white",
+     "gold leaf"
+    ],
+    "types": [
+     "cardstock",
+     "marbled",
+     "foil"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Mimar",
+     "role": "master folder",
+     "personality": "shy",
+     "story": "Mimar the master folder is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Tobra",
+     "role": "storyteller",
+     "personality": "patient",
+     "story": "Tobra knows a secret of Origin of Every Fold but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "every animal of the book",
+    "great dragon",
+    "first crane"
+   ],
+   "activities": [
+    "Solve a geometry-bending puzzle",
+    "Find the way when up becomes down"
+   ],
+   "quests": [
+    {
+     "id": "p496-main",
+     "title": "Restore Origin of Every Fold",
+     "giver": "Mimar",
+     "kind": "talk",
+     "summary": "Help Mimar restore the creases of Origin of Every Fold."
+    },
+    {
+     "id": "p496-side",
+     "title": "Tobra's request",
+     "giver": "Tobra",
+     "kind": "deliver",
+     "summary": "A small favour for Tobra the storyteller."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 7,
+    "goldenCrease": 1,
+    "special": "Printed stamp of Origin of Every Fold"
+   },
+   "secrets": [
+    "A hidden area inside a hollow fold holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p496-main"
+    ],
+    "opens": [
+     497
+    ]
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 135,
+    "instruments": [
+     "heartbeat of the book",
+     "full paper orchestra"
+    ],
+    "mood": "challenging",
+    "ambience": "distant page-turns with every animal of the book calls"
+   },
+   "visualIdentity": "Morning over Origin of Every Fold: every-chapter mosaic cardstock floating inverted, clear light on crisp creases, framed by stairs.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 497,
+   "name": "The True Storybook World",
+   "chapter": 10,
+   "brief": "The book’s deepest reality.",
+   "description": "The book’s deepest reality. Peaceful and large, True Storybook World is seen in the morning, built from cardstock, marbled, parchment paper in blank white and ink blue.",
+   "layout": "impossible",
+   "tone": "peaceful",
+   "size": "large",
+   "timeOfDay": "morning",
+   "terrain": "floating-inverted, stairs, portals",
+   "landmarks": [
+    "True Storybook World: the page's centrepiece, folded at grand scale",
+    "a pop-up signpost of cardstock paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "blank white",
+     "ink blue",
+     "deep crimson",
+     "gold leaf"
+    ],
+    "types": [
+     "cardstock",
+     "marbled",
+     "parchment"
+    ],
+    "pattern": "woodblock waves"
+   },
+   "npcs": [
+    {
+     "name": "Loell",
+     "role": "master folder",
+     "personality": "grumpy but kind",
+     "story": "Loell the master folder is losing a memory to the Unfolding."
+    },
+    {
+     "name": "Marzan",
+     "role": "page keeper",
+     "personality": "chatty",
+     "story": "Marzan knows a secret of True Storybook World but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "great dragon",
+    "titan tortoise",
+    "first crane"
+   ],
+   "activities": [
+    "Solve a geometry-bending puzzle",
+    "Find the way when up becomes down"
+   ],
+   "quests": [
+    {
+     "id": "p497-main",
+     "title": "Restore True Storybook World",
+     "giver": "Loell",
+     "kind": "talk",
+     "summary": "Help Loell restore the creases of True Storybook World."
+    },
+    {
+     "id": "p497-side",
+     "title": "Marzan's request",
+     "giver": "Marzan",
+     "kind": "deliver",
+     "summary": "A small favour for Marzan the page keeper."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 8,
+    "goldenCrease": 1,
+    "special": "Antique bookmark of True Storybook World"
+   },
+   "secrets": [
+    "A hidden area behind a painted wall holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p497-main"
+    ],
+    "opens": [
+     498
+    ]
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 67,
+    "instruments": [
+     "heartbeat of the book",
+     "choir of rustles"
+    ],
+    "mood": "peaceful",
+    "ambience": "fluttering sheets with great dragon calls"
+   },
+   "visualIdentity": "Morning over True Storybook World: blank white cardstock floating inverted, clear light on crisp creases, framed by stairs.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 498,
+   "name": "The Final Fold",
+   "chapter": 10,
+   "brief": "The ultimate transformation challenge.",
+   "description": "The ultimate transformation challenge. Challenging and small, Final Fold is seen at noon, built from cardstock, washi, foil paper in gold leaf and every-chapter mosaic.",
+   "layout": "impossible",
+   "tone": "challenging",
+   "size": "small",
+   "timeOfDay": "noon",
+   "terrain": "floating-inverted, stairs, portals",
+   "landmarks": [
+    "Final Fold: the page's centrepiece, folded at grand scale",
+    "a pop-up beacon of cardstock paper",
+    "the page exit: a folded doorway"
+   ],
+   "paper": {
+    "palette": [
+     "gold leaf",
+     "every-chapter mosaic",
+     "blank white",
+     "deep crimson"
+    ],
+    "types": [
+     "cardstock",
+     "washi",
+     "foil"
+    ],
+    "pattern": "printed stars"
+   },
+   "npcs": [
+    {
+     "name": "Ginwren",
+     "role": "restorer",
+     "personality": "dramatic",
+     "story": "Ginwren the restorer is losing a friend to the Unfolding."
+    },
+    {
+     "name": "Oakpip",
+     "role": "last librarian",
+     "personality": "nervous",
+     "story": "Oakpip knows a secret of Final Fold but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "great dragon",
+    "titan tortoise",
+    "every animal of the book"
+   ],
+   "activities": [
+    "Solve a geometry-bending puzzle",
+    "Find the way when up becomes down"
+   ],
+   "quests": [
+    {
+     "id": "p498-main",
+     "title": "Restore Final Fold",
+     "giver": "Ginwren",
+     "kind": "collect",
+     "summary": "Help Ginwren restore the creases of Final Fold."
+    },
+    {
+     "id": "p498-side",
+     "title": "Oakpip's request",
+     "giver": "Oakpip",
+     "kind": "collect",
+     "summary": "A small favour for Oakpip the last librarian."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 6,
+    "goldenCrease": 1,
+    "special": "Sparkling ribbon of Final Fold"
+   },
+   "secrets": [
+    "A hidden area above the clouds of the page holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p498-main"
+    ],
+    "opens": [
+     499
+    ]
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 143,
+    "instruments": [
+     "choir of rustles",
+     "every chapter's leitmotif"
+    ],
+    "mood": "challenging",
+    "ambience": "fluttering sheets with great dragon calls"
+   },
+   "visualIdentity": "Noon over Final Fold: gold leaf cardstock floating inverted, flat bright light and short cut-paper shadows, framed by stairs.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 499,
+   "name": "The Last Page",
+   "chapter": 10,
+   "brief": "The final main story world.",
+   "description": "The final main story world. Playful and large, Last Page is seen under an overcast sky, built from washi, cardstock, marbled paper in blank white and every-chapter mosaic.",
+   "layout": "impossible",
+   "tone": "playful",
+   "size": "large",
+   "timeOfDay": "overcast",
+   "terrain": "floating-inverted, stairs, portals",
+   "landmarks": [
+    "Last Page: the page's centrepiece, folded at grand scale",
+    "a pop-up archway of washi paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "blank white",
+     "every-chapter mosaic",
+     "ink blue",
+     "deep crimson"
+    ],
+    "types": [
+     "washi",
+     "cardstock",
+     "marbled"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Ruegin",
+     "role": "storyteller",
+     "personality": "dramatic",
+     "story": "Ruegin the storyteller is losing a song to the Unfolding."
+    },
+    {
+     "name": "Sorawren",
+     "role": "guardian",
+     "personality": "mischievous",
+     "story": "Sorawren knows a secret of Last Page but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "first crane",
+    "titan tortoise",
+    "phoenix"
+   ],
+   "activities": [
+    "Solve a geometry-bending puzzle",
+    "Find the way when up becomes down"
+   ],
+   "quests": [
+    {
+     "id": "p499-main",
+     "title": "Restore Last Page",
+     "giver": "Ruegin",
+     "kind": "reach",
+     "summary": "Help Ruegin restore the creases of Last Page."
+    },
+    {
+     "id": "p499-side",
+     "title": "Sorawren's request",
+     "giver": "Sorawren",
+     "kind": "collect",
+     "summary": "A small favour for Sorawren the guardian."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Antique pattern card of Last Page"
+   },
+   "secrets": [
+    "A hidden area under a lifted flap holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "hook"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p499-main"
+    ],
+    "opens": [
+     500
+    ]
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 86,
+    "instruments": [
+     "choir of rustles",
+     "full paper orchestra"
+    ],
+    "mood": "playful",
+    "ambience": "soft creasing with first crane calls"
+   },
+   "visualIdentity": "Overcast over Last Page: blank white washi floating inverted, soft grey light with no harsh shadows, framed by stairs.",
+   "cinematic": false,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  },
+  {
+   "page": 500,
+   "name": "The World Beyond the Book",
+   "chapter": 10,
+   "brief": "The ultimate ending and a doorway to further adventures.",
+   "description": "The ultimate ending and a doorway to further adventures. Festive and large, World Beyond the Book is seen in the golden hour, built from cardstock, washi, marbled paper in blank white and gold leaf.",
+   "layout": "arena",
+   "tone": "festive",
+   "size": "large",
+   "timeOfDay": "golden hour",
+   "terrain": "ring, stands, centre-stage",
+   "landmarks": [
+    "World Beyond the Book: the page's centrepiece, folded at grand scale",
+    "a pop-up statue of cardstock paper",
+    "the page exit: a paper-cut window"
+   ],
+   "paper": {
+    "palette": [
+     "blank white",
+     "gold leaf",
+     "ink blue",
+     "every-chapter mosaic"
+    ],
+    "types": [
+     "cardstock",
+     "washi",
+     "marbled"
+    ],
+    "pattern": "hand-stamped leaves"
+   },
+   "npcs": [
+    {
+     "name": "Ashtob",
+     "role": "storyteller",
+     "personality": "brave",
+     "story": "Ashtob the storyteller is losing a tool to the Unfolding."
+    },
+    {
+     "name": "Quilquil",
+     "role": "guardian",
+     "personality": "patient",
+     "story": "Quilquil knows a secret of World Beyond the Book but will only share it with a friend."
+    }
+   ],
+   "animals": [
+    "phoenix",
+    "titan tortoise",
+    "great dragon"
+   ],
+   "activities": [
+    "Face the page's trial",
+    "Cross the turning page"
+   ],
+   "quests": [
+    {
+     "id": "p500-main",
+     "title": "Restore World Beyond the Book",
+     "giver": "Ashtob",
+     "kind": "talk",
+     "summary": "Help Ashtob restore the creases of World Beyond the Book."
+    },
+    {
+     "id": "p500-side",
+     "title": "Quilquil's request",
+     "giver": "Quilquil",
+     "kind": "reach",
+     "summary": "A small favour for Quilquil the guardian."
+    }
+   ],
+   "collectibles": {
+    "foldNotes": 12,
+    "goldenCrease": 1,
+    "special": "Tiny pattern card of World Beyond the Book"
+   },
+   "secrets": [
+    "A hidden area between this page and the next holds the golden crease."
+   ],
+   "secretOpens": [],
+   "requiredFolds": [
+    "butterfly"
+   ],
+   "grantsFolds": [],
+   "exit": {
+    "kind": "turn",
+    "turnStyle": "challenge",
+    "requires": [
+     "complete:p500-main"
+    ],
+    "opens": []
+   },
+   "music": {
+    "scale": "major with modulations",
+    "tempo": 87,
+    "instruments": [
+     "heartbeat of the book",
+     "full paper orchestra"
+    ],
+    "mood": "festive",
+    "ambience": "soft creasing with phoenix calls"
+   },
+   "visualIdentity": "Golden hour over World Beyond the Book: blank white cardstock ring, long amber shadows from each fold, framed by stands.",
+   "cinematic": true,
+   "secretPage": false,
+   "secretFrom": null,
+   "designDepth": "seed-expanded draft"
+  }
+ ]
+}

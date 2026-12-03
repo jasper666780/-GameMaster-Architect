@@ -25,8 +25,8 @@ function exactCategory(intl, cat) {
   return hits === 1;
 }
 
-test('registry: 16 languages, each with a locale file; Arabic and Hebrew are right-to-left', () => {
-  assert.equal(LANGUAGES.length, 16);
+test('registry: 17 languages, each with a locale file; Arabic and Hebrew are right-to-left', () => {
+  assert.equal(LANGUAGES.length, 17);
   const files = readdirSync(new URL('src/i18n/locales/', root)).map(f => f.replace(/\.json$/, '')).sort();
   assert.deepEqual(files, LANGUAGES.map(l => l.code).sort());
   for (const l of LANGUAGES) assert.equal(l.dir, ['ar', 'he'].includes(l.code) ? 'rtl' : 'ltr', l.code);

@@ -124,7 +124,20 @@ for (const name of ['ipadPortrait', 'phone']) {
     assert.deepEqual(r, [], r.slice(0, 25).join('\n'));
   });
 }
-test('I: phoneSmall — tab and More-sheet labels fit in all 16 languages (no cut-off text)', async () => {
+// Optional: I_LANGS=ro,de runs the same every-screen audit on iPad and phone in those languages
+// (useful after adding a language; long translations are where labels get cut off).
+for (const code of (process.env.I_LANGS || '').split(',').filter(Boolean)) {
+  for (const name of ['ipadPortrait', 'phone']) {
+    test(`I: ${name} — ${code}, every screen`, async () => {
+      const { LANGUAGES } = await import('../../src/i18n/languages.js');
+      const l = LANGUAGES.find(x => x.code === code);
+      assert.ok(l, `unknown language ${code}`);
+      const r = await runViewport(name, { lang: { code: l.code, intl: l.intl } }); all.push(...r);
+      assert.deepEqual(r, [], r.slice(0, 25).join('\n'));
+    });
+  }
+}
+test('I: phoneSmall — tab and More-sheet labels fit in all 17 languages (no cut-off text)', async () => {
   const { LANGUAGES } = await import('../../src/i18n/languages.js');
   const h = await setup({ viewport: VIEWPORTS.phoneSmall, isMobile: true, hasTouch: true });
   const report = [];

@@ -59,7 +59,9 @@ export function ConfirmHost() {
   const [typed, setTyped] = useState('');
   useEffect(() => setTyped(''), [c]);
   if (!c) return null;
-  const blocked = c.requireText && typed.trim() !== c.requireText;
+  // Case and Latin accents are ignored, so “STERGE” matches “ȘTERGE” on keyboards without those letters.
+  const fold = s => s.trim().normalize('NFD').replace(/[̀-ͯ]/g, '').toLocaleUpperCase();
+  const blocked = c.requireText && fold(typed) !== fold(c.requireText);
   return (
     <Dialog title={c.title} onClose={() => c.resolve(false)} size="sm" role="alertdialog" describedBy={c.body ? 'confirm-body' : undefined}
       footer={<>

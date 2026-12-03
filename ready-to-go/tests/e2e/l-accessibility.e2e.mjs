@@ -97,7 +97,7 @@ for (const r of RUNS) {
   });
 }
 
-test('A11y: axe on the main screens in all 16 languages (names, labels and contrast hold in every language)', async () => {
+test('A11y: axe on the main screens in all 17 languages (names, labels and contrast hold in every language)', async () => {
   const { LANGUAGES } = await import('../../src/i18n/languages.js');
   const h = await setup({ viewport: VIEWPORTS.ipadPortrait });
   const bad = [];

@@ -1,4 +1,4 @@
-// TEST H — Settings: every setting changes what you see and persists; all 16
+// TEST H — Settings: every setting changes what you see and persists; all 17
 // languages switch the whole interface (Arabic and Hebrew right-to-left); and an
 // untranslated-text scan of every screen in every language.
 import test from 'node:test';
@@ -107,7 +107,7 @@ test('H: travel preferences save and pre-fill a new trip', async () => {
   } finally { await h.close(); }
 });
 
-test('H: all 16 languages switch the whole interface; Arabic and Hebrew are right-to-left; the choice persists', async () => {
+test('H: all 17 languages switch the whole interface; Arabic and Hebrew are right-to-left; the choice persists', async () => {
   const h = await setup();
   try {
     await h.go('#preferences');
@@ -204,5 +204,40 @@ test('H: untranslated-text scan — every screen in every language shows no Engl
     }
     assert.deepEqual(report, [], report.slice(0, 30).join('\n'));
     assert.deepEqual(h.problems.filter(p => /i18n/.test(p)), [], 'no missing-key warnings');
+  } finally { await h.close(); }
+});
+
+test('H: "Delete all data" needs the typed word (case and accents ignored, so Romanian works without ș); trips go, settings stay', async () => {
+  const h = await setup();
+  try {
+    await h.go('#preferences');
+    await h.page.click('text=Explore with sample trips');
+    await h.page.locator('.toast', { hasText: 'Sample trips added' }).waitFor();
+    const trips = () => Object.values(h.store.docs()).filter(v => v?.destination).length;
+    assert.ok(trips() > 0, 'sample trips exist');
+    await setLang(h.page, 'ro', 'ro-RO');
+    const d = dictOf('ro');
+    const openDialog = async () => {
+      await h.page.getByRole('button', { name: d['settings.deleteAll'], exact: true }).click();
+      await h.page.waitForSelector('#confirm-type');
+    };
+    await openDialog();
+    assert.equal(await h.page.locator('label[for=confirm-type]').innerText(), d['confirm.typeToConfirm'].replace('{text}', 'ȘTERGE'));
+    assert.ok(await h.page.isDisabled('#confirm-ok'), 'disabled before typing');
+    await h.page.fill('#confirm-type', 'STERG');
+    assert.ok(await h.page.isDisabled('#confirm-ok'), 'a different word keeps it disabled');
+    await h.page.fill('#confirm-type', '  sterge ');
+    assert.ok(await h.page.isEnabled('#confirm-ok'), 'the word typed without diacritics, in lower case, is accepted');
+    await h.page.keyboard.press('Escape');
+    await h.page.waitForSelector('#confirm-type', { state: 'detached' });
+    assert.ok(trips() > 0, 'cancelling deletes nothing');
+    await openDialog();
+    await h.page.fill('#confirm-type', 'ȘTERGE');
+    await h.page.click('#confirm-ok');
+    await h.page.locator('.toast', { hasText: d['settings.deletedAll'] }).waitFor();
+    assert.equal(trips(), 0, 'all trips deleted');
+    assert.deepEqual(Object.keys(h.store.docs()).filter(k => /^(itin|exp)-/.test(k)), [], 'itineraries and expenses deleted too');
+    assert.equal(settingsDoc(h.store).language, 'ro', 'settings are kept');
+    assert.deepEqual(h.problems, []);
   } finally { await h.close(); }
 });

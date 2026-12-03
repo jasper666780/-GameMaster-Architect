@@ -1,7 +1,7 @@
 # Ready to Go — Phase 1
 
 A travel planner for trips of any length, from a half-day outing to a holiday lasting several weeks, published as a Claude Artifact.
-Phase 1 is the complete application foundation: the interface, data, storage, 16 languages and the hooks for a Phase 2 AI travel assistant.
+Phase 1 is the complete application foundation: the interface, data, storage, 17 languages and the hooks for a Phase 2 AI travel assistant.
 There is **no AI, no live data and no map provider** in this phase, and the app says so wherever it matters.
 
 ## What's inside
@@ -13,7 +13,7 @@ There is **no AI, no live data and no map provider** in this phase, and the app 
 | Pure domain logic: dates, money in minor units, budgets, schedule checks, validation, geo | `src/domain/` |
 | Storage: account storage (the artifact `db` capability) → this browser → memory only, chosen at start-up | `src/storage/` |
 | State store, actions, hooks, drafts | `src/state/` |
-| Translation engine, language registry; generated locale files | `src/i18n/` (sources in `build/i18n/*.mjs`) |
+| Translation engine, language registry; generated locale files | `src/i18n/` (sources in `build/i18n/*.mjs`; adding a language = one source file + one line in `src/i18n/languages.js`) |
 | Phase 2 contracts: assistant request/response types, trip context builder, provider (null in Phase 1), events | `src/ai/` (see `src/ai/README.md`) |
 | Bundled content: 40 destination photos (Wikimedia Commons, credited), destinations, ~1,500 cities, country outlines | `public/` |
 
@@ -44,11 +44,11 @@ npm run e2e        # end-to-end (Playwright + Chromium), one suite per area
 | `e-budget` | totals checked against independent arithmetic; currencies never mixed without a rate |
 | `f-explore` | search (accents, other languages), filters, detail page, back keeps state, load failures |
 | `g-maps` | progress, markers vs data, zoom/pan by mouse/keyboard/buttons, routes, pin mode, failures |
-| `h-settings` | every setting changes what you see and persists; all 16 languages; untranslated-text scan |
-| `i-responsive` | 8 viewports (+ dark, Arabic): no sideways scroll, 44 px targets, 12 px text, no cut-off labels, figures don't wrap; screenshots in `tests/artifacts/responsive/` |
+| `h-settings` | every setting changes what you see and persists; all 17 languages; untranslated-text scan |
+| `i-responsive` | 8 viewports (+ dark, Arabic; any other language with `I_LANGS=ro,de`): no sideways scroll, 44 px targets, 12 px text, no cut-off labels, figures don't wrap; screenshots in `tests/artifacts/responsive/` |
 | `j-stability` | reloads mid-task, corrupt data, failed saves/loads, rapid clicks, fuzzing, consistency |
 | `k-states` | loading, empty, error and success on every screen |
-| `l-accessibility` | axe-core (WCAG 2.2 AA) on every screen, state and dialog in light, dark, Arabic and Hebrew, plus all 16 languages; keyboard walkthrough |
+| `l-accessibility` | axe-core (WCAG 2.2 AA) on every screen, state and dialog in light, dark, Arabic and Hebrew, plus all 17 languages; keyboard walkthrough |
 
 The tests use a faithful mock of the artifact `db` capability with failure injection (`tests/helpers/harness.mjs`); the app has no test-only code paths.
 Only Chromium is available in the build environment: Safari/WebKit and real iPad hardware are untested.

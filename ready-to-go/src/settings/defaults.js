@@ -13,7 +13,7 @@ export const CROWD_PREFS = ['avoid', 'neutral', 'lively'];
 export function guessCurrency() {
   try {
     const region = new Intl.Locale(navigator.language || 'en-GB').maximize().region;
-    const map = { GB: 'GBP', US: 'USD', CA: 'CAD', AU: 'AUD', NZ: 'NZD', JP: 'JPY', CN: 'CNY', KR: 'KRW', IN: 'INR', CH: 'CHF', SE: 'SEK', NO: 'NOK', DK: 'DKK', AE: 'AED', SA: 'SAR', TR: 'TRY', RU: 'RUB', BR: 'BRL', MX: 'MXN', SG: 'SGD', HK: 'HKD', ZA: 'ZAR', IL: 'ILS', ID: 'IDR', TH: 'THB', PL: 'PLN', EG: 'EGP' };
+    const map = { GB: 'GBP', US: 'USD', CA: 'CAD', AU: 'AUD', NZ: 'NZD', JP: 'JPY', CN: 'CNY', KR: 'KRW', IN: 'INR', CH: 'CHF', SE: 'SEK', NO: 'NOK', DK: 'DKK', AE: 'AED', SA: 'SAR', TR: 'TRY', RU: 'RUB', BR: 'BRL', MX: 'MXN', SG: 'SGD', HK: 'HKD', ZA: 'ZAR', IL: 'ILS', ID: 'IDR', TH: 'THB', PL: 'PLN', RO: 'RON', EG: 'EGP' };
     const euro = ['FR', 'DE', 'ES', 'IT', 'PT', 'NL', 'BE', 'IE', 'AT', 'FI', 'GR', 'HR', 'SK', 'SI', 'LU', 'MT', 'CY', 'EE', 'LV', 'LT'];
     return map[region] || (euro.includes(region) ? 'EUR' : 'USD');
   } catch { return 'USD'; }

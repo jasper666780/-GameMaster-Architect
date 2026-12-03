@@ -17,6 +17,7 @@ export const LANGUAGES = [
   { code: 'he', name: 'עברית', dir: 'rtl', intl: 'he-IL', fonts: ['Noto+Sans+Hebrew:wght@400;500;600;700', 'Noto+Serif+Hebrew:wght@500;600;700'] },
   { code: 'nl', name: 'Nederlands', dir: 'ltr', intl: 'nl-NL' },
   { code: 'id', name: 'Bahasa Indonesia', dir: 'ltr', intl: 'id-ID' },
+  { code: 'ro', name: 'Română', dir: 'ltr', intl: 'ro-RO' },
 ];
 export const LANGUAGE_CODES = LANGUAGES.map(l => l.code);
 export const getLanguage = code => LANGUAGES.find(l => l.code === code) || LANGUAGES[0];

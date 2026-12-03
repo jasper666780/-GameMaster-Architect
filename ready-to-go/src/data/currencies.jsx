@@ -1,5 +1,5 @@
 import { currencyName } from '../i18n/format.js';
-export const COMMON_CURRENCIES = ['USD', 'EUR', 'GBP', 'JPY', 'CNY', 'AUD', 'CAD', 'CHF', 'AED', 'SAR', 'INR', 'KRW', 'SGD', 'HKD', 'NZD', 'TRY', 'BRL', 'MXN', 'RUB', 'ZAR', 'THB', 'IDR', 'SEK', 'NOK', 'DKK', 'PLN', 'ILS', 'EGP'];
+export const COMMON_CURRENCIES = ['USD', 'EUR', 'GBP', 'JPY', 'CNY', 'AUD', 'CAD', 'CHF', 'AED', 'SAR', 'INR', 'KRW', 'SGD', 'HKD', 'NZD', 'TRY', 'BRL', 'MXN', 'RUB', 'ZAR', 'THB', 'IDR', 'SEK', 'NOK', 'DKK', 'PLN', 'RON', 'ILS', 'EGP'];
 let all = null;
 export function allCurrencies() {
   if (all) return all;

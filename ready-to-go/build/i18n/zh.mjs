@@ -57,6 +57,7 @@ export const ui = {
   'form.saveFailed': '行程未能保存', 'form.inputKept': '你填写的内容都还在。',
   ...pl('form.errorSummary', o('请修正 {n} 个问题')),
   'form.draftRestored': '已恢复草稿', 'form.draftRestoredBody': '我们在这台设备上保留了你上次填写的内容。', 'form.startOver': '重新开始',
+  'form.conflictTitle': "此行程已在其他地方更改", 'form.conflictBody': "在你编辑期间，它已在另一个标签页或另一台设备上被更新。你可以加载最新版本，或保留你的更改并覆盖保存。", 'form.conflictLoad': "加载最新版本", 'form.conflictKeep': "保留我的更改", 'form.deletedTitle': "此行程已在其他地方删除", 'form.deletedBody': "它已在另一个标签页或另一台设备上被删除。保存后将按这些信息重新创建；其行程安排和支出无法恢复。",
   'validation.destinationRequired': '请输入目的地，例如“里斯本”。', 'validation.destinationShort': '目的地至少需要 2 个字符。', 'validation.tooLong': '请控制在 {max} 个字符以内。',
   'validation.tripTypeRequired': '请选择行程类型。', 'validation.startRequired': '请选择日期。', 'validation.endRequired': '请选择返回日期。', 'validation.dateInvalid': '这个日期不存在，请检查日和月。',
   'validation.startPast': '这个日期已经过去。如果是在记录过去的行程，也没关系。', 'validation.endBeforeStart': '返回日期早于出发日期，请选择更晚的返回日期。',

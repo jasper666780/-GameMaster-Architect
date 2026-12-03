@@ -54,7 +54,7 @@ test('A: leaving a form with unsaved changes asks first; keeping and discarding 
     await h.go('#create');
     await fillTrip(h.page, { destination: 'Porto' });
     await nav(h.page, 'explore');
-    assert.equal(await h.page.locator('.dialog[role=dialog]').count(), 1, 'guard dialog shown');
+    assert.equal(await h.page.locator('.dialog[role=alertdialog]').count(), 1, 'guard dialog shown');
     await confirm(h.page, false); // keep editing
     assert.equal(await h.page.locator('.shell').getAttribute('data-route'), 'create');
     assert.equal(await h.page.inputValue('#tf-destination'), 'Porto', 'input preserved');
@@ -65,7 +65,7 @@ test('A: leaving a form with unsaved changes asks first; keeping and discarding 
     await nav(h.page, 'create');
     await fillTrip(h.page, { destination: 'Seville' });
     await h.page.goBack(); await h.page.waitForTimeout(400);
-    assert.equal(await h.page.locator('.dialog[role=dialog]').count(), 1, 'guard on browser back');
+    assert.equal(await h.page.locator('.dialog[role=alertdialog]').count(), 1, 'guard on browser back');
     await confirm(h.page, false);
     assert.equal(await h.page.inputValue('#tf-destination'), 'Seville');
   } finally { await h.close(); }

@@ -82,21 +82,25 @@ function TripFormInner({ params, isEdit }) {
   const draftKey = isEdit ? `edit-${params.id}` : 'create';
   const idRef = useRef(isEdit ? params.id : newId('t'));
   const [restored, setRestored] = useState(false);
+  const baseFromDraft = useRef(null);
   const initial = useMemo(() => {
     if (isEdit && !existing) return null;
     const base = isEdit ? draftFromTrip(existing) : emptyDraft(settings, t);
     const prefill = !isEdit ? takeTripPrefill() : null;
     if (prefill) return { ...base, destinationName: prefill.name, destination: { countryCode: prefill.countryCode, lat: prefill.lat, lon: prefill.lon, catalogId: prefill.catalogId }, currency: base.currency };
     const saved = loadDraft(draftKey);
-    if (saved?.draft) { if (!isEdit && saved.id) idRef.current = saved.id; setTimeout(() => setRestored(true)); return { ...base, ...saved.draft }; }
+    if (saved?.draft) { if (!isEdit && saved.id) idRef.current = saved.id; if (isEdit && saved.base) baseFromDraft.current = saved.base; setTimeout(() => setRestored(true)); return { ...base, ...saved.draft }; }
     return base;
   }, []);
-  const pristine = useRef(isEdit && existing ? JSON.stringify(draftFromTrip(existing)) : JSON.stringify(initial));
+  // `pristine` is the version of the trip this form started from (for edits: only the fields the form edits).
+  const pristine = useRef(baseFromDraft.current || (isEdit && existing ? JSON.stringify(draftFromTrip(existing)) : JSON.stringify(initial)));
   const [d, setD] = useState(initial);
   const [touched, setTouched] = useState({});
   const [submitted, setSubmitted] = useState(false);
   const [busy, setBusy] = useState(false);
   const [saveError, setSaveError] = useState(null);
+  const [, rerender] = useState(0);
+  const conflictRef = useRef(null);
   const done = useRef(false);
   useEffect(() => { loadCatalog().catch(() => {}); }, []);
 
@@ -109,9 +113,20 @@ function TripFormInner({ params, isEdit }) {
   }, []);
   useEffect(() => {
     if (done.current || !initial) return undefined;
-    const id = setTimeout(() => { if (dirty) saveDraft(draftKey, { id: idRef.current, draft: d }); else clearDraft(draftKey); }, 350);
+    const id = setTimeout(() => { if (dirty) saveDraft(draftKey, { id: idRef.current, draft: d, base: isEdit ? pristine.current : undefined }); else clearDraft(draftKey); }, 350);
     return () => clearTimeout(id);
   }, [d]);
+  // Another tab or device changed this trip (the fields this form edits) or deleted it while it was open here.
+  // Opening the trip elsewhere or editing its exchange rates doesn't count. Nothing is overwritten silently.
+  const latest = isEdit && existing ? JSON.stringify(draftFromTrip(existing)) : null;
+  useEffect(() => {
+    if (!latest || done.current || busy || latest === pristine.current) return;
+    if (!dirtyRef.current) { pristine.current = latest; setD(JSON.parse(latest)); } // nothing typed here yet: just show the latest
+  }, [latest]);
+  const changedElsewhere = !!latest && !done.current && !busy && latest !== pristine.current;
+  const deletedElsewhere = isEdit && !!initial && !existing && !done.current;
+  const loadLatest = () => { pristine.current = latest; setD(JSON.parse(latest)); setTouched({}); setSubmitted(false); setRestored(false); clearDraft(draftKey); };
+  const keepMine = () => { pristine.current = latest; rerender(x => x + 1); };
   if (!initial) {
     return <div class="page-inner"><EmptyState icon="suitcase" title={t('trip.notFoundTitle')} body={t('trip.notFoundBody')}><LinkButton href="#trips" variant="primary" onClick={e => { e.preventDefault(); navigate('#trips'); }}>{t('trip.backToTrips')}</LinkButton></EmptyState></div>;
   }
@@ -142,6 +157,7 @@ function TripFormInner({ params, isEdit }) {
     e?.preventDefault();
     if (busy) return;
     setSubmitted(true);
+    if (changedElsewhere) { conflictRef.current?.focus(); return; }
     if (!res.ok) return;
     setBusy(true); setSaveError(null);
     const v = res.value;
@@ -156,7 +172,7 @@ function TripFormInner({ params, isEdit }) {
     };
     for (const k of ['destination', 'origin']) for (const f of ['countryCode', 'lat', 'lon', 'catalogId']) if (trip[k][f] == null) delete trip[k][f];
     try {
-      await saveTrip(trip, { isNew: !isEdit });
+      await saveTrip(trip, { isNew: !isEdit || !existing });
       done.current = true;
       clearDraft(draftKey);
       clearNavigationGuard();
@@ -179,12 +195,14 @@ function TripFormInner({ params, isEdit }) {
         <PageHeader
           back={<BackLink href={isEdit ? `#trip-${params.id}` : '#trips'} onClick={e => { e.preventDefault(); navigate(isEdit ? `#trip-${params.id}` : '#trips'); }}>{isEdit ? t('trip.backToTrip') : t('nav.trips')}</BackLink>}
           title={isEdit ? t('form.editTitle') : t('form.createTitle')}
-          subtitle={isEdit ? existing.destination?.name : t('form.createSub')} />
+          subtitle={isEdit ? (existing?.destination?.name || d.destinationName) : t('form.createSub')} />
       </div>
       <form class="page-inner form-layout" id="tf" noValidate onSubmit={submit} aria-describedby="tf-reqnote">
         <div class="form-main">
           <p class="req-note" id="tf-reqnote"><span class="req" aria-hidden="true">*</span> {t('form.requiredNote')}</p>
-          {restored && <Notice tone="info" title={t('form.draftRestored')} actions={<Button size="sm" variant="ghost" onClick={() => { clearDraft(draftKey); setD(isEdit ? draftFromTrip(existing) : emptyDraft(settings, t)); setRestored(false); setTouched({}); setSubmitted(false); }}>{t('form.startOver')}</Button>}>{t('form.draftRestoredBody')}</Notice>}
+          {changedElsewhere && <div ref={conflictRef} tabIndex={-1} class="notice-focus" data-testid="conflict"><Notice tone="warn" title={t('form.conflictTitle')} actions={<><Button size="sm" variant="secondary" onClick={loadLatest} id="conflict-load">{t('form.conflictLoad')}</Button><Button size="sm" variant="ghost" onClick={keepMine} id="conflict-keep">{t('form.conflictKeep')}</Button></>}>{t('form.conflictBody')}</Notice></div>}
+          {deletedElsewhere && <Notice tone="warn" title={t('form.deletedTitle')}>{t('form.deletedBody')}</Notice>}
+          {restored && <Notice tone="info" title={t('form.draftRestored')} actions={<Button size="sm" variant="ghost" onClick={() => { clearDraft(draftKey); setD(isEdit && existing ? draftFromTrip(existing) : isEdit ? JSON.parse(pristine.current) : emptyDraft(settings, t)); if (latest) pristine.current = latest; setRestored(false); setTouched({}); setSubmitted(false); }}>{t('form.startOver')}</Button>}>{t('form.draftRestoredBody')}</Notice>}
           {saveError && <Notice tone="error" title={t('form.saveFailed')} actions={<Button size="sm" variant="primary" icon="refresh" onClick={submit} busy={busy}>{t('states.retry')}</Button>}>{saveError} {t('form.inputKept')}</Notice>}
           <ErrorSummary errors={visibleErrors} labels={labels} formId="tf" />
 

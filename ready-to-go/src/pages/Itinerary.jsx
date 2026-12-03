@@ -213,7 +213,8 @@ function DayList({ items, checks, settings, busy, t, onReorder, onEdit, onDelete
             <div class="act-time">
               {a.startTime ? <><span class="act-start">{formatTime(a.startTime, settings)}</span>{a.endTime && <span class="act-end">{formatTime(a.endTime, settings)}{a.endsNextDay ? ` (${t('itinerary.nextDayShort')})` : ''}</span>}</> : <span class="act-notime">{t('itinerary.noTime')}</span>}
             </div>
-            <button type="button" class="act-main" onClick={() => onEdit(a)} aria-label={t('actions.editNamed', { name: a.name })}>
+            <button type="button" class="act-main" onClick={() => onEdit(a)}>
+              <span class="visually-hidden">{t('actions.edit')}: </span>
               <span class="act-icon" aria-hidden="true"><Icon name={ACTIVITY_ICON[a.category]} size={18} /></span>
               <span class="act-text">
                 <span class="act-name"><bdi>{a.name}</bdi></span>

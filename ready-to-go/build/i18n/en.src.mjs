@@ -60,6 +60,7 @@ export const en = {
   'form.saveFailed': 'Your trip wasn’t saved', 'form.inputKept': 'Everything you entered is still here.',
   'form.errorSummary_one': 'Please fix {n} problem', 'form.errorSummary_other': 'Please fix {n} problems',
   'form.draftRestored': 'Unsaved draft restored', 'form.draftRestoredBody': 'We kept what you typed last time on this device.', 'form.startOver': 'Start over',
+  'form.conflictTitle': "This trip was changed elsewhere", 'form.conflictBody': "It was updated in another tab or on another device while you were editing. Load the latest version, or keep your changes and save over it.", 'form.conflictLoad': "Load latest version", 'form.conflictKeep': "Keep my changes", 'form.deletedTitle': "This trip was deleted elsewhere", 'form.deletedBody': "It was removed in another tab or on another device. Saving will create it again with these details; its itinerary and expenses can’t be recovered.",
 
   'validation.destinationRequired': 'Enter a destination, for example “Lisbon”.', 'validation.destinationShort': 'Use at least 2 characters for the destination.', 'validation.tooLong': 'Shorten this to {max} characters or fewer.',
   'validation.tripTypeRequired': 'Choose a trip type.', 'validation.startRequired': 'Choose a date.', 'validation.endRequired': 'Choose a return date.', 'validation.dateInvalid': 'This date doesn’t exist. Check the day and month.',

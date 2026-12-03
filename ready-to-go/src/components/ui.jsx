@@ -202,7 +202,7 @@ export function Menu({ label, icon = 'more', items, align = 'end' }) {
       {open && (
         <div class={`menu menu-${align}`} role="menu" onKeyDown={onKey}>
           {items.filter(Boolean).map((it, i) => it.separator ? <div class="menu-sep" key={i} role="separator" /> : (
-            <button type="button" role="menuitem" key={i} class={`menu-item${it.danger ? ' is-danger' : ''}`} disabled={it.disabled} onClick={() => { setOpen(false); it.onSelect(); }}>
+            <button type="button" role="menuitem" key={i} class={`menu-item${it.danger ? ' is-danger' : ''}`} disabled={it.disabled} onClick={() => { setOpen(false); btn.current?.focus(); it.onSelect(); }}>
               {it.icon && <Icon name={it.icon} size={18} />}<span>{it.label}</span>
             </button>
           ))}

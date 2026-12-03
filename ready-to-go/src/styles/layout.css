@@ -32,7 +32,8 @@
   .shell { grid-template-columns: var(--rail-w) minmax(0, 1fr); }
   .sidebar { padding: 16px 8px; align-items: stretch; }
   .brand { flex-direction: column; padding: 4px 0 14px; gap: 6px; }
-  .brand-text, .brand-tag { display: none; }
+  .brand-tag { display: none; }
+  .brand-text { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* hidden on the rail but still names the link */
   .nav-item { flex-direction: column; justify-content: center; gap: 4px; min-block-size: 64px; padding: 6px 4px; font-size: 12px; text-align: center; line-height: 1.2; }
   .nav-item.is-active::before { inset-inline-start: -8px; }
   .nav-label { overflow-wrap: anywhere; hyphens: auto; }

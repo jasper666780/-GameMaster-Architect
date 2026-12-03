@@ -79,7 +79,7 @@ function TripsList() {
       </div>
       <p class="result-count" role="status" aria-live="polite">{t('trips.showing', { count: shown.length, n: shown.length })}</p>
       {shown.length ? (
-        <div class="grid-cards" data-testid="trip-grid">{shown.map(tr => <TripCard key={tr.id} trip={tr} onDelete={onDelete} now={now} />)}</div>
+        <div class="grid-cards" data-testid="trip-grid">{shown.map(tr => <TripCard key={tr.id} trip={tr} onDelete={onDelete} now={now} level={2} />)}</div>
       ) : (
         <div class="card">
           <EmptyState icon="search" title={t('trips.noMatchTitle')} body={t('trips.noMatchBody', { filter: t(`status.${filter}`) })}>

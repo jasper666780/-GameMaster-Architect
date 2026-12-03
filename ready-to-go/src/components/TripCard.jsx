@@ -18,12 +18,14 @@ export function tripDatesText(trip, settings) {
   return formatDateRange(trip.startDate, trip.endDate, settings);
 }
 
-export function TripCard({ trip, onDelete, compact = false, now }) {
+export function TripCard({ trip, onDelete, compact = false, now, level = 3 }) {
+  const H = level === 2 ? 'h2' : 'h3'; // a heading one level below the section it sits in
   const t = useT();
   const settings = useStore(s => ({ v: s.settings })).v;
   const catalog = useStore(s => ({ v: s.catalog.items })).v;
   const dest = catalogFor(trip, catalog);
   const open = e => { e.preventDefault(); navigate(`#trip-${trip.id}`); };
+  const about = <span class="visually-hidden"> — <bdi>{trip.destination?.name}</bdi></span>;
   return (
     <article class={`trip-card card${compact ? ' is-compact' : ''}`} data-trip-id={trip.id} aria-labelledby={`tc-${trip.id}`}>
       <a class="trip-card-media" href={`#trip-${trip.id}`} onClick={open} tabIndex={-1} aria-hidden="true">
@@ -31,9 +33,9 @@ export function TripCard({ trip, onDelete, compact = false, now }) {
         <span class="trip-card-badges"><StatusBadge trip={trip} now={now} />{trip.sample && <Badge tone="sample">{t('trip.sample')}</Badge>}</span>
       </a>
       <div class="trip-card-body">
-        <h3 class="trip-card-title" id={`tc-${trip.id}`}>
+        <H class="trip-card-title" id={`tc-${trip.id}`}>
           <a href={`#trip-${trip.id}`} onClick={open}><bdi>{trip.destination?.name}</bdi></a>
-        </h3>
+        </H>
         {trip.destination?.countryCode && <p class="trip-card-country">{regionName(trip.destination.countryCode)}</p>}
         <dl class="trip-facts">
           <div><dt><Icon name="calendar" size={16} /><span class="visually-hidden">{t('trip.dates')}</span></dt><dd>{tripDatesText(trip, settings)}</dd></div>
@@ -43,10 +45,10 @@ export function TripCard({ trip, onDelete, compact = false, now }) {
         </dl>
       </div>
       <div class="trip-card-actions">
-        <LinkButton href={`#trip-${trip.id}`} variant="primary" size="sm" onClick={open} aria-label={t('actions.openNamed', { name: trip.destination?.name })}>{t('actions.open')}</LinkButton>
-        <LinkButton href={`#edit-${trip.id}`} variant="ghost" icon="edit" onClick={e => { e.preventDefault(); navigate(`#edit-${trip.id}`); }} aria-label={t('actions.editNamed', { name: trip.destination?.name })}>{t('actions.edit')}</LinkButton>
-        {!compact && <LinkButton href={`#itinerary-${trip.id}`} variant="ghost" icon="route" onClick={e => { e.preventDefault(); navigate(`#itinerary-${trip.id}`); }} aria-label={t('actions.itineraryNamed', { name: trip.destination?.name })}>{t('nav.itinerary')}</LinkButton>}
-        {!compact && <LinkButton href={`#budget-${trip.id}`} variant="ghost" icon="wallet" onClick={e => { e.preventDefault(); navigate(`#budget-${trip.id}`); }} aria-label={t('actions.budgetNamed', { name: trip.destination?.name })}>{t('nav.budget')}</LinkButton>}
+        <LinkButton href={`#trip-${trip.id}`} variant="primary" size="sm" onClick={open}>{t('actions.open')}{about}</LinkButton>
+        <LinkButton href={`#edit-${trip.id}`} variant="ghost" icon="edit" onClick={e => { e.preventDefault(); navigate(`#edit-${trip.id}`); }}>{t('actions.edit')}{about}</LinkButton>
+        {!compact && <LinkButton href={`#itinerary-${trip.id}`} variant="ghost" icon="route" onClick={e => { e.preventDefault(); navigate(`#itinerary-${trip.id}`); }}>{t('nav.itinerary')}{about}</LinkButton>}
+        {!compact && <LinkButton href={`#budget-${trip.id}`} variant="ghost" icon="wallet" onClick={e => { e.preventDefault(); navigate(`#budget-${trip.id}`); }}>{t('nav.budget')}{about}</LinkButton>}
         {onDelete && <IconButton icon="trash" variant="danger-ghost" label={t('actions.deleteNamed', { name: trip.destination?.name })} onClick={() => onDelete(trip)} />}
       </div>
     </article>

@@ -58,6 +58,7 @@ export const ui = {
   'form.saveFailed': 'הטיול לא נשמר', 'form.inputKept': 'כל מה שהזנת עדיין כאן.',
   ...pl('form.errorSummary', h('יש לתקן בעיה אחת', 'יש לתקן 2 בעיות', 'יש לתקן {n} בעיות')),
   'form.draftRestored': 'הטיוטה שוחזרה', 'form.draftRestoredBody': 'שמרנו את מה שהקלדת בפעם הקודמת במכשיר הזה.', 'form.startOver': 'התחלה מחדש',
+  'form.conflictTitle': "הטיול הזה שונה במקום אחר", 'form.conflictBody': "הוא עודכן בכרטיסייה אחרת או במכשיר אחר בזמן שערכת אותו. אפשר לטעון את הגרסה העדכנית, או לשמור את השינויים שלך מעליה.", 'form.conflictLoad': "טעינת הגרסה העדכנית", 'form.conflictKeep': "שמירת השינויים שלי", 'form.deletedTitle': "הטיול הזה נמחק במקום אחר", 'form.deletedBody': "הוא הוסר בכרטיסייה אחרת או במכשיר אחר. שמירה תיצור אותו מחדש עם הפרטים האלה; את מסלול הטיול וההוצאות שלו אי אפשר לשחזר.",
   'validation.destinationRequired': 'יש להזין יעד, למשל „ליסבון”.', 'validation.destinationShort': 'יש להשתמש בשני תווים לפחות ליעד.', 'validation.tooLong': 'יש לקצר ל-{max} תווים לכל היותר.',
   'validation.tripTypeRequired': 'יש לבחור סוג טיול.', 'validation.startRequired': 'יש לבחור תאריך.', 'validation.endRequired': 'יש לבחור תאריך חזרה.', 'validation.dateInvalid': 'התאריך הזה לא קיים. בדקו את היום והחודש.',
   'validation.startPast': 'התאריך הזה כבר עבר. זה בסדר אם אתם מתעדים טיול שהתקיים.', 'validation.endBeforeStart': 'תאריך החזרה מוקדם מתאריך היציאה. בחרו תאריך חזרה מאוחר יותר.',

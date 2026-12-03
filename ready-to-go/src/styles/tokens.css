@@ -17,7 +17,7 @@
   --ink-2: #33415F;
   --muted: #5B6680;
   --gold: #B9975B;
-  --gold-ink: #85673A;
+  --gold-ink: #7A5C31; /* 5.1:1 on --gold-soft, 6.2:1 on white */
   --gold-soft: #F3E9D4;
   --gold-strong: #A07E43;
   --navy: #14213D;

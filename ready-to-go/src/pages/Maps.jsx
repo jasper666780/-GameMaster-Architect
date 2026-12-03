@@ -76,7 +76,7 @@ function MapsInner({ id }) {
       const pts = d.items.filter(a => hasCoords(a.location));
       pts.forEach((a, k) => {
         const num = k + 1;
-        markers.push({ id: `a-${a.id}`, kind: 'stop', num, lat: a.location.lat, lon: a.location.lon, label: `${a.name} (${t('itinerary.dayN', { n: di + 1 })}, ${num})`, fit: true, data: { type: 'stop', a, di, num, next: pts[k + 1] } });
+        markers.push({ id: `a-${a.id}`, kind: 'stop', num, lat: a.location.lat, lon: a.location.lon, label: `${num}. ${a.name} (${t('itinerary.dayN', { n: di + 1 })})`, fit: true, data: { type: 'stop', a, di, num, next: pts[k + 1] } });
         stopList.push({ a, di, num, next: pts[k + 1] });
       });
       if (pts.length > 1) routes.push({ id: d.date, tone: DAY_TONES[di % DAY_TONES.length], coords: pts.map(a => [a.location.lon, a.location.lat]) });

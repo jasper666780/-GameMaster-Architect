@@ -8,7 +8,7 @@ import { useT, useStore } from '../state/hooks.js';
 
 const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
 
-export function Dialog({ title, onClose, children, footer, size = 'md', labelledBy, initialFocus, closeLabel }) {
+export function Dialog({ title, onClose, children, footer, size = 'md', labelledBy, initialFocus, closeLabel, role = 'dialog', describedBy }) {
   const t = useT();
   const ref = useRef(null);
   const restore = useRef(null);
@@ -39,7 +39,7 @@ export function Dialog({ title, onClose, children, footer, size = 'md', labelled
   }, []);
   return createPortal(
     <div class="dialog-backdrop" onPointerDown={e => { if (e.target === e.currentTarget) onClose?.(); }}>
-      <div class={`dialog dialog-${size}`} role="dialog" aria-modal="true" aria-labelledby={titleId} ref={ref}>
+      <div class={`dialog dialog-${size}`} role={role} aria-modal="true" aria-labelledby={titleId} aria-describedby={describedBy} ref={ref}>
         <div class="dialog-head">
           <h2 class="dialog-title" id={titleId}>{title}</h2>
           {onClose && <button type="button" class="icon-btn icon-btn-ghost" aria-label={closeLabel || t('actions.close')} onClick={onClose}><Icon name="x" /></button>}
@@ -61,12 +61,12 @@ export function ConfirmHost() {
   if (!c) return null;
   const blocked = c.requireText && typed.trim() !== c.requireText;
   return (
-    <Dialog title={c.title} onClose={() => c.resolve(false)} size="sm"
+    <Dialog title={c.title} onClose={() => c.resolve(false)} size="sm" role="alertdialog" describedBy={c.body ? 'confirm-body' : undefined}
       footer={<>
         <Button variant="ghost" onClick={() => c.resolve(false)} data-autofocus>{c.cancelLabel || t('actions.cancel')}</Button>
         <Button variant={c.tone === 'danger' ? 'danger' : 'primary'} disabled={blocked} onClick={() => c.resolve(true)} id="confirm-ok">{c.confirmLabel || t('actions.confirm')}</Button>
       </>}>
-      {c.body && <p class="dialog-text">{c.body}</p>}
+      {c.body && <p class="dialog-text" id="confirm-body">{c.body}</p>}
       {c.requireText && (
         <div class="field">
           <label class="field-label" for="confirm-type">{t('confirm.typeToConfirm', { text: c.requireText })}</label>

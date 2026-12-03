@@ -57,6 +57,7 @@ export const ui = {
   'form.saveFailed': '여행을 저장하지 못했습니다', 'form.inputKept': '입력한 내용은 모두 그대로 있습니다.',
   ...pl('form.errorSummary', o('문제 {n}개를 수정해 주세요')),
   'form.draftRestored': '임시 저장본을 복원했습니다', 'form.draftRestoredBody': '이 기기에 지난번 입력 내용을 보관해 두었습니다.', 'form.startOver': '처음부터 다시',
+  'form.conflictTitle': "이 여행이 다른 곳에서 변경되었습니다", 'form.conflictBody': "편집하는 동안 다른 탭이나 다른 기기에서 업데이트되었습니다. 최신 버전을 불러오거나, 내 변경 사항을 유지하고 덮어써 저장하세요.", 'form.conflictLoad': "최신 버전 불러오기", 'form.conflictKeep': "내 변경 사항 유지", 'form.deletedTitle': "이 여행이 다른 곳에서 삭제되었습니다", 'form.deletedBody': "다른 탭이나 다른 기기에서 삭제되었습니다. 저장하면 이 정보로 다시 만들어지며, 일정과 지출은 복구할 수 없습니다.",
   'validation.destinationRequired': '목적지를 입력하세요. 예: “리스본”.', 'validation.destinationShort': '목적지는 2자 이상 입력하세요.', 'validation.tooLong': '{max}자 이하로 입력하세요.',
   'validation.tripTypeRequired': '여행 유형을 선택하세요.', 'validation.startRequired': '날짜를 선택하세요.', 'validation.endRequired': '귀가일을 선택하세요.', 'validation.dateInvalid': '존재하지 않는 날짜입니다. 일과 월을 확인하세요.',
   'validation.startPast': '이미 지난 날짜입니다. 지난 여행을 기록하는 중이라면 괜찮습니다.', 'validation.endBeforeStart': '귀가일이 출발일보다 앞섭니다. 더 늦은 귀가일을 선택하세요.',

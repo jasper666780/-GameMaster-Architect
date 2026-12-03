@@ -57,6 +57,7 @@ export const ui = {
   'form.saveFailed': '旅行を保存できませんでした', 'form.inputKept': '入力した内容はそのまま残っています。',
   ...pl('form.errorSummary', o('{n}件の問題を修正してください')),
   'form.draftRestored': '下書きを復元しました', 'form.draftRestoredBody': 'このデバイスに前回の入力内容を保存していました。', 'form.startOver': '最初からやり直す',
+  'form.conflictTitle': "この旅行は別の場所で変更されました", 'form.conflictBody': "編集中に、別のタブまたは別のデバイスで更新されました。最新版を読み込むか、変更を保持して上書き保存してください。", 'form.conflictLoad': "最新版を読み込む", 'form.conflictKeep': "変更を保持する", 'form.deletedTitle': "この旅行は別の場所で削除されました", 'form.deletedBody': "別のタブまたは別のデバイスで削除されました。保存すると、この内容で再作成されます。旅程と支出は復元できません。",
   'validation.destinationRequired': '目的地を入力してください（例：「リスボン」）。', 'validation.destinationShort': '目的地は2文字以上で入力してください。', 'validation.tooLong': '{max}文字以内で入力してください。',
   'validation.tripTypeRequired': '旅行の種類を選んでください。', 'validation.startRequired': '日付を選んでください。', 'validation.endRequired': '帰着日を選んでください。', 'validation.dateInvalid': 'この日付は存在しません。日と月を確認してください。',
   'validation.startPast': 'この日付は過ぎています。過去の旅行を記録する場合は問題ありません。', 'validation.endBeforeStart': '帰着日が出発日より前です。より後の帰着日を選んでください。',

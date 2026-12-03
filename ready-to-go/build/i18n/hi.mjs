@@ -58,6 +58,7 @@ export const ui = {
   'form.saveFailed': 'आपकी यात्रा सहेजी नहीं गई', 'form.inputKept': 'आपने जो भरा था, वह सब यहीं है।',
   ...pl('form.errorSummary', p('कृपया {n} समस्या ठीक करें', 'कृपया {n} समस्याएँ ठीक करें')),
   'form.draftRestored': 'मसौदा वापस लाया गया', 'form.draftRestoredBody': 'हमने इस डिवाइस पर आपकी पिछली प्रविष्टि सहेज रखी थी।', 'form.startOver': 'फिर से शुरू करें',
+  'form.conflictTitle': "यह यात्रा कहीं और बदली गई", 'form.conflictBody': "आपके संपादन के दौरान इसे किसी दूसरे टैब या डिवाइस पर अपडेट किया गया। नवीनतम संस्करण लोड करें, या अपने बदलाव रखें और उन्हें इसके ऊपर सहेजें।", 'form.conflictLoad': "नवीनतम संस्करण लोड करें", 'form.conflictKeep': "मेरे बदलाव रखें", 'form.deletedTitle': "यह यात्रा कहीं और हटा दी गई", 'form.deletedBody': "इसे किसी दूसरे टैब या डिवाइस पर हटा दिया गया। सहेजने पर यह इन्हीं विवरणों के साथ फिर से बन जाएगी; इसका कार्यक्रम और खर्च वापस नहीं लाए जा सकते।",
   'validation.destinationRequired': 'गंतव्य लिखें, जैसे “लिस्बन”।', 'validation.destinationShort': 'गंतव्य के लिए कम से कम 2 अक्षर लिखें।', 'validation.tooLong': 'इसे {max} अक्षरों या उससे कम में लिखें।',
   'validation.tripTypeRequired': 'यात्रा का प्रकार चुनें।', 'validation.startRequired': 'तारीख़ चुनें।', 'validation.endRequired': 'वापसी की तारीख़ चुनें।', 'validation.dateInvalid': 'यह तारीख़ मौजूद नहीं है। दिन और महीना जाँचें।',
   'validation.startPast': 'यह तारीख़ बीत चुकी है। अगर आप पिछली यात्रा दर्ज कर रहे हैं तो कोई बात नहीं।', 'validation.endBeforeStart': 'वापसी की तारीख़ प्रस्थान से पहले है। बाद की वापसी तारीख़ चुनें।',

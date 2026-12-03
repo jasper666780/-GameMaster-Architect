@@ -103,6 +103,8 @@ input[type=date].input, input[type=time].input { min-inline-size: 0; }
 /* Stepper */
 .stepper { display: inline-flex; align-items: stretch; border: 1px solid var(--line-strong); border-radius: 12px; overflow: hidden; background: var(--surface); inline-size: fit-content; }
 .stepper.has-error { border-color: var(--err); box-shadow: 0 0 0 1px var(--err); }
+.stepper:focus-within { border-color: var(--gold); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 30%, transparent); }
+.stepper-btn:focus-visible { outline-offset: -4px; border-radius: 10px; } /* inside the wrapper, which clips anything outside */
 .stepper-btn { inline-size: 52px; border: 0; background: var(--surface-3); font-size: 22px; font-weight: 600; color: var(--ink); }
 .stepper-btn:hover:not(:disabled) { background: var(--gold-soft); }
 .stepper-btn:disabled { color: var(--muted); opacity: .5; }
@@ -135,6 +137,9 @@ input[type=date].input, input[type=time].input { min-inline-size: 0; }
 
 /* Notices */
 .notice { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border-radius: 14px; margin-block-end: 16px; border: 1px solid transparent; flex-wrap: wrap; }
+.notice-focus { border-radius: 14px; }
+.notice-focus:focus { outline: 2px solid var(--gold); outline-offset: 3px; }
+.notice-focus > .notice { margin-block-end: 0; }
 .notice > .icon { margin-block-start: 2px; }
 .notice-body { flex: 1 1 260px; display: flex; flex-direction: column; gap: 2px; font-size: 14.5px; }
 .notice-title { font-weight: 700; font-size: 15px; }

@@ -61,6 +61,7 @@ export const ui = {
   'form.saveFailed': 'لم تُحفظ رحلتك', 'form.inputKept': 'كل ما أدخلته ما زال موجودًا.',
   ...pl('form.errorSummary', a('يُرجى إصلاح {n} مشكلة', 'يُرجى إصلاح مشكلة واحدة', 'يُرجى إصلاح مشكلتين', 'يُرجى إصلاح {n} مشكلات', 'يُرجى إصلاح {n} مشكلة', 'يُرجى إصلاح {n} مشكلة')),
   'form.draftRestored': 'تمت استعادة المسودة', 'form.draftRestoredBody': 'احتفظنا بما كتبته آخر مرة على هذا الجهاز.', 'form.startOver': 'البدء من جديد',
+  'form.conflictTitle': "تم تغيير هذه الرحلة في مكان آخر", 'form.conflictBody': "تم تحديثها في علامة تبويب أخرى أو على جهاز آخر أثناء تعديلك. حمّل أحدث نسخة، أو احتفظ بتغييراتك واحفظها بدلًا منها.", 'form.conflictLoad': "تحميل أحدث نسخة", 'form.conflictKeep': "الاحتفاظ بتغييراتي", 'form.deletedTitle': "تم حذف هذه الرحلة في مكان آخر", 'form.deletedBody': "تمت إزالتها في علامة تبويب أخرى أو على جهاز آخر. سيؤدي الحفظ إلى إنشائها من جديد بهذه التفاصيل، ولا يمكن استعادة برنامجها ومصروفاتها.",
   'validation.destinationRequired': 'أدخل وجهة، مثل «لشبونة».', 'validation.destinationShort': 'استخدم حرفين على الأقل للوجهة.', 'validation.tooLong': 'اختصر النص إلى {max} حرفًا أو أقل.',
   'validation.tripTypeRequired': 'اختر نوع الرحلة.', 'validation.startRequired': 'اختر تاريخًا.', 'validation.endRequired': 'اختر تاريخ العودة.', 'validation.dateInvalid': 'هذا التاريخ غير موجود. تحقّق من اليوم والشهر.',
   'validation.startPast': 'هذا التاريخ في الماضي. لا بأس إن كنت تسجّل رحلة قمت بها.', 'validation.endBeforeStart': 'تاريخ العودة قبل تاريخ المغادرة. اختر تاريخ عودة لاحقًا.',

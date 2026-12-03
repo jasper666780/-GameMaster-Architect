@@ -1,0 +1,50 @@
+{
+ "kyoto": 0,
+ "tokyo": 0,
+ "bali": 0,
+ "seoul": 4,
+ "singapore": 0,
+ "halong-bay": 0,
+ "jaipur": 0,
+ "maldives": 3,
+ "phuket": 0,
+ "paris": 1,
+ "rome": 0,
+ "santorini": 0,
+ "barcelona": 0,
+ "lisbon": 4,
+ "zermatt": 2,
+ "amsterdam": 2,
+ "reykjavik": 0,
+ "dubrovnik": 2,
+ "edinburgh": 0,
+ "amalfi-coast": 1,
+ "prague": 4,
+ "dubai": {
+  "search": "Burj Khalifa Dubai skyline"
+ },
+ "petra": 2,
+ "istanbul": 0,
+ "marrakech": 2,
+ "cape-town": {
+  "search": "Table Mountain Cape Town city view"
+ },
+ "serengeti": 2,
+ "zanzibar": 0,
+ "cairo": 0,
+ "new-york": 4,
+ "banff": 1,
+ "cusco": 0,
+ "rio-de-janeiro": 0,
+ "tulum": 1,
+ "maui": {
+  "title": "File:Coastline Maui Hawaii Road to Hana (45015963114).jpg"
+ },
+ "patagonia": 0,
+ "buenos-aires": 0,
+ "sydney": 1,
+ "queenstown": 0,
+ "bora-bora": {
+  "search": "Bora Bora lagoon Otemanu"
+ }
+}

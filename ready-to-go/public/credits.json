@@ -1,0 +1,362 @@
+[
+ {
+  "id": "kyoto",
+  "artist": "Basile Morin",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Yasaka-dori_early_morning_with_street_lanterns_and_the_Tower_of_Yasaka_(Hokan-ji_Temple),_Kyoto,_Japan.jpg",
+  "title": "Yasaka-dori early morning with street lanterns and the Tower of Yasaka (Hokan-ji Temple), Kyoto, Japan.jpg",
+  "changes": "Cropped and resized"
+ },
+ {
+  "id": "tokyo",
+  "artist": "David Kernan",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Tokyo_Tower,_Minato_City.jpg",
+  "title": "Tokyo Tower, Minato City.jpg",
+  "changes": "Cropped and resized"
+ },
+ {
+  "id": "bali",
+  "artist": "Vyacheslav Argenberg",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Rice_terraces,_Bali.jpg",
+  "title": "Rice terraces, Bali.jpg",
+  "changes": "Cropped and resized"
+ },
+ {
+  "id": "seoul",
+  "artist": "Basile Morin",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Traditional_hanok_houses_at_golden_hour_in_Bukchon_Hanok_Village_in_Seoul.jpg",
+  "title": "Traditional hanok houses at golden hour in Bukchon Hanok Village in Seoul.jpg",
+  "changes": "Cropped and resized"
+ },
+ {
+  "id": "singapore",
+  "artist": "Diego Delso",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Puente_Helix,_museo_ArtScience_y_hotel_Marina_Bay_Sands,_Marina_Bay,_Singapur,_2023-08-17,_DD_67-69_HDR.jpg",
+  "title": "Puente Helix, museo ArtScience y hotel Marina Bay Sands, Marina Bay, Singapur, 2023-08-17, DD 67-69 HDR.jpg",
+  "changes": "Cropped and resized"
+ },
+ {
+  "id": "halong-bay",
+  "artist": "Jakub Hałun",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:View_of_sea_from_Titov_Island,_Ha_Long_Bay,_Vietnam,_20240128_1337_3732.jpg",
+  "title": "View of sea from Titov Island, Ha Long Bay, Vietnam, 20240128 1337 3732.jpg",
+  "changes": "Cropped and resized"
+ },
+ {
+  "id": "jaipur",
+  "artist": "Chainwit.",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:East_facade_Hawa_Mahal_Jaipur_from_ground_level_(July_2022)_-_img_01.jpg",
+  "title": "East facade Hawa Mahal Jaipur from ground level (July 2022) - img 01.jpg",
+  "changes": "Cropped and resized"
+ },
+ {
+  "id": "maldives",
+  "artist": "Ввласенко",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bush_and_beach._Eriyadu,_Maldives.jpg",
+  "title": "Bush and beach. Eriyadu, Maldives.jpg",
+  "changes": "Cropped and resized"
+ },
+ {
+  "id": "phuket",
+  "artist": "Diego Delso",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Isla_Phi_Phi_Lay,_Tailandia,_2013-08-19,_DD_04.JPG",
+  "title": "Isla Phi Phi Lay, Tailandia, 2013-08-19, DD 04.JPG",
+  "changes": "Cropped and resized"
+ },
+ {
+  "id": "paris",
+  "artist": "Photo: © Giles Laurent / Illumination: © Pierre Bideau, concepteur Lumière, pour l’éclairage de la tour Eiffel (Upload p",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:1005_Eiffel_tower_night_illumination_by_Pierre_Bideau_in_Paris_Photo_by_Giles_Laurent.jpg",
+  "title": "1005 Eiffel tower night illumination by Pierre Bideau in Paris Photo by Giles Laurent.jpg",
+  "changes": "Cropped and resized"
+ },
+ {
+  "id": "rome",
+  "artist": "Diliff",
+  "licence": "CC BY-SA 2.5",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+  "source": "https://commons.wikimedia.org/wiki/File:Colosseum_in_Rome,_Italy_-_April_2007.jpg",
+  "title": "Colosseum in Rome, Italy - April 2007.jpg",
+  "changes": "Cropped and resized"
+ },
+ {
+  "id": "santorini",
+  "artist": "Giles Laurent",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:1000_Three_domes_of_Oia_in_Santorini_Photo_by_Giles_Laurent.jpg",
+  "title": "1000 Three domes of Oia in Santorini Photo by Giles Laurent.jpg",
+  "changes": "Cropped and resized"
+ },
+ {
+  "id": "barcelona",
+  "artist": "Bernard Gagnon",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Park_G%C3%BCell_02.jpg",
+  "title": "Park Güell 02.jpg",
+  "changes": "Cropped and resized"
+ },
+ {
+  "id": "lisbon",
+  "artist": "Jakub Hałun",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Lisbon_Alfama_Sao_Vicente_Pantheon_from_Sao_Jorge_Castle,_20250604_1715_9412.jpg",
+  "title": "Lisbon Alfama Sao Vicente Pantheon from Sao Jorge Castle, 20250604 1715 9412.jpg",
+  "changes": "Cropped and resized"
+ },
+ {
+  "id": "zermatt",
+  "artist": "Roy Egloff NOTE: This image is a panorama consisting of multiple frames that were merged or stitched in software. As a r",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:CH.VS.Zermatt_Sunnegga_Grindjisee_Matterhorn_9034_16x9-R_16K.jpg",
+  "title": "CH.VS.Zermatt Sunnegga Grindjisee Matterhorn 9034 16x9-R 16K.jpg",
+  "changes": "Cropped and resized"
+ },
+ {
+  "id": "amsterdam",
+  "artist": "Basile Morin",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Colorful_windows_and_canal_houses_at_blue_hour_with_water_reflection_in_Damrak_Amsterdam_Netherlands.jpg",
+  "title": "Colorful windows and canal houses at blue hour with water reflection in Damrak Amsterdam Netherlands.jpg",
+  "changes": "Cropped and resized"
+ },
+ {
+  "id": "reykjavik",
+  "artist": "Martin Falbisoner",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Sk%C3%B3gafoss_July_2014.JPG",
+  "title": "Skógafoss July 2014.JPG",
+  "changes": "Cropped and resized"
+ },
+ {
+  "id": "dubrovnik",
+  "artist": "Diego Delso",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Casco_viejo_de_Dubrovnik,_Croacia,_2014-04-14,_DD_04.JPG",
+  "title": "Casco viejo de Dubrovnik, Croacia, 2014-04-14, DD 04.JPG",
+  "changes": "Cropped and resized"
+ },
+ {
+  "id": "edinburgh",
+  "artist": "Daniel Kraft",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Edinburgh_Castle_from_Esplanade_20211019.jpg",
+  "title": "Edinburgh Castle from Esplanade 20211019.jpg",
+  "changes": "Cropped and resized"
+ },
+ {
+  "id": "amalfi-coast",
+  "artist": "Bernard Gagnon",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Positano_(Italy)_04.jpg",
+  "title": "Positano (Italy) 04.jpg",
+  "changes": "Cropped and resized"
+ },
+ {
+  "id": "prague",
+  "artist": "Mgimelfarb",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Prague_Castle_from_Alsovo_nabrezi.jpg",
+  "title": "Prague Castle from Alsovo nabrezi.jpg",
+  "changes": "Cropped and resized"
+ },
+ {
+  "id": "dubai",
+  "artist": "Tim Reckmann from Hamm, Deutschland",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dubai_Skyline_mit_Burj_Khalifa_(18241030269).jpg",
+  "title": "Dubai Skyline mit Burj Khalifa (18241030269).jpg",
+  "changes": "Cropped and resized"
+ },
+ {
+  "id": "petra",
+  "artist": "Diego Delso",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Monastery,_Petra,_Jordan8.jpg",
+  "title": "The Monastery, Petra, Jordan8.jpg",
+  "changes": "Cropped and resized"
+ },
+ {
+  "id": "istanbul",
+  "artist": "Arild Vågen",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Hagia_Sophia_Mars_2013.jpg",
+  "title": "Hagia Sophia Mars 2013.jpg",
+  "changes": "Cropped and resized"
+ },
+ {
+  "id": "marrakech",
+  "artist": "Viault",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Le_jardin_des_majorelle_16.JPG",
+  "title": "Le jardin des majorelle 16.JPG",
+  "changes": "Cropped and resized"
+ },
+ {
+  "id": "cape-town",
+  "artist": "Daniel Case",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cape_Town_City_Bowl_and_Table_Mountain_at_dawn.jpg",
+  "title": "Cape Town City Bowl and Table Mountain at dawn.jpg",
+  "changes": "Cropped and resized"
+ },
+ {
+  "id": "serengeti",
+  "artist": "Giles Laurent",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:002_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg",
+  "title": "002 The lion king Snyggve in the Serengeti National Park Photo by Giles Laurent.jpg",
+  "changes": "Cropped and resized"
+ },
+ {
+  "id": "zanzibar",
+  "artist": "This Photo was taken by Timothy A. Gonsalves. Feel free to use my photos, but please mention me as the author. I would m",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Beach_Coconut_Kizimkazi_Zanzibar_Nov26_A7CR_17906.jpg",
+  "title": "Beach Coconut Kizimkazi Zanzibar Nov26 A7CR 17906.jpg",
+  "changes": "Cropped and resized"
+ },
+ {
+  "id": "cairo",
+  "artist": "Ricardo Liberato",
+  "licence": "CC BY-SA 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids.jpg",
+  "title": "All Gizah Pyramids.jpg",
+  "changes": "Cropped and resized"
+ },
+ {
+  "id": "new-york",
+  "artist": "Jakub Hałun",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Manhattan_skyline_from_Upper_New_York_Bay,_20231001_1040_0878.jpg",
+  "title": "Manhattan skyline from Upper New York Bay, 20231001 1040 0878.jpg",
+  "changes": "Cropped and resized"
+ },
+ {
+  "id": "banff",
+  "artist": "Tobias Alt, Tobi 87",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Peyto_Lake-Banff_NP-Canada.jpg",
+  "title": "Peyto Lake-Banff NP-Canada.jpg",
+  "changes": "Cropped and resized"
+ },
+ {
+  "id": "cusco",
+  "artist": "Diego Delso",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Machu_Picchu,_Per%C3%BA,_2015-07-30,_DD_47.JPG",
+  "title": "Machu Picchu, Perú, 2015-07-30, DD 47.JPG",
+  "changes": "Cropped and resized"
+ },
+ {
+  "id": "rio-de-janeiro",
+  "artist": "Wilfredor",
+  "licence": "CC0",
+  "licenceUrl": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Ipanema_and_Leblon_as_seen_from_Morro_Dois_Irm%C3%A3os,_with_Lagoa_and_Cantagalo_in_the_background,_Rio_de_Janeiro,_Brazil.jpg",
+  "title": "Ipanema and Leblon as seen from Morro Dois Irmãos, with Lagoa and Cantagalo in the background, Rio de Janeiro, Brazil.jpg",
+  "changes": "Cropped and resized"
+ },
+ {
+  "id": "tulum",
+  "artist": "Erik Cleves Kristensen",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Maya_ruins_at_Tulum_2023_-_beach.jpg",
+  "title": "Maya ruins at Tulum 2023 - beach.jpg",
+  "changes": "Cropped and resized"
+ },
+ {
+  "id": "maui",
+  "artist": "dronepicr",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Coastline_Maui_Hawaii_Road_to_Hana_(45015963114).jpg",
+  "title": "Coastline Maui Hawaii Road to Hana (45015963114).jpg",
+  "changes": "Cropped and resized"
+ },
+ {
+  "id": "patagonia",
+  "artist": "Diego Delso",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Caballos_ante_los_Cuernos_del_Paine,_Parque_Nacional_Torres_del_Paine,_Chile1.jpg",
+  "title": "Caballos ante los Cuernos del Paine, Parque Nacional Torres del Paine, Chile1.jpg",
+  "changes": "Cropped and resized"
+ },
+ {
+  "id": "buenos-aires",
+  "artist": "Diego Delso",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:El_caminito2_-_Buenos_Aires_-_Argentina.jpg",
+  "title": "El caminito2 - Buenos Aires - Argentina.jpg",
+  "changes": "Cropped and resized"
+ },
+ {
+  "id": "sydney",
+  "artist": "DXR",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_and_Harbour_Bridge,_southeast_view_20230224_1.jpg",
+  "title": "Sydney Opera House and Harbour Bridge, southeast view 20230224 1.jpg",
+  "changes": "Cropped and resized"
+ },
+ {
+  "id": "queenstown",
+  "artist": "Krzysztof Golik",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Milford_Sound_in_Fiordland_National_Park_01.jpg",
+  "title": "Milford Sound in Fiordland National Park 01.jpg",
+  "changes": "Cropped and resized"
+ },
+ {
+  "id": "bora-bora",
+  "artist": "The TerraMar Project",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bora_Bora_(16542797633).jpg",
+  "title": "Bora Bora (16542797633).jpg",
+  "changes": "Cropped and resized"
+ }
+]

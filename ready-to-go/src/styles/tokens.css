@@ -1,0 +1,74 @@
+/* VOICE everyday luxury — a private travel concierge
+   IDEA a leather-bound travel atelier planner: ivory paper, navy ink, champagne-gold foil
+   PICTURE full-bleed destination photography; on tools, the live itinerary/budget itself
+   COLOUR warm ivory ground, white cards, deep navy ink, champagne gold accent
+   TYPE Cormorant Garamond display + Manrope text
+   LAYOUT sidebar (desktop) / labelled rail (iPad) / tab bar (phone); content up to 1240px */
+:root {
+  color-scheme: light;
+  --bg: #FAF6EE;
+  --bg-2: #F3ECDF;
+  --surface: #FFFFFF;
+  --surface-2: #FCFAF5;
+  --surface-3: #F6F1E7;
+  --line: #E9E0CF;
+  --line-strong: #D5C6A8;
+  --ink: #14213D;
+  --ink-2: #33415F;
+  --muted: #5B6680;
+  --gold: #B9975B;
+  --gold-ink: #85673A;
+  --gold-soft: #F3E9D4;
+  --gold-strong: #A07E43;
+  --navy: #14213D;
+  --navy-2: #22355E;
+  --on-navy: #FAF6EE;
+  --ok: #2F6B4F; --ok-soft: #E3F0E8;
+  --warn: #8A5A00; --warn-soft: #FBF0D9;
+  --err: #A23B2A; --err-soft: #F9E5E1;
+  --info: #2C4F86; --info-soft: #E6EDF8;
+  --chart-actual: #2E5AAC;
+  --chart-planned: #C08A2E;
+  --cat-1: #257de0; --cat-2: #f47230; --cat-3: #00b894; --cat-4: #f2a600; --cat-5: #ee7fac; --cat-6: #008a17; --cat-7: #6a4ce2;
+  --map-ocean: #E8EEF3; --map-land: #FBF8F1; --map-border: #CDBF9F; --map-grat: #D8E1E9;
+  --shadow-sm: 0 1px 2px rgba(20, 33, 61, .05);
+  --shadow: 0 1px 2px rgba(20, 33, 61, .05), 0 10px 24px -14px rgba(20, 33, 61, .22);
+  --shadow-lg: 0 24px 60px -20px rgba(20, 33, 61, .35);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-lg: 22px;
+  --font-display: 'Cormorant Garamond', 'Noto Naskh Arabic', 'Noto Serif Hebrew', 'Noto Sans Devanagari', 'Hiragino Mincho ProN', 'Songti SC', 'Noto Serif CJK SC', 'Apple SD Gothic Neo', Georgia, 'Times New Roman', serif;
+  --font-ui: 'Manrope', 'Noto Sans Arabic', 'Noto Sans Hebrew', 'Noto Sans Devanagari', 'PingFang SC', 'Hiragino Sans', 'Apple SD Gothic Neo', 'Noto Sans CJK SC', 'Microsoft YaHei', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --gutter: clamp(16px, 4vw, 40px);
+  --nav-w: 264px;
+  --rail-w: 96px;
+  --tab-h: 66px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-app-theme=light]):not([data-theme=light]) {
+    color-scheme: dark;
+    --bg: #0E1626; --bg-2: #121D31; --surface: #172238; --surface-2: #1A2740; --surface-3: #1F2D48;
+    --line: #283754; --line-strong: #3A4C70; --ink: #F3EEE3; --ink-2: #D9D2C4; --muted: #A5ADBF;
+    --gold: #D6B97F; --gold-ink: #E2C893; --gold-soft: #2C2A27; --gold-strong: #E2C893;
+    --navy: #F3EEE3; --navy-2: #D9D2C4; --on-navy: #0E1626;
+    --ok: #7BC79B; --ok-soft: #173326; --warn: #E8B860; --warn-soft: #33270F; --err: #F09A8A; --err-soft: #3A1E1A; --info: #9DB9EC; --info-soft: #1A2A47;
+    --chart-actual: #5B8DEF; --chart-planned: #C9932F;
+    --cat-1: #338ced; --cat-2: #e76624; --cat-3: #00a888; --cat-4: #d28e05; --cat-5: #e24d8b; --cat-6: #0aac23; --cat-7: #9887ef;
+    --map-ocean: #0F1B2E; --map-land: #1F2D48; --map-border: #4A5B7E; --map-grat: #1A2840;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, .3); --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 12px 28px -14px rgba(0, 0, 0, .6); --shadow-lg: 0 24px 60px -20px rgba(0, 0, 0, .7);
+  }
+}
+:root[data-app-theme=dark] {
+  color-scheme: dark;
+  --bg: #0E1626; --bg-2: #121D31; --surface: #172238; --surface-2: #1A2740; --surface-3: #1F2D48;
+  --line: #283754; --line-strong: #3A4C70; --ink: #F3EEE3; --ink-2: #D9D2C4; --muted: #A5ADBF;
+  --gold: #D6B97F; --gold-ink: #E2C893; --gold-soft: #2C2A27; --gold-strong: #E2C893;
+  --navy: #F3EEE3; --navy-2: #D9D2C4; --on-navy: #0E1626;
+  --ok: #7BC79B; --ok-soft: #173326; --warn: #E8B860; --warn-soft: #33270F; --err: #F09A8A; --err-soft: #3A1E1A; --info: #9DB9EC; --info-soft: #1A2A47;
+  --chart-actual: #5B8DEF; --chart-planned: #C9932F;
+  --cat-1: #338ced; --cat-2: #e76624; --cat-3: #00a888; --cat-4: #d28e05; --cat-5: #e24d8b; --cat-6: #0aac23; --cat-7: #9887ef;
+  --map-ocean: #0F1B2E; --map-land: #1F2D48; --map-border: #4A5B7E; --map-grat: #1A2840;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .3); --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 12px 28px -14px rgba(0, 0, 0, .6); --shadow-lg: 0 24px 60px -20px rgba(0, 0, 0, .7);
+}
+:root[data-app-theme=light] { color-scheme: light; }

@@ -23,14 +23,16 @@ export class Repository {
   saveActivities(tripId, activities) { return this.put(DOC.itin(tripId), { tripId, activities }); }
   saveExpenses(tripId, items) { return this.put(DOC.exp(tripId), { tripId, items }); }
   saveSettings(settings) { return this.put(DOC.settings, settings); }
+  saveChat(tripId, chat) { return this.put(DOC.chat(tripId), chat); }
+  saveRevisions(tripId, items) { return this.put(DOC.rev(tripId), { tripId, items }); }
   /**
-   * Delete the trip document first, then its itinerary and expenses. If a later step
+   * Delete the trip document first, then its itinerary, expenses, assistant conversation and revisions. If a later step
    * fails, the leftovers are invisible orphans that are cleaned up on the next load —
    * the user never sees a trip with half of its data missing.
    */
   async deleteTrip(tripId) {
     await this.del(DOC.trip(tripId));
-    await Promise.allSettled([this.del(DOC.itin(tripId)), this.del(DOC.exp(tripId))]);
+    await Promise.allSettled([this.del(DOC.itin(tripId)), this.del(DOC.exp(tripId)), this.del(DOC.chat(tripId)), this.del(DOC.rev(tripId))]);
   }
   removeDoc(id) { return this.del(id); }
 }

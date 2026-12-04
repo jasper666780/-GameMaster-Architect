@@ -13,7 +13,7 @@ import { TRIP_TYPES, TRAVEL_STYLES, INTEREST_SUGGESTIONS, REQUIREMENT_SUGGESTION
 import { validateTrip } from '../domain/validation.js';
 import { defaultDates, tripDuration } from '../domain/trips.js';
 import { todayISO, diffDays, isValidISO } from '../domain/dates.js';
-import { minorToInput } from '../domain/money.js';
+import { minorToInput, majorToMinor, isValidCurrency } from '../domain/money.js';
 import { newId } from '../domain/ids.js';
 import { saveTrip } from '../state/actions.js';
 import { toast } from '../state/ui.js';
@@ -46,6 +46,24 @@ function emptyDraft(settings, t) {
     tripType: 'multi_day', ...defaultDates('multi_day'), startTime: '09:00', endTime: '17:00',
     adults: '2', children: '0', budget: '', currency: settings.currency,
     styles: p.styles, interests: [], requirements: p.requirements,
+  };
+}
+/** A trip the assistant drafted from a description, mapped onto the form. Nothing is saved:
+ * the person reviews it and the form validates it on save as usual. */
+function fromAssistantDraft(base, g) {
+  const ccy = g.currency && isValidCurrency(g.currency) ? g.currency : base.currency;
+  const dayTrip = g.tripType === 'half_day' || g.tripType === 'full_day';
+  const tripType = g.tripType || base.tripType;
+  const dates = g.startDate ? { startDate: g.startDate, endDate: dayTrip ? g.startDate : (g.endDate || g.startDate) } : defaultDates(tripType);
+  return {
+    ...base, ...dates, tripType,
+    destinationName: g.destinationName || '', destination: g.countryCode ? { countryCode: g.countryCode } : {},
+    startTime: g.startTime || base.startTime, endTime: g.endTime || base.endTime,
+    adults: g.adults != null ? String(g.adults) : base.adults, children: g.children != null ? String(g.children) : base.children,
+    budget: g.budgetAmount > 0 ? minorToInput(majorToMinor(g.budgetAmount, ccy), ccy, getIntlLocale()) : base.budget, currency: ccy,
+    styles: g.styles?.length ? g.styles : base.styles,
+    interests: (g.interests || []).map(x => String(x).trim().slice(0, 40)).filter(Boolean).slice(0, 20),
+    requirements: g.requirements || base.requirements,
   };
 }
 function draftFromTrip(trip) {
@@ -87,6 +105,7 @@ function TripFormInner({ params, isEdit }) {
     if (isEdit && !existing) return null;
     const base = isEdit ? draftFromTrip(existing) : emptyDraft(settings, t);
     const prefill = !isEdit ? takeTripPrefill() : null;
+    if (prefill?.assistantDraft) return fromAssistantDraft(base, prefill.assistantDraft);
     if (prefill) return { ...base, destinationName: prefill.name, destination: { countryCode: prefill.countryCode, lat: prefill.lat, lon: prefill.lon, catalogId: prefill.catalogId }, currency: base.currency };
     const saved = loadDraft(draftKey);
     if (saved?.draft) { if (!isEdit && saved.id) idRef.current = saved.id; if (isEdit && saved.base) baseFromDraft.current = saved.base; setTimeout(() => setRestored(true)); return { ...base, ...saved.draft }; }

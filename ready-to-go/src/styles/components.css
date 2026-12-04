@@ -116,6 +116,7 @@ input[type=date].input, input[type=time].input { min-inline-size: 0; }
 .badge-gold { background: var(--gold-soft); color: var(--gold-ink); border-color: transparent; }
 .badge-muted { background: var(--surface-3); color: var(--muted); }
 .badge-warn { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+.badge-ok { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
 .badge-sample { background: var(--surface); color: var(--gold-ink); border-color: var(--gold); }
 
 /* Skeleton */

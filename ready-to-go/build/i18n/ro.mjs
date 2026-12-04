@@ -35,7 +35,6 @@ export const ui = {
   'confirm.typeToConfirm': 'Tastați „{text}” pentru a confirma',
   'photo.by': 'Foto: {artist}', 'photo.credit': 'Foto: {artist} · {licence}', 'photo.changes': 'decupată și redimensionată',
   'place.suggestions': 'Sugestii de locuri', 'place.curated': 'Destinație recomandată',
-
   'home.greetMorning': 'Bună dimineața', 'home.greetAfternoon': 'Bună ziua', 'home.greetEvening': 'Bună seara',
   'home.heroSub': 'Unde ați vrea să mergeți data viitoare? Planificați ieșiri, weekenduri și vacanțe într-un singur loc.',
   'home.createTrip': 'Creați o călătorie', 'home.explore': 'Explorați destinațiile',
@@ -46,7 +45,6 @@ export const ui = {
   'home.recent': 'Deschise recent', 'home.noRecent': 'Călătoriile pe care le deschideți vor apărea aici.',
   'home.quickActions': 'Acțiuni rapide', 'home.qaCreate': 'Creați o călătorie', 'home.qaCreateSub': 'Date, călători, buget', 'home.qaExplore': 'Explorare', 'home.qaExploreSub': '40 de destinații din toată lumea', 'home.qaBudget': 'Gestionarea bugetului', 'home.qaBudgetSub': 'Urmăriți fiecare cheltuială', 'home.qaItinerary': 'Itinerarii', 'home.qaItinerarySub': 'Planificați fiecare zi',
   'home.inspiration': 'Inspirație de călătorie', 'home.inspirationSub': 'Locuri recomandate adesea pentru luna {month}.', 'home.seeAll': 'Vedeți tot',
-
   'form.createTitle': 'Creați o călătorie', 'form.editTitle': 'Editați călătoria', 'form.createSub': 'Spuneți-ne esențialul. Puteți modifica orice mai târziu.',
   'form.required': 'obligatoriu', 'form.requiredNote': 'Câmpuri obligatorii', 'form.optional': '(opțional)',
   'form.sectionWhere': 'Unde', 'form.sectionWhen': 'Când', 'form.sectionWho': 'Cine călătorește', 'form.sectionBudget': 'Buget', 'form.sectionStyle': 'Stil și cerințe',
@@ -58,7 +56,7 @@ export const ui = {
   'form.decrease': '{label}: micșorați', 'form.increase': '{label}: măriți',
   'form.budget': 'Buget total', 'form.budgetHint': 'Pentru întreaga călătorie și toți călătorii. Lăsați gol dacă nu ați decis încă.', 'form.currency': 'Monedă',
   'form.styles': 'Stil de călătorie', 'form.interests': 'Interese', 'form.interestPlaceholder': 'Adăugați un interes propriu',
-  'form.requirements': 'Cerințe speciale', 'form.requirementsHint': 'Orice contează pentru dumneavoastră. Viitorul asistent de călătorie va folosi și aceste informații.', 'form.requirementsPlaceholder': 'De exemplu: fără locuri aglomerate, plaje liniștite', 'form.requirementSuggestions': 'Cerințe frecvente',
+  'form.requirements': 'Cerințe speciale', 'form.requirementsPlaceholder': 'De exemplu: fără locuri aglomerate, plaje liniștite', 'form.requirementSuggestions': 'Cerințe frecvente',
   'form.summary': 'Rezumatul călătoriei', 'form.summaryNoDest': 'Următoarea călătorie',
   'form.createButton': 'Creați călătoria', 'form.saveChanges': 'Salvați modificările', 'form.creating': 'Se creează călătoria…', 'form.saving': 'Se salvează modificările…',
   'form.created': 'Călătoria spre {name} a fost creată', 'form.updated': 'Călătoria spre {name} a fost actualizată',
@@ -66,7 +64,6 @@ export const ui = {
   ...pl('form.errorSummary', { one: 'Corectați {n} problemă', few: 'Corectați {n} probleme', other: 'Corectați {n} de probleme' }),
   'form.draftRestored': 'Ciornă nesalvată restaurată', 'form.draftRestoredBody': 'Am păstrat ce ați introdus data trecută pe acest dispozitiv.', 'form.startOver': 'Luați-o de la capăt',
   'form.conflictTitle': 'Această călătorie a fost modificată în altă parte', 'form.conflictBody': 'A fost actualizată în altă filă sau pe alt dispozitiv în timp ce o editați. Încărcați cea mai recentă versiune sau păstrați modificările și salvați peste ea.', 'form.conflictLoad': 'Încărcați cea mai recentă versiune', 'form.conflictKeep': 'Păstrați modificările mele', 'form.deletedTitle': 'Această călătorie a fost ștearsă în altă parte', 'form.deletedBody': 'A fost eliminată în altă filă sau pe alt dispozitiv. La salvare va fi creată din nou cu aceste detalii; itinerariul și cheltuielile ei nu pot fi recuperate.',
-
   'validation.destinationRequired': 'Introduceți o destinație, de exemplu „Lisabona”.', 'validation.destinationShort': 'Destinația trebuie să aibă cel puțin 2 caractere.', 'validation.tooLong': 'Scurtați textul la cel mult {max} caractere.',
   'validation.tripTypeRequired': 'Alegeți un tip de călătorie.', 'validation.startRequired': 'Alegeți o dată.', 'validation.endRequired': 'Alegeți data întoarcerii.', 'validation.dateInvalid': 'Această dată nu există. Verificați ziua și luna.',
   'validation.startPast': 'Această dată este în trecut. Este în regulă dacă înregistrați o călătorie pe care ați făcut-o deja.', 'validation.endBeforeStart': 'Data întoarcerii este înaintea datei plecării. Alegeți o dată de întoarcere ulterioară.',
@@ -79,14 +76,12 @@ export const ui = {
   'validation.activityNameRequired': 'Dați un nume acestei activități.', 'validation.categoryRequired': 'Alegeți o categorie.', 'validation.dayRequired': 'Alegeți o zi din perioada călătoriei.', 'validation.startTimeForEnd': 'Adăugați o oră de început sau eliminați ora de sfârșit.', 'validation.activityEndBeforeStart': 'Ora de sfârșit este înaintea orei de început. Modificați-o sau bifați „Se termină a doua zi”.',
   'validation.kindRequired': 'Alegeți Planificat sau Cheltuit.', 'validation.descriptionRequired': 'Adăugați o scurtă descriere, de exemplu „Taxi până la hotel”.',
   'validation.rate_empty': 'Introduceți un curs.', 'validation.rate_invalid': 'Introduceți cursul folosind cifre, de exemplu 0,85.', 'validation.rate_range': 'Introduceți un curs mai mare decât 0.',
-
   'trips.title': 'Călătoriile mele', 'trips.subtitle': 'Toate călătoriile planificate, într-un singur loc.', 'trips.controls': 'Filtrați și sortați călătoriile', 'trips.filterLabel': 'Afișați', 'trips.all': 'Toate', 'trips.sortLabel': 'Sortați după',
   'trips.sort.newest': 'Cele mai noi', 'trips.sort.oldest': 'Cele mai vechi', 'trips.sort.departure': 'Data plecării', 'trips.sort.destination': 'Destinație (A–Z)',
   ...pl('trips.showing', { one: 'Se afișează {n} călătorie', few: 'Se afișează {n} călătorii', other: 'Se afișează {n} de călătorii' }),
   'trips.emptyTitle': 'Nicio călătorie încă', 'trips.emptyBody': 'Creați o călătorie și va apărea aici, gata de planificat.',
   'trips.noMatchTitle': 'Nicio călătorie nu corespunde filtrului', 'trips.noMatchBody': 'Nu aveți călătorii cu starea „{filter}”.', 'trips.clearFilter': 'Afișați tot',
   'trips.deleteTitle': 'Ștergeți călătoria spre {name}?', 'trips.deleteBody': 'Itinerariul și cheltuielile ei vor fi șterse și ele. Acțiunea nu poate fi anulată.', 'trips.deleteConfirm': 'Ștergeți călătoria', 'trips.deleted': 'Călătoria spre {name} a fost ștearsă', 'trips.deleteFailed': 'Călătoria nu a fost ștearsă.',
-
   'trip.dates': 'Perioada', 'trip.duration': 'Durată', 'trip.travellers': 'Călători', 'trip.budget': 'Buget', 'trip.noBudget': 'Fără buget', 'trip.sample': 'Exemplu',
   'trip.backToTrips': 'Înapoi la Călătoriile mele', 'trip.backToTrip': 'Înapoi la călătorie', 'trip.chooseTrip': 'Călătorie',
   'trip.notFoundTitle': 'Călătoria nu a fost găsită', 'trip.notFoundBody': 'Este posibil să fi fost ștearsă sau ca linkul să fie depășit.',
@@ -97,11 +92,6 @@ export const ui = {
   ...pl('trip.scheduleWarnings', { one: '{n} avertisment de program — deschideți itinerariul pentru a-l verifica.', few: '{n} avertismente de program — deschideți itinerariul pentru a le verifica.', other: '{n} de avertismente de program — deschideți itinerariul pentru a le verifica.' }),
   ...pl('trip.moreItems', { one: '+ încă {n}', few: '+ încă {n}', other: '+ încă {n}' }),
   'trip.noActivities': 'Nicio activitate planificată încă.', 'trip.planItinerary': 'Planificați itinerariul', 'trip.expenses': 'Cheltuieli', 'trip.allExpenses': 'Toate cheltuielile', 'trip.noExpenses': 'Nicio cheltuială înregistrată încă.',
-
-  'assistant.title': 'Asistent de călătorie', 'assistant.phase2': 'Disponibil în Faza 2', 'assistant.available': 'Disponibil',
-  'assistant.body': 'Un singur asistent vă va ajuta să documentați, să planificați și să replanificați această călătorie. Nu este încă conectat, așa că nimic de aici nu este generat sau în timp real.',
-  'assistant.cap1': 'Va propune alternative când un plan nu mai funcționează — de exemplu, o plajă plină, fără șezlonguri libere.', 'assistant.cap2': 'Va verifica programul de funcționare, vremea, aglomerația și timpul de deplasare și va preciza ce informații sunt verificate, estimate sau necunoscute.', 'assistant.cap3': 'Va adapta modificările la buget și la preferințele dumneavoastră și vă va întreba înainte de a schimba ceva.',
-  ...pl('assistant.flagged', { one: '{n} activitate este marcată pentru replanificare și va fi pregătită pentru asistent.', few: '{n} activități sunt marcate pentru replanificare și vor fi pregătite pentru asistent.', other: '{n} de activități sunt marcate pentru replanificare și vor fi pregătite pentru asistent.' }),
 
   'itinerary.title': 'Itinerariu', 'itinerary.subtitle': 'Planificați fiecare zi a unei călătorii.', 'itinerary.noTripsTitle': 'Nicio călătorie de planificat încă', 'itinerary.noTripsBody': 'Creați mai întâi o călătorie, apoi planificați-i zilele aici.',
   'itinerary.add': 'Adăugați o activitate', 'itinerary.addToDay': 'Adăugați în această zi', 'itinerary.addFirst': 'Adăugați prima activitate', 'itinerary.days': 'Zilele călătoriei', 'itinerary.activities': 'Activități, în ordine',
@@ -119,11 +109,10 @@ export const ui = {
   'itinerary.name': 'Numele activității', 'itinerary.category': 'Categorie', 'itinerary.day': 'Ziua', 'itinerary.endsNextDay': 'Se termină a doua zi (de exemplu, o înnoptare)',
   'itinerary.location': 'Locație', 'itinerary.locationPlaceholder': 'Numele locului sau adresa', 'itinerary.coordsSet': 'Pe hartă la {lat}, {lon}.', 'itinerary.coordsNone': 'Nu este încă pe hartă. Alegeți o sugestie sau fixați-o mai târziu pe ecranul Hărți.', 'itinerary.clearCoords': 'Eliminați poziția de pe hartă',
   'itinerary.cost': 'Cost estimat', 'itinerary.costHint': 'Se adaugă la cheltuielile planificate ale călătoriei.', 'itinerary.description': 'Descriere', 'itinerary.notes': 'Note', 'itinerary.notesPlaceholder': 'Cod de rezervare, ce trebuie luat…',
-  'itinerary.replanHint': 'Folosiți această opțiune când ceva nu a mers bine în ziua respectivă. Asistentul de călătorie (Faza 2) vă va ajuta să găsiți o alternativă.', 'itinerary.replanReason': 'Ce nu a mers?', 'itinerary.replanNote': 'Detalii', 'itinerary.replanNotePlaceholder': 'De exemplu: nu mai erau șezlonguri, foarte aglomerat', 'itinerary.replanTitle': 'Replanificați „{name}”', 'itinerary.replanExplain': 'Activitatea rămâne în itinerariu, marcată pentru a putea fi înlocuită. Nimic altceva nu se schimbă.',
+  'itinerary.replanReason': 'Ce nu a mers?', 'itinerary.replanNote': 'Detalii', 'itinerary.replanNotePlaceholder': 'De exemplu: nu mai erau șezlonguri, foarte aglomerat', 'itinerary.replanTitle': 'Replanificați „{name}”', 'itinerary.replanExplain': 'Activitatea rămâne în itinerariu, marcată pentru a putea fi înlocuită. Nimic altceva nu se schimbă.',
   'itinerary.overlapTitle': 'Aceste ore se suprapun', 'itinerary.overlapBody': 'Această activitate se suprapune cu: {list}. Orele nu vor fi modificate automat.', 'itinerary.saveAnyway': 'Salvați oricum', 'itinerary.changeTimes': 'Modificați orele',
   'itinerary.moveTitle': 'Mutați „{name}”', 'itinerary.moveTo': 'Mutați în', 'itinerary.moveHint': 'Își păstrează orele și este plasată în ordine cronologică în noua zi.', 'itinerary.moveConfirm': 'Mutați', 'itinerary.noOtherDays': 'Această călătorie are o singură zi.',
   'warn.overlap': 'Se suprapune cu {name} ({start}–{end})', 'warn.long': 'Durează aproximativ {hours} h — verificați orele', 'warn.mealTime.breakfast': 'Micul dejun începe după ora 12:00', 'warn.mealTime.dinner': 'Cina începe înainte de ora 16:00', 'warn.outsideWindow': 'În afara orelor călătoriei ({start}–{end})', 'warn.tightTransfer': 'Doar {gap} min după {from}; drumul până acolo durează aproximativ {need} min (estimare)', 'warn.packedDay': 'O zi încărcată: aproximativ {hours} h programate',
-
   'budget.title': 'Buget', 'budget.overviewSub': 'Bugete și cheltuieli pentru fiecare călătorie.', 'budget.noTripsTitle': 'Niciun buget încă', 'budget.noTripsBody': 'Creați o călătorie cu buget și urmăriți cheltuielile aici.',
   'budget.totalsByCurrency': 'Bugete planificate, pe monede', 'budget.noMixing': 'Monedele diferite sunt afișate separat, niciodată adunate.', 'budget.byTrip': 'Pe călătorii', 'budget.open': 'Deschideți bugetul', 'budget.spentOf': 'Cheltuit din bugetul pentru {name}',
   'budget.inCurrency': 'în {ccy}', 'budget.total': 'Buget total', 'budget.planned': 'Planificat', 'budget.actual': 'Cheltuit', 'budget.remaining': 'Rămas', 'budget.over': 'Buget depășit cu', 'budget.percentSpent': 'Buget cheltuit', 'budget.spent': 'Cheltuit', 'budget.ofBudget': '{pct} din buget',
@@ -141,18 +130,15 @@ export const ui = {
   'budget.otherCurrencyHint': 'Această cheltuială este în {ccy}. Va fi listată separat până când adăugați un curs de schimb {ccy} → {trip}.',
   'budget.added': 'Cheltuiala „{name}” a fost adăugată', 'budget.updated': 'Cheltuiala „{name}” a fost actualizată', 'budget.deleted': 'Cheltuiala „{name}” a fost ștearsă', 'budget.saveFailed': 'Cheltuiala nu a fost salvată.',
   'budget.deleteTitle': 'Ștergeți „{name}”?', 'budget.deleteBody': 'Această cheltuială va fi eliminată din buget. Acțiunea nu poate fi anulată.', 'budget.deleteConfirm': 'Ștergeți cheltuiala',
-
   'explore.title': 'Explorare', 'explore.subtitle': 'Patruzeci de destinații de pe toate continentele, alese pentru inspirație.', 'explore.searchLabel': 'Căutați destinații', 'explore.searchPlaceholder': 'Căutați după oraș, țară sau obiectiv',
   'explore.categories': 'Categorii', 'explore.region': 'Regiune', 'explore.allRegions': 'Toate regiunile', 'explore.bestMonth': 'Recomandat în', 'explore.anyMonth': 'Orice lună', 'explore.clear': 'Ștergeți filtrele',
   ...pl('explore.results', { one: '{n} destinație', few: '{n} destinații', other: '{n} de destinații' }),
   'explore.noResultsTitle': 'Nicio destinație corespunzătoare', 'explore.noResultsBody': 'Încercați altă căutare sau eliminați unele filtre.',
   'explore.loadErrorTitle': 'Destinațiile nu au putut fi încărcate', 'explore.loadErrorBody': 'Verificați conexiunea și încercați din nou.',
-  'explore.noPricesNote': 'Ready to Go nu afișează prețuri sau disponibilitate, deoarece acestea se schimbă constant. Verificările în timp real vor veni odată cu asistentul de călătorie.',
   'explore.backToResults': 'Înapoi la rezultate', 'explore.notFoundTitle': 'Destinația nu a fost găsită', 'explore.notFoundBody': 'Această destinație nu se află în catalog.', 'explore.photoAlt': 'Imagine din {city}',
   'explore.planHere': 'Planificați o călătorie aici', 'explore.showOnMap': 'Afișați pe hartă', 'explore.about': 'Despre', 'explore.highlights': 'Puncte de interes', 'explore.facts': 'Bine de știut',
   'explore.localTime': 'Ora locală', 'explore.sameTime': 'Aceeași oră ca la dumneavoastră', 'explore.ahead': 'Cu {h} h înaintea dumneavoastră', 'explore.behind': 'Cu {h} h în urma dumneavoastră', 'explore.country': 'Țară', 'explore.currency': 'Monedă', 'explore.languages': 'Limbi', 'explore.coordinates': 'Coordonate',
   'explore.bestTime': 'Luni recomandate adesea', 'explore.recommended': 'recomandată adesea', 'explore.notRecommended': 'recomandată mai rar', 'explore.bestTimeNote': 'Indicații generale bazate pe sezoanele obișnuite, nu o prognoză.',
-
   'map.title': 'Hărți', 'map.subtitle': 'Călătoriile și destinațiile dumneavoastră pe harta lumii.', 'map.aria': 'Harta lumii. Trageți pentru a o deplasa, derulați sau ciupiți pentru zoom.',
   'map.keys': 'Tastatură: plus și minus pentru zoom, tastele săgeată pentru deplasare, 0 pentru resetare.', 'map.controls': 'Comenzile hărții', 'map.zoomIn': 'Mărire', 'map.zoomOut': 'Micșorare', 'map.reset': 'Afișați întreaga lume',
   'map.limitTitle': 'Hartă a lumii offline', 'map.limitBody': 'Această hartă afișează doar contururile țărilor. Detaliile străzilor, căutarea locurilor și indicațiile de navigare necesită un furnizor de hărți, planificat pentru Faza 2. Distanțele sunt estimări în linie dreaptă.',
@@ -163,7 +149,6 @@ export const ui = {
   'map.withoutCoords': 'Încă nu sunt pe hartă', 'map.pinIt': 'Fixați pe hartă', 'map.pinTitle': 'Fixați „{name}”', 'map.pinBody': 'Faceți clic sau atingeți harta în locul respectiv. Apăsați Esc pentru a anula.', 'map.pinned': 'Poziția pentru „{name}” a fost salvată: {lat}, {lon}', 'map.pinFailed': 'Poziția nu a fost salvată.',
   'map.kind.dest': 'Destinație recomandată', 'map.kind.trip': 'Călătorie', 'map.kind.stop': 'Oprire din itinerariu', 'map.viewDestination': 'Vedeți destinația', 'map.showItinerary': 'Afișați itinerariul', 'map.stopN': 'oprirea {n}', 'map.toNext': 'Următoarea: {name}, la {dist} (în linie dreaptă)',
   'maps.noTripsTitle': 'Nicio călătorie pe hartă încă', 'maps.noTripsBody': 'Creați o călătorie pentru a o vedea aici.',
-
   'settings.title': 'Setări', 'settings.subtitle': 'Limbă, formate, aspect, preferințe de călătorie și datele dumneavoastră.',
   'settings.saving': 'Se salvează…', 'settings.saved': 'Salvat', 'settings.saveFailed': 'Nesalvat.', 'settings.langLoadFailed': 'Limba aleasă nu a putut fi încărcată.',
   'settings.language': 'Limbă', 'settings.languageSub': 'Întreaga aplicație își schimbă limba. Araba și ebraica folosesc aspectul de la dreapta la stânga.', 'settings.translationNote': 'Traducerile au fost realizate cu ajutorul AI și nu au fost încă verificate de vorbitori nativi.',
@@ -172,7 +157,7 @@ export const ui = {
   'settings.dateFormat': 'Formatul datei', 'settings.date.locale': 'Implicit pentru limbă', 'settings.date.dmy': 'Zi/Lună/An', 'settings.date.mdy': 'Lună/Zi/An', 'settings.date.ymd': 'An-Lună-Zi', 'settings.date.long': 'Lung',
   'settings.timeFormat': 'Formatul orei', 'settings.time.locale': 'Implicit', 'settings.time.24h': '24 de ore', 'settings.time.12h': '12 ore', 'settings.preview': 'Previzualizare',
   'settings.appearance': 'Aspect', 'settings.theme': 'Temă', 'settings.theme.system': 'Sistem', 'settings.theme.light': 'Luminoasă', 'settings.theme.dark': 'Întunecată', 'settings.themeHint': '„Sistem” urmează tema dispozitivului sau pe cea din Claude.',
-  'settings.travelPrefs': 'Preferințe de călătorie', 'settings.travelPrefsSub': 'Folosite pentru a precompleta călătoriile noi și, mai târziu, de asistentul de călătorie.',
+  'settings.travelPrefs': 'Preferințe de călătorie',
   'settings.pace': 'Ritm preferat', 'settings.budgetStyle': 'Stil de buget', 'settings.food': 'Preferințe culinare', 'settings.foodNotes': 'Alergii și alte note despre mâncare', 'settings.accommodation': 'Cazare', 'settings.accessibility': 'Accesibilitate', 'settings.accessibilityNotes': 'Alte nevoi de accesibilitate', 'settings.activities': 'Activități preferate', 'settings.crowds': 'Aglomerație',
   'settings.prefsUse': 'Călătoriile noi pornesc cu stilurile de călătorie și cerințele corespunzătoare. Le puteți schimba pentru fiecare călătorie.',
   'pref.pace.relaxed': 'Relaxat', 'pref.pace.balanced': 'Echilibrat', 'pref.pace.packed': 'Intens',
@@ -187,9 +172,8 @@ export const ui = {
   'settings.import': 'Importați date', 'settings.importPreview': 'Gata de import', 'settings.importSummary': 'Călătorii noi: {n}. Deja salvate, omise: {skip}. Ilizibile, omise: {bad}.', ...pl('settings.importConfirm', { one: 'Importați {n} călătorie', few: 'Importați {n} călătorii', other: 'Importați {n} de călătorii' }), ...pl('settings.imported', { one: '{n} călătorie importată', few: '{n} călătorii importate', other: '{n} de călătorii importate' }), 'settings.importFailed': 'Importul s-a oprit.', 'settings.importInvalid': 'Acest fișier nu poate fi importat',
   'settings.importReason.not_json': 'Nu este un fișier JSON valid.', 'settings.importReason.not_ours': 'Nu este un export Ready to Go.', 'settings.importReason.too_big': 'Depășește 5 MB.',
   'settings.deleteAll': 'Ștergeți toate datele', 'settings.deleteAllTitle': 'Ștergeți toate călătoriile?', ...pl('settings.deleteAllBody', { one: 'Această acțiune șterge definitiv {n} călătorie, cu itinerariul și cheltuielile ei. Setările sunt păstrate.', few: 'Această acțiune șterge definitiv {n} călătorii, cu itinerariile și cheltuielile lor. Setările sunt păstrate.', other: 'Această acțiune șterge definitiv {n} de călătorii, cu itinerariile și cheltuielile lor. Setările sunt păstrate.' }), 'settings.deleteWord': 'ȘTERGE', 'settings.deletedAll': 'Toate călătoriile au fost șterse', 'settings.deleteAllFailed': 'Nu s-a putut șterge tot.',
-  'settings.about': 'Despre', 'settings.version': 'Versiune', 'settings.phase1': 'Fundația din Faza 1', 'settings.aboutBody': 'Faza 1 a Ready to Go acoperă planificarea, itinerariile, bugetele, explorarea și hărțile. Asistentul de călătorie AI sosește în Faza 2. Nimic din această versiune nu este generat de AI sau preluat în timp real.',
+  'settings.about': 'Despre', 'settings.version': 'Versiune',
   'samples.load': 'Explorați cu exemple de călătorii', 'samples.loaded': 'Exemple de călătorii adăugate — sunt marcate „Exemplu”', 'samples.remove': 'Eliminați exemplele de călătorii', 'samples.removed': 'Exemplele de călătorii au fost eliminate',
-
   'storage.account.short': 'Salvat în cont', 'storage.account.title': 'Salvat în contul dumneavoastră claude.ai', 'storage.account.body': 'Călătoriile sunt stocate privat, doar pentru dumneavoastră, împreună cu acest artifact, așa că se păstrează după reîmprospătare și apar pe celelalte dispozitive. Alte persoane care îl deschid nu le pot vedea.',
   'storage.local.short': 'Salvat în acest browser', 'storage.local.title': 'Salvat doar în acest browser', 'storage.local.body': 'Călătoriile se păstrează pe acest dispozitiv după reîmprospătare, dar nu sunt sincronizate nicăieri. Ștergerea datelor browserului le elimină — folosiți Exportul pentru a păstra o copie de rezervă.',
   'storage.memory.short': 'Nesalvat', 'storage.memory.title': 'Stocare indisponibilă — modificările se vor pierde', 'storage.memory.body': 'Acest browser nu permite aplicației să salveze nimic. Călătoriile vor dispărea când închideți pagina. Exportați pentru a păstra o copie.',
@@ -201,7 +185,6 @@ export const ui = {
   'storage.loadError.title': 'Călătoriile nu au putut fi încărcate', 'storage.loadError.body': 'Ceva a împiedicat încărcarea datelor salvate. Nu a fost șters nimic.',
   'storage.corrupt.title': 'Datele salvate nu au putut fi citite', 'storage.corrupt.body': 'Călătoriile stocate în acest browser par deteriorate. A fost păstrată o copie de rezervă. Încercați din nou sau începeți de la zero.', 'storage.corrupt.reset': 'Începeți de la zero', 'storage.corrupt.resetTitle': 'Începeți cu stocarea goală?', 'storage.corrupt.resetBody': 'Datele ilizibile rămân într-o copie de rezervă în acest browser. Aplicația va porni goală.',
   'storage.error.unavailable': 'Conexiunea la stocare a eșuat. Încercați din nou.', 'storage.error.busy': 'Stocarea este ocupată acum. Așteptați puțin și încercați din nou.', 'storage.error.not_allowed': 'Nivelul de acces nu permite salvarea aici.', 'storage.error.revoked': 'Accesul la stocare a fost retras. Reîncărcați pagina.', 'storage.error.quota_exceeded': 'Stocarea este plină. Ștergeți câteva călătorii sau cheltuieli, apoi încercați din nou.', 'storage.error.too_large': 'Această călătorie are prea multe date pentru a fi salvată. Eliminați câteva activități sau cheltuieli.', 'storage.error.corrupt': 'Datele salvate nu au putut fi citite.', 'storage.error.timeout': 'Stocarea a răspuns prea greu.',
-
   'credits.title': 'Credite', 'credits.subtitle': 'Fotografii și date folosite în Ready to Go.', 'credits.data': 'Date', 'credits.geonames': 'numele și coordonatele orașelor', 'credits.via': 'prin', 'credits.naturalEarth': 'contururile țărilor', 'credits.publicDomain': 'domeniu public',
   'credits.photos': 'Fotografii', 'credits.photosNote': 'Toate fotografiile provin de pe Wikimedia Commons, sub licențe libere, și au fost decupate și redimensionate.', 'credits.place': 'Loc', 'credits.photographer': 'Fotograf', 'credits.licence': 'Licență', 'credits.source': 'Sursă',
   'notFound.title': 'Pagina nu a fost găsită', 'notFound.heading': 'Nu am găsit această pagină', 'notFound.body': 'Este posibil ca linkul să fie depășit. Reveniți la pagina principală sau la călătoriile dumneavoastră.', 'notFound.home': 'Pagina principală',

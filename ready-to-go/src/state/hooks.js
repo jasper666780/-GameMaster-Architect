@@ -14,10 +14,15 @@ export function useStore(selector, eq = shallowEqual) {
   const [, force] = useReducer(x => x + 1, 0);
   const sel = useRef(selector); sel.current = selector;
   const val = useRef(); val.current = selector(getState());
-  useEffect(() => subscribe(() => {
-    const v = sel.current(getState());
-    if (!eq(v, val.current)) { val.current = v; force(); }
-  }), []);
+  useEffect(() => {
+    const check = () => {
+      const v = sel.current(getState());
+      if (!eq(v, val.current)) { val.current = v; force(); }
+    };
+    const off = subscribe(check);
+    check(); // a change between this render and subscribing would otherwise be missed
+    return off;
+  }, []);
   return val.current;
 }
 /** Re-render on language change; returns t. */

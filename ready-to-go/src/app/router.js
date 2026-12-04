@@ -5,10 +5,10 @@ import { getState, setState } from '../state/store.js';
 import { confirmDialog } from '../state/ui.js';
 import { t } from '../i18n/engine.js';
 
-const SIMPLE = ['home', 'create', 'trips', 'itinerary', 'explore', 'maps', 'budget', 'preferences', 'credits'];
-const WITH_ID = ['edit', 'trip', 'itinerary', 'budget', 'maps', 'destination'];
+const SIMPLE = ['home', 'create', 'trips', 'itinerary', 'explore', 'maps', 'budget', 'assistant', 'preferences', 'credits'];
+const WITH_ID = ['edit', 'trip', 'itinerary', 'budget', 'maps', 'destination', 'assistant'];
 /** Top-level navigation section for each route (drives the active nav item). */
-export const SECTION = { home: 'home', create: 'create', edit: 'trips', trips: 'trips', trip: 'trips', itinerary: 'itinerary', explore: 'explore', destination: 'explore', maps: 'maps', budget: 'budget', preferences: 'preferences', credits: 'preferences', notfound: null };
+export const SECTION = { home: 'home', create: 'create', edit: 'trips', trips: 'trips', trip: 'trips', itinerary: 'itinerary', explore: 'explore', destination: 'explore', maps: 'maps', budget: 'budget', assistant: 'assistant', preferences: 'preferences', credits: 'preferences', notfound: null };
 
 export function parseHash(hash) {
   const h = String(hash || '').replace(/^#/, '');

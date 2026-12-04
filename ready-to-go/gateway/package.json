@@ -1,0 +1,16 @@
+{
+  "name": "ready-to-go-ai-gateway",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MCP gateway that lets the Ready to Go artifact reach an OpenAI-compatible model without exposing the API key",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/local.mjs",
+    "test": "node --test test/*.test.mjs",
+    "deploy": "npx wrangler deploy"
+  },
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2"
+  }
+}

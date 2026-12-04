@@ -153,7 +153,7 @@ function Details({ id }) {
           ) : <div class="inline-empty-sm"><p>{t('trip.noExpenses')}</p><LinkButton href={`#budget-${id}`} variant="secondary" size="sm" icon="plus" onClick={go(`#budget-${id}`)}>{t('budget.addExpense')}</LinkButton></div>}
         </section>
 
-        <AssistantCard flagged={flagged.length} />
+        <AssistantCard tripId={id} flagged={flagged.length} />
       </div>
     </>
   );

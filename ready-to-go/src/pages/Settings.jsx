@@ -7,7 +7,9 @@ import { Icon } from '../components/Icon.jsx';
 import { LANGUAGES } from '../i18n/languages.js';
 import { CurrencyOptions } from '../data/currencies.jsx';
 import { DATE_FORMATS, TIME_FORMATS, THEMES, UNITS, PACES, BUDGET_STYLES, FOOD_PREFS, ACCOMMODATION_PREFS, ACCESSIBILITY_PREFS, ACTIVITY_PREFS, CROWD_PREFS } from '../settings/defaults.js';
-import { saveSettings, exportData, inspectImport, importTrips, deleteAllData } from '../state/actions.js';
+import { saveSettings, exportData, inspectImport, importTrips, deleteAllData, clearConversations } from '../state/actions.js';
+import { getAssistant } from '../ai/provider.js';
+import { AI_SERVER, SEARCH_SERVER } from '../ai/contracts.js';
 import { loadSamples, removeSamples } from '../state/samples.js';
 import { confirmDialog, toast } from '../state/ui.js';
 import { storageErrorText } from '../state/selectors.js';
@@ -74,6 +76,7 @@ function SettingsInner() {
   const t = useT();
   const s = useStore(st => ({ v: st.settings })).v;
   const langStatus = useStore(st => ({ v: st.ui.langStatus })).v;
+  const aiState = useStore(st => ({ v: st.assistant?.ai?.state || 'checking' })).v;
   const [langS, saveLangRaw, retryLang] = useSaver();
   // Keep the chosen language selected while its file loads (instead of snapping back).
   const [pendingLang, setPendingLang] = useState(null);
@@ -151,18 +154,56 @@ function SettingsInner() {
         <p class="small-note"><Icon name="info" size={14} />{t('settings.prefsUse')}</p>
       </Section>
 
+      <AssistantSection />
+
       <DataSection />
 
       <section class="card settings-section" aria-labelledby="about-h">
         <h2 id="about-h" class="card-title"><Icon name="info" />{t('settings.about')}</h2>
         <dl class="kv">
           <div><dt>{t('settings.version')}</dt><dd>1.0 · {t('settings.phase1')}</dd></div>
-          <div><dt>{t('assistant.title')}</dt><dd>{t('assistant.phase2')}</dd></div>
+          <div><dt>{t('assistant.title')}</dt><dd>{t(`assistant.state.${aiState}`)}</dd></div>
         </dl>
         <p class="small-note">{t('settings.aboutBody')}</p>
         <LinkButton href="#credits" variant="secondary" icon="image" onClick={e => { e.preventDefault(); navigate('#credits'); }}>{t('credits.title')}</LinkButton>
       </section>
     </div>
+  );
+}
+
+function AssistantSection() {
+  const t = useT();
+  const conn = useStore(st => ({ v: st.assistant })).v;
+  const chats = useStore(st => ({ v: st.chats })).v;
+  const runs = useStore(st => ({ v: st.assistantRuns })).v;
+  const [busy, setBusy] = useState(null);
+  const count = Object.values(chats || {}).filter(c => c?.messages?.length).length;
+  const ai = conn.ai?.state || 'checking', search = conn.search?.state || 'checking';
+  const tone = s => (s === 'ready' ? 'ok' : s === 'checking' ? 'muted' : 'warn');
+  const check = async () => { setBusy('check'); try { await getAssistant().refresh?.(); } finally { setBusy(null); } };
+  const clear = async () => {
+    if (!(await confirmDialog({ title: t('settings.clearChatsTitle'), body: t('settings.clearChatsBody'), confirmLabel: t('settings.clearChats') }))) return;
+    setBusy('clear');
+    try { const n = await clearConversations(); toast(t('settings.clearChatsDone', { count: n, n })); }
+    catch (e) { toast(storageErrorText(e), 'error'); }
+    finally { setBusy(null); }
+  };
+  return (
+    <Section id="assistant" icon="sparkle" title={t('settings.assistant')} sub={t('settings.assistantSub')}>
+      <dl class="kv">
+        <div><dt>{t('settings.aiConn', { name: AI_SERVER })}</dt><dd><Badge tone={tone(ai)}>{t(`assistant.state.${ai}`)}</Badge>{ai === 'ready' && conn.ai.model ? <span class="small-note"> {t('assistant.model', { model: conn.ai.model })}</span> : null}</dd></div>
+        <div><dt>{t('settings.searchConn', { search: SEARCH_SERVER })}</dt><dd><Badge tone={tone(search)}>{t(`assistant.state.${search}`)}</Badge></dd></div>
+      </dl>
+      <p class="small-note"><Icon name="info" size={14} />{t('assistant.privacyBody', { name: AI_SERVER, search: SEARCH_SERVER })}</p>
+      <div class="data-actions">
+        <Button variant="secondary" icon="refresh" busy={busy === 'check'} onClick={check}>{t('assistant.conn.checkAgain')}</Button>
+        <LinkButton href="#assistant" variant="secondary" icon="sparkle" onClick={e => { e.preventDefault(); navigate('#assistant'); }}>{t('assistant.open')}</LinkButton>
+      </div>
+      <div class="data-actions">
+        <span class="small-note">{t('settings.chatCount', { count, n: count })}</span>
+        <Button variant="danger" icon="trash" busy={busy === 'clear'} disabled={!count || Object.keys(runs || {}).length > 0} onClick={clear} id="clear-chats">{t('settings.clearChats')}</Button>
+      </div>
+    </Section>
   );
 }
 

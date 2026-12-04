@@ -17,6 +17,7 @@ import { getIntlLocale } from '../i18n/engine.js';
 import { navigate } from '../app/router.js';
 import { sortTrips, tripStatus } from '../domain/trips.js';
 import { tripDatesText, StatusBadge } from '../components/TripCard.jsx';
+import { setAssistantPrompt } from '../ai/agent/session.js';
 
 const go = h => e => { e.preventDefault(); navigate(h); };
 
@@ -183,7 +184,9 @@ function TripBudget({ id }) {
       <PageHeader
         back={<BackLink href={`#trip-${id}`} onClick={go(`#trip-${id}`)}>{t('trip.backToTrip')}</BackLink>}
         title={t('budget.title')} subtitle={<><bdi>{trip.destination.name}</bdi> · {t('budget.inCurrency', { ccy })}</>}
-        actions={<><TripSelect section="budget" value={id} /><Button variant="primary" icon="plus" onClick={() => setEditing({ expense: null })} id="add-expense">{t('budget.addExpense')}</Button></>} />
+        actions={<><TripSelect section="budget" value={id} />
+          <Button variant="secondary" icon="sparkle" id="ask-budget" onClick={() => { setAssistantPrompt({ tripId: id, text: t('assistant.prompt.budget') }); navigate(`#assistant-${id}`); }}>{t('assistant.askBudget')}</Button>
+          <Button variant="primary" icon="plus" onClick={() => setEditing({ expense: null })} id="add-expense">{t('budget.addExpense')}</Button></>} />
 
       <div class="tiles tiles-5" data-testid="budget-tiles">
         <div class="tile card"><span class="tile-label">{t('budget.total')}</span><span class="tile-value" data-v="budget">{hasBudget ? money(s.budgetMinor, ccy) : '—'}</span>{!hasBudget && <a class="tile-sub link" href={`#edit-${id}`} onClick={go(`#edit-${id}`)}>{t('trip.addBudget')}</a>}</div>

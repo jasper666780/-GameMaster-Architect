@@ -16,6 +16,8 @@ import { formatDate, formatTime, formatWeekday, money, formatDateRange } from '.
 import { navigate } from '../app/router.js';
 import { tripDatesText } from '../components/TripCard.jsx';
 import { todayISO } from '../domain/dates.js';
+import { scheduleWarningText } from '../components/warnings.js';
+import { setAssistantPrompt } from '../ai/agent/session.js';
 
 export function Itinerary({ params }) {
   const t = useT();
@@ -28,22 +30,14 @@ export function Itinerary({ params }) {
   );
 }
 
+// Activities replaced by an assistant suggestion stay visible but no longer count in checks.
+const live = items => items.filter(a => a.status !== 'replaced');
+
 const keepKey = (id, date) => `rtg:keep-order:${id}:${date}`;
 const getKeep = (id, date) => { try { return localStorage.getItem(keepKey(id, date)) === '1'; } catch { return false; } };
 const setKeep = (id, date) => { try { localStorage.setItem(keepKey(id, date), '1'); } catch { /* optional */ } };
 
-function warningText(t, w, settings) {
-  const p = w.params || {};
-  switch (w.type) {
-    case 'overlap': return t('warn.overlap', { name: p.name, start: formatTime(p.start, settings), end: formatTime(p.end, settings) });
-    case 'long': return t('warn.long', { hours: p.hours });
-    case 'mealTime': return t(`warn.mealTime.${p.meal}`);
-    case 'outsideWindow': return t('warn.outsideWindow', { start: formatTime(p.start, settings), end: formatTime(p.end, settings) });
-    case 'tightTransfer': return t('warn.tightTransfer', { from: p.from, gap: p.gap, need: p.need });
-    case 'packedDay': return t('warn.packedDay', { hours: p.hours });
-    default: return w.type;
-  }
-}
+const warningText = scheduleWarningText;
 
 function ItineraryEditor({ id }) {
   const t = useT();
@@ -67,7 +61,7 @@ function ItineraryEditor({ id }) {
 
   const day = grouped.days.find(d => d.date === sel) || grouped.days[0];
   const dayIdx = grouped.days.indexOf(day);
-  const checks = checkDay(day?.items || [], { trip });
+  const checks = checkDay(live(day?.items || []), { trip });
   const commit = async (next, msg, detail) => {
     if (busy) return false;
     setBusy(true);
@@ -79,11 +73,17 @@ function ItineraryEditor({ id }) {
     if (!(await confirmDialog({ title: t('itinerary.deleteTitle', { name: a.name }), body: t('itinerary.deleteBody'), confirmLabel: t('itinerary.deleteConfirm') }))) return;
     commit(removeActivity(acts, a.id), t('itinerary.deleted', { name: a.name }));
   };
+  const askReplan = a => {
+    const reason = t(`replan.${a.replanReason || 'other'}`);
+    const params = { name: a.name, date: formatDate(a.date, settings), reason, note: a.replanNote };
+    setAssistantPrompt({ tripId: id, text: t(a.replanNote ? 'assistant.prompt.replanNote' : 'assistant.prompt.replan', params) });
+    navigate(`#assistant-${id}`);
+  };
   const reorder = (from, to) => commit(reorderWithinDay(acts, day.date, from, to), t('itinerary.moved', { name: day.items[from].name, pos: to + 1 }));
   const dayLabel = (d, i) => (isDayTrip(trip) ? t('itinerary.theDay') : t('itinerary.dayN', { n: i + 1 }));
   const dayCost = {};
-  for (const a of day?.items || []) if (a.estCost?.amountMinor) dayCost[a.estCost.currency] = (dayCost[a.estCost.currency] || 0) + a.estCost.amountMinor;
-  const chrono = day ? isChronological(day.items) : true;
+  for (const a of live(day?.items || [])) if (a.estCost?.amountMinor) dayCost[a.estCost.currency] = (dayCost[a.estCost.currency] || 0) + a.estCost.amountMinor;
+  const chrono = day ? isChronological(live(day.items)) : true;
 
   return (
     <div class="page-inner">
@@ -96,7 +96,7 @@ function ItineraryEditor({ id }) {
       {!isDayTrip(trip) && (
         <div class="day-strip" role="tablist" aria-label={t('itinerary.days')}>
           {grouped.days.map((d, i) => {
-            const c = checkDay(d.items, { trip });
+            const c = checkDay(live(d.items), { trip });
             const warn = Object.keys(c.byActivity).length + c.day.length;
             return (
               <button key={d.date} role="tab" type="button" aria-selected={d.date === day?.date ? 'true' : 'false'} aria-controls="day-panel" id={`daytab-${d.date}`} class={`day-chip${d.date === day?.date ? ' is-on' : ''}`} onClick={() => setSel(d.date)} data-day={d.date}
@@ -133,6 +133,7 @@ function ItineraryEditor({ id }) {
           {day.items.length ? (
             <DayList items={day.items} checks={checks} settings={settings} busy={busy} t={t} onReorder={reorder}
               onEdit={a => setEditing({ activity: a, date: a.date })} onDelete={del} onMove={a => setMoving(a)} onReplan={a => setReplan(a)}
+              onAskReplan={askReplan} acts={acts}
               onClearFlag={a => commit(acts.map(x => x.id === a.id ? { ...x, status: 'planned', replanReason: null, replanNote: '' } : x), t('itinerary.flagCleared', { name: a.name }))}
               warningText={w => warningText(t, w, settings)} />
           ) : (
@@ -167,7 +168,7 @@ function ItineraryEditor({ id }) {
   );
 }
 
-function DayList({ items, checks, settings, busy, t, onReorder, onEdit, onDelete, onMove, onReplan, onClearFlag, warningText }) {
+function DayList({ items, checks, settings, busy, t, onReorder, onEdit, onDelete, onMove, onReplan, onClearFlag, onAskReplan, acts, warningText }) {
   const listRef = useRef(null);
   const [drag, setDrag] = useState(null); // {from, over, dy}
   const start = (e, i) => {
@@ -204,7 +205,7 @@ function DayList({ items, checks, settings, busy, t, onReorder, onEdit, onDelete
           else if (drag.from > drag.over && i < drag.from && i >= drag.over) style = { transform: `translateY(${drag.rows[drag.from].height + 12}px)` };
         }
         return (
-          <li key={a.id} class={`activity${warns.length ? ' has-warn' : ''}${a.status === 'needs_replan' ? ' is-flagged' : ''}${drag?.from === i ? ' is-lifted' : ''}`} style={style} data-activity={a.id}>
+          <li key={a.id} class={`activity${warns.length ? ' has-warn' : ''}${a.status === 'needs_replan' ? ' is-flagged' : ''}${a.status === 'replaced' ? ' is-replaced' : ''}${drag?.from === i ? ' is-lifted' : ''}`} style={style} data-activity={a.id}>
             <button type="button" class="drag-handle" aria-label={t('itinerary.reorderHandle', { name: a.name })} title={t('itinerary.reorderHint')} disabled={busy}
               onPointerDown={e => start(e, i)}
               onKeyDown={e => { if (e.key === 'ArrowUp' && i > 0) { e.preventDefault(); onReorder(i, i - 1); } if (e.key === 'ArrowDown' && i < items.length - 1) { e.preventDefault(); onReorder(i, i + 1); } }}>
@@ -228,19 +229,24 @@ function DayList({ items, checks, settings, busy, t, onReorder, onEdit, onDelete
             </button>
             <div class="act-side">
               {a.status === 'needs_replan' && <Badge tone="warn" icon="flag">{t('itinerary.needsReplan')}</Badge>}
+              {a.status === 'replaced' && <Badge tone="muted" icon="refresh">{t('assistant.replaced')}</Badge>}
+              {a.provenance?.source === 'assistant' && a.status !== 'replaced' && <Badge tone="info" icon="sparkle">{t('assistant.fromAssistant')}</Badge>}
               <Menu label={t('itinerary.actionsFor', { name: a.name })} items={[
                 { label: t('actions.edit'), icon: 'edit', onSelect: () => onEdit(a) },
                 { label: t('itinerary.moveUp'), icon: 'up', disabled: i === 0 || busy, onSelect: () => onReorder(i, i - 1) },
                 { label: t('itinerary.moveDown'), icon: 'down', disabled: i === items.length - 1 || busy, onSelect: () => onReorder(i, i + 1) },
                 { label: t('itinerary.moveToDay'), icon: 'calendar', onSelect: () => onMove(a) },
-                a.status === 'needs_replan' ? { label: t('itinerary.clearFlag'), icon: 'check', onSelect: () => onClearFlag(a) } : { label: t('itinerary.markReplan'), icon: 'flag', onSelect: () => onReplan(a) },
+                a.status === 'replaced' ? null : a.status === 'needs_replan' ? { label: t('itinerary.clearFlag'), icon: 'check', onSelect: () => onClearFlag(a) } : { label: t('itinerary.markReplan'), icon: 'flag', onSelect: () => onReplan(a) },
+                a.status === 'needs_replan' ? { label: t('assistant.askReplan'), icon: 'sparkle', onSelect: () => onAskReplan(a) } : null,
                 { separator: true },
                 { label: t('actions.delete'), icon: 'trash', danger: true, onSelect: () => onDelete(a) },
-              ]} />
+              ].filter(Boolean)} />
             </div>
-            {(warns.length > 0 || (a.status === 'needs_replan' && (a.replanReason || a.replanNote))) && (
+            {a.status === 'replaced' && a.replacedBy && (() => { const by = acts.find(x => x.id === a.replacedBy); return by ? <p class="act-replaced-by"><Icon name="refresh" size={14} />{t('assistant.replacedBy', { name: by.name })}</p> : null; })()}
+            {(warns.length > 0 || a.status === 'needs_replan') && (
               <ul class="act-warnings">
-                {a.status === 'needs_replan' && <li class="is-flag"><Icon name="flag" size={14} />{t(`replan.${a.replanReason || 'other'}`)}{a.replanNote ? ` — ${a.replanNote}` : ''}</li>}
+                {a.status === 'needs_replan' && <li class="is-flag"><Icon name="flag" size={14} /><span>{t(`replan.${a.replanReason || 'other'}`)}{a.replanNote ? ` — ${a.replanNote}` : ''}</span>
+                  <Button size="sm" variant="secondary" icon="sparkle" class="act-ask" onClick={() => onAskReplan(a)}>{t('assistant.askReplan')}</Button></li>}
                 {warns.map((w, k) => <li key={k}><Icon name="alert" size={14} />{warningText(w)}</li>)}
               </ul>
             )}

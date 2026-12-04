@@ -16,9 +16,10 @@ import { DestinationDetail } from '../pages/DestinationDetail.jsx';
 import { Maps } from '../pages/Maps.jsx';
 import { Settings } from '../pages/Settings.jsx';
 import { Credits } from '../pages/Credits.jsx';
+import { Assistant } from '../pages/Assistant.jsx';
 import { NotFound } from '../pages/NotFound.jsx';
 
-const PAGES = { home: Home, create: TripForm, edit: TripForm, trips: MyTrips, trip: TripDetails, itinerary: Itinerary, budget: Budget, explore: Explore, destination: DestinationDetail, maps: Maps, preferences: Settings, credits: Credits, notfound: NotFound };
+const PAGES = { home: Home, create: TripForm, edit: TripForm, trips: MyTrips, trip: TripDetails, itinerary: Itinerary, budget: Budget, explore: Explore, destination: DestinationDetail, maps: Maps, assistant: Assistant, preferences: Settings, credits: Credits, notfound: NotFound };
 
 function useTheme() {
   const theme = useStore(s => ({ v: s.settings.theme })).v;

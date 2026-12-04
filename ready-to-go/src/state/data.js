@@ -20,7 +20,7 @@ function applyDocs(docs, { definitive }) {
   setState(s => ({
     ...s,
     docs,
-    trips: parsed.trips, itins: parsed.itins, expenses: parsed.expenses,
+    trips: parsed.trips, itins: parsed.itins, expenses: parsed.expenses, chats: parsed.chats, revs: parsed.revs,
     settings: parsed.settings ? normalizeSettings(parsed.settings, s.settings.language) : s.settings,
     settingsSaved: !!parsed.settings || s.settingsSaved,
     boot: definitive ? { status: 'ready', error: null, slow: false, stale: false } : { ...s.boot, status: 'ready', stale: true },

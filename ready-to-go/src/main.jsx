@@ -10,6 +10,16 @@ import { boot, switchLanguage } from './state/data.js';
 import { setState } from './state/store.js';
 import { detectLanguage, LANGUAGE_CODES } from './i18n/languages.js';
 import { applyDocumentLanguage } from './i18n/engine.js';
+import { createGatewayProvider } from './ai/providers/gateway.js';
+import { setAssistantProvider } from './ai/provider.js';
+
+// The travel assistant: reached through the viewer's own claude.ai connectors. The
+// connection check never asks for permission by itself; that waits for a click.
+function installAssistant() {
+  const provider = createGatewayProvider({ onChange: c => setState(s => ({ ...s, assistant: c })) });
+  setAssistantProvider(provider);
+  provider.refresh().catch(() => { /* refresh reports its own state */ });
+}
 
 async function start() {
   let lang = null;
@@ -25,5 +35,6 @@ async function start() {
   const modal = document.createElement('div'); modal.id = 'modal-root'; document.body.appendChild(modal);
   render(<App />, root);
   boot();
+  installAssistant();
 }
 start();

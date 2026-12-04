@@ -45,12 +45,34 @@ const MOCK = () => {
     },
     doc(p) { const i = p.lastIndexOf('/'); return this.collection(p.slice(0, i)).doc(p.slice(i + 1)); },
   };
+  // Stand-in for the `mcp` capability: answers come from MockStore.mcp in Node; a
+  // rejection carries the platform's error shape ({code, retryable, result}).
+  const viaNode = async (...a) => { const r = await call('mcp', ...a); if (r && r.error) throw r.error; return r?.value; };
+  const mcp = Object.freeze({
+    listTools: () => viaNode('listTools'),
+    describeTool: (server, tool) => viaNode('describeTool', server, tool),
+    callTool: (server, tool, input, opts = {}) => {
+      const signal = opts.signal;
+      if (signal?.aborted) return Promise.reject({ code: 'cancelled' });
+      return new Promise((resolve, reject) => {
+        signal?.addEventListener?.('abort', () => reject({ code: 'cancelled' }), { once: true });
+        viaNode('callTool', server, tool, JSON.parse(JSON.stringify(input ?? {}))).then(resolve, reject);
+      });
+    },
+  });
+  const perms = Object.freeze({
+    state: name => viaNode('permState', name),
+    request: names => viaNode('permRequest', names),
+    manage: () => viaNode('permManage'),
+  });
   window.claude = Object.freeze({
     use: async (name) => {
       const cfg = await call('config');
       if (name === 'db') return cfg.noDb ? null : db;
       if (name === 'user') return cfg.noDb ? null : { id: async () => 'viewer-test-1', isOwner: async () => true, canEdit: async () => true, can: async () => true };
       if (name === 'downloads') return cfg.downloads ? { save: async ({ filename, data }) => { await call('download', filename, typeof data === 'string' ? data : ''); return { status: 'saved' }; } } : null;
+      if (name === 'mcp') return cfg.mcp ? mcp : null;
+      if (name === 'permissions') return cfg.mcp ? perms : null;
       return null;
     },
   });
@@ -69,10 +91,46 @@ export class MockStore {
       case 'set': if (this.fail.writes > 0) { this.fail.writes--; return { error: this.fail.writeCode }; } this.writes++; col(a[0]).set(a[1], a[2]); return {};
       case 'delete': if (this.fail.writes > 0) { this.fail.writes--; return { error: this.fail.writeCode }; } col(a[0]).delete(a[1]); return {};
       case 'download': this.downloads.push({ filename: a[0], data: a[1] }); return {};
+      case 'mcp': return this.handleMcp(...a);
       default: return { error: 'invalid_argument' };
     }
   }
 }
+
+/**
+ * Mocked connectors for the assistant. Set store.cfg.mcp = true and store.mcp = mockMcp({...}).
+ * handler(server, tool, input, call#) returns a tool result ({payload}) or throws {code, ...}.
+ */
+export function mockMcp({ servers = ['Ready to Go AI', 'Parallel Search'], perms = {}, handler, describe = null, authStatus = {} } = {}) {
+  const tools = { 'Ready to Go AI': ['assistant_step', 'gateway_status'], 'Parallel Search': ['web_search', 'web_fetch'] };
+  return {
+    calls: [], permState: { ...perms }, requests: [],
+    listTools() { return { servers: servers.map(n => ({ server: n, kind: 'remote', authStatus: authStatus[n] || 'ok', tools: (tools[n] || []).map(name => ({ name })) })) }; },
+    describeTool(server, tool) { return describe ? describe(server, tool) : null; },
+    handler,
+  };
+}
+MockStore.prototype.handleMcp = async function (op, ...a) {
+  const m = this.mcp;
+  if (!m) return { error: { code: 'capability_disabled' } };
+  try {
+    if (op === 'listTools') return { value: m.listTools() };
+    if (op === 'describeTool') return { value: m.describeTool(a[0], a[1]) };
+    if (op === 'permState') return { value: m.permState[a[0]] || 'granted' };
+    if (op === 'permRequest') { m.requests.push(a[0]); for (const n of a[0]) m.permState[n] = m.onRequest ? m.onRequest(n) : 'granted'; return { value: true }; }
+    if (op === 'permManage') return { value: true };
+    if (op === 'callTool') {
+      const [server, tool, input] = a;
+      m.calls.push({ server, tool, input });
+      const ps = m.permState[`mcp:${server}`];
+      if (ps === 'denied') return { error: { code: 'not_granted' } };
+      if (ps === 'prompt') m.permState[`mcp:${server}`] = m.onRequest ? m.onRequest(`mcp:${server}`) : 'granted';
+      if (m.permState[`mcp:${server}`] === 'denied') return { error: { code: 'consent_required' } };
+      return { value: await m.handler(server, tool, input, m.calls.length) };
+    }
+  } catch (e) { return { error: e && typeof e === 'object' ? e : { code: 'upstream_error' } }; }
+  return { error: { code: 'invalid_argument' } };
+};
 
 export async function setup({ viewport = VIEWPORTS.desktop, mock = true, store = new MockStore(), locale = 'en-GB', colorScheme = 'light', initScript, isMobile, hasTouch } = {}) {
   const server = await startServer(0);

@@ -1,0 +1,19 @@
+# Cloudflare Worker for the "Ready to Go AI" gateway. See README.md.
+# Secrets (never put them in this file):
+#   npx wrangler secret put OPENAI_API_KEY
+#   npx wrangler secret put GATEWAY_TOKEN      # 32+ random characters
+name = "ready-to-go-ai"
+main = "src/worker.js"
+compatibility_date = "2025-06-01"
+
+[vars]
+# The model your key can use with tools + structured outputs (set it at deploy time).
+OPENAI_MODEL = ""
+OPENAI_BASE_URL = "https://api.openai.com/v1"
+RATE_PER_MINUTE = "20"
+DAILY_CAP = "400"
+
+# Optional: share the daily cap across Worker instances.
+# [[kv_namespaces]]
+# binding = "USAGE"
+# id = "<your KV namespace id>"

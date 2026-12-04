@@ -38,6 +38,8 @@ export async function deleteTrip(id) {
   applyLocal(DOC.trip(id), null);
   applyLocal(DOC.itin(id), null);
   applyLocal(DOC.exp(id), null);
+  applyLocal(DOC.chat(id), null);
+  applyLocal(DOC.rev(id), null);
   emit('trip.deleted', { tripId: id });
 }
 /** Remember when a trip was opened (for "Recently opened"); at most once a minute, silently. */
@@ -102,4 +104,26 @@ export async function importTrips(entries) {
 export async function deleteAllData() {
   const ids = Object.keys(getState().trips);
   for (const id of ids) await deleteTrip(id);
+  await clearConversations();
+}
+
+// ---- Assistant conversations and revisions ------------------------------------
+/** Save an assistant conversation (chat-<tripId> or chat-general). */
+export async function saveChat(tripId, chat) {
+  const body = { ...chat, tripId: tripId || null };
+  await write(DOC.chat(tripId), body, () => repo().saveChat(tripId, body));
+  return body;
+}
+/** Delete every assistant conversation (trip data is untouched). */
+export async function clearConversations() {
+  const ids = Object.keys(getState().chats || {});
+  for (const id of ids) {
+    const docId = DOC.chat(id === 'general' ? null : id);
+    await repo().removeDoc(docId);
+    applyLocal(docId, null);
+  }
+  return ids.length;
+}
+export async function saveRevisions(tripId, items) {
+  await write(DOC.rev(tripId), { tripId, items }, () => repo().saveRevisions(tripId, items));
 }

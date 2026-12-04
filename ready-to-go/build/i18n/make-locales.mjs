@@ -2,8 +2,11 @@
 import { writeFile, readdir } from 'node:fs/promises';
 import { en } from './en.src.mjs';
 import { destEn } from './dest.en.mjs';
+import { ai as aiEn } from './ai/en.mjs';
+import { existsSync } from 'node:fs';
 
-const out = { ...en };
+// Phase 2 assistant strings live in build/i18n/ai/<lang>.mjs and are merged after the Phase 1 ones.
+const out = { ...en, ...aiEn };
 for (const [id, [tag, about]] of Object.entries(destEn)) { out[`dest.${id}.tagline`] = tag; out[`dest.${id}.about`] = about; }
 await writeFile(new URL('../../src/i18n/locales/en.json', import.meta.url), JSON.stringify(out, null, 1));
 console.log('en.json', Object.keys(out).length, 'keys');
@@ -12,7 +15,8 @@ for (const f of await readdir(new URL('.', import.meta.url))) {
   const m = /^([a-z]{2})\.mjs$/.exec(f);
   if (!m) continue;
   const { ui, dest } = await import(new URL(f, import.meta.url));
-  const o = { ...ui };
+  const aiFile = new URL(`ai/${m[1]}.mjs`, import.meta.url);
+  const o = { ...ui, ...(existsSync(aiFile) ? (await import(aiFile)).ai : {}) };
   // Languages whose CLDR "many" form (used only for very large round numbers) reads like "other".
   if (['fr', 'es', 'pt', 'it'].includes(m[1])) for (const k of Object.keys(o)) if (k.endsWith('_other')) { const b = k.slice(0, -6); if (!(b + '_many' in o)) o[b + '_many'] = o[k]; }
   for (const [id, [tag, about]] of Object.entries(dest || {})) { o[`dest.${id}.tagline`] = tag; o[`dest.${id}.about`] = about; }

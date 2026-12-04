@@ -6,7 +6,8 @@ export const NAV_ITEMS = [
   { id: 'explore', icon: 'compass', hash: '#explore', label: 'nav.explore' },
   { id: 'maps', icon: 'map', hash: '#maps', label: 'nav.maps' },
   { id: 'budget', icon: 'wallet', hash: '#budget', label: 'nav.budget' },
+  { id: 'assistant', icon: 'sparkle', hash: '#assistant', label: 'nav.assistant' },
   { id: 'preferences', icon: 'settings', hash: '#preferences', label: 'nav.settings' },
 ];
 export const TAB_ITEMS = ['home', 'trips', 'create', 'explore'];
-export const MORE_ITEMS = ['itinerary', 'maps', 'budget', 'preferences'];
+export const MORE_ITEMS = ['itinerary', 'maps', 'budget', 'assistant', 'preferences'];

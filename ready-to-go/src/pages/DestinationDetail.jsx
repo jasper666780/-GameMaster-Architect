@@ -7,6 +7,7 @@ import { loadCatalog } from '../data/catalog.js';
 import { regionName, currencyName, languageName, monthName, formatNowIn, zoneOffsetFromViewer, list, number } from '../i18n/format.js';
 import { navigate, back } from '../app/router.js';
 import { setTripPrefill } from '../state/drafts.js';
+import { setAssistantPrompt } from '../ai/agent/session.js';
 
 export function DestinationDetail({ params }) {
   const t = useT();
@@ -39,6 +40,7 @@ export function DestinationDetail({ params }) {
         </section>
         <div class="dest-actions">
           <Button variant="primary" icon="plus" onClick={plan} id="plan-here">{t('explore.planHere')}</Button>
+          <Button variant="secondary" icon="sparkle" id="ask-city" onClick={() => { setAssistantPrompt({ tripId: null, text: t('assistant.prompt.city', { city: d.city }) }); navigate('#assistant'); }}>{t('assistant.askCity', { city: d.city })}</Button>
           <LinkButton href={`#maps`} variant="secondary" icon="map" onClick={e => { e.preventDefault(); try { sessionStorage.setItem('rtg:map-focus', d.id); } catch { /* optional */ } navigate('#maps'); }}>{t('explore.showOnMap')}</LinkButton>
         </div>
         <div class="dest-grid">

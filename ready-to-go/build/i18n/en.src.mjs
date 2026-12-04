@@ -30,7 +30,6 @@ export const en = {
   'confirm.typeToConfirm': 'Type “{text}” to confirm',
   'photo.by': 'Photo: {artist}', 'photo.credit': 'Photo: {artist} · {licence}', 'photo.changes': 'cropped and resized',
   'place.suggestions': 'Place suggestions', 'place.curated': 'Featured destination',
-
   'home.greetMorning': 'Good morning', 'home.greetAfternoon': 'Good afternoon', 'home.greetEvening': 'Good evening',
   'home.heroSub': 'Where would you like to go next? Plan outings, weekends and holidays in one place.',
   'home.createTrip': 'Create Trip', 'home.explore': 'Explore destinations',
@@ -41,7 +40,6 @@ export const en = {
   'home.recent': 'Recently opened', 'home.noRecent': 'Trips you open will appear here.',
   'home.quickActions': 'Quick actions', 'home.qaCreate': 'Create a trip', 'home.qaCreateSub': 'Dates, travellers, budget', 'home.qaExplore': 'Explore', 'home.qaExploreSub': '40 destinations worldwide', 'home.qaBudget': 'Budget manager', 'home.qaBudgetSub': 'Track every expense', 'home.qaItinerary': 'Itineraries', 'home.qaItinerarySub': 'Plan each day',
   'home.inspiration': 'Travel inspiration', 'home.inspirationSub': 'Places often recommended for {month}.', 'home.seeAll': 'See all',
-
   'form.createTitle': 'Create a trip', 'form.editTitle': 'Edit trip', 'form.createSub': 'Tell us the essentials. You can change anything later.',
   'form.required': 'required', 'form.requiredNote': 'Required fields', 'form.optional': '(optional)',
   'form.sectionWhere': 'Where', 'form.sectionWhen': 'When', 'form.sectionWho': 'Who’s travelling', 'form.sectionBudget': 'Budget', 'form.sectionStyle': 'Style and requirements',
@@ -53,7 +51,7 @@ export const en = {
   'form.decrease': 'Decrease {label}', 'form.increase': 'Increase {label}',
   'form.budget': 'Total budget', 'form.budgetHint': 'The whole trip, for everyone. Leave empty if you haven’t decided.', 'form.currency': 'Currency',
   'form.styles': 'Travel style', 'form.interests': 'Interests', 'form.interestPlaceholder': 'Add your own interest',
-  'form.requirements': 'Special requirements', 'form.requirementsHint': 'Anything that matters to you. Your future travel assistant will use this too.', 'form.requirementsPlaceholder': 'For example: avoid crowded places, prefer quiet beaches', 'form.requirementSuggestions': 'Common requirements',
+  'form.requirements': 'Special requirements', 'form.requirementsPlaceholder': 'For example: avoid crowded places, prefer quiet beaches', 'form.requirementSuggestions': 'Common requirements',
   'form.summary': 'Trip summary', 'form.summaryNoDest': 'Your next trip',
   'form.createButton': 'Create trip', 'form.saveChanges': 'Save changes', 'form.creating': 'Creating your trip…', 'form.saving': 'Saving your changes…',
   'form.created': 'Trip to {name} created', 'form.updated': 'Trip to {name} updated',
@@ -61,7 +59,6 @@ export const en = {
   'form.errorSummary_one': 'Please fix {n} problem', 'form.errorSummary_other': 'Please fix {n} problems',
   'form.draftRestored': 'Unsaved draft restored', 'form.draftRestoredBody': 'We kept what you typed last time on this device.', 'form.startOver': 'Start over',
   'form.conflictTitle': "This trip was changed elsewhere", 'form.conflictBody': "It was updated in another tab or on another device while you were editing. Load the latest version, or keep your changes and save over it.", 'form.conflictLoad': "Load latest version", 'form.conflictKeep': "Keep my changes", 'form.deletedTitle': "This trip was deleted elsewhere", 'form.deletedBody': "It was removed in another tab or on another device. Saving will create it again with these details; its itinerary and expenses can’t be recovered.",
-
   'validation.destinationRequired': 'Enter a destination, for example “Lisbon”.', 'validation.destinationShort': 'Use at least 2 characters for the destination.', 'validation.tooLong': 'Shorten this to {max} characters or fewer.',
   'validation.tripTypeRequired': 'Choose a trip type.', 'validation.startRequired': 'Choose a date.', 'validation.endRequired': 'Choose a return date.', 'validation.dateInvalid': 'This date doesn’t exist. Check the day and month.',
   'validation.startPast': 'This date is in the past. That’s fine if you’re recording a trip you’ve taken.', 'validation.endBeforeStart': 'The return date is before the departure date. Choose a later return date.',
@@ -74,14 +71,12 @@ export const en = {
   'validation.activityNameRequired': 'Give this activity a name.', 'validation.categoryRequired': 'Choose a category.', 'validation.dayRequired': 'Choose a day within the trip.', 'validation.startTimeForEnd': 'Add a start time, or remove the end time.', 'validation.activityEndBeforeStart': 'The end time is before the start time. Change it, or tick “Ends the next day”.',
   'validation.kindRequired': 'Choose planned or actual.', 'validation.descriptionRequired': 'Add a short description, such as “Taxi to hotel”.',
   'validation.rate_empty': 'Enter a rate.', 'validation.rate_invalid': 'Enter the rate using digits, such as 0.85.', 'validation.rate_range': 'Enter a rate greater than 0.',
-
   'trips.title': 'My Trips', 'trips.subtitle': 'Every trip you’ve planned, in one place.', 'trips.controls': 'Filter and sort trips', 'trips.filterLabel': 'Show', 'trips.all': 'All', 'trips.sortLabel': 'Sort by',
   'trips.sort.newest': 'Newest first', 'trips.sort.oldest': 'Oldest first', 'trips.sort.departure': 'Departure date', 'trips.sort.destination': 'Destination (A–Z)',
   'trips.showing_one': 'Showing {n} trip', 'trips.showing_other': 'Showing {n} trips',
   'trips.emptyTitle': 'No trips yet', 'trips.emptyBody': 'Create a trip and it will appear here, ready to plan.',
   'trips.noMatchTitle': 'No trips match this filter', 'trips.noMatchBody': 'You have no trips marked “{filter}”.', 'trips.clearFilter': 'Show all',
   'trips.deleteTitle': 'Delete the trip to {name}?', 'trips.deleteBody': 'Its itinerary and expenses will be deleted too. This can’t be undone.', 'trips.deleteConfirm': 'Delete trip', 'trips.deleted': 'Trip to {name} deleted', 'trips.deleteFailed': 'The trip wasn’t deleted.',
-
   'trip.dates': 'Dates', 'trip.duration': 'Duration', 'trip.travellers': 'Travellers', 'trip.budget': 'Budget', 'trip.noBudget': 'No budget set', 'trip.sample': 'Sample',
   'trip.backToTrips': 'Back to My Trips', 'trip.backToTrip': 'Back to trip', 'trip.chooseTrip': 'Trip',
   'trip.notFoundTitle': 'Trip not found', 'trip.notFoundBody': 'It may have been deleted, or the link is out of date.',
@@ -92,11 +87,6 @@ export const en = {
   'trip.scheduleWarnings_one': '{n} schedule warning — open the itinerary to review it.', 'trip.scheduleWarnings_other': '{n} schedule warnings — open the itinerary to review them.',
   'trip.moreItems_one': '+ {n} more', 'trip.moreItems_other': '+ {n} more',
   'trip.noActivities': 'No activities planned yet.', 'trip.planItinerary': 'Plan the itinerary', 'trip.expenses': 'Expenses', 'trip.allExpenses': 'All expenses', 'trip.noExpenses': 'No expenses recorded yet.',
-
-  'assistant.title': 'Travel assistant', 'assistant.phase2': 'Arrives in Phase 2', 'assistant.available': 'Available',
-  'assistant.body': 'A single assistant will help research, plan and replan this trip. It isn’t connected yet, so nothing here is generated or live.',
-  'assistant.cap1': 'Suggest alternatives when a plan stops working — like a full beach with no sun loungers.', 'assistant.cap2': 'Check opening hours, weather, crowds and travel time, and say which facts are verified, estimated or unknown.', 'assistant.cap3': 'Fit changes to your budget and preferences, and ask before changing anything.',
-  'assistant.flagged_one': '{n} activity is marked for replanning and will be ready for the assistant.', 'assistant.flagged_other': '{n} activities are marked for replanning and will be ready for the assistant.',
 
   'itinerary.title': 'Itinerary', 'itinerary.subtitle': 'Plan each day of a trip.', 'itinerary.noTripsTitle': 'No trips to plan yet', 'itinerary.noTripsBody': 'Create a trip first, then plan its days here.',
   'itinerary.add': 'Add activity', 'itinerary.addToDay': 'Add to this day', 'itinerary.addFirst': 'Add the first activity', 'itinerary.days': 'Trip days', 'itinerary.activities': 'Activities, in order',
@@ -114,11 +104,10 @@ export const en = {
   'itinerary.name': 'Activity name', 'itinerary.category': 'Category', 'itinerary.day': 'Day', 'itinerary.endsNextDay': 'Ends the next day (for example, an overnight stay)',
   'itinerary.location': 'Location', 'itinerary.locationPlaceholder': 'Place name or address', 'itinerary.coordsSet': 'On the map at {lat}, {lon}.', 'itinerary.coordsNone': 'Not on the map yet. Choose a suggestion, or pin it later on the Maps screen.', 'itinerary.clearCoords': 'Remove map position',
   'itinerary.cost': 'Estimated cost', 'itinerary.costHint': 'Counts towards the trip’s planned spending.', 'itinerary.description': 'Description', 'itinerary.notes': 'Notes', 'itinerary.notesPlaceholder': 'Booking reference, what to bring…',
-  'itinerary.replanHint': 'Use this when something didn’t work out on the day. Your travel assistant (Phase 2) will help find a replacement.', 'itinerary.replanReason': 'What went wrong?', 'itinerary.replanNote': 'Details', 'itinerary.replanNotePlaceholder': 'For example: no sun loungers left, very crowded', 'itinerary.replanTitle': 'Replan “{name}”', 'itinerary.replanExplain': 'The activity stays in your itinerary, marked so it can be replaced. Nothing else changes.',
+  'itinerary.replanReason': 'What went wrong?', 'itinerary.replanNote': 'Details', 'itinerary.replanNotePlaceholder': 'For example: no sun loungers left, very crowded', 'itinerary.replanTitle': 'Replan “{name}”', 'itinerary.replanExplain': 'The activity stays in your itinerary, marked so it can be replaced. Nothing else changes.',
   'itinerary.overlapTitle': 'These times overlap', 'itinerary.overlapBody': 'This activity overlaps with: {list}. Your times won’t be changed automatically.', 'itinerary.saveAnyway': 'Save anyway', 'itinerary.changeTimes': 'Change times',
   'itinerary.moveTitle': 'Move “{name}”', 'itinerary.moveTo': 'Move to', 'itinerary.moveHint': 'It keeps its times and is placed in time order on the new day.', 'itinerary.moveConfirm': 'Move', 'itinerary.noOtherDays': 'This trip has only one day.',
   'warn.overlap': 'Overlaps with {name} ({start}–{end})', 'warn.long': 'Lasts about {hours} hours — check the times', 'warn.mealTime.breakfast': 'Breakfast starts after midday', 'warn.mealTime.dinner': 'Dinner starts before 4 pm', 'warn.outsideWindow': 'Outside the trip’s hours ({start}–{end})', 'warn.tightTransfer': 'Only {gap} min after {from}; the trip there takes about {need} min (estimate)', 'warn.packedDay': 'A packed day: about {hours} hours scheduled',
-
   'budget.title': 'Budget', 'budget.overviewSub': 'Budgets and spending for each trip.', 'budget.noTripsTitle': 'No budgets yet', 'budget.noTripsBody': 'Create a trip with a budget and track spending here.',
   'budget.totalsByCurrency': 'Planned budgets by currency', 'budget.noMixing': 'Different currencies are shown separately, never added together.', 'budget.byTrip': 'By trip', 'budget.open': 'Open budget', 'budget.spentOf': 'Spent of the budget for {name}',
   'budget.inCurrency': 'in {ccy}', 'budget.total': 'Total budget', 'budget.planned': 'Planned', 'budget.actual': 'Spent', 'budget.remaining': 'Remaining', 'budget.over': 'Over budget by', 'budget.percentSpent': 'Budget spent', 'budget.spent': 'Spent', 'budget.ofBudget': '{pct} of the budget',
@@ -136,18 +125,15 @@ export const en = {
   'budget.otherCurrencyHint': 'This expense is in {ccy}. It will be listed separately until you add a {ccy} → {trip} exchange rate.',
   'budget.added': '{name} added', 'budget.updated': '{name} updated', 'budget.deleted': '{name} deleted', 'budget.saveFailed': 'The expense wasn’t saved.',
   'budget.deleteTitle': 'Delete “{name}”?', 'budget.deleteBody': 'This expense will be removed from the budget. This can’t be undone.', 'budget.deleteConfirm': 'Delete expense',
-
   'explore.title': 'Explore', 'explore.subtitle': 'Forty destinations across every continent, chosen for inspiration.', 'explore.searchLabel': 'Search destinations', 'explore.searchPlaceholder': 'Search by city, country or landmark',
   'explore.categories': 'Categories', 'explore.region': 'Region', 'explore.allRegions': 'All regions', 'explore.bestMonth': 'Good in', 'explore.anyMonth': 'Any month', 'explore.clear': 'Clear filters',
   'explore.results_one': '{n} destination', 'explore.results_other': '{n} destinations',
   'explore.noResultsTitle': 'No destinations match', 'explore.noResultsBody': 'Try a different search, or clear some filters.',
   'explore.loadErrorTitle': 'Destinations couldn’t be loaded', 'explore.loadErrorBody': 'Check your connection and try again.',
-  'explore.noPricesNote': 'Ready to Go doesn’t show prices or availability, because they change constantly. Live checks will come with the travel assistant.',
   'explore.backToResults': 'Back to results', 'explore.notFoundTitle': 'Destination not found', 'explore.notFoundBody': 'This destination isn’t in the catalogue.', 'explore.photoAlt': 'View of {city}',
   'explore.planHere': 'Plan a trip here', 'explore.showOnMap': 'Show on map', 'explore.about': 'About', 'explore.highlights': 'Highlights', 'explore.facts': 'Good to know',
   'explore.localTime': 'Local time', 'explore.sameTime': 'Same time as you', 'explore.ahead': '{h} h ahead of you', 'explore.behind': '{h} h behind you', 'explore.country': 'Country', 'explore.currency': 'Currency', 'explore.languages': 'Languages', 'explore.coordinates': 'Coordinates',
   'explore.bestTime': 'Often recommended months', 'explore.recommended': 'often recommended', 'explore.notRecommended': 'less often recommended', 'explore.bestTimeNote': 'General guidance from typical seasons, not a forecast.',
-
   'map.title': 'Maps', 'map.subtitle': 'Your trips and destinations on a world map.', 'map.aria': 'World map. Drag to pan, scroll or pinch to zoom.',
   'map.keys': 'Keyboard: plus and minus to zoom, arrow keys to pan, 0 to reset.', 'map.controls': 'Map controls', 'map.zoomIn': 'Zoom in', 'map.zoomOut': 'Zoom out', 'map.reset': 'Show the whole world',
   'map.limitTitle': 'Offline world map', 'map.limitBody': 'This map shows country outlines only. Street detail, place search and turn-by-turn directions need a map provider, planned for Phase 2. Distances are straight-line estimates.',
@@ -158,7 +144,6 @@ export const en = {
   'map.withoutCoords': 'Not on the map yet', 'map.pinIt': 'Pin on map', 'map.pinTitle': 'Pinning “{name}”', 'map.pinBody': 'Click or tap the map where it is. Press Esc to cancel.', 'map.pinned': '{name} pinned at {lat}, {lon}', 'map.pinFailed': 'The position wasn’t saved.',
   'map.kind.dest': 'Featured destination', 'map.kind.trip': 'Trip', 'map.kind.stop': 'Itinerary stop', 'map.viewDestination': 'View destination', 'map.showItinerary': 'Show itinerary', 'map.stopN': 'stop {n}', 'map.toNext': 'Next: {name}, {dist} away (straight line)',
   'maps.noTripsTitle': 'No trips on the map yet', 'maps.noTripsBody': 'Create a trip to see it here.',
-
   'settings.title': 'Settings', 'settings.subtitle': 'Language, formats, appearance, travel preferences and your data.',
   'settings.saving': 'Saving…', 'settings.saved': 'Saved', 'settings.saveFailed': 'Not saved.', 'settings.langLoadFailed': 'That language couldn’t be loaded.',
   'settings.language': 'Language', 'settings.languageSub': 'The whole app changes language. Arabic and Hebrew use right-to-left layout.', 'settings.translationNote': 'Translations were written with AI assistance and haven’t yet been reviewed by native speakers.',
@@ -167,7 +152,7 @@ export const en = {
   'settings.dateFormat': 'Date format', 'settings.date.locale': 'Language default', 'settings.date.dmy': 'Day/Month/Year', 'settings.date.mdy': 'Month/Day/Year', 'settings.date.ymd': 'Year-Month-Day', 'settings.date.long': 'Long',
   'settings.timeFormat': 'Time format', 'settings.time.locale': 'Default', 'settings.time.24h': '24-hour', 'settings.time.12h': '12-hour', 'settings.preview': 'Preview',
   'settings.appearance': 'Appearance', 'settings.theme': 'Theme', 'settings.theme.system': 'System', 'settings.theme.light': 'Light', 'settings.theme.dark': 'Dark', 'settings.themeHint': '“System” follows your device or Claude’s theme.',
-  'settings.travelPrefs': 'Travel preferences', 'settings.travelPrefsSub': 'Used to pre-fill new trips, and later by your travel assistant.',
+  'settings.travelPrefs': 'Travel preferences',
   'settings.pace': 'Preferred pace', 'settings.budgetStyle': 'Budget style', 'settings.food': 'Food preferences', 'settings.foodNotes': 'Allergies and other food notes', 'settings.accommodation': 'Accommodation', 'settings.accessibility': 'Accessibility', 'settings.accessibilityNotes': 'Other accessibility needs', 'settings.activities': 'Preferred activities', 'settings.crowds': 'Crowds',
   'settings.prefsUse': 'New trips start with matching travel styles and requirements. You can change them for each trip.',
   'pref.pace.relaxed': 'Relaxed', 'pref.pace.balanced': 'Balanced', 'pref.pace.packed': 'Packed',
@@ -182,9 +167,8 @@ export const en = {
   'settings.import': 'Import data', 'settings.importPreview': 'Ready to import', 'settings.importSummary': '{n} new trips. Already saved, skipped: {skip}. Unreadable, skipped: {bad}.', 'settings.importConfirm_one': 'Import {n} trip', 'settings.importConfirm_other': 'Import {n} trips', 'settings.imported_one': '{n} trip imported', 'settings.imported_other': '{n} trips imported', 'settings.importFailed': 'Import stopped.', 'settings.importInvalid': 'This file can’t be imported',
   'settings.importReason.not_json': 'It isn’t a valid JSON file.', 'settings.importReason.not_ours': 'It isn’t a Ready to Go export.', 'settings.importReason.too_big': 'It’s larger than 5 MB.',
   'settings.deleteAll': 'Delete all data', 'settings.deleteAllTitle': 'Delete all trips?', 'settings.deleteAllBody_one': 'This permanently deletes {n} trip with its itinerary and expenses. Your settings are kept.', 'settings.deleteAllBody_other': 'This permanently deletes {n} trips with their itineraries and expenses. Your settings are kept.', 'settings.deleteWord': 'DELETE', 'settings.deletedAll': 'All trips deleted', 'settings.deleteAllFailed': 'Not everything was deleted.',
-  'settings.about': 'About', 'settings.version': 'Version', 'settings.phase1': 'Phase 1 foundation', 'settings.aboutBody': 'Ready to Go Phase 1 covers planning, itineraries, budgets, exploring and maps. The AI travel assistant arrives in Phase 2. Nothing in this version is generated by AI or fetched live.',
+  'settings.about': 'About', 'settings.version': 'Version',
   'samples.load': 'Explore with sample trips', 'samples.loaded': 'Sample trips added — they’re marked “Sample”', 'samples.remove': 'Remove sample trips', 'samples.removed': 'Sample trips removed',
-
   'storage.account.short': 'Saved to your account', 'storage.account.title': 'Saved to your claude.ai account', 'storage.account.body': 'Trips are stored privately for you with this artifact, so they’re kept after a refresh and appear on your other devices. Other people who open it can’t see them.',
   'storage.local.short': 'Saved in this browser', 'storage.local.title': 'Saved in this browser only', 'storage.local.body': 'Trips are kept on this device after a refresh, but not synced anywhere. Clearing browser data removes them — use Export to keep a backup.',
   'storage.memory.short': 'Not saved', 'storage.memory.title': 'Storage unavailable — changes will be lost', 'storage.memory.body': 'This browser isn’t letting the app save anything. Your trips will disappear when you close the page. Export to keep a copy.',
@@ -196,7 +180,6 @@ export const en = {
   'storage.loadError.title': 'Your trips couldn’t be loaded', 'storage.loadError.body': 'Something stopped your saved data from loading. Nothing has been deleted.',
   'storage.corrupt.title': 'Saved data couldn’t be read', 'storage.corrupt.body': 'The trips stored in this browser seem damaged. A backup copy has been kept. Try again, or start fresh.', 'storage.corrupt.reset': 'Start fresh', 'storage.corrupt.resetTitle': 'Start with empty storage?', 'storage.corrupt.resetBody': 'The unreadable data stays in a backup copy in this browser. The app will start empty.',
   'storage.error.unavailable': 'The connection to storage failed. Please try again.', 'storage.error.busy': 'Storage is busy right now. Wait a moment and try again.', 'storage.error.not_allowed': 'Your access level doesn’t allow saving here.', 'storage.error.revoked': 'Access to storage was withdrawn. Reload the page.', 'storage.error.quota_exceeded': 'Storage is full. Delete some trips or expenses, then try again.', 'storage.error.too_large': 'This trip has too much data to save. Remove some activities or expenses.', 'storage.error.corrupt': 'Saved data couldn’t be read.', 'storage.error.timeout': 'Storage took too long to respond.',
-
   'credits.title': 'Credits', 'credits.subtitle': 'Photographs and data used in Ready to Go.', 'credits.data': 'Data', 'credits.geonames': 'city names and coordinates', 'credits.via': 'via', 'credits.naturalEarth': 'country outlines', 'credits.publicDomain': 'public domain',
   'credits.photos': 'Photographs', 'credits.photosNote': 'All photos come from Wikimedia Commons under free licences and have been cropped and resized.', 'credits.place': 'Place', 'credits.photographer': 'Photographer', 'credits.licence': 'Licence', 'credits.source': 'Source',
   'notFound.title': 'Page not found', 'notFound.heading': 'We couldn’t find that page', 'notFound.body': 'The link may be out of date. Head back home or to your trips.', 'notFound.home': 'Go home',

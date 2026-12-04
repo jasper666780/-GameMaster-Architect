@@ -105,7 +105,7 @@ export function mockMcp({ servers = ['Ready to Go AI', 'Parallel Search'], perms
   const tools = { 'Ready to Go AI': ['assistant_step', 'gateway_status'], 'Parallel Search': ['web_search', 'web_fetch'] };
   return {
     calls: [], permState: { ...perms }, requests: [],
-    listTools() { return { servers: servers.map(n => ({ server: n, kind: 'remote', authStatus: authStatus[n] || 'ok', tools: (tools[n] || []).map(name => ({ name })) })) }; },
+    listTools() { return { servers: servers.map(n => ({ server: n, kind: 'connector', authStatus: authStatus[n] || 'connected', tools: (tools[n] || []).map(name => ({ name })) })) }; },
     describeTool(server, tool) { return describe ? describe(server, tool) : null; },
     handler,
   };

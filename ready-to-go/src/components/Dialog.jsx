@@ -55,10 +55,14 @@ export function Dialog({ title, onClose, children, footer, size = 'md', labelled
 /** Renders the global confirmation requested via confirmDialog(). */
 export function ConfirmHost() {
   const c = useStore(s => ({ c: s.ui.confirm })).c;
+  // A fresh instance per request, so the typed word starts empty without an effect that
+  // could run after the user (or a fast test) has already typed and wipe it.
+  return c ? <ConfirmBody key={c.id} c={c} /> : null;
+}
+
+function ConfirmBody({ c }) {
   const t = useT();
   const [typed, setTyped] = useState('');
-  useEffect(() => setTyped(''), [c]);
-  if (!c) return null;
   // Case and Latin accents are ignored, so “STERGE” matches “ȘTERGE” on keyboards without those letters.
   const fold = s => s.trim().normalize('NFD').replace(/[̀-ͯ]/g, '').toLocaleUpperCase();
   const blocked = c.requireText && fold(typed) !== fold(c.requireText);

@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { setup, setLang, waitTitle } from '../helpers/harness.mjs';
+import { setup, setLang, waitTitle, mockMcp } from '../helpers/harness.mjs';
 import { LANGUAGES } from '../../src/i18n/languages.js';
 
 const dictOf = code => JSON.parse(readFileSync(new URL(`../../src/i18n/locales/${code}.json`, import.meta.url), 'utf8'));
@@ -153,6 +153,12 @@ test('H: a language file that fails to load keeps the current language and offer
 
 test('H: untranslated-text scan — every screen in every language shows no English interface text', async () => {
   const h = await setup();
+  // The assistant in its connected state (scripted connector), so its composer, suggestions and panels are scanned too.
+  h.store.cfg.mcp = true;
+  h.store.mcp = mockMcp({ handler: async (server, tool) => {
+    if (tool === 'gateway_status') return { payload: { ok: true, provider: 'openai-compatible', configured: true, model: 'scripted-test-model', version: '1' } };
+    throw { code: 'server_not_connected' };
+  } });
   try {
     await h.go('#preferences');
     await h.page.click('text=Explore with sample trips');
@@ -168,7 +174,7 @@ test('H: untranslated-text scan — every screen in every language shows no Engl
       for (const e of v.items || []) userText.add(e.description);
     }
     userText.delete(''); userText.delete(undefined); userText.delete(null);
-    const screens = ['#home', '#trips', '#create', `#trip-${lisbon}`, `#itinerary-${lisbon}`, `#budget-${lisbon}`, '#budget', '#explore', '#destination-kyoto', `#maps-${lisbon}`, '#preferences', '#credits', '#no-such-page'];
+    const screens = ['#home', '#trips', '#create', `#trip-${lisbon}`, `#itinerary-${lisbon}`, `#budget-${lisbon}`, '#budget', '#explore', '#destination-kyoto', `#maps-${lisbon}`, `#assistant-${lisbon}`, '#assistant', '#preferences', '#credits', '#no-such-page'];
     const allow = /^(Ready to Go|Wikimedia Commons|GeoNames|Natural Earth|RTL|JSON|OK|AI|km|mi|[A-Z]{3}|CC.*|Public domain|PD.*|\d.*)$/;
     const report = [];
     const only = process.env.H_LANGS ? process.env.H_LANGS.split(',') : null; // optional: limit the scan while debugging

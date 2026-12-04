@@ -8,7 +8,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { setup, setLang, VIEWPORTS } from '../helpers/harness.mjs';
+import { setup, setLang, VIEWPORTS, mockMcp } from '../helpers/harness.mjs';
 
 const require = createRequire(import.meta.url);
 const AXE = require.resolve('axe-core/axe.min.js');
@@ -50,7 +50,7 @@ async function sweep({ viewport, theme = 'light', lang = null, label }) {
     for (const hash of ['#home', '#trips', '#budget', '#itinerary', '#maps']) { await show(h.page, hash); out.push(...await axe(h.page, `${label} empty ${hash}`)); }
     const L = await loadSamples(h);
     if (lang) await setLang(h.page, lang.code, lang.intl);
-    const screens = ['#home', '#trips', '#create', `#edit-${L}`, `#trip-${L}`, `#itinerary-${L}`, `#budget-${L}`, '#budget', '#explore', '#destination-kyoto', `#maps-${L}`, '#maps', '#preferences', '#credits', '#nowhere'];
+    const screens = ['#home', '#trips', '#create', `#edit-${L}`, `#trip-${L}`, `#itinerary-${L}`, `#budget-${L}`, '#budget', '#explore', '#destination-kyoto', `#maps-${L}`, '#maps', `#assistant-${L}`, '#assistant', '#preferences', '#credits', '#nowhere'];
     for (const hash of screens) { await show(h.page, hash); out.push(...await axe(h.page, `${label} ${hash}`)); }
     // dialogs and editors open
     await show(h.page, `#trip-${L}`);
@@ -105,7 +105,7 @@ test('A11y: axe on the main screens in all 17 languages (names, labels and contr
     const L = await loadSamples(h);
     for (const l of LANGUAGES) {
       await setLang(h.page, l.code, l.intl);
-      for (const hash of ['#home', '#trips', `#trip-${L}`, `#itinerary-${L}`, `#budget-${L}`, '#explore', '#preferences']) {
+      for (const hash of ['#home', '#trips', `#trip-${L}`, `#itinerary-${L}`, `#budget-${L}`, '#explore', `#assistant-${L}`, '#preferences']) {
         await show(h.page, hash);
         bad.push(...await axe(h.page, `${l.code} ${hash}`));
       }
@@ -136,9 +136,16 @@ test('A11y: keyboard — skip link, visible focus at every Tab stop, no traps (d
     const h = await setup({ viewport: vp });
     try {
       await h.page.emulateMedia({ reducedMotion: 'reduce' });
+      // The assistant in its connected state: without connectors its message box is (rightly) disabled,
+      // which leaves too few controls for a meaningful walk through the page.
+      h.store.cfg.mcp = true;
+      h.store.mcp = mockMcp({ handler: async (server, tool) => {
+        if (tool === 'gateway_status') return { payload: { ok: true, provider: 'openai-compatible', configured: true, model: 'scripted-test-model', version: '1' } };
+        throw { code: 'server_not_connected' };
+      } });
       const L = await loadSamples(h);
       await h.page.waitForTimeout(5200);
-      for (const hash of ['#home', `#trip-${L}`, `#itinerary-${L}`, `#budget-${L}`, '#explore', '#create', '#preferences']) {
+      for (const hash of ['#home', `#trip-${L}`, `#itinerary-${L}`, `#budget-${L}`, '#explore', '#create', `#assistant-${L}`, '#preferences']) {
         await h.page.goto('about:blank'); // a real page load (a #hash change alone is an in-app navigation, which focuses the heading)
         await h.page.goto(h.base + hash); await h.page.waitForSelector('#page-title'); await h.page.waitForTimeout(600);
         await h.page.keyboard.press('Tab');

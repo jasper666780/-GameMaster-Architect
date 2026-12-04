@@ -14,11 +14,12 @@ export function dismissToast(id) { setUI(ui => ({ toasts: ui.toasts.filter(t => 
 onLanguageChange(() => setUI(ui => (ui.toasts.length ? { toasts: [] } : ui)));
 
 /** Promise-based confirmation (the sandbox ignores window.confirm). */
+let confirmSeq = 0;
 export function confirmDialog({ title, body, confirmLabel, cancelLabel, tone = 'danger', requireText = null }) {
   return new Promise(resolve => {
     const prev = getState().ui.confirm;
     prev?.resolve(false);
-    setUI({ confirm: { title, body, confirmLabel, cancelLabel, tone, requireText, resolve: v => { setUI({ confirm: null }); resolve(v); } } });
+    setUI({ confirm: { id: ++confirmSeq, title, body, confirmLabel, cancelLabel, tone, requireText, resolve: v => { setUI({ confirm: null }); resolve(v); } } });
   });
 }
 let announceSeq = 0;

@@ -8,7 +8,9 @@ import { extractSources } from '../agent/tools.js';
 
 /** States: checking | unavailable_here | not_connected | needs_reauth | not_allowed | needs_consent | not_configured | ready | error */
 const SETUP_CODES = ['server_not_connected', 'selection_required', 'server_not_found'];
-const DENY_CODES = ['not_in_manifest', 'blocked_by_policy', 'approval_required', 'consent_required'];
+const DENY_CODES = ['not_in_manifest', 'blocked_by_policy'];
+// The viewer wasn't asked, or didn't answer: offer a button that makes the call again (never re-ask unprompted).
+const CONSENT_CODES = ['approval_required', 'consent_required'];
 const OFF_CODES = ['not_granted', 'capability_disabled', 'capability_removed'];
 const GATEWAY_CODES = ['not_configured', 'auth_failed', 'quota_exceeded', 'rate_limited', 'daily_cap', 'model_not_found', 'model_unsupported', 'upstream_timeout', 'upstream_error', 'invalid_output', 'bad_request'];
 
@@ -25,6 +27,7 @@ export function mapError(e) {
   if (SETUP_CODES.includes(code)) return { code, state: 'not_connected', retryable: false };
   if (code === 'needs_reauth') return { code, state: 'needs_reauth', retryable: false };
   if (DENY_CODES.includes(code)) return { code, state: 'not_allowed', retryable: false };
+  if (CONSENT_CODES.includes(code)) return { code, state: 'needs_consent', retryable: false };
   if (OFF_CODES.includes(code)) return { code, state: 'unavailable_here', retryable: false };
   if (code === 'cancelled') return { code, state: 'stopped', retryable: false };
   return { code, state: 'error', retryable: !!e?.retryable || code === 'server_unavailable', retryAfterMs: Number(e?.retryAfterMs) || 0 };
@@ -118,7 +121,7 @@ export function createGatewayProvider({ use = name => (typeof window !== 'undefi
         } catch (e) {
           if (e?.state && e.code === 'invalid_output') throw e;
           const x = mapError(e);
-          if (x.state === 'not_connected' || x.state === 'needs_reauth' || x.state === 'not_allowed' || x.state === 'not_configured' || x.state === 'unavailable_here') set('ai', { state: x.state, code: x.code });
+          if (['not_connected', 'needs_reauth', 'not_allowed', 'needs_consent', 'not_configured', 'unavailable_here'].includes(x.state)) set('ai', { state: x.state, code: x.code });
           if (attempt === 0 && x.retryable && e?.retryable === true) { await sleep(Math.max(x.retryAfterMs || 0, 600 + Math.random() * 900), signal); continue; }
           throw x;
         }
@@ -128,6 +131,8 @@ export function createGatewayProvider({ use = name => (typeof window !== 'undefi
     /** Search adapter, or null when the search connector isn't usable right now. */
     get search() {
       if (!['ready', 'needs_consent'].includes(conn.search.state)) return null;
+      // A call already came back declined or unanswered: don't ask again until the viewer chooses "Allow live research".
+      if (conn.search.state === 'needs_consent' && conn.search.code) return null;
       return searchAdapter;
     },
   };
@@ -148,7 +153,7 @@ export function createGatewayProvider({ use = name => (typeof window !== 'undefi
       return extractSources(payload);
     } catch (e) {
       const x = mapError(e);
-      if (['not_connected', 'needs_reauth', 'not_allowed', 'unavailable_here'].includes(x.state)) set('search', { state: x.state, code: x.code });
+      if (['not_connected', 'needs_reauth', 'not_allowed', 'needs_consent', 'unavailable_here'].includes(x.state)) set('search', { state: x.state, code: x.code });
       throw x;
     }
   }

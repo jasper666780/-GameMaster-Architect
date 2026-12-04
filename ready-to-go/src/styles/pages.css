@@ -397,6 +397,9 @@
 .storage-card p { color: var(--muted); font-size: 14px; margin-block-start: 2px; }
 .storage-card.storage-memory { background: var(--warn-soft); }
 .data-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-block: 14px; }
+/* Long labels (e.g. German) wrap onto two lines instead of pushing the page sideways on phones. */
+.data-actions .btn { white-space: normal; text-align: center; padding-block: 8px; }
+.kv dd .badge { white-space: normal; align-self: flex-start; max-inline-size: 100%; }
 .credit-list { display: grid; gap: 10px; margin-block-start: 12px; font-size: 14.5px; }
 .credit-table { inline-size: 100%; font-size: 14px; margin-block-start: 12px; }
 .credit-table th, .credit-table td { text-align: start; padding: 10px 8px; border-block-end: 1px solid var(--line); }

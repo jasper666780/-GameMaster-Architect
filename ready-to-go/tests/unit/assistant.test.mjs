@@ -253,6 +253,8 @@ test('provider: every mcp error code maps to a specific state; gateway tool erro
   assert.equal(mapError({ code: 'server_not_connected' }).state, 'not_connected');
   assert.equal(mapError({ code: 'needs_reauth' }).state, 'needs_reauth');
   assert.equal(mapError({ code: 'not_in_manifest' }).state, 'not_allowed');
+  assert.equal(mapError({ code: 'approval_required' }).state, 'needs_consent', 'not asked or not answered: offer the call again on a click');
+  assert.equal(mapError({ code: 'consent_required' }).state, 'needs_consent');
   assert.equal(mapError({ code: 'capability_disabled' }).state, 'unavailable_here');
   assert.equal(mapError({ code: 'cancelled' }).state, 'stopped');
   assert.deepEqual([mapError({ code: 'server_unavailable', retryable: true }).state, mapError({ code: 'server_unavailable', retryable: true }).retryable], ['error', true]);

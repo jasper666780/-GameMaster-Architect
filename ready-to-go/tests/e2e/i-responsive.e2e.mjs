@@ -15,7 +15,10 @@ async function audit(page, vw) {
   return page.evaluate(vw => {
     const issues = [];
     const de = document.scrollingElement;
-    if (de.scrollWidth > window.innerWidth + 1) issues.push(`horizontal scroll: ${de.scrollWidth} > ${window.innerWidth}`);
+    // Compare with the device width, not innerWidth: with phone emulation Chrome widens the layout
+    // viewport to fit overflowing content, so innerWidth grows with the overflow and hides it.
+    const W = Math.min(window.innerWidth, vw);
+    if (de.scrollWidth > W + 1 || window.innerWidth > vw + 1) issues.push(`horizontal scroll: ${de.scrollWidth} > ${vw}`);
     const vis = el => { const r = el.getBoundingClientRect(); const cs = getComputedStyle(el); return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none' && !el.closest('.visually-hidden,[aria-hidden=true]'); };
     // navigation present for this width
     const side = document.querySelector('[data-nav=home]'), tab = document.querySelector('[data-tab=home]');
@@ -91,7 +94,7 @@ async function runViewport(name, { theme = 'light', lang = null } = {}) {
   try {
     const L = await loadSamples(h);
     if (lang) await setLang(h.page, lang.code, lang.intl);
-    const screens = { home: '#home', trips: '#trips', create: '#create', trip: `#trip-${L}`, itinerary: `#itinerary-${L}`, budget: `#budget-${L}`, budgets: '#budget', explore: '#explore', destination: '#destination-kyoto', maps: `#maps-${L}`, settings: '#preferences', credits: '#credits' };
+    const screens = { home: '#home', trips: '#trips', create: '#create', trip: `#trip-${L}`, itinerary: `#itinerary-${L}`, budget: `#budget-${L}`, budgets: '#budget', explore: '#explore', destination: '#destination-kyoto', maps: `#maps-${L}`, assistant: `#assistant-${L}`, assistantGeneral: '#assistant', settings: '#preferences', credits: '#credits' };
     for (const [key, hash] of Object.entries(screens)) {
       await h.page.evaluate(x => { location.hash = x; }, hash);
       await h.page.waitForSelector('#page-title');
@@ -147,7 +150,7 @@ test('I: phoneSmall — tab and More-sheet labels fit in all 17 languages (no cu
       await setLang(h.page, l.code, l.intl);
       await h.page.click('[data-tab=more]'); await h.page.waitForTimeout(350);
       const cut = await h.page.evaluate(() => [...document.querySelectorAll('.tab-label, .more-item span')].filter(e => e.getClientRects().length && (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1)).map(e => e.innerText));
-      const wide = await h.page.evaluate(() => document.scrollingElement.scrollWidth > innerWidth + 1);
+      const wide = await h.page.evaluate(vw => document.scrollingElement.scrollWidth > vw + 1 || innerWidth > vw + 1, VIEWPORTS.phoneSmall.width);
       await h.page.keyboard.press('Escape'); await h.page.waitForTimeout(250);
       if (cut.length) report.push(`${l.code}: cut off ${cut.join(', ')}`);
       if (wide) report.push(`${l.code}: horizontal scroll`);

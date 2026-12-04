@@ -1,6 +1,6 @@
 // The structured answer every assistant role returns, and the tools each role may call.
-// Shared by the page (validation) and the gateway (sent to the model as a strict JSON
-// schema and as function definitions). Pure data: no imports from the browser app.
+// Used for validation and sent to Claude in the instructions (src/ai/prompts.js) as the
+// answer schema and the tool definitions. Pure data: no imports from the browser app.
 
 const str = { type: 'string' };
 const nstr = { type: ['string', 'null'] };
@@ -123,7 +123,7 @@ export const TOOL_DEFS = {
     { urls: { type: 'array', items: str, description: '1-3 http(s) URLs.' }, objective: str }),
 };
 
-/** Which tools each role may call (enforced by the gateway AND by the page). */
+/** Which tools each role may call (listed in each role's instructions, and enforced by the page). */
 export const ROLE_TOOLS = {
   chief: ['consult', 'get_trip_context', 'check_schedule', 'search_catalogue'],
   research: ['web_search', 'web_fetch', 'search_catalogue', 'get_trip_context'],

@@ -2,14 +2,13 @@
   "name": "ready-to-go",
   "version": "1.0.0",
   "private": true,
-  "description": "Ready to Go — worldwide travel planner with an AI travel assistant",
+  "description": "Ready to Go — worldwide travel planner with a travel assistant that runs on Claude",
   "type": "module",
   "scripts": {
     "build": "node build/i18n/make-locales.mjs && node build/build.mjs",
     "serve": "node build/serve.mjs",
     "test": "node --test tests/unit/*.test.mjs",
-    "e2e": "node --test --test-concurrency=1 tests/e2e/*.e2e.mjs",
-    "real": "NODE_USE_ENV_PROXY=1 node --test --test-concurrency=1 tests/real/*.real.mjs"
+    "e2e": "node --test --test-concurrency=1 tests/e2e/*.e2e.mjs"
   },
   "license": "UNLICENSED",
   "dependencies": {

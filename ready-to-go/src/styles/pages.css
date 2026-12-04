@@ -521,6 +521,8 @@
 .ai-composer { display: flex; gap: 10px; align-items: flex-end; border-block-start: 1px solid var(--line); padding-block-start: 14px; }
 .ai-input { flex: 1; min-block-size: 56px; resize: vertical; max-block-size: 40vh; }
 .ai-model { color: var(--muted); font-size: 12.5px; }
+.ai-first-use { display: flex; align-items: flex-start; gap: 6px; font-size: 13.5px; }
+.ai-first-use .icon { flex: none; margin-block-start: 2px; }
 .activity.is-replaced { opacity: .72; }
 .activity.is-replaced .act-name { text-decoration: line-through; text-decoration-thickness: 1px; }
 .act-replaced-by { grid-column: 1 / -1; display: flex; gap: 6px; align-items: center; color: var(--muted); font-size: 13.5px; }

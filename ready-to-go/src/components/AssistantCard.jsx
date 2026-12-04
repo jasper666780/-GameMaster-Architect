@@ -1,5 +1,5 @@
 // Trip Details entry point to the travel assistant. The status line comes from the real
-// connection check, so it only says "ready" after a connector has actually answered.
+// check, so it only says "ready" when Claude can be used in this view.
 import { useStore, useT } from '../state/hooks.js';
 import { Icon } from './Icon.jsx';
 import { LinkButton } from './ui.jsx';

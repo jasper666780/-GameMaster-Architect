@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { setup, setLang, waitTitle, mockMcp } from '../helpers/harness.mjs';
+import { setup, setLang, waitTitle, mockMcp, mockSample } from '../helpers/harness.mjs';
 import { LANGUAGES } from '../../src/i18n/languages.js';
 
 const dictOf = code => JSON.parse(readFileSync(new URL(`../../src/i18n/locales/${code}.json`, import.meta.url), 'utf8'));
@@ -153,12 +153,12 @@ test('H: a language file that fails to load keeps the current language and offer
 
 test('H: untranslated-text scan — every screen in every language shows no English interface text', async () => {
   const h = await setup();
-  // The assistant in its connected state (scripted connector), so its composer, suggestions and panels are scanned too.
+  // The assistant in its ready state (mocked Claude, not yet allowed, and live research connected), so its
+  // composer, suggestions, first-use note and panels are scanned too.
+  h.store.cfg.sample = true;
+  h.store.sample = mockSample({ perm: 'prompt', handler: async () => { throw { code: 'upstream_error' }; } });
   h.store.cfg.mcp = true;
-  h.store.mcp = mockMcp({ handler: async (server, tool) => {
-    if (tool === 'gateway_status') return { payload: { ok: true, provider: 'openai-compatible', configured: true, model: 'scripted-test-model', version: '1' } };
-    throw { code: 'server_not_connected' };
-  } });
+  h.store.mcp = mockMcp();
   try {
     await h.go('#preferences');
     await h.page.click('text=Explore with sample trips');

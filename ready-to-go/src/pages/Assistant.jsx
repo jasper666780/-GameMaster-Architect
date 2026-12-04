@@ -1,6 +1,7 @@
 // The travel assistant screen (#assistant, #assistant-<tripId>). One assistant to the
-// person; the specialist roles work behind it. It shows a set-up screen until a real
-// AI connector answers, labels every fact, and changes a trip only after confirmation.
+// person; the specialist roles work behind it. It runs on Claude (the artifact's `sample`
+// capability) and says so plainly when Claude isn't available or allowed in this view. It
+// labels every fact, and changes a trip only after confirmation.
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { useStore, useT, useNow } from '../state/hooks.js';
 import { DataGate } from '../components/DataGate.jsx';
@@ -10,7 +11,7 @@ import { Icon } from '../components/Icon.jsx';
 import { ConnectionPanel, SearchStatus, ReplyText, FactList, OptionsCompare, SearchLog, TripDraftCard, ChangePreview, ErrorList, formatStamp } from '../components/assistant/parts.jsx';
 import { send, stop, retry, chatOf, convKey, previewFor, applyProposal, dismissProposal, refreshProposal, undoProposal, takeAssistantPrompt } from '../ai/agent/session.js';
 import { attentionFor, watchAttention } from '../ai/agent/monitor.js';
-import { AI_SERVER, SEARCH_SERVER } from '../ai/contracts.js';
+import { SEARCH_SERVER } from '../ai/contracts.js';
 import { confirmDialog, toast, announce } from '../state/ui.js';
 import { setTripPrefill } from '../state/drafts.js';
 import { navigate } from '../app/router.js';
@@ -31,7 +32,8 @@ export function Assistant({ params }) {
   );
 }
 
-const PRIVACY_KEY = 'rtg:assistant-privacy-seen';
+// Version 2: the assistant now runs on Claude, so people who saw the earlier notice see the new one.
+const PRIVACY_KEY = 'rtg:assistant-privacy-seen-2';
 const seenPrivacy = () => { try { return localStorage.getItem(PRIVACY_KEY) === '1'; } catch { return false; } };
 
 function AssistantView({ tripId }) {
@@ -76,7 +78,7 @@ function AssistantView({ tripId }) {
       <SearchStatus conn={conn} />
       {ready && privacy && (
         <Notice tone="info" icon="info" title={t('assistant.privacyTitle')} actions={<Button size="sm" variant="secondary" onClick={dismissPrivacy}>{t('assistant.privacyOk')}</Button>}>
-          {t('assistant.privacyBody', { name: AI_SERVER, search: SEARCH_SERVER })}
+          {t('assistant.privacyBody', { search: SEARCH_SERVER })}
         </Notice>
       )}
       {trip && <AttentionPanel tripId={tripId} ready={ready} onAsk={p => { setText(p); inputRef.current?.focus(); }} />}
@@ -120,6 +122,7 @@ function AssistantView({ tripId }) {
             onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); submit(); } }} />
           <Button type="submit" variant="primary" icon="arrowRight" disabled={!ready || !!run || !text.trim()}>{t('assistant.send')}</Button>
         </form>
+        {ready && conn.ai.consent === 'prompt' && <p class="ai-model ai-first-use"><Icon name="info" size={14} />{t('assistant.conn.firstUse')}</p>}
         {ready && conn.ai.model && <p class="ai-model">{t('assistant.model', { model: conn.ai.model })}</p>}
       </section>
     </div>

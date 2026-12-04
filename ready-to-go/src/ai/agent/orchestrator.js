@@ -1,4 +1,4 @@
-// Runs one assistant turn: the Chief role thinks step by step through the gateway, the
+// Runs one assistant turn: the Chief role thinks step by step through the provider, the
 // page runs the (read-only) tools it asks for, specialists are consulted in nested
 // loops, and the final structured answer is validated and labelled against the ledger.
 // Limits stop runaway loops; Stop aborts everything in flight.

@@ -4,8 +4,8 @@ A travel planner for trips of any length, from a half-day outing to a holiday la
 
 - **Phase 1:** the complete application, covering the interface, data, storage and 17 languages.
 - **Phase 2:** a travel assistant that plans, explains and researches. It labels every fact (Verified, Estimated, Unverified or Could not be obtained) and changes nothing without your confirmation.
-  - The AI is **OpenAI**, reached through a small gateway you deploy (`gateway/`). Live research uses the **Parallel Search** connector.
-  - **The assistant needs setting up before it works** (see below). Until then the app shows set-up steps instead of answers.
+  - The AI is **Claude**, through the artifact's built-in `sample` capability. It needs no API key, server or connector: it works when the artifact is open in claude.ai with a signed-in viewer, and each viewer's own Claude plan pays for the answers.
+  - Live research (opening hours, prices, weather pages, advisories with sources) is optional and uses the viewer's **Parallel Search** connector.
   - There is still no map provider and no live crowd, availability or booking data.
 
 ## What's inside
@@ -19,7 +19,6 @@ A travel planner for trips of any length, from a half-day outing to a holiday la
 | State store, actions, hooks, drafts | `src/state/` |
 | Translation engine, language registry; generated locale files | `src/i18n/` (sources in `build/i18n/*.mjs`; adding a language = one source file + one line in `src/i18n/languages.js`) |
 | Travel assistant: provider, agent loop, read-only tools, evidence ledger, validation, proposals and undo, monitor | `src/ai/` (see `src/ai/README.md`); screen in `src/pages/Assistant.jsx`, parts in `src/components/assistant/` |
-| The "Ready to Go AI" gateway: an MCP server for Cloudflare Workers that holds the OpenAI key | `gateway/` (see `gateway/README.md`) |
 | Bundled content: 40 destination photos (Wikimedia Commons, credited), destinations, ~1,500 cities, country outlines | `public/` |
 
 ## Build
@@ -31,32 +30,28 @@ npm run serve      # serves dist/ locally
 ```
 
 `dist/index.html` is published as the artifact page, with every other file in `dist/` (`img/`, `data/`, `geo/`, `locales/`, `credits.json`) published beside it.
-The page declares the capabilities `db`, `user`, `downloads` and `mcp`:
+The page declares these capabilities:
 
 ```
-mcp: { servers: [
-  { server: "Ready to Go AI",  tools: ["assistant_step", "gateway_status"] },
-  { server: "Parallel Search", tools: ["web_search", "web_fetch"] } ] }
+{ db: {}, user: {}, downloads: true, sample: {},
+  mcp: { servers: [{ server: "Parallel Search", tools: ["web_search", "web_fetch"] }] } }
 ```
 
-## Setting up the assistant
+## Using the assistant
 
-The page contains no API keys. Each viewer connects their own claude.ai connectors:
+There is nothing to set up, and the page contains no API keys.
 
-1. Deploy the gateway with your OpenAI key. `gateway/README.md` has the step-by-step guide, which takes about 10 minutes on Cloudflare's free tier. Set a spending limit on your OpenAI project first.
-2. In claude.ai, open **Settings → Connectors → Add custom connector**. Name it exactly **`Ready to Go AI`**, with the URL `https://<your-worker>.workers.dev/mcp/<GATEWAY_TOKEN>`.
-3. Optional: add **Parallel Search** from the connector directory, for opening hours, prices, weather pages and advisories with sources.
-4. Open the artifact and choose **Assistant**. Allow the connectors when claude.ai asks. **Settings → Travel assistant** shows both connection states.
+1. Open the artifact in claude.ai while signed in, and choose **Assistant**.
+2. Send a message. The first one asks you to allow Ready to Go to use Claude. Answers count towards your own Claude plan's usage. The page never calls Claude on load, only when you send something.
+3. Optional, for live research: add **Parallel Search** from the claude.ai connector directory (**Settings → Connectors**). The first search asks you to allow it. Without it, live facts are shown as "Could not be obtained".
 
-Anyone with your gateway URL spends from your OpenAI key, so share the artifact, not the URL.
+**Settings → Travel assistant** shows whether Claude and live research are usable here.
 
 ## Tests
 
 ```bash
 npm test           # unit tests (node:test): domain logic, storage contracts, assistant validation/labels/apply/undo, translations, CSS lint
 npm run e2e        # end-to-end (Playwright + Chromium), one suite per area
-(cd gateway && npm test)   # gateway: MCP protocol, SDK conformance, token, limits, OpenAI adapter against a fake OpenAI
-OPENAI_MODEL=<model id> npm run real   # the real page + real gateway code + real OpenAI + real Parallel Search
 ```
 
 | Suite | Covers |
@@ -73,15 +68,10 @@ OPENAI_MODEL=<model id> npm run real   # the real page + real gateway code + rea
 | `j-stability` | reloads mid-task, corrupt data, failed saves/loads, rapid clicks, fuzzing, consistency |
 | `k-states` | loading, empty, error and success on every screen |
 | `l-accessibility` | axe-core (WCAG 2.2 AA) on every screen, state and dialog in light, dark, Arabic and Hebrew, plus all 17 languages; keyboard walkthrough |
-| `m-assistant` | the assistant with a scripted `mcp`: every connection state and consent, the beach flow (labelled facts, sources, apply, replaced activity kept, undo, reload), Stop, Retry, invalid output, trip drafts, Settings, deletion |
+| `m-assistant` | the assistant with a scripted Claude (`sample`) and search connector: availability, consent and refusal, the beach flow (labelled facts, sources, apply, replaced activity kept, undo, reload), Stop, Retry, rate and usage limits, invalid output and the one repair request, trip drafts, Settings, deletion |
 
-The tests use faithful mocks of the artifact `db`, `mcp` and `permissions` capabilities, with failure injection (`tests/helpers/harness.mjs`); the app has no test-only code paths.
-The `m-assistant` suite checks the interface and logic, **not the quality of AI answers**. Answers from the real model and real research are tested separately, and only with working keys.
-
-`npm run real` (`tests/real/`) runs the Prompt 3 tests against the real providers. A bridge passes the page's `mcp` calls to the real gateway code on this machine, which calls real OpenAI, and to the real Parallel Search MCP server. Only claude.ai's own relay and consent prompts are left out.
-- Keys come from `OPENAI_API_KEY` and `PARALLEL_API_KEY`. In a Claude cloud session, the network proxy injects the saved keys instead.
-- A test whose provider has no working key is reported as **skipped**, with the reason.
-- Inputs, plans, facts, sources and timings are written to `tests/artifacts/real/evidence.json`, so a person can review them.
+The tests use faithful mocks of the artifact `db`, `mcp`, `sample` and `permissions` capabilities, with failure injection (`tests/helpers/harness.mjs`). The `sample` mock rejects turn lists the platform would reject (not starting and ending on a user turn, empty turns, over 256 KiB). The app has no test-only code paths.
+The `m-assistant` suite checks the interface and logic, **not the quality of Claude's answers**. Claude can only be reached from inside claude.ai, so real answers are checked by hand there.
 Only Chromium is available in the build environment: Safari/WebKit and real iPad hardware are untested.
 
 ## Known limitations (also stated in the app)
@@ -89,9 +79,9 @@ Only Chromium is available in the build environment: Safari/WebKit and real iPad
 - The map is a real, interactive vector map of country outlines only. No streets, place search, directions or road routes; distances are straight-line.
 - Places come from the bundled cities and destinations; anything else is pinned by hand on the map.
 - No live crowds, availability or bookings. Prices, opening hours, weather and advisories come only from pages the assistant cites, when Parallel Search is connected. Exchange rates are entered by the user and dated.
-- The assistant needs the set-up above and works only in claude.ai with a signed-in viewer. It doesn't stream; it shows each step as it happens. Its monitoring runs only while the page is open.
+- The assistant works only in claude.ai with a signed-in viewer who allows it, and uses that viewer's Claude usage. It doesn't stream; it shows each step as it happens, and a long request can take a few minutes. Its monitoring runs only while the page is open.
 - Travel times are straight-line estimates; there is no routing service.
-- What the model writes varies. The app validates every answer and decides every fact label itself, but it can't guarantee the quality of a plan.
+- What Claude writes varies. The app validates every answer and decides every fact label itself, but it can't guarantee the quality of a plan.
 - Conversations are not included in the JSON export.
 - Account storage needs a signed-in viewer with write access; otherwise data stays in this browser. Data belongs to the artifact.
 - Trip status uses the device's date, not the destination's time zone.

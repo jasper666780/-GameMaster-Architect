@@ -10,13 +10,13 @@ import { boot, switchLanguage } from './state/data.js';
 import { setState } from './state/store.js';
 import { detectLanguage, LANGUAGE_CODES } from './i18n/languages.js';
 import { applyDocumentLanguage } from './i18n/engine.js';
-import { createGatewayProvider } from './ai/providers/gateway.js';
+import { createClaudeProvider } from './ai/providers/claude.js';
 import { setAssistantProvider } from './ai/provider.js';
 
-// The travel assistant: reached through the viewer's own claude.ai connectors. The
-// connection check never asks for permission by itself; that waits for a click.
+// The travel assistant runs on Claude through the artifact's `sample` capability. The check
+// at start-up never calls Claude: the first message the person sends asks them to allow it.
 function installAssistant() {
-  const provider = createGatewayProvider({ onChange: c => setState(s => ({ ...s, assistant: c })) });
+  const provider = createClaudeProvider({ onChange: c => setState(s => ({ ...s, assistant: c })) });
   setAssistantProvider(provider);
   provider.refresh().catch(() => { /* refresh reports its own state */ });
 }

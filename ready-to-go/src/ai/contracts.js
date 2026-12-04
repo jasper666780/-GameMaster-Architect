@@ -24,9 +24,7 @@ export const LIVE_ONLY_TOPICS = ['crowds', 'live_availability'];
 export const FACT_TOPICS = ['general', 'hours', 'weather', 'price', 'transport', 'parking', 'facility', 'advisory', 'restriction', 'distance', 'budget', ...LIVE_ONLY_TOPICS];
 export const SOURCE_KINDS = ['web', 'dataset', 'calculation', 'trip', 'user'];
 export const PROPOSAL_KINDS = ['add_activities', 'replace_activity', 'update_activity', 'move_activity', 'remove_activity', 'update_trip', 'set_budget', 'add_estimates'];
-export const AI_SERVER = 'Ready to Go AI';
 export const SEARCH_SERVER = 'Parallel Search';
-export const AI_TOOLS = ['assistant_step', 'gateway_status'];
 export const SEARCH_TOOLS = ['web_search', 'web_fetch'];
 
 /** Old Phase 1 label → new label. */

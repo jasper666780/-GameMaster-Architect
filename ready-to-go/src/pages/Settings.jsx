@@ -9,7 +9,7 @@ import { CurrencyOptions } from '../data/currencies.jsx';
 import { DATE_FORMATS, TIME_FORMATS, THEMES, UNITS, PACES, BUDGET_STYLES, FOOD_PREFS, ACCOMMODATION_PREFS, ACCESSIBILITY_PREFS, ACTIVITY_PREFS, CROWD_PREFS } from '../settings/defaults.js';
 import { saveSettings, exportData, inspectImport, importTrips, deleteAllData, clearConversations } from '../state/actions.js';
 import { getAssistant } from '../ai/provider.js';
-import { AI_SERVER, SEARCH_SERVER } from '../ai/contracts.js';
+import { SEARCH_SERVER } from '../ai/contracts.js';
 import { loadSamples, removeSamples } from '../state/samples.js';
 import { confirmDialog, toast } from '../state/ui.js';
 import { storageErrorText } from '../state/selectors.js';
@@ -191,10 +191,10 @@ function AssistantSection() {
   return (
     <Section id="assistant" icon="sparkle" title={t('settings.assistant')} sub={t('settings.assistantSub')}>
       <dl class="kv">
-        <div><dt>{t('settings.aiConn', { name: AI_SERVER })}</dt><dd><Badge tone={tone(ai)}>{t(`assistant.state.${ai}`)}</Badge>{ai === 'ready' && conn.ai.model ? <span class="small-note"> {t('assistant.model', { model: conn.ai.model })}</span> : null}</dd></div>
+        <div><dt>{t('settings.aiConn')}</dt><dd><Badge tone={tone(ai)}>{t(`assistant.state.${ai}`)}</Badge></dd></div>
         <div><dt>{t('settings.searchConn', { search: SEARCH_SERVER })}</dt><dd><Badge tone={tone(search)}>{t(`assistant.state.${search}`)}</Badge></dd></div>
       </dl>
-      <p class="small-note"><Icon name="info" size={14} />{t('assistant.privacyBody', { name: AI_SERVER, search: SEARCH_SERVER })}</p>
+      <p class="small-note"><Icon name="info" size={14} />{t('assistant.privacyBody', { search: SEARCH_SERVER })}</p>
       <div class="data-actions">
         <Button variant="secondary" icon="refresh" busy={busy === 'check'} onClick={check}>{t('assistant.conn.checkAgain')}</Button>
         <LinkButton href="#assistant" variant="secondary" icon="sparkle" onClick={e => { e.preventDefault(); navigate('#assistant'); }}>{t('assistant.open')}</LinkButton>

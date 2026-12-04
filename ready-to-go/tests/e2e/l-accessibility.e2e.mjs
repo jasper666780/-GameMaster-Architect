@@ -8,7 +8,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { setup, setLang, VIEWPORTS, mockMcp } from '../helpers/harness.mjs';
+import { setup, setLang, VIEWPORTS, mockMcp, mockSample } from '../helpers/harness.mjs';
 
 const require = createRequire(import.meta.url);
 const AXE = require.resolve('axe-core/axe.min.js');
@@ -136,13 +136,12 @@ test('A11y: keyboard — skip link, visible focus at every Tab stop, no traps (d
     const h = await setup({ viewport: vp });
     try {
       await h.page.emulateMedia({ reducedMotion: 'reduce' });
-      // The assistant in its connected state: without connectors its message box is (rightly) disabled,
+      // The assistant in its ready state: where Claude isn't available its message box is (rightly) disabled,
       // which leaves too few controls for a meaningful walk through the page.
+      h.store.cfg.sample = true;
+      h.store.sample = mockSample({ handler: async () => { throw { code: 'upstream_error' }; } });
       h.store.cfg.mcp = true;
-      h.store.mcp = mockMcp({ handler: async (server, tool) => {
-        if (tool === 'gateway_status') return { payload: { ok: true, provider: 'openai-compatible', configured: true, model: 'scripted-test-model', version: '1' } };
-        throw { code: 'server_not_connected' };
-      } });
+      h.store.mcp = mockMcp();
       const L = await loadSamples(h);
       await h.page.waitForTimeout(5200);
       for (const hash of ['#home', `#trip-${L}`, `#itinerary-${L}`, `#budget-${L}`, '#explore', '#create', `#assistant-${L}`, '#preferences']) {

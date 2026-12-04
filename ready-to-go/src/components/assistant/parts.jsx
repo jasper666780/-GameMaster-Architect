@@ -7,7 +7,7 @@ import { Button, Badge, Notice } from '../ui.jsx';
 import { Dialog } from '../Dialog.jsx';
 import { Icon, ACTIVITY_ICON } from '../Icon.jsx';
 import { getAssistant } from '../../ai/provider.js';
-import { AI_SERVER, SEARCH_SERVER } from '../../ai/contracts.js';
+import { SEARCH_SERVER } from '../../ai/contracts.js';
 import { money, formatDate, formatTime, number, list, distance, travellersText } from '../../i18n/format.js';
 import { hostOf } from '../../ai/agent/ledger.js';
 import { scheduleWarningText } from '../warnings.js';
@@ -46,33 +46,20 @@ export function ConnectionPanel({ conn, compact = false }) {
   const run = fn => async () => { if (busy) return; setBusy(true); try { await fn(); } finally { setBusy(false); } };
   const check = run(() => p.refresh?.());
   const ai = conn.ai || {};
-  const vars = { name: AI_SERVER, search: SEARCH_SERVER, code: ai.code || '' };
-  const again = <Button size="sm" variant="secondary" icon="refresh" busy={busy} onClick={check}>{t('assistant.conn.checkAgain')}</Button>;
   if (ai.state === 'ready') return null;
   if (ai.state === 'checking') return <div class="ai-conn card" role="status"><span class="spinner" aria-hidden="true" />{t('assistant.state.checking')}</div>;
+  // Claude needs no set-up: the assistant is either usable, not usable in this view, or not allowed by the viewer.
   const body = {
     unavailable_here: [t('assistant.conn.unavailableTitle'), t('assistant.conn.unavailableBody'), null],
-    // Set-up steps and Connect: the connector may be missing, or added but not yet allowed for this page.
-    not_connected: [t('assistant.conn.setupTitle'), t('assistant.conn.setupBody', vars), 'setup'],
-    needs_reauth: [t('assistant.conn.reauthTitle'), t('assistant.conn.reauthBody', vars), null],
-    not_allowed: [t('assistant.conn.deniedTitle'), t('assistant.conn.deniedBody', vars), 'manage'],
-    needs_consent: [t('assistant.conn.consentTitle'), t('assistant.conn.consentBody', vars), 'connect'],
-    not_configured: [t('assistant.conn.notConfiguredTitle'), t('assistant.conn.notConfiguredBody', vars), null],
-    error: [t('assistant.conn.errorTitle'), t('assistant.conn.errorBody', vars), 'setup'],
-  }[ai.state] || [t('assistant.conn.errorTitle'), t('assistant.conn.errorBody', vars), 'setup'];
+    not_allowed: [t('assistant.conn.deniedTitle'), t('assistant.conn.deniedBody'), 'manage'],
+  }[ai.state] || [t('assistant.conn.errorTitle'), t('assistant.conn.errorBody', { code: ai.code || '' }), null];
   return (
     <section class={`ai-conn card${compact ? ' is-compact' : ''}`} aria-labelledby="ai-conn-h" data-conn={ai.state}>
       <h2 id="ai-conn-h" class="card-title"><Icon name="plug" />{body[0]}</h2>
       <p class="ai-conn-body">{body[1]}</p>
-      {body[2] === 'setup' && !compact && (
-        <ol class="ai-steps">
-          <li>{t('assistant.conn.step1')}</li><li>{t('assistant.conn.step2', vars)}</li><li>{t('assistant.conn.step3', vars)}</li><li>{t('assistant.conn.step4')}</li>
-        </ol>
-      )}
       <div class="ai-conn-actions">
-        {(body[2] === 'connect' || body[2] === 'setup') && <Button variant="primary" icon="plug" busy={busy} onClick={run(() => p.connect?.())}>{t('assistant.conn.connect')}</Button>}
         {body[2] === 'manage' && <Button variant="primary" busy={busy} onClick={run(async () => { await p.managePermissions?.(); await p.refresh?.(); })}>{t('assistant.conn.manage')}</Button>}
-        {ai.state !== 'unavailable_here' && again}
+        {ai.state !== 'unavailable_here' && <Button size="sm" variant="secondary" icon="refresh" busy={busy} onClick={check}>{t('assistant.conn.checkAgain')}</Button>}
       </div>
     </section>
   );

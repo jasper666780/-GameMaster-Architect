@@ -1,7 +1,8 @@
 // E2E harness: local server for dist/ (wrapped like the Artifact platform), the
 // pre-installed Playwright Chromium, and a faithful stand-in for the claude.ai `db`,
-// `user` and `downloads` capabilities whose data lives in Node (so it survives page
-// reloads, like the real server store) and which can inject failures on demand.
+// `user`, `downloads`, `mcp`, `sample` and `permissions` capabilities whose data lives in
+// Node (so it survives page reloads, like the real server store) and which can inject
+// failures on demand.
 import { createRequire } from 'node:module';
 import { startServer } from '../../build/serve.mjs';
 const require = createRequire(import.meta.url);
@@ -60,11 +61,27 @@ const MOCK = () => {
       });
     },
   });
+  const viaPerm = async (...a) => { const r = await call('perm', ...a); if (r && r.error) throw r.error; return r?.value; };
   const perms = Object.freeze({
-    state: name => viaNode('permState', name),
-    request: names => viaNode('permRequest', names),
-    manage: () => viaNode('permManage'),
+    state: name => viaPerm('state', name),
+    request: names => viaPerm('request', names),
+    manage: () => viaPerm('manage'),
   });
+  // Stand-in for the `sample` capability (Claude): answers come from MockStore.sample in Node.
+  // A rejection carries the platform's error shape ({code, message, text?, reason?}).
+  const viaSample = (verb, input, opts = {}) => {
+    const signal = opts.signal;
+    if (signal?.aborted) return Promise.reject({ code: 'cancelled', message: 'aborted' });
+    return new Promise((resolve, reject) => {
+      signal?.addEventListener?.('abort', () => reject({ code: 'cancelled', message: 'aborted' }), { once: true });
+      const o = { cache: opts.cache, modelTier: opts.modelTier, tools: opts.tools ? opts.tools.length : 0, signal: !!signal };
+      call('sample', verb, JSON.parse(JSON.stringify(input ?? null)), o).then(r => (r && r.error ? reject(r.error) : resolve(r?.value)), reject);
+    });
+  };
+  const sample = (input, opts) => viaSample('text', input, opts);
+  sample.json = (input, opts) => viaSample('json', input, opts);
+  sample.limits = async () => ({ maxPromptBytes: 262144 });
+  Object.freeze(sample);
   window.claude = Object.freeze({
     use: async (name) => {
       const cfg = await call('config');
@@ -72,7 +89,8 @@ const MOCK = () => {
       if (name === 'user') return cfg.noDb ? null : { id: async () => 'viewer-test-1', isOwner: async () => true, canEdit: async () => true, can: async () => true };
       if (name === 'downloads') return cfg.downloads ? { save: async ({ filename, data }) => { await call('download', filename, typeof data === 'string' ? data : ''); return { status: 'saved' }; } } : null;
       if (name === 'mcp') return cfg.mcp ? mcp : null;
-      if (name === 'permissions') return cfg.mcp ? perms : null;
+      if (name === 'sample') return cfg.sample ? sample : null;
+      if (name === 'permissions') return cfg.mcp || cfg.sample ? perms : null;
       return null;
     },
   });
@@ -92,22 +110,24 @@ export class MockStore {
       case 'delete': if (this.fail.writes > 0) { this.fail.writes--; return { error: this.fail.writeCode }; } col(a[0]).delete(a[1]); return {};
       case 'download': this.downloads.push({ filename: a[0], data: a[1] }); return {};
       case 'mcp': return this.handleMcp(...a);
+      case 'sample': return this.handleSample(...a);
+      case 'perm': return this.handlePerm(...a);
       default: return { error: 'invalid_argument' };
     }
   }
 }
 
 /**
- * Mocked connectors for the assistant. Set store.cfg.mcp = true and store.mcp = mockMcp({...}).
+ * Mocked connectors (live research). Set store.cfg.mcp = true and store.mcp = mockMcp({...}).
  * handler(server, tool, input, call#) returns a tool result ({payload}) or throws {code, ...}.
  */
-export function mockMcp({ servers = ['Ready to Go AI', 'Parallel Search'], perms = {}, handler, describe = null, authStatus = {} } = {}) {
-  const tools = { 'Ready to Go AI': ['assistant_step', 'gateway_status'], 'Parallel Search': ['web_search', 'web_fetch'] };
+export function mockMcp({ servers = ['Parallel Search'], perms = {}, handler, describe = null, authStatus = {} } = {}) {
+  const tools = { 'Parallel Search': ['web_search', 'web_fetch'] };
   return {
     calls: [], permState: { ...perms }, requests: [],
     listTools() { return { servers: servers.map(n => ({ server: n, kind: 'connector', authStatus: authStatus[n] || 'connected', tools: (tools[n] || []).map(name => ({ name })) })) }; },
     describeTool(server, tool) { return describe ? describe(server, tool) : null; },
-    handler,
+    handler: handler || (async () => { throw { code: 'server_not_connected' }; }),
   };
 }
 MockStore.prototype.handleMcp = async function (op, ...a) {
@@ -116,9 +136,6 @@ MockStore.prototype.handleMcp = async function (op, ...a) {
   try {
     if (op === 'listTools') return { value: m.listTools() };
     if (op === 'describeTool') return { value: m.describeTool(a[0], a[1]) };
-    if (op === 'permState') return { value: m.permState[a[0]] || 'granted' };
-    if (op === 'permRequest') { m.requests.push(a[0]); for (const n of a[0]) m.permState[n] = m.onRequest ? m.onRequest(n) : 'granted'; return { value: true }; }
-    if (op === 'permManage') return { value: true };
     if (op === 'callTool') {
       const [server, tool, input] = a;
       m.calls.push({ server, tool, input });
@@ -129,6 +146,70 @@ MockStore.prototype.handleMcp = async function (op, ...a) {
       return { value: await m.handler(server, tool, input, m.calls.length) };
     }
   } catch (e) { return { error: e && typeof e === 'object' ? e : { code: 'upstream_error' } }; }
+  return { error: { code: 'invalid_argument' } };
+};
+
+/**
+ * Mocked Claude (the `sample` capability). Set store.cfg.sample = true and store.sample = mockSample({...}).
+ *  handler({verb, input, opts, n}) → for verb "json" the parsed value; for "text" {text, truncated}. Throw {code, ...} to fail.
+ *  perm: the viewer's permission state for "sample" ("granted" | "prompt" | "denied" | "unavailable").
+ *  onConsent(): the viewer's answer when the first call asks ("granted" or "denied").
+ *  onManage(): the state after the viewer closes the Permissions panel.
+ * Calls are checked like the platform does: a turn list must start and end on "user", with
+ * non-empty string content, and the input must fit in 256 KiB.
+ */
+export function mockSample({ handler, perm = 'granted', onConsent = () => 'granted', onManage = null } = {}) {
+  return { calls: [], permState: perm, consentAsked: 0, manages: 0, handler, onConsent, onManage };
+}
+function sampleInputProblem(input) {
+  const turns = typeof input === 'string' ? [{ role: 'user', content: input }] : input;
+  if (!Array.isArray(turns) || !turns.length) return 'input must be a string or a non-empty turn list';
+  if (turns[0].role !== 'user' || turns[turns.length - 1].role !== 'user') return 'turns must start and end with a user turn';
+  for (const t of turns) {
+    if (!t || !['user', 'assistant'].includes(t.role)) return 'unknown role';
+    if (typeof t.content !== 'string' || !t.content.trim()) return 'empty or non-string content';
+  }
+  const bytes = turns.reduce((n, t) => n + Buffer.byteLength(t.content, 'utf8'), 0);
+  return bytes > 262144 ? 'too_large' : null;
+}
+MockStore.prototype.handleSample = async function (verb, input, opts) {
+  const s = this.sample;
+  if (!s) return { error: { code: 'not_declared', message: 'sample is not declared' } };
+  const problem = sampleInputProblem(input);
+  s.calls.push({ verb, input, opts, problem });
+  if (problem === 'too_large') return { error: { code: 'prompt_too_large', message: 'over 256 KiB' } };
+  if (problem) return { error: { code: 'invalid_request', message: problem } };
+  if (s.permState === 'unavailable') return { error: { code: 'not_declared', message: 'unavailable' } };
+  if (s.permState === 'denied') return { error: { code: 'not_granted', message: 'declined' } };
+  if (s.permState === 'prompt') {
+    s.consentAsked++;
+    s.permState = s.onConsent();
+    if (s.permState !== 'granted') return { error: { code: 'not_granted', message: 'declined' } };
+  }
+  try { return { value: await s.handler({ verb, input, opts, n: s.calls.length }) }; }
+  catch (e) { return { error: e && typeof e === 'object' ? e : { code: 'upstream_error', message: String(e) } }; }
+};
+/** permissions.state / request / manage, across the mocked capabilities. */
+MockStore.prototype.handlePerm = async function (op, arg) {
+  const s = this.sample, m = this.mcp;
+  const stateOf = name => {
+    if (name === 'sample') return s ? s.permState : 'unavailable';
+    if (String(name).startsWith('mcp:')) return m ? (m.permState[name] || 'granted') : 'unavailable';
+    return 'unavailable';
+  };
+  if (op === 'state') return { value: stateOf(arg) };
+  if (op === 'request') {
+    const names = Array.isArray(arg) ? arg : [];
+    if (m && names.some(n => String(n).startsWith('mcp:'))) m.requests.push(names);
+    const out = {};
+    for (const n of names) {
+      if (n === 'sample' && s && s.permState === 'prompt') { s.consentAsked++; s.permState = s.onConsent(); }
+      else if (String(n).startsWith('mcp:') && m && (m.permState[n] || 'granted') === 'prompt') m.permState[n] = m.onRequest ? m.onRequest(n) : 'granted';
+      out[n] = stateOf(n);
+    }
+    return { value: out };
+  }
+  if (op === 'manage') { if (s) { s.manages++; if (s.onManage) s.permState = s.onManage(); } return { value: undefined }; }
   return { error: { code: 'invalid_argument' } };
 };
 

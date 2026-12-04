@@ -247,6 +247,34 @@ test('M: Stop, Retry, invalid output and one turn at a time', async () => {
   } finally { await h.close(); }
 });
 
+test('M: a reload mid-turn leaves the question with "no answer" and Retry; a rate limit is explained; nothing is duplicated', async () => {
+  const h = await setup(); seed(h.store);
+  const p = h.page;
+  const rateLimited = () => { throw { code: 'tool_error', result: { structuredContent: { error: { code: 'rate_limited', retryAfterMs: 7000 } } } }; };
+  const script = { chief: [() => new Promise(() => {}), rateLimited, final({ reply: 'Sunset is around 20:30 (general knowledge, not checked).' })] };
+  try {
+    await open(h, '#assistant-beach1', mockMcp({ handler: gateway(script) }));
+    await p.fill('#ai-input', 'What time is sunset?');
+    await p.click('.ai-composer button[type=submit]');
+    await p.waitForSelector('.ai-progress');
+    // The page is closed or reloaded while the assistant is still working.
+    await p.reload(); await p.waitForSelector('#page-title');
+    await p.waitForSelector('text=No answer was saved for this message');
+    let doc = chatDoc(h.store, 'beach1');
+    assert.deepEqual(doc.messages.map(m => m.role), ['user'], 'the question was kept; no answer was invented');
+    // Retry → the gateway is rate-limited.
+    await p.locator('.ai-msg[data-status=missing] button:has-text("Try again")').click();
+    await p.waitForSelector('.ai-msg[data-status=error]');
+    assert.match(await lastAnswer(p).innerText(), /Too many requests right now/);
+    // Retry again → answered; still one question.
+    await lastAnswer(p).locator('button:has-text("Try again")').click();
+    await p.waitForSelector('.ai-msg[data-status=ok]');
+    doc = chatDoc(h.store, 'beach1');
+    assert.deepEqual(doc.messages.map(m => [m.role, m.status || null]), [['user', null], ['assistant', 'ok']], 'retries never duplicate the question');
+    assert.deepEqual(h.problems, []);
+  } finally { await h.close(); }
+});
+
 test('M: a trip described in plain words becomes a draft reviewed in Create Trip (nothing saved until then)', async () => {
   const h = await setup(); seed(h.store);
   const p = h.page;

@@ -432,6 +432,8 @@
 .ai-conn-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .ai-search-status { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; color: var(--muted); font-size: 14px; font-weight: 600; }
 .ai-search-status.is-on { color: var(--ok); }
+.ai-search-status > .icon { flex: none; align-self: flex-start; margin-block-start: 2px; }
+.ai-search-status > span { flex: 1 1 14rem; min-width: 0; }
 .ai-attention .card-title .icon { color: var(--warn); }
 .ai-attn-list { display: grid; gap: 8px; margin-block: 10px; }
 .ai-attn-list li { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--surface-2); border: 1px solid var(--line); font-size: 14.5px; }

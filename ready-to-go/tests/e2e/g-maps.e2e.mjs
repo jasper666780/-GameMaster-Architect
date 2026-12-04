@@ -134,6 +134,7 @@ test('G: pin mode sets coordinates by clicking the map; Esc cancels; the pin per
     await h.page.click('[data-pin=s5]');
     assert.match(await h.page.locator('.notice').filter({ hasText: 'Pinning' }).innerText(), /Dinner in Bairro Alto/);
     await h.page.keyboard.press('Escape');
+    await h.page.locator('.notice', { hasText: 'Pinning' }).waitFor({ state: 'detached', timeout: 3000 }).catch(() => {});
     assert.equal(await h.page.locator('.notice', { hasText: 'Pinning' }).count(), 0, 'Esc cancels');
 
     await h.page.click('[data-pin=s5]');

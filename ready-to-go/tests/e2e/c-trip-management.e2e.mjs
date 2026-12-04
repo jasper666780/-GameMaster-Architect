@@ -55,6 +55,8 @@ test('C: open, edit, delete with cancel and confirm, refresh and reopen', async 
     // Open
     await p.click('[data-trip-id=bbbb2] .trip-card-actions .btn-primary');
     await p.waitForFunction(() => location.hash === '#trip-bbbb2');
+    // The hash changes a moment before the page re-renders: wait for the new title rather than racing it.
+    await p.waitForFunction(() => document.getElementById('page-title')?.textContent === 'Ávila', null, { timeout: 3000 }).catch(() => {});
     assert.equal(await p.locator('#page-title').innerText(), 'Ávila');
     // Recently opened is recorded
     await p.waitForTimeout(300);

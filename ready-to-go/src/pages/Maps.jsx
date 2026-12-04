@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'preact/hooks';
+import { useEffect, useMemo, useState, useLayoutEffect } from 'preact/hooks';
 import { useStore, useT } from '../state/hooks.js';
 import { DataGate } from '../components/DataGate.jsx';
 import { WorldMap } from '../components/WorldMap.jsx';
@@ -49,7 +49,8 @@ function MapsInner({ id }) {
     let f = null; try { f = sessionStorage.getItem('rtg:map-focus'); sessionStorage.removeItem('rtg:map-focus'); } catch { /* optional */ }
     if (f) { setSelected(`d-${f}`); setFocusKey(k => k + 1); }
   }, []);
-  useEffect(() => {
+  // A layout effect, so Esc works from the moment pin mode is shown (an effect would attach after paint).
+  useLayoutEffect(() => {
     if (!pin) return undefined;
     const k = e => { if (e.key === 'Escape') setPin(null); };
     document.addEventListener('keydown', k);

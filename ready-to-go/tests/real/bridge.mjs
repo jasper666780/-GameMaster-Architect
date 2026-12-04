@@ -50,6 +50,16 @@ async function connectParallel() {
   return { client, tools };
 }
 
+/** Every string in a value (JSON text blocks parsed), so a test can check quotes and links against the raw response. */
+export function collectStrings(v, out = []) {
+  if (typeof v === 'string') {
+    out.push(v);
+    if (/^\s*[[{]/.test(v)) { try { collectStrings(JSON.parse(v), out); } catch { /* plain text */ } }
+  } else if (Array.isArray(v)) v.forEach(x => collectStrings(x, out));
+  else if (v && typeof v === 'object') Object.values(v).forEach(x => collectStrings(x, out));
+  return out;
+}
+
 const firstTextJson = content => {
   const t = (content || []).find(b => b.type === 'text')?.text;
   if (t == null) return undefined;
@@ -66,6 +76,7 @@ export async function startBridge({ model = process.env.OPENAI_MODEL || '', sear
   const gw = await startGateway({ port: 0, env: { GATEWAY_TOKEN: token, OPENAI_API_KEY: openaiKey(), OPENAI_MODEL: model, OPENAI_BASE_URL: OPENAI_BASE, RATE_PER_MINUTE: '60', DAILY_CAP: '2000' }, log: x => log.push(x) });
   let parallel = null, parallelError = null;
   if (search) { try { parallel = await connectParallel(); } catch (e) { parallelError = String(e?.message || e).slice(0, 160); } }
+  const searchLog = []; // raw Parallel Search responses, for checks independent of the app's ledger
   let rpc = 0;
   async function gatewayCall(name, args) {
     const res = await fetch(`http://127.0.0.1:${gw.port}/mcp/${token}`, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream' }, body: JSON.stringify({ jsonrpc: '2.0', id: ++rpc, method: 'tools/call', params: { name, arguments: args || {} } }) });
@@ -96,6 +107,7 @@ export async function startBridge({ model = process.env.OPENAI_MODEL || '', sear
       if (server === AI) return gatewayCall(tool, input);
       if (server === SEARCH && parallel) {
         const r = await parallel.client.callTool({ name: tool, arguments: input || {} });
+        searchLog.push({ tool, input, isError: !!r.isError, strings: collectStrings([r.content, r.structuredContent]) });
         const out = { content: r.content, structuredContent: r.structuredContent };
         if (r.isError) throw { code: 'tool_error', message: r.content?.[0]?.text || 'tool error', result: out };
         return { ...out, payload: r.structuredContent ?? firstTextJson(r.content) };
@@ -104,7 +116,7 @@ export async function startBridge({ model = process.env.OPENAI_MODEL || '', sear
     },
   };
   return {
-    mcp, log, parallelError, searchAvailable: !!searchTools.length,
+    mcp, log, searchLog, parallelError, searchAvailable: !!searchTools.length,
     async close() { await gw.close(); if (parallel) await parallel.client.close().catch(() => {}); },
   };
 }

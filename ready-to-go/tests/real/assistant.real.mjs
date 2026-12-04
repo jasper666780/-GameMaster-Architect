@@ -13,6 +13,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { setup, confirm, addDays } from '../helpers/harness.mjs';
 import { preflight, startBridge } from './bridge.mjs';
+import { foldText } from '../../src/ai/agent/ledger.js';
 
 const OUT = new URL('../artifacts/real/', import.meta.url);
 mkdirSync(OUT, { recursive: true });
@@ -56,7 +57,6 @@ async function ask(h, tripId, text) {
   }
 }
 const minutes = t => { const [h, m] = String(t || '').split(':').map(Number); return Number.isFinite(h) ? h * 60 + (m || 0) : null; };
-const norm = s => String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
 const datesBetween = (a, b) => { const out = []; for (let d = new Date(a + 'T12:00:00Z'); d <= new Date(b + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + 1)) out.push(d.toISOString().slice(0, 10)); return out; };
 
 /** Structural checks on a planned itinerary, done here independently of the app's code. */
@@ -226,7 +226,9 @@ test('R4: live research — every Verified fact has a source with link, time and
     try {
       await open(h, '#assistant-r4', b.mcp);
       const { answer, ms } = await ask(h, 'r4', q);
-      const ev = new Map((answer.evidence || []).map(e => [e.id, e]));
+      // Checked against what Parallel actually returned (the saved evidence keeps only an excerpt).
+      const raw = foldText(b.searchLog.flatMap(x => x.strings).join('\n'));
+      const rawUrls = new Set(b.searchLog.flatMap(x => x.strings).filter(x => /^https?:\/\/\S+$/.test(x.trim())).map(x => { try { return new URL(x.trim()).href; } catch { return x; } }));
       const issues = [];
       for (const f of answer.response?.facts || []) {
         if (['crowds', 'live_availability'].includes(f.topic) && f.status === 'verified') issues.push(`live fact marked verified: ${f.claim}`);
@@ -235,11 +237,11 @@ test('R4: live research — every Verified fact has a source with link, time and
         for (const s of f.sources || []) {
           if (s.kind === 'web' && !/^https?:\/\//.test(s.url || '')) issues.push(`no link: ${f.claim}`);
           if (!s.retrievedAt) issues.push(`no time: ${f.claim}`);
-          const e = ev.get(s.id);
-          if (s.kind === 'web' && f.quote && !(e && norm(e.text).includes(norm(f.quote)))) issues.push(`quote not in source: ${f.claim}`);
+          if (s.kind === 'web' && s.url && !rawUrls.has(s.url)) issues.push(`link not returned by Parallel: ${s.url}`);
+          if (s.kind === 'web' && !(f.quote && raw.includes(foldText(f.quote)))) issues.push(`quote not in what Parallel returned: ${f.claim}`);
         }
       }
-      rows.push({ q, ms, status: answer.status, error: answer.error?.code || null, searches: answer.searches || [], reply: answer.text, facts: (answer.response?.facts || []).map(f => ({ claim: f.claim, status: f.status, topic: f.topic, quote: f.quote || null, sources: (f.sources || []).map(s => ({ name: s.name, url: s.url, retrievedAt: s.retrievedAt })) })), issues });
+      rows.push({ q, ms, status: answer.status, error: answer.error?.code || null, searches: answer.searches || [], parallelCalls: b.searchLog.map(x => ({ tool: x.tool, input: x.input, isError: x.isError })), reply: answer.text, facts: (answer.response?.facts || []).map(f => ({ claim: f.claim, status: f.status, topic: f.topic, quote: f.quote || null, sources: (f.sources || []).map(s => ({ name: s.name, url: s.url, retrievedAt: s.retrievedAt })) })), issues });
     } finally { await h.close(); await b.close(); }
   }
   record('R4-research', rows);

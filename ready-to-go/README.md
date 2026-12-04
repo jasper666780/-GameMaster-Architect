@@ -56,6 +56,7 @@ Anyone with your gateway URL spends from your OpenAI key, so share the artifact,
 npm test           # unit tests (node:test): domain logic, storage contracts, assistant validation/labels/apply/undo, translations, CSS lint
 npm run e2e        # end-to-end (Playwright + Chromium), one suite per area
 (cd gateway && npm test)   # gateway: MCP protocol, SDK conformance, token, limits, OpenAI adapter against a fake OpenAI
+OPENAI_MODEL=<model id> npm run real   # the real page + real gateway code + real OpenAI + real Parallel Search
 ```
 
 | Suite | Covers |
@@ -76,6 +77,11 @@ npm run e2e        # end-to-end (Playwright + Chromium), one suite per area
 
 The tests use faithful mocks of the artifact `db`, `mcp` and `permissions` capabilities, with failure injection (`tests/helpers/harness.mjs`); the app has no test-only code paths.
 The `m-assistant` suite checks the interface and logic, **not the quality of AI answers**. Answers from the real model and real research are tested separately, and only with working keys.
+
+`npm run real` (`tests/real/`) runs the Prompt 3 tests against the real providers. A bridge passes the page's `mcp` calls to the real gateway code on this machine, which calls real OpenAI, and to the real Parallel Search MCP server. Only claude.ai's own relay and consent prompts are left out.
+- Keys come from `OPENAI_API_KEY` and `PARALLEL_API_KEY`. In a Claude cloud session, the network proxy injects the saved keys instead.
+- A test whose provider has no working key is reported as **skipped**, with the reason.
+- Inputs, plans, facts, sources and timings are written to `tests/artifacts/real/evidence.json`, so a person can review them.
 Only Chromium is available in the build environment: Safari/WebKit and real iPad hardware are untested.
 
 ## Known limitations (also stated in the app)

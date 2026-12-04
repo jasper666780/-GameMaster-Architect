@@ -72,6 +72,47 @@ test('M: connection states are explained, and nothing is generated until a conne
     assert.match(await h.page.locator('.ai-model').innerText(), /scripted-test-model/);
   } finally { await h.close(); }
 
+  // 2b. As claude.ai lists connectors the viewer hasn't been asked about: from the manifest alone, with
+  //     authStatus "unknown", whether or not they exist. Seen on the iPad app with no connectors added:
+  //     the check fails with upstream_error. That must read as "set up the connector", not an outage.
+  h = await setup(); seed(h.store);
+  try {
+    let exists = false;
+    const m = mockMcp({ authStatus: { [AI]: 'unknown', [SEARCH]: 'unknown' }, handler: async (server, tool, input) => {
+      if (!exists) throw { code: 'upstream_error', message: 'no such connector' };
+      return gateway({})(server, tool, input);
+    } });
+    await open(h, '#assistant-beach1', m);
+    await h.page.waitForSelector('[data-conn=not_connected]');
+    let text = await h.page.locator('.ai-conn').innerText();
+    assert.match(text, /Connect the assistant/); assert.match(text, /Name it exactly “Ready to Go AI”/); assert.match(text, /choose Connect/);
+    assert.doesNotMatch(text, /couldn’t be reached/);
+    assert.ok(await h.page.locator('#ai-input').isDisabled());
+    // Connect while the connector is still missing → an error that keeps the set-up steps.
+    await h.page.click('.ai-conn button:has-text("Connect")');
+    await h.page.waitForSelector('[data-conn=error]');
+    text = await h.page.locator('.ai-conn').innerText();
+    assert.match(text, /If you haven’t set up “Ready to Go AI” yet, follow the steps below/); assert.match(text, /Name it exactly/);
+    // Once it exists, Connect connects.
+    exists = true;
+    await h.page.click('.ai-conn button:has-text("Connect")');
+    await h.page.waitForSelector('.ai-conn', { state: 'detached' });
+    assert.ok(await h.page.locator('#ai-input').isEnabled());
+    assert.deepEqual(h.problems, []);
+  } finally { await h.close(); }
+
+  // 2c. Listed as "unknown" and not yet allowed for this page → nothing is called (and nothing asked) on load.
+  h = await setup(); seed(h.store);
+  try {
+    const m = mockMcp({ authStatus: { [AI]: 'unknown' }, perms: { [`mcp:${AI}`]: 'prompt' }, handler: gateway({}) });
+    await open(h, '#assistant-beach1', m);
+    await h.page.waitForSelector('[data-conn=not_connected]');
+    assert.equal(m.calls.length, 0, 'no call, so no permission prompt, on load');
+    await h.page.click('.ai-conn button:has-text("Connect")');
+    await h.page.waitForSelector('.ai-conn', { state: 'detached' });
+    assert.equal(m.calls[0].tool, 'gateway_status');
+  } finally { await h.close(); }
+
   // 3. Needs consent → nothing is asked on load; Connect asks, then it is ready.
   h = await setup(); seed(h.store);
   try {

@@ -52,24 +52,25 @@ export function ConnectionPanel({ conn, compact = false }) {
   if (ai.state === 'checking') return <div class="ai-conn card" role="status"><span class="spinner" aria-hidden="true" />{t('assistant.state.checking')}</div>;
   const body = {
     unavailable_here: [t('assistant.conn.unavailableTitle'), t('assistant.conn.unavailableBody'), null],
-    not_connected: [t('assistant.conn.setupTitle'), t('assistant.conn.setupBody', vars), 'steps'],
+    // Set-up steps and Connect: the connector may be missing, or added but not yet allowed for this page.
+    not_connected: [t('assistant.conn.setupTitle'), t('assistant.conn.setupBody', vars), 'setup'],
     needs_reauth: [t('assistant.conn.reauthTitle'), t('assistant.conn.reauthBody', vars), null],
     not_allowed: [t('assistant.conn.deniedTitle'), t('assistant.conn.deniedBody', vars), 'manage'],
     needs_consent: [t('assistant.conn.consentTitle'), t('assistant.conn.consentBody', vars), 'connect'],
     not_configured: [t('assistant.conn.notConfiguredTitle'), t('assistant.conn.notConfiguredBody', vars), null],
-    error: [t('assistant.conn.errorTitle'), t('assistant.conn.errorBody', vars), null],
-  }[ai.state] || [t('assistant.conn.errorTitle'), t('assistant.conn.errorBody', vars), null];
+    error: [t('assistant.conn.errorTitle'), t('assistant.conn.errorBody', vars), 'setup'],
+  }[ai.state] || [t('assistant.conn.errorTitle'), t('assistant.conn.errorBody', vars), 'setup'];
   return (
     <section class={`ai-conn card${compact ? ' is-compact' : ''}`} aria-labelledby="ai-conn-h" data-conn={ai.state}>
       <h2 id="ai-conn-h" class="card-title"><Icon name="plug" />{body[0]}</h2>
       <p class="ai-conn-body">{body[1]}</p>
-      {body[2] === 'steps' && !compact && (
+      {body[2] === 'setup' && !compact && (
         <ol class="ai-steps">
           <li>{t('assistant.conn.step1')}</li><li>{t('assistant.conn.step2', vars)}</li><li>{t('assistant.conn.step3', vars)}</li><li>{t('assistant.conn.step4')}</li>
         </ol>
       )}
       <div class="ai-conn-actions">
-        {body[2] === 'connect' && <Button variant="primary" icon="plug" busy={busy} onClick={run(() => p.connect?.())}>{t('assistant.conn.connect')}</Button>}
+        {(body[2] === 'connect' || body[2] === 'setup') && <Button variant="primary" icon="plug" busy={busy} onClick={run(() => p.connect?.())}>{t('assistant.conn.connect')}</Button>}
         {body[2] === 'manage' && <Button variant="primary" busy={busy} onClick={run(async () => { await p.managePermissions?.(); await p.refresh?.(); })}>{t('assistant.conn.manage')}</Button>}
         {ai.state !== 'unavailable_here' && again}
       </div>

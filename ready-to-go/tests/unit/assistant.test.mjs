@@ -9,8 +9,8 @@ import { createToolbox, extractSources, budgetLines } from '../../src/ai/agent/t
 import { buildChange, applyChange, undoRevision, isStale, fingerprint } from '../../src/ai/agent/apply.js';
 import { runTurn, historyFor } from '../../src/ai/agent/orchestrator.js';
 import { attentionFor } from '../../src/ai/agent/monitor.js';
-import { mapError } from '../../src/ai/providers/gateway.js';
-import { isValidFact, normalizeStatus } from '../../src/ai/contracts.js';
+import { mapError, createGatewayProvider } from '../../src/ai/providers/gateway.js';
+import { isValidFact, normalizeStatus, AI_SERVER, SEARCH_SERVER } from '../../src/ai/contracts.js';
 import { RESPONSE_SCHEMA, TOOL_DEFS, ROLE_TOOLS } from '../../src/ai/schema.js';
 import { normalizeSettings } from '../../src/settings/defaults.js';
 
@@ -263,6 +263,40 @@ test('provider: every mcp error code maps to a specific state; gateway tool erro
   const rl = mapError({ code: 'tool_error', result: { content: [{ type: 'text', text: '{"error":{"code":"rate_limited","retryAfterMs":7000}}' }] } });
   assert.deepEqual([rl.code, rl.retryAfterMs, rl.retryable], ['rate_limited', 7000, true]);
   assert.equal(mapError({ code: 'weird_new_code' }).state, 'error');
+});
+
+test('provider: connectors listed as "unknown" (claude.ai lists them from the manifest, existing or not) are not called on load unless already allowed', async () => {
+  const mk = ({ perm, auth = 'unknown', call }) => {
+    const calls = [];
+    const mcp = {
+      listTools: async () => ({ servers: [
+        { server: AI_SERVER, authStatus: auth, tools: [{ name: 'assistant_step' }, { name: 'gateway_status' }] },
+        { server: SEARCH_SERVER, authStatus: auth, tools: [{ name: 'web_search' }, { name: 'web_fetch' }] },
+      ] }),
+      callTool: async (...a) => { calls.push(a); return call(); },
+    };
+    const perms = { state: async () => perm };
+    return { calls, p: createGatewayProvider({ use: async n => (n === 'mcp' ? mcp : perms) }) };
+  };
+  const ok = () => ({ payload: { configured: true, model: 'm' } });
+  // Not yet allowed: no call (a call would ask the viewer); set-up steps with Connect. Search asks on first use in a turn.
+  let x = mk({ perm: 'prompt', call: ok });
+  let c = await x.p.refresh();
+  assert.deepEqual([c.ai.state, c.ai.code, c.search.state, x.calls.length], ['not_connected', 'not_checked', 'needs_consent', 0]);
+  // Allowed, but the check fails (the iPad case, no connector added): set-up steps, not an outage.
+  x = mk({ perm: 'granted', call: () => { throw { code: 'upstream_error' }; } });
+  c = await x.p.refresh();
+  assert.deepEqual([c.ai.state, c.ai.code, x.calls.length], ['not_connected', 'upstream_error', 1]);
+  // Allowed and answering: ready.
+  x = mk({ perm: 'granted', call: ok });
+  assert.equal((await x.p.refresh()).ai.state, 'ready');
+  // A confirmed connector that fails is an error (with set-up steps in the UI).
+  x = mk({ perm: 'granted', auth: 'connected', call: () => { throw { code: 'upstream_error' }; } });
+  assert.equal((await x.p.refresh()).ai.state, 'error');
+  // Connect whose permission prompt couldn't be shown just then (retryable upstream_error): offer Connect again.
+  x = mk({ perm: 'prompt', call: () => { throw { code: 'upstream_error', retryable: true, retryAfterMs: 2000 }; } });
+  await x.p.refresh();
+  assert.equal((await x.p.connect()).ai.state, 'needs_consent');
 });
 
 test('orchestrator: chief consults specialists, tools run, final answer validated and labelled by the app', async () => {

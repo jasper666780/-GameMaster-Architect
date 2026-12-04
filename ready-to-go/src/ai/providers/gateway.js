@@ -57,6 +57,11 @@ export function createGatewayProvider({ use = name => (typeof window !== 'undefi
     if (info.authStatus === 'needs_reauth') return { state: 'needs_reauth', code: 'needs_reauth' };
     const ps = await permState(server);
     if (ps === 'denied') return { state: 'not_allowed', code: 'denied' };
+    // Not "connected" (normally "unknown"): claude.ai lists a connector the viewer hasn't been asked about
+    // from this page's manifest alone, so it may not exist at all (or its status check is degraded).
+    // Check it on load only when it is already allowed (no prompt can appear); otherwise the first call
+    // waits for a click on Connect. Never call on load when that call would ask the viewer.
+    if (info.authStatus !== 'connected') return ps === 'granted' ? { state: 'ready', unconfirmed: true } : { state: 'not_connected', code: 'not_checked' };
     if (ps === 'prompt') return { state: 'needs_consent' };
     return { state: 'ready' };
   }
@@ -67,7 +72,13 @@ export function createGatewayProvider({ use = name => (typeof window !== 'undefi
       const p = r?.payload || r?.structuredContent || {};
       if (!p.configured) return { state: 'not_configured', code: 'not_configured' };
       return { state: 'ready', model: typeof p.model === 'string' ? p.model.slice(0, 80) : null };
-    } catch (e) { const x = mapError(e); return { state: x.state, code: x.code, retryable: x.retryable }; }
+    } catch (e) {
+      const x = mapError(e);
+      // A first call whose permission prompt couldn't be shown or answered just then comes back as a
+      // retryable upstream_error (that call never reached the connector): offer Connect again.
+      if (x.code === 'upstream_error' && x.retryable) return { state: 'needs_consent', code: x.code };
+      return { state: x.state, code: x.code, retryable: x.retryable };
+    }
   }
 
   const api = {
@@ -86,8 +97,16 @@ export function createGatewayProvider({ use = name => (typeof window !== 'undefi
         return conn;
       }
       const [a, s] = await Promise.all([checkServer(AI_SERVER, listed), checkServer(SEARCH_SERVER, listed)]);
-      set('search', s);
-      set('ai', a.state === 'ready' ? await aiStatus(m) : a);
+      // Search not yet asked about: its first call, made during a turn the user started, asks the viewer.
+      set('search', s.code === 'not_checked' ? { state: 'needs_consent' } : s);
+      let ai = a;
+      if (a.state === 'ready') {
+        ai = await aiStatus(m);
+        // A connector claude.ai couldn't confirm: a failed check most likely means it isn't set up yet,
+        // so show the set-up steps rather than an outage.
+        if (a.unconfirmed && (ai.state === 'error' || ai.state === 'not_connected')) ai = { state: 'not_connected', code: ai.code };
+      }
+      set('ai', ai);
       conn.checkedAt = new Date().toISOString();
       onChange({ ...conn });
       return conn;

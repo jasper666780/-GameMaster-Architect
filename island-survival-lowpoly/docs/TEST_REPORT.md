@@ -7,10 +7,10 @@ same simulation step as a normal frame.
 
 | Suite | Device | Passed | Failed | Duration | Date |
 |---|---|---|---|---|---|
-| desktop | Desktop 1280×800, keyboard + mouse | 58 | 0 | 2 min | 2026-12-12 |
-| ipad | iPad Pro 11" landscape emulation, multi-touch (CDP touch events) | 25 | 0 | 1 min | 2026-12-12 |
+| desktop | Desktop 1280×800, keyboard + mouse | 78 | 0 | 5 min | 2026-12-12 |
+| ipad | iPad Pro 11" landscape emulation, multi-touch (CDP touch events) | 28 | 0 | 2 min | 2026-12-12 |
 
-## Desktop — 58/58
+## Desktop — 78/78
 
 - ✅ loads to the title screen
 - ✅ canvas is not blank
@@ -31,13 +31,14 @@ same simulation step as a normal frame.
 - ✅ drops must be picked up manually (none auto-collected)
 - ✅ beach stones picked up
 - ✅ C opens the craft panel
+- ✅ craft panel has Tools / Weapons / Survival / Build tabs
 - ✅ shovel = 2 stone + 1 wood
 - ✅ closing the panel resumes the game
 - ✅ dig action offered at a stone pile
 - ✅ each dig gives 2 stones
 - ✅ digging yields iron (guaranteed within 7 digs)
 - ✅ coconut: +0.5 hunger and +0.5 hp
-- ✅ 120 steps cost 1 hunger
+- ✅ 400 steps cost 1 hunger
 - ✅ starving: -0.25 hearts every 2 s
 - ✅ campfire enters placement mode
 - ✅ campfire built for 5 wood, burning 50 s
@@ -59,6 +60,24 @@ same simulation step as a normal frame.
 - ✅ tamed rabbit finds a carrot within 50 m and waits beside it
 - ✅ carrot icon shown above the rabbit
 - ✅ 3 cooked meat tame a dog
+- ✅ big backpack crafted: 15 slots
+- ✅ pickaxe, torch and spear crafted from the tabs
+- ✅ mine action offered at a boulder with a pickaxe
+- ✅ boulder breaks into rubble and gives stone
+- ✅ berry bush can be picked
+- ✅ walking into the ruins discovers a landmark
+- ✅ treasure cache opens and gives its rewards
+- ✅ storage chest built
+- ✅ chest opens its panel
+- ✅ items move into the chest
+- ✅ a cooking pot hangs over the fire (1 iron + 2 stone)
+- ✅ stew cooked in the pot
+- ✅ a spear catches fish in the shallows
+- ✅ deep water: the player swims and tool actions are hidden
+- ✅ holding a lit torch: the wolf circles but never bites
+- ✅ without the torch the wolf lunges and bites
+- ✅ boar paws the ground, then charges
+- ✅ hide armour blocks part of a 1-heart hit
 - ✅ death shows the faint screen
 - ✅ respawn on the beach with full health
 - ✅ items kept after death
@@ -67,11 +86,12 @@ same simulation step as a normal frame.
 - ✅ graphics quality applies (low: no reflections, no grass)
 - ✅ M opens the island map
 - ✅ B opens the backpack
+- ✅ saving through the slot picker returns to the pause menu
 - ✅ title offers Continue after saving
 - ✅ save/load restores backpack, day, house, fires and pets
 - ✅ no console errors
 
-## iPad (touch) — 25/25
+## iPad (touch) — 28/28
 
 - ✅ touch device detected (touch UI, medium quality default)
 - ✅ tapping New Game starts the game
@@ -91,6 +111,9 @@ same simulation step as a normal frame.
 - ✅ craft opens and closes by touch
 - ✅ pause opens and closes by touch
 - ✅ bigmap opens and closes by touch
+- ✅ craft tabs switch by touch (Build shows campfire, house, chest…)
+- ✅ buttons, action buttons and hotbar slots are at least 44 px
+- ✅ pause → Save → Slot 2 saves by touch
 - ✅ tame button tames the rabbit, even if the buttons update mid-tap
 - ✅ rabbit within 5 m shows "Find carrots" and "Abandon"
 - ✅ find carrots → rabbit searches, button becomes "Stop searching"
@@ -165,6 +188,30 @@ same simulation step as a normal frame.
 
 ![16_death.png](screenshots/16_death.png)
 
+### 16a mining
+
+![16a_mining.png](screenshots/16a_mining.png)
+
+### 16b discovery
+
+![16b_discovery.png](screenshots/16b_discovery.png)
+
+### 16c chest
+
+![16c_chest.png](screenshots/16c_chest.png)
+
+### 16d pot
+
+![16d_pot.png](screenshots/16d_pot.png)
+
+### 16e swimming
+
+![16e_swimming.png](screenshots/16e_swimming.png)
+
+### 16f torch wolf
+
+![16f_torch_wolf.png](screenshots/16f_torch_wolf.png)
+
 ### 17 pause
 
 ![17_pause.png](screenshots/17_pause.png)
@@ -208,6 +255,14 @@ same simulation step as a normal frame.
 ### ipad 05 craft
 
 ![ipad_05_craft.png](screenshots/ipad_05_craft.png)
+
+### ipad 05b craft build
+
+![ipad_05b_craft_build.png](screenshots/ipad_05b_craft_build.png)
+
+### ipad 05c saved
+
+![ipad_05c_saved.png](screenshots/ipad_05c_saved.png)
 
 ### ipad 06 abandon confirm
 

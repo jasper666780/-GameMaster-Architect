@@ -1,8 +1,8 @@
 {
   "suite": "desktop",
-  "date": "2026-12-12T06:39:07.992Z",
-  "seconds": 148,
-  "passed": 58,
+  "date": "2026-12-12T11:59:14.479Z",
+  "seconds": 325,
+  "passed": 78,
   "failed": 0,
   "results": [
     {
@@ -101,6 +101,11 @@
       "detail": ""
     },
     {
+      "label": "craft panel has Tools / Weapons / Survival / Build tabs",
+      "pass": true,
+      "detail": ""
+    },
+    {
       "label": "shovel = 2 stone + 1 wood",
       "pass": true,
       "detail": ""
@@ -131,7 +136,7 @@
       "detail": ""
     },
     {
-      "label": "120 steps cost 1 hunger",
+      "label": "400 steps cost 1 hunger",
       "pass": true,
       "detail": ""
     },
@@ -241,6 +246,96 @@
       "detail": ""
     },
     {
+      "label": "big backpack crafted: 15 slots",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "pickaxe, torch and spear crafted from the tabs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "mine action offered at a boulder with a pickaxe",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "boulder breaks into rubble and gives stone",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "berry bush can be picked",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "walking into the ruins discovers a landmark",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "treasure cache opens and gives its rewards",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "storage chest built",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "chest opens its panel",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "items move into the chest",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "a cooking pot hangs over the fire (1 iron + 2 stone)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "stew cooked in the pot",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "a spear catches fish in the shallows",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "deep water: the player swims and tool actions are hidden",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "holding a lit torch: the wolf circles but never bites",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "without the torch the wolf lunges and bites",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "boar paws the ground, then charges",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "hide armour blocks part of a 1-heart hit",
+      "pass": true,
+      "detail": ""
+    },
+    {
       "label": "death shows the faint screen",
       "pass": true,
       "detail": ""
@@ -277,6 +372,11 @@
     },
     {
       "label": "B opens the backpack",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "saving through the slot picker returns to the pause menu",
       "pass": true,
       "detail": ""
     },

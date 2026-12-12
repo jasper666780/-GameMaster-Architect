@@ -1,8 +1,8 @@
 {
   "suite": "ipad",
-  "date": "2026-12-12T06:40:24.212Z",
-  "seconds": 76,
-  "passed": 25,
+  "date": "2026-12-12T12:08:34.128Z",
+  "seconds": 133,
+  "passed": 28,
   "failed": 0,
   "results": [
     {
@@ -92,6 +92,21 @@
     },
     {
       "label": "bigmap opens and closes by touch",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "craft tabs switch by touch (Build shows campfire, house, chest…)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "buttons, action buttons and hotbar slots are at least 44 px",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "pause → Save → Slot 2 saves by touch",
       "pass": true,
       "detail": ""
     },

@@ -42,6 +42,7 @@ function quadruped(o) {
 
 // eyes that catch the light at night so predators read in the dark
 const eyeGeo = new THREE.BoxGeometry(0.056, 0.04, 0.02);
+eyeGeo.userData.shared = true;
 const eyeMats = {};
 function addEyes(m, color, x, y, z) {
   const mat = eyeMats[color] || (eyeMats[color] = new THREE.MeshBasicMaterial({ color, toneMapped: false }));

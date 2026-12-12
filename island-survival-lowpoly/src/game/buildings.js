@@ -65,12 +65,21 @@ const flameMatInner = new THREE.MeshBasicMaterial({ color: 0xffd34a, toneMapped:
 let _baseGeo = null, _charGeo = null, _potGeo = null;
 function fireGeos() { if (!_baseGeo) { _baseGeo = campfireBase(); _charGeo = charredLogs(); _potGeo = potGeo(); } }
 
+// flame cones are shared by every fire/torch of the same size (no per-fire GPU buffers)
+const _flameGeos = {};
+function flameGeos(scale) {
+  return _flameGeos[scale] || (_flameGeos[scale] = [
+    new THREE.ConeGeometry(0.32 * scale, 0.95 * scale, 5), new THREE.ConeGeometry(0.2 * scale, 0.7 * scale, 5),
+    new THREE.ConeGeometry(0.16 * scale, 0.5 * scale, 4), new THREE.ConeGeometry(0.14 * scale, 0.45 * scale, 4),
+  ]);
+}
 function makeFlames(scale = 1) {
   const g = new THREE.Group();
-  const f1 = new THREE.Mesh(new THREE.ConeGeometry(0.32 * scale, 0.95 * scale, 5), flameMatOuter); f1.position.y = 0.4 * scale;
-  const f2 = new THREE.Mesh(new THREE.ConeGeometry(0.2 * scale, 0.7 * scale, 5), flameMatInner); f2.position.y = 0.32 * scale; f2.rotation.y = 0.6;
-  const f3 = new THREE.Mesh(new THREE.ConeGeometry(0.16 * scale, 0.5 * scale, 4), flameMatOuter); f3.position.set(0.15 * scale, 0.25 * scale, 0.1 * scale); f3.rotation.z = -0.3;
-  const f4 = new THREE.Mesh(new THREE.ConeGeometry(0.14 * scale, 0.45 * scale, 4), flameMatOuter); f4.position.set(-0.14 * scale, 0.22 * scale, -0.08 * scale); f4.rotation.z = 0.35;
+  const fg = flameGeos(scale);
+  const f1 = new THREE.Mesh(fg[0], flameMatOuter); f1.position.y = 0.4 * scale;
+  const f2 = new THREE.Mesh(fg[1], flameMatInner); f2.position.y = 0.32 * scale; f2.rotation.y = 0.6;
+  const f3 = new THREE.Mesh(fg[2], flameMatOuter); f3.position.set(0.15 * scale, 0.25 * scale, 0.1 * scale); f3.rotation.z = -0.3;
+  const f4 = new THREE.Mesh(fg[3], flameMatOuter); f4.position.set(-0.14 * scale, 0.22 * scale, -0.08 * scale); f4.rotation.z = 0.35;
   g.add(f1, f2, f3, f4);
   return { group: g, parts: [f1, f2, f3, f4] };
 }
@@ -150,6 +159,7 @@ function buildHouseModel(level) {
   const walls = new LP(81);
   const roof = new LP(82);
   const glass = new LP(83);
+  const roofGlass = new LP(84); // gable windows: hidden with the roof when inside
   const W = HOUSE_W, D = HOUSE_D, H = 2.5, T = WALL_T;
   const plasterUp = level >= 3;
   // stone foundation plinth
@@ -300,9 +310,10 @@ function buildHouseModel(level) {
     roof.add(G.box(W + 0.5, 0.1, 1.9), TILE[0], { p: [0, 2.68, D / 2 + 0.9], r: [0.22, 0, 0] });
     for (let i = 0; i < 6; i++) roof.add(G.box(W + 0.5, 0.06, 0.06), TILE[2], { p: [0, 2.75 - i * 0.07, D / 2 + 0.15 + i * 0.32], r: [0.22, 0, 0] });
     // hanging lantern (glows)
-    walls.add(G.cyl(0.01, 0.01, 0.3, 3), 0x333333, { p: [-1.6, 2.35, D / 2 + 1.2] });
-    walls.add(G.box(0.2, 0.06, 0.2), 0x333333, { p: [-1.6, 2.18, D / 2 + 1.2] });
-    glass.add(G.box(0.16, 0.24, 0.16), 0xffffff, { p: [-1.6, 2.02, D / 2 + 1.2] });
+    // (hangs from the porch roof, so it belongs to the roof group)
+    roof.add(G.cyl(0.01, 0.01, 0.3, 3), 0x333333, { p: [-1.6, 2.35, D / 2 + 1.2] });
+    roof.add(G.box(0.2, 0.06, 0.2), 0x333333, { p: [-1.6, 2.18, D / 2 + 1.2] });
+    roofGlass.add(G.box(0.16, 0.24, 0.16), 0xffffff, { p: [-1.6, 2.02, D / 2 + 1.2] });
   }
   // ---- level 5 garden ----
   if (level >= 5) {
@@ -378,7 +389,7 @@ function buildHouseModel(level) {
     roof.tris([[W / 2, H + 0.25, zz - 0.2], [-W / 2, H + 0.25, zz - 0.2], [0, H + 0.25 + ridgeH - 0.1, zz - 0.2]], gcol, 0.02);
     if (level >= 3) {
       roof.add(G.box(0.12, ridgeH - 0.1, 0.46), TIMBER, { p: [0, H + 0.25 + (ridgeH - 0.1) / 2, zz] });
-      glass.add(G.cyl(0.24, 0.24, 0.46, 8), 0xffffff, { p: [0, H + 0.9, zz], r: [Math.PI / 2, 0, 0] });
+      roofGlass.add(G.cyl(0.24, 0.24, 0.46, 8), 0xffffff, { p: [0, H + 0.9, zz], r: [Math.PI / 2, 0, 0] });
       roof.add(G.cyl(0.3, 0.3, 0.42, 8), TIMBER, { p: [0, H + 0.9, zz], r: [Math.PI / 2, 0, 0] });
     }
   }
@@ -402,7 +413,10 @@ function buildHouseModel(level) {
   const rm = new THREE.Mesh(roof.build(), flatMaterial());
   rm.castShadow = true; rm.receiveShadow = true;
   const gm = new THREE.Mesh(glass.build(), new THREE.MeshStandardMaterial({ vertexColors: true, color: 0x6f8ea6, emissive: 0xffa646, emissiveIntensity: 0, roughness: 0.25, flatShading: true }));
-  return { walls: wm, roof: rm, glass: gm, chimney: level >= 3 ? new THREE.Vector3(W / 2 - 1.2, H + 2.9, -D / 2 + 1.2) : null };
+  // roof glass shares the window material (same night glow) and rides on the roof mesh
+  const rg = new THREE.Mesh(roofGlass.build(), gm.material);
+  rm.add(rg);
+  return { walls: wm, roof: rm, glass: gm, roofGlass: rg, chimney: level >= 3 ? new THREE.Vector3(W / 2 - 1.2, H + 2.9, -D / 2 + 1.2) : null };
 }
 
 export class House {
@@ -422,6 +436,7 @@ export class House {
   rebuild() {
     if (this.model) {
       for (const m of [this.model.walls, this.model.roof, this.model.glass]) { this.group.remove(m); m.geometry.dispose(); }
+      this.model.roofGlass.geometry.dispose();
       this.model.glass.material.dispose();
     }
     this.model = buildHouseModel(this.level);
@@ -487,7 +502,7 @@ export class House {
   dispose() {
     for (const c of this.cols) this.colliders.remove(c);
     this.scene.remove(this.group);
-    for (const m of [this.model.walls, this.model.roof, this.model.glass]) m.geometry.dispose();
+    for (const m of [this.model.walls, this.model.roof, this.model.glass, this.model.roofGlass]) m.geometry.dispose();
     this.model.glass.material.dispose();
   }
 }
@@ -652,8 +667,16 @@ export class Placer {
   start(kind) {
     this.kind = kind;
     while (this.group.children.length) this.group.remove(this.group.children[0]);
+    // the house ghost is built per placement: free the previous one
+    for (const g of this.ownGeo || []) g.dispose();
+    this.ownGeo = [];
     let geo;
-    if (kind === 'house') { const m = buildHouseModel(1); geo = [m.walls.geometry, m.roof.geometry]; }
+    if (kind === 'house') {
+      const m = buildHouseModel(1);
+      geo = [m.walls.geometry, m.roof.geometry];
+      this.ownGeo = geo;
+      m.glass.geometry.dispose(); m.roofGlass.geometry.dispose(); m.glass.material.dispose();
+    }
     else if (kind === 'chest') { const c = chestGeos(); geo = [c.base, c.lid]; }
     else if (kind === 'fence') geo = [fenceGeo()];
     else if (kind === 'tiki') geo = [tikiGeo()];

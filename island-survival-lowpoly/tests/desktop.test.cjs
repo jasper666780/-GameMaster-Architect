@@ -218,7 +218,8 @@ const { Checker } = require('./checker.cjs');
   await G(() => { const g = __game; const r = g.animals.list.find(a => a.species === 'rabbit' && !a.hidden && !a.dead); window.__r = r; r.state = 'idle'; r.timer = 20; r.speed = 0; g.player.spawnAt(r.pos.x, r.pos.z + 1.6, Math.PI); });
   await ff(0.2); await pressAction('tame'); await ff(0.7);
   C.ok('3 carrots tame a rabbit', await G(() => __r.tamed && !__game.inv.slots.some(s => s && s.id === 'carrot')));
-  await pressAction('findCarrots'); await ff(8);
+  await pressAction('findCarrots');
+  for (let i = 0; i < 15 && (await G(() => __r.mode)) !== 'found'; i++) await ff(1); // a carrot can be up to 50 m away
   const rm = await G(() => [__r.mode, __r.carrot ? Math.hypot(__r.carrot.x - __r.pos.x, __r.carrot.z - __r.pos.z) : 99]);
   C.ok('tamed rabbit finds a carrot within 50 m and waits beside it', rm[0] === 'found' && rm[1] < 1.5, JSON.stringify(rm));
   await G(() => { const g = __game, r = __r; g.player.spawnAt(r.pos.x + 5, r.pos.z + 5, Math.atan2(-5, -5)); g.cam.snapBehind(Math.atan2(-5, -5)); });

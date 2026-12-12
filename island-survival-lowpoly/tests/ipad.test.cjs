@@ -118,7 +118,8 @@ const { Checker } = require('./checker.cjs');
   await ff(0.2);
   // press the Tame button, let the action bar update while the finger is down
   // (as when an animal walks into range), then release: the tap must still count
-  const tb = await page.locator('#actions .act').first().boundingBox({ timeout: 30000 });
+  // tap the button by its label (another action, e.g. picking up a nearby carrot, may come first)
+  const tb = await page.locator('#actions .act', { hasText: /Tame|驯服/ }).first().boundingBox({ timeout: 30000 });
   await touch('touchStart', [[tb.x + tb.width / 2, tb.y + tb.height / 2]]);
   await G(() => { const ui = __game.ui; ui.setActions(__game.actionList.map(a => ({ ...a, label: a.label + ' ·' }))); });
   await touch('touchEnd', []);
@@ -127,7 +128,8 @@ const { Checker } = require('./checker.cjs');
   await ff(0.5);
   const labels = await page.locator('#actions .act').allTextContents();
   C.ok('rabbit within 5 m shows "Find carrots" and "Abandon"', labels.some(l => /Find carrots|寻找胡萝卜/.test(l)) && labels.some(l => /Abandon|放弃/.test(l)), labels.join('|'));
-  await tapEl('#actions .act'); await ff(0.2);
+  { const fb = await page.locator('#actions .act', { hasText: /Find carrots|寻找胡萝卜/ }).first().boundingBox({ timeout: 30000 }); await page.touchscreen.tap(fb.x + fb.width / 2, fb.y + fb.height / 2); }
+  await ff(0.2);
   C.ok('find carrots → rabbit searches, button becomes "Stop searching"', await G(() => (__r.mode === 'search' || __r.mode === 'found') && __game.actionList.some(a => a.id === 'stopSearch')));
   await G(() => __game.doAction('stopSearch')); await ff(0.2);
   const ab = page.locator('#actions .act', { hasText: /Abandon|放弃/ });

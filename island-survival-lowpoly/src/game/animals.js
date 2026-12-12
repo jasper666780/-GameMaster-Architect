@@ -81,13 +81,14 @@ export class Animal {
     this.deadT = 0;
     this.hitT = 0;
     this.mode = 'follow'; // tamed rabbit: follow | search | found | return
-    this.atk = 'approach'; // wolves/boars: approach | stalk | lunge | retreat | telegraph | charge | rest
+    this.atk = 'approach'; // wolves/boars: approach | stalk | lunge | recover | retreat | telegraph | charge | rest
     this.carrot = null;
     this.iconSeen = false;
     this.sleeping = false;
     this.leaving = false;
     this.attackTarget = null;
     this.stuckT = 0;
+    this.detourT = 0; this.detourDir = 1;
     this.lastPos = this.pos.clone();
     this.t = Math.random() * 10;
     if (species === 'rabbit') {
@@ -110,14 +111,24 @@ export class Animal {
     this.obj.rotation.y = this.yaw;
   }
 
-  remove() { this.sys.group.remove(this.obj); }
+  remove() {
+    this.sys.group.remove(this.obj);
+    // free this animal's own GPU buffers (its body parts are built per animal;
+    // shared pieces such as the eyes, materials and the carrot icon stay)
+    this.obj.traverse(o => {
+      if (o.isMesh && o.geometry && !o.geometry.userData.shared) o.geometry.dispose();
+      if (o.isSprite && o.material) o.material.dispose();
+    });
+  }
 
   // ---- movement helpers ----
   moveToward(tx, tz, speed, dt, stopDist = 0.3) {
     const dx = tx - this.pos.x, dz = tz - this.pos.z;
     const d = Math.hypot(dx, dz);
     if (d < stopDist) { this.speed = damp(this.speed, 0, 8, dt); return true; }
-    const want = Math.atan2(dx, dz);
+    let want = Math.atan2(dx, dz);
+    // blocked by a rock / bush / building: commit to walking around it for a moment
+    if (this.detourT > 0) { this.detourT -= dt; want += this.detourDir * 1.25; }
     this.yaw = dampAngle(this.yaw, want, 7, dt);
     const facing = Math.cos(angleDiff(this.yaw, want));
     this.speed = damp(this.speed, speed * clamp(facing, 0.2, 1), 6, dt);
@@ -149,7 +160,12 @@ export class Animal {
     const moved = Math.hypot(this.pos.x - prev.x, this.pos.z - prev.z);
     if (this.speed > 0.6 && moved < this.speed * dt * 0.25) {
       this.stuckT += dt;
-      if (this.stuckT > 0.7) { this.yaw += (Math.random() > 0.5 ? 1 : -1) * 1.4; this.stuckT = 0; this.target = null; }
+      if (this.stuckT > 0.5) {
+        // turn aside and keep going that way for a while (moveToward honours it)
+        this.detourDir = this.detourT > 0 ? -this.detourDir : (Math.random() > 0.5 ? 1 : -1);
+        this.detourT = 0.9;
+        this.yaw += this.detourDir * 1.4; this.stuckT = 0; this.target = null;
+      }
     } else this.stuckT = Math.max(0, this.stuckT - dt);
   }
 
@@ -358,10 +374,17 @@ export class Animal {
           this.lunge = 0.3;
           if (isDog) dog.takeDamageFrom(0.1, this);     // wolves deal 0.1 hearts to dogs
           else if (!g.isPlayerSafe()) g.damagePlayer(this.def.bite, this);
-          this.atk = 'retreat'; this.atkT = 0.7;
+          // after a bite the wolf holds its ground for a moment: the player's window to strike back
+          this.atk = 'recover'; this.atkT = 0.7;
         }
       }
       if (this.atkT <= 0) { this.atk = 'stalk'; this.atkT = 1; }
+      return;
+    }
+    if (this.atk === 'recover') {
+      this.stop(dt);
+      this.yaw = dampAngle(this.yaw, Math.atan2(dx, dz), 8, dt);
+      if (this.atkT <= 0) { this.atk = 'retreat'; this.atkT = 0.7; }
       return;
     }
     if (this.atk === 'retreat') {
@@ -566,7 +589,7 @@ export class Animal {
     }
     // jaw opens to bite / bark / pant; ears twitch or flatten
     if (m.jaw) {
-      const open = this.lunge > 0 ? 0.55 : this.def.hostile && this.atk === 'rest' ? 0.25 + Math.sin(this.t * 9) * 0.1 : (this.barkT > 0 ? 0.4 : 0.03);
+      const open = this.lunge > 0 ? 0.55 : this.def.hostile && (this.atk === 'rest' || this.atk === 'recover') ? 0.25 + Math.sin(this.t * 9) * 0.1 : (this.barkT > 0 ? 0.4 : 0.03);
       m.jaw.rotation.x = damp(m.jaw.rotation.x, open, 14, dt);
     }
     if (this.barkT > 0) this.barkT -= dt;

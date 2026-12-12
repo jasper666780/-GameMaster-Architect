@@ -159,6 +159,7 @@ export class Life {
     this.flyMesh.layers.set(1);
     this.group.add(this.flyMesh);
     this.rng = rng;
+    this.scare = false;
   }
 
   // ---- spear fishing ----
@@ -226,7 +227,8 @@ export class Life {
       f.off += f.sp * dt;
       let tx = s.x + Math.cos(f.off) * f.r, tz = s.z + Math.sin(f.off * 1.3) * f.r * 0.7;
       const dpx = f.x - P.x, dpz = f.z - P.z, dp = Math.hypot(dpx, dpz);
-      if (dp < 3.2) { f.flee = 1.2; f.fx = dpx / (dp || 1); f.fz = dpz / (dp || 1); }
+      // fish dart away from a swimmer or someone splashing past, but let a still hunter close in
+      if (dp < (this.scare ? 3.6 : 1.1)) { f.flee = 1.2; f.fx = dpx / (dp || 1); f.fz = dpz / (dp || 1); }
       if (f.flee > 0) { f.flee -= dt; tx = f.x + f.fx * 3; tz = f.z + f.fz * 3; }
       const dx = tx - f.x, dz = tz - f.z, d = Math.hypot(dx, dz);
       const spd = f.flee > 0 ? 4.5 : 1.4;

@@ -104,7 +104,7 @@ export class Effects {
         for (let i = 0; i < n; i++) this.puffs.spawn({ x: pos.x + (R() - 0.5) * 0.6, y: pos.y + R() * 0.5, z: pos.z + (R() - 0.5) * 0.6, vx: (R() - 0.5) * 2, vy: R() * 1.5 + 0.3, vz: (R() - 0.5) * 2, life: 0.7 + R() * 0.4, size: 0.18 + R() * 0.12, grow: 1.2, color: 0xf5f0e8, g: 0, drag: 3 });
         break;
       case 'smoke':
-        this.puffs.spawn({ x: pos.x + (R() - 0.5) * 0.3, y: pos.y, z: pos.z + (R() - 0.5) * 0.3, vx: (R() - 0.5) * 0.3 + 0.2, vy: 0.9 + R() * 0.5, vz: (R() - 0.5) * 0.3, life: 2.2 + R(), size: 0.12 + R() * 0.1, grow: 3, color: pos.color || 0x8a8a8a, g: 0, drag: 0.6 });
+        this.puffs.spawn({ x: pos.x + (R() - 0.5) * 0.3, y: pos.y, z: pos.z + (R() - 0.5) * 0.3, vx: (R() - 0.5) * 0.3 + 0.2, vy: 0.9 + R() * 0.5, vz: (R() - 0.5) * 0.3, life: 2.2 + R(), size: (0.12 + R() * 0.1) * (pos.scale || 1), grow: 3 * (pos.scale || 1), color: pos.color || 0x8a8a8a, g: 0, drag: 0.6 });
         break;
       case 'ember':
         this.glow.spawn({ x: pos.x + (R() - 0.5) * 0.4, y: pos.y, z: pos.z + (R() - 0.5) * 0.4, vx: (R() - 0.5) * 0.6, vy: 1.2 + R() * 1.4, vz: (R() - 0.5) * 0.6, life: 0.8 + R() * 0.8, size: 0.025 + R() * 0.02, color: R() > 0.5 ? 0xffa030 : 0xffdd55, g: -0.5, drag: 1 });

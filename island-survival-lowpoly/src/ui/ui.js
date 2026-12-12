@@ -3,8 +3,9 @@
 import * as THREE from 'three';
 import { t, getLang, setLang } from './i18n.js';
 import { ICONS, GLYPH, heartSVG, foodSVG } from './icons.js';
-import { ITEMS, RECIPES, SLOT_COUNT } from '../game/inventory.js';
-import { WORLD } from '../world/terrain.js';
+import { ITEMS, RECIPES, RECIPE_CATS, SLOT_COUNT } from '../game/inventory.js';
+import { WORLD, LANDMARKS } from '../world/terrain.js';
+import { Save } from '../save/save.js';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const $ = (root, sel) => root.querySelector(sel);
@@ -21,6 +22,8 @@ export class UI {
     this.fpsAcc = 0; this.fpsN = 0; this.fpsT = 0;
     this.mapImg = null;
     this.selSlot = -1;
+    this.craftTab = 'tools';
+    this.fogDirty = true;
     root.innerHTML = `
       <div id="hud" class="hidden">
         <div id="stats"><div class="row" id="hearts"></div><div class="row" id="hunger"></div>
@@ -35,6 +38,8 @@ export class UI {
           </div>
         </div>
         <div id="toasts"></div>
+        <div id="feed"></div>
+        <div id="banner"></div>
         <div id="hint"></div>
         <div id="actions"></div>
         <button id="jumpbtn" class="hit" aria-label="jump">${GLYPH.jump}</button>
@@ -87,31 +92,65 @@ export class UI {
     setTimeout(() => l.classList.add('hidden'), 650);
   }
 
-  showTitle(saveInfo) {
+  showTitle() {
     const el = this.titleEl;
     el.classList.remove('hidden');
-    const has = !!saveInfo;
+    const latest = Save.latest();
+    const any = !!latest;
     el.innerHTML = `
       <div class="lang"><div class="seg hit"><button data-l="zh" class="${getLang() === 'zh' ? 'on' : ''}">中文</button><button data-l="en" class="${getLang() === 'en' ? 'on' : ''}">EN</button></div></div>
       <div class="logo">${esc(t('title'))}<small>${getLang() === 'zh' ? 'ISLAND SURVIVAL' : '荒岛求生'}</small></div>
       <div class="menu">
-        ${has ? `<button class="btn" id="t-cont">${esc(t('continue'))}</button>` : ''}
-        <button class="btn ${has ? 'alt' : ''}" id="t-new">${esc(t('newGame'))}</button>
-        <button class="btn alt" id="t-set">${esc(t('settings'))}</button>
-        <button class="btn alt" id="t-how">${esc(t('howTo'))}</button>
+        ${any ? `<button class="btn" id="t-cont">${esc(t('continue'))}<span class="sub">${esc(t('slot', { n: latest.slot }))} · ${esc(t('slotDay', { d: latest.day, h: latest.hp }))}</span></button>` : ''}
+        <button class="btn ${any ? 'alt' : ''}" id="t-new">${esc(t('newGame'))}</button>
+        ${any ? `<button class="btn alt" id="t-load">${esc(t('load'))}</button>` : ''}
+        <div class="row2"><button class="btn alt" id="t-set">${GLYPH.gear}${esc(t('settings'))}</button>
+        <button class="btn alt" id="t-how">${esc(t('howTo'))}</button></div>
       </div>
-      <div class="foot">${esc(t('subtitle'))}${has ? ' · ' + esc(t('savedAt', { t: saveInfo })) : ''}</div>`;
+      <div class="foot">${esc(t('subtitle'))}${any ? ' · ' + esc(t('savedAt', { t: latest.when })) : ''}</div>`;
     el.querySelectorAll('[data-l]').forEach(b => b.addEventListener('click', () => {
-      setLang(b.dataset.l); this.click(); this.renderStatic(); this.showTitle(saveInfo);
+      setLang(b.dataset.l); this.click(); this.renderStatic(); this.showTitle();
     }));
-    if (has) $(el, '#t-cont').addEventListener('click', () => { this.click(); this.game.continueGame(); });
+    if (any) {
+      $(el, '#t-cont').addEventListener('click', () => { this.click(); this.game.continueGame(latest.slot); });
+      $(el, '#t-load').addEventListener('click', () => { this.click(); this.openSlots('load'); });
+    }
     $(el, '#t-new').addEventListener('click', () => {
       this.click();
-      if (has) this.confirm(t('overwrite'), () => this.game.newGame());
-      else this.game.newGame();
+      if (!any) this.game.newGame(1);
+      else this.openSlots('new');
     });
     $(el, '#t-set').addEventListener('click', () => { this.click(); this.openSettings(); });
     $(el, '#t-how').addEventListener('click', () => { this.click(); this.openHow(); });
+  }
+  // save slot picker: mode 'new' (start a game in a slot), 'load', or 'save'
+  openSlots(mode, fromPause = false) {
+    const infos = Save.all();
+    const cards = infos.map((inf, i) => {
+      const n = i + 1;
+      const dis = mode === 'load' && !inf;
+      const cur = fromPause && n === Save.slot;
+      return `<button class="slotcard ${inf ? '' : 'empty'} ${cur ? 'cur' : ''}" data-n="${n}" ${dis ? 'disabled' : ''}>
+        <b>${esc(t('slot', { n }))}</b>
+        ${inf ? `<span>${esc(t('slotDay', { d: inf.day, h: inf.hp }))}${inf.level ? ' · ' + esc(t('house')) + ' ' + inf.level : ''}</span><small>${esc(inf.when)}</small>` : `<span>${esc(t('emptySlot'))}</span>`}
+      </button>`;
+    }).join('');
+    const m = this.openModal('slots', this.head(mode === 'save' ? t('save') : mode === 'load' ? t('load') : t('newGame')) +
+      `<p class="muted">${esc(t('chooseSlot'))}</p><div class="slotcards">${cards}</div>
+      <div style="margin-top:12px"><button class="btn alt" id="sl-back" style="width:100%">${esc(t('back'))}</button></div>`, true);
+    $(m, '#sl-back').addEventListener('click', () => { this.click(); if (fromPause) this.openPause(); else this.closeModal(); });
+    m.querySelectorAll('.slotcard').forEach(b => b.addEventListener('click', () => {
+      const n = +b.dataset.n, inf = infos[n - 1];
+      this.click();
+      if (mode === 'load') { this.closeModal(); if (this.game.state === 'title') this.game.continueGame(n); else this.game.loadGame(n); }
+      else if (mode === 'save') {
+        const go = () => { Save.setSlot(n); this.game.saveGame(true); this.openPause(); };
+        if (inf && n !== Save.slot) this.confirm(t('overwriteSlot', { n }), go, () => this.openSlots('save', true)); else go();
+      } else {
+        const go = () => this.game.newGame(n);
+        if (inf) this.confirm(t('overwriteSlot', { n }), go, () => this.openSlots('new')); else { this.closeModal(); go(); }
+      }
+    }));
   }
   hideTitle() { this.titleEl.classList.add('hidden'); }
 
@@ -144,6 +183,7 @@ export class UI {
   }
 
   slotHTML(s, i, keys = true) {
+    if (i >= SLOT_COUNT) keys = false;
     if (!s) return keys ? `<span class="k">${(i + 1) % 10}</span>` : '';
     const def = ITEMS[s.id];
     let h = `<img src="${ICONS[s.id] || ''}" alt="">`;
@@ -166,6 +206,7 @@ export class UI {
     });
     if (this.modal === 'bag') this.renderBag();
     if (this.modal === 'craft') this.renderCraft();
+    if (this.modal === 'chest') this.renderChest();
   }
   flashSlot(i) {
     const b = this.root.querySelector(`#hotbar .slot[data-i="${i}"]`);
@@ -228,6 +269,31 @@ export class UI {
     box.appendChild(el);
     while (box.children.length > 4) box.firstElementChild.remove();
     setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 400); }, 2600);
+  }
+
+  // pickup feed on the left: "+3 Wood" with the item icon, merging repeats
+  feed(id, n) {
+    const box = $(this.root, '#feed');
+    if (!box) return;
+    let el = box.querySelector(`[data-id="${id}"]:not(.out)`);
+    if (el) { el._n += n; clearTimeout(el._t); el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
+    else {
+      el = document.createElement('div');
+      el.className = 'fd pop'; el.dataset.id = id; el._n = n;
+      box.appendChild(el);
+      while (box.children.length > 5) box.firstElementChild.remove();
+    }
+    el.innerHTML = `<img src="${ICONS[id] || ''}" alt=""><b>+${el._n}</b><span>${esc(t(id))}</span><i>${this.game.inv.count(id)}</i>`;
+    el._t = setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 400); }, 2400);
+  }
+  // big centred banner when a landmark is discovered
+  discover(name, sub) {
+    const el = $(this.root, '#banner');
+    el.innerHTML = `<div class="bn">${GLYPH.compass}<div><b>${esc(name)}</b><span>${esc(sub)}</span></div></div>`;
+    el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
+    clearTimeout(this._bnT);
+    this._bnT = setTimeout(() => el.classList.remove('show'), 3600);
+    this.fogDirty = true;
   }
 
   floatText(text, x, y, z, color = '#fff') {
@@ -343,8 +409,11 @@ export class UI {
     c.drawImage(this.mapImg, -(p.x + WORLD.half) * scale, -(p.z + WORLD.half) * scale);
     const toMap = (x, z) => [(x - p.x) * scale, (z - p.z) * scale];
     const dot = (x, z, col, r = 3) => { const [mx, my] = toMap(x, z); c.beginPath(); c.arc(mx, my, r / zoom * 2, 0, Math.PI * 2); c.fillStyle = col; c.fill(); c.lineWidth = 1 / zoom * 2; c.strokeStyle = 'rgba(0,0,0,.6)'; c.stroke(); };
+    for (const L of g.world.landmarks.list) if (L.discovered) dot(L.x, L.z, '#c99cff', 4);
     if (g.house) dot(g.house.x, g.house.z, '#ffe08a', 5);
     for (const f of g.fires) dot(f.x, f.z, f.burning ? '#ff8a1c' : '#777', 3.5);
+    for (const k of g.tikis) dot(k.x, k.z, '#ffb03a', 2.2);
+    for (const c of g.chests) dot(c.x, c.z, '#b07a3a', 2.8);
     if (g.animals) {
       for (const a of g.animals.list) {
         if (a.dead || a.hidden) continue;
@@ -399,24 +468,32 @@ export class UI {
 
   openCraft() {
     if (!this.game.canOpenPanels()) return;
-    this.openModal('craft', this.head(t('craft')) + '<div class="recipes"></div>');
+    const tabs = RECIPE_CATS.map(c => `<button data-tab="${c}">${esc(t('cat_' + c))}</button>`).join('');
+    const m = this.openModal('craft', this.head(t('craft')) + `<div class="tabs seg">${tabs}</div><div class="recipes"></div>`);
+    m.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => { this.craftTab = b.dataset.tab; this.click(); this.renderCraft(); }));
     this.renderCraft();
   }
   renderCraft() {
     const m = $(this.modals, '#craft');
     if (!m) return;
     const g = this.game, inv = g.inv;
+    m.querySelectorAll('[data-tab]').forEach(b => {
+      const n = RECIPES.filter(r => r.cat === b.dataset.tab && g.craftStatus(r.id).ok).length;
+      b.classList.toggle('on', b.dataset.tab === this.craftTab);
+      b.innerHTML = `${esc(t('cat_' + b.dataset.tab))}${n ? `<i class="badge">${n}</i>` : ''}`;
+    });
     const box = $(m, '.recipes');
-    box.innerHTML = RECIPES.map(r => {
+    box.innerHTML = RECIPES.filter(r => r.cat === this.craftTab).map(r => {
       const status = g.craftStatus(r.id);
       const costs = Object.entries(r.cost).map(([id, n]) => {
         const have = inv.count(id);
         return `<span class="cost ${have >= n ? 'ok' : 'no'}"><img src="${ICONS[id]}" alt="">${esc(t(id))} ${have}/${n}</span>`;
       }).join('');
-      const icon = ICONS[r.id === 'houseUp' ? 'house' : r.id] || '';
-      return `<div class="recipe"><img src="${icon}" alt=""><div class="nm">${esc(t(r.id))}${r.id === 'houseUp' && g.house ? ' · ' + esc(t('level', { n: g.house.level })) : ''}</div>
+      const icon = ICONS[r.id] || ICONS[r.id === 'houseUp' ? 'house' : r.id] || '';
+      const owned = ITEMS[r.id] ? inv.count(r.id) : 0;
+      return `<div class="recipe ${status.ok ? 'can' : ''}"><img src="${icon}" alt=""><div class="nm">${esc(t(r.id))}${r.id === 'houseUp' && g.house ? ' · ' + esc(t('level', { n: g.house.level })) : ''}${owned ? `<span class="own">${esc(t('have'))} ${owned}</span>` : ''}</div>
         <div class="ds">${esc(t('d_' + r.id))}</div><div class="costs">${costs}</div>
-        <button class="btn small" data-r="${r.id}" ${status.ok ? '' : 'disabled'}>${esc(status.ok ? (r.kind === 'item' ? t('craftBtn') : t('build')) : status.reason)}</button></div>`;
+        <button class="btn small" data-r="${r.id}" ${status.ok ? '' : 'disabled'}>${esc(status.ok ? (r.kind === 'item' || r.kind === 'perk' ? t('craftBtn') : t('build')) : status.reason)}</button></div>`;
     }).join('');
     box.querySelectorAll('[data-r]').forEach(b => b.addEventListener('click', () => { this.game.craft(b.dataset.r); }));
   }
@@ -424,7 +501,7 @@ export class UI {
   openBag(sel = -1) {
     if (!this.game.canOpenPanels()) return;
     this.selSlot = sel;
-    this.openModal('bag', this.head(t('backpack')) + '<div class="bag"></div><div class="detail"></div>');
+    this.openModal('bag', this.head(t('backpack')) + '<div class="gearline"></div><div class="bag"></div><div class="detail"></div>');
     this.renderBag();
   }
   renderBag() {
@@ -432,7 +509,12 @@ export class UI {
     if (!m) return;
     const g = this.game, inv = g.inv;
     const eq = g.equippedSlot();
+    const used = inv.slots.filter(Boolean).length;
+    $(m, '.gearline').innerHTML = `<span class="chip">${GLYPH.bag}${esc(t('slots', { n: `${used}/${inv.size}` }))}</span>` +
+      (inv.count('armor') ? `<span class="chip good"><img src="${ICONS.armor}" alt="">${esc(t('armorOn'))}</span>` : '') +
+      (eq >= 0 ? `<span class="chip"><img src="${ICONS[inv.slots[eq].id]}" alt="">${esc(t(inv.slots[eq].id))}</span>` : '');
     const bag = $(m, '.bag');
+    bag.classList.toggle('big', inv.size > SLOT_COUNT);
     bag.innerHTML = inv.slots.map((s, i) => `<button class="slot ${i === this.selSlot ? 'sel' : ''} ${i === eq ? 'eq' : ''}" data-i="${i}">${this.slotHTML(s, i, false)}</button>`).join('');
     bag.querySelectorAll('.slot').forEach(b => b.addEventListener('click', () => { this.selSlot = +b.dataset.i; this.click(); this.renderBag(); }));
     const d = $(m, '.detail');
@@ -440,7 +522,7 @@ export class UI {
     if (!s) { d.innerHTML = `<div></div><p>${esc(this.selSlot >= 0 ? t('empty') : t('d_' + 'wood').slice(0, 0))}${this.selSlot < 0 ? esc(getLang() === 'zh' ? '点一个格子查看物品。' : 'Select a slot to see the item.') : ''}</p>`; return; }
     const def = ITEMS[s.id];
     const btns = [];
-    if (def.food) btns.push(`<button class="btn small" data-a="use">${esc(t('eat'))}</button>`);
+    if (def.food) btns.push(`<button class="btn small" data-a="use">${esc(def.med ? t('use') : t('eat'))}</button>`);
     if (def.tool) btns.push(`<button class="btn small" data-a="use">${esc(this.selSlot === eq ? t('unequip') : t('equip'))}</button>`);
     btns.push(`<button class="btn small alt" data-a="drop1">${esc(t('drop'))}${def.stack > 1 ? ' ×1' : ''}</button>`);
     if (def.stack > 1 && s.count > 1) btns.push(`<button class="btn small alt" data-a="dropAll">${esc(t('drop'))} ×${s.count}</button>`);
@@ -454,19 +536,42 @@ export class UI {
     }));
   }
 
+  openChest(c) {
+    this.chestRef = c;
+    this.openModal('chest', this.head(t('chestTitle')) + `<p class="muted">${esc(t('tapToMove'))}</p>
+      <h3>${esc(t('chestTitle'))} <small class="cnt"></small></h3><div class="bag chestgrid"></div>
+      <h3>${esc(t('yourPack'))}</h3><div class="bag packgrid"></div>`);
+    this.renderChest();
+  }
+  renderChest() {
+    const m = $(this.modals, '#chest');
+    const c = this.chestRef;
+    if (!m || !c) return;
+    const g = this.game, inv = g.inv;
+    $(m, '.cnt').textContent = `${c.used}/${c.slots.length}`;
+    const cg = $(m, '.chestgrid'), pg = $(m, '.packgrid');
+    cg.innerHTML = c.slots.map((s, i) => `<button class="slot" data-c="${i}">${this.slotHTML(s, i, false)}</button>`).join('');
+    pg.classList.toggle('big', inv.size > SLOT_COUNT);
+    pg.innerHTML = inv.slots.map((s, i) => `<button class="slot ${i === g.equippedSlot() ? 'eq' : ''}" data-p="${i}">${this.slotHTML(s, i, false)}</button>`).join('');
+    cg.querySelectorAll('[data-c]').forEach(b => b.addEventListener('click', () => g.chestMove(true, +b.dataset.c)));
+    pg.querySelectorAll('[data-p]').forEach(b => b.addEventListener('click', () => g.chestMove(false, +b.dataset.p)));
+  }
+
   openPause() {
     const g = this.game;
     const m = this.openModal('pause', this.head(t('paused')) + `<div class="menu-list">
       <button class="btn" id="p-res">${esc(t('resume'))}</button>
       <button class="btn alt" id="p-save">${esc(t('save'))}</button>
-      <button class="btn alt" id="p-load" ${g.saveInfo() ? '' : 'disabled'}>${esc(t('load'))}</button>
+      <button class="btn alt" id="p-load" ${Save.latest() ? '' : 'disabled'}>${esc(t('load'))}</button>
+      <button class="btn alt" id="p-map">${GLYPH.map}${esc(t('map'))}</button>
       <button class="btn alt" id="p-set">${esc(t('settings'))}</button>
       <button class="btn alt" id="p-how">${esc(t('howTo'))}</button>
       <button class="btn alt" id="p-quit">${esc(t('quit'))}</button></div>
-      <p style="text-align:center;font-size:13px;margin-top:12px">${g.saveInfo() ? esc(t('savedAt', { t: g.saveInfo() })) : esc(t('noSave'))}</p>`, true);
+      <p style="text-align:center;font-size:13px;margin-top:12px">${esc(t('slot', { n: Save.slot }))} · ${g.saveInfo() ? esc(t('savedAt', { t: g.saveInfo().when })) : esc(t('noSave'))}</p>`, true);
     $(m, '#p-res').addEventListener('click', () => { this.click(); this.closeModal(); });
-    $(m, '#p-save').addEventListener('click', () => { this.click(); g.saveGame(true); this.openPause(); });
-    $(m, '#p-load').addEventListener('click', () => { this.click(); this.closeModal(); g.loadGame(); });
+    $(m, '#p-save').addEventListener('click', () => { this.click(); this.openSlots('save', true); });
+    $(m, '#p-load').addEventListener('click', () => { this.click(); this.openSlots('load', true); });
+    $(m, '#p-map').addEventListener('click', () => { this.click(); this.closeModal(); this.openMap(); });
     $(m, '#p-set').addEventListener('click', () => { this.click(); this.openSettings(true); });
     $(m, '#p-how').addEventListener('click', () => { this.click(); this.openHow(true); });
     $(m, '#p-quit').addEventListener('click', () => { this.click(); g.saveGame(false); this.closeModal(); g.quitToTitle(); });
@@ -477,13 +582,17 @@ export class UI {
     const seg = (key, opts) => `<div class="seg" data-k="${key}">${opts.map(([v, l]) => `<button data-v="${v}" class="${String(s[key]) === String(v) ? 'on' : ''}">${esc(l)}</button>`).join('')}</div>`;
     const range = (key, min, max, step) => `<input type="range" data-k="${key}" min="${min}" max="${max}" step="${step}" value="${s[key]}">`;
     const m = this.openModal('settings', this.head(t('settings')) + `
+      <h3>${esc(t('secGeneral'))}</h3>
       <div class="set"><label>${esc(t('language'))}</label><div class="seg" id="s-lang"><button data-v="zh" class="${getLang() === 'zh' ? 'on' : ''}">中文</button><button data-v="en" class="${getLang() === 'en' ? 'on' : ''}">English</button></div></div>
+      <h3>${esc(t('secAudio'))}</h3>
       <div class="set"><label>${esc(t('volume'))}</label>${range('master', 0, 1, 0.05)}</div>
       <div class="set"><label>${esc(t('music'))}</label>${range('music', 0, 1, 0.05)}</div>
       <div class="set"><label>${esc(t('sfx'))}</label>${range('sfx', 0, 1, 0.05)}</div>
       <div class="set"><label>${esc(t('ambience'))}</label>${range('amb', 0, 1, 0.05)}</div>
+      <h3>${esc(t('secControls'))}</h3>
       <div class="set"><label>${esc(t('sensitivity'))}</label>${range('sens', 0.3, 2.5, 0.1)}</div>
       <div class="set"><label>${esc(t('invertY'))}</label>${seg('invertY', [[false, t('off')], [true, t('on')]])}</div>
+      <h3>${esc(t('secGraphics'))}</h3>
       <div class="set"><label>${esc(t('quality'))}</label>${seg('quality', [['low', t('low')], ['medium', t('medium')], ['high', t('high')]])}</div>
       <div class="set"><label>${esc(t('showFps'))}</label>${seg('showFps', [[false, t('off')], [true, t('on')]])}</div>
       <div class="set"><label>${esc(t('fullscreen'))}</label><button class="btn small alt" id="s-fs">${esc(t('fullscreen'))}</button></div>
@@ -513,7 +622,7 @@ export class UI {
       <h3>${esc(t('controls'))} — ${zh ? '电脑' : 'Desktop'}</h3><div class="keys">${keys.map(([a, b]) => k(a, b)).join('')}</div>
       <h3>${esc(t('controls'))} — iPad</h3><p>${esc(t('howTouch'))}</p>
       <h3>${esc(t('rules'))}</h3><p>${esc(t('howRules'))}</p>
-      <p>${esc(zh ? '配方：斧头 = 3 石头 + 2 木头 · 铲子 = 2 石头 + 1 木头 · 剑 = 2 铁 + 1 木头 · 篝火 = 5 木头 · 房屋 = 10 石头 + 3 铁 + 10 木头 · 升级 = 5 石头 + 5 木头 + 1 铁' : 'Recipes: Axe = 3 stone + 2 wood · Shovel = 2 stone + 1 wood · Sword = 2 iron + 1 wood · Campfire = 5 wood · House = 10 stone + 3 iron + 10 wood · Upgrade = 5 stone + 5 wood + 1 iron')}</p>
+      <p>${esc(zh ? '配方都在“制作”面板里，按工具 / 武器 / 生存 / 建造分类。镐用来敲开矿石，长矛可以在浅水叉鱼，火把让狼不敢靠近。篝火上挂一口锅（1 铁 + 2 石头）就能炖菜。探索遗迹、瞭望塔、石阵和周围的小岛，可以找到宝箱。' : 'All recipes are in the Craft panel, sorted into Tools / Weapons / Survival / Build. A pickaxe breaks boulders, a spear catches fish in the shallows and a torch keeps wolves back. Hang a pot (1 iron + 2 stone) on a campfire to cook stews. Explore the ruins, the lookout, the standing stones and the islets offshore to find treasure.')}</p>
       <p>${esc(zh ? '动物：狼和野猪晚上出现并攻击你；山羊被打会反击；用 3 个熟肉驯服狗，用 3 个胡萝卜驯服兔子——兔子能帮你找 50 米内的胡萝卜。' : 'Animals: wolves and boars come out at night and attack; goats fight back if hit; tame a dog with 3 cooked meat and a rabbit with 3 carrots — your rabbit can find carrots within 50 m.')}</p>
       <div style="margin-top:14px"><button class="btn" id="h-back" style="width:100%">${esc(t('back'))}</button></div>`);
     $(m, '#h-back').addEventListener('click', () => { this.click(); if (fromPause) this.openPause(); else this.closeModal(); });
@@ -521,12 +630,44 @@ export class UI {
 
   openMap() {
     if (!this.game.canOpenPanels() || !this.mapImg) return;
-    const m = this.openModal('bigmap', this.head(t('map')) + '<canvas width="512" height="512"></canvas>');
+    const g = this.game;
+    const L = g.world.landmarks;
+    const pct = g.fogPercent();
+    const legend = [['#fff', t('legendYou')], ['#ffe08a', t('legendHouse')], ['#ff8a1c', t('legendFire')], ['#c99cff', t('legendLandmark')], ['#5a6a7a', t('legendUnknown')], ['#7df0ff', t('legendPet')]]
+      .map(([c, l]) => `<span><i style="background:${c}"></i>${esc(l)}</span>`).join('');
+    const m = this.openModal('bigmap', this.head(t('map')) + `<div class="mapwrap"><canvas width="560" height="560"></canvas></div>
+      <div class="legend">${legend}</div><p class="muted" style="text-align:center">${esc(t('explored', { p: Math.min(100, pct) }))} · ${esc(t('discovered', { n: L.discoveredCount, m: L.list.length }))}</p>`);
     const cv = $(m, 'canvas'), c = cv.getContext('2d');
-    const g = this.game, S = 512, k = S / (WORLD.half * 2);
+    const S = 560, k = S / (WORLD.half * 2);
     c.drawImage(this.mapImg, 0, 0, S, S);
+    // fog of war over unexplored areas
+    const N = Math.round(Math.sqrt(g.explored.length)), cs = S / N;
+    const fog = document.createElement('canvas'); fog.width = fog.height = S;
+    const fc = fog.getContext('2d');
+    fc.fillStyle = 'rgba(16,30,46,0.86)'; fc.fillRect(0, 0, S, S);
+    fc.globalCompositeOperation = 'destination-out';
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+      if (!g.explored[j * N + i]) continue;
+      const grd = fc.createRadialGradient((i + 0.5) * cs, (j + 0.5) * cs, 0, (i + 0.5) * cs, (j + 0.5) * cs, cs * 1.4);
+      grd.addColorStop(0, 'rgba(0,0,0,1)'); grd.addColorStop(1, 'rgba(0,0,0,0)');
+      fc.fillStyle = grd; fc.fillRect((i - 1) * cs, (j - 1) * cs, cs * 3, cs * 3);
+    }
+    c.drawImage(fog, 0, 0);
     const P = (x, z) => [(x + WORLD.half) * k, (z + WORLD.half) * k];
     const mark = (x, z, col, r) => { const [a, b] = P(x, z); c.beginPath(); c.arc(a, b, r, 0, 7); c.fillStyle = col; c.fill(); c.lineWidth = 2; c.strokeStyle = '#1a1a1a'; c.stroke(); };
+    c.font = 'bold 15px system-ui, sans-serif'; c.textAlign = 'center';
+    for (const l of L.list) {
+      const [a, b] = P(l.x, l.z);
+      if (l.discovered) {
+        mark(l.x, l.z, '#c99cff', 7);
+        const cache = L.caches.find(q => q.id === l.id);
+        if (cache && !cache.opened) { c.fillStyle = '#ffd34a'; c.fillText('★', a + 11, b - 6); }
+        c.lineWidth = 4; c.strokeStyle = 'rgba(10,20,30,.85)'; c.strokeText(t('lm_' + l.id), a, b - 12); c.fillStyle = '#fff'; c.fillText(t('lm_' + l.id), a, b - 12);
+      } else {
+        mark(l.x, l.z, '#5a6a7a', 6);
+        c.fillStyle = '#e8eef5'; c.fillText('?', a, b + 5);
+      }
+    }
     if (g.house) mark(g.house.x, g.house.z, '#ffe08a', 8);
     for (const f of g.fires) mark(f.x, f.z, f.burning ? '#ff8a1c' : '#888', 5);
     for (const a of g.animals.list) if (a.tamed && !a.dead) mark(a.pos.x, a.pos.z, '#7df0ff', 5);
@@ -534,7 +675,8 @@ export class UI {
     c.save(); c.translate(px, pz); c.rotate(Math.PI - g.player.yaw);
     c.beginPath(); c.moveTo(0, -12); c.lineTo(9, 9); c.lineTo(0, 4); c.lineTo(-9, 9); c.closePath();
     c.fillStyle = '#fff'; c.fill(); c.lineWidth = 3; c.strokeStyle = '#2a1a0a'; c.stroke(); c.restore();
-    c.fillStyle = '#ff5a4a'; c.font = 'bold 22px sans-serif'; c.fillText('N', S / 2 - 7, 26);
+    c.fillStyle = '#ff5a4a'; c.font = 'bold 22px sans-serif'; c.fillText('N', S / 2, 26);
+    void LANDMARKS;
   }
 
   confirm(text, onOk, onCancel) {
@@ -546,8 +688,11 @@ export class UI {
     return prev;
   }
 
-  showDeath(onRespawn) {
-    const m = this.openModal('death', `<h2>${esc(t('youDied'))}</h2><p>${esc(t('keepItems'))}</p>
+  showDeath(onRespawn, info) {
+    const st = info ? `<div class="stats4">
+      <div><b>${info.day}</b><span>${esc(t('statDays'))}</span></div><div><b>${info.kills}</b><span>${esc(t('statKills'))}</span></div>
+      <div><b>${info.crafted}</b><span>${esc(t('statCrafted'))}</span></div><div><b>${info.found}/${info.total}</b><span>${esc(t('statFound'))}</span></div></div>` : '';
+    const m = this.openModal('death', `<h2>${esc(t('youDied'))}</h2>${st}<p>${esc(t('keepItems'))}</p>
       <div style="margin-top:16px"><button class="btn" id="d-ok" style="width:100%">${esc(t('respawn'))}</button></div>`, true);
     $(m, '#d-ok').addEventListener('click', () => { this.click(); this.closeModal(); onRespawn(); });
   }

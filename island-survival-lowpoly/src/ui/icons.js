@@ -48,10 +48,10 @@ export function renderIcons(renderer) {
     scene.remove(obj);
   };
 
-  for (const id of ['wood', 'stone', 'iron', 'coconut', 'raw_meat', 'cooked_meat', 'carrot']) {
+  for (const id of ['wood', 'stone', 'iron', 'coconut', 'raw_meat', 'cooked_meat', 'carrot', 'hide', 'herb', 'banana', 'berries', 'raw_fish', 'cooked_fish', 'stew', 'fish_stew', 'salve', 'armor']) {
     shoot(new THREE.Mesh(itemGeometry(id), flatMaterial()), id, [0.6, 1.0, 1.3], 0.5);
   }
-  for (const id of ['axe', 'shovel', 'sword']) {
+  for (const id of ['axe', 'iron_axe', 'pickaxe', 'shovel', 'spear', 'sword', 'torch']) {
     const m = new THREE.Mesh(itemGeometry(id), flatMaterial());
     m.rotation.z = -0.75;
     const g = new THREE.Group(); g.add(m);
@@ -68,6 +68,11 @@ export function renderIcons(renderer) {
   shoot(dog.root, 'dog', [1.2, 0.5, 1.2], 0.2);
   const rab = rabbitModel(0xf4f1ea);
   shoot(rab.root, 'rabbit', [1.2, 0.5, 1.2], 0.2);
+  // big backpack perk
+  const bp = new THREE.Group();
+  const bpm = new THREE.Mesh(itemGeometry('hide'), flatMaterial()); bpm.scale.set(1.2, 1.6, 1.2); bp.add(bpm);
+  const bpw = new THREE.Mesh(itemGeometry('wood'), flatMaterial()); bpw.position.set(0, 0.35, 0.15); bpw.scale.setScalar(0.7); bp.add(bpw);
+  shoot(bp, 'bigpack', [0.6, 1.0, 1.3], 0.5);
   ICONS._shoot = shoot;
   renderer.setRenderTarget(null);
   renderer.toneMapping = prevTone;
@@ -122,4 +127,11 @@ export const GLYPH = {
   check: S('<path d="M5 12l5 5 9-10"/>', 'stroke="#4a2a0c"'),
   close: S('<path d="M6 6l12 12M18 6L6 18"/>'),
   rotate: S('<path d="M20 11a8 8 0 10-2.3 6.3M20 4v7h-7"/>'),
+  chest: S('<path d="M4 10h16v9H4z"/><path d="M4 10a8 5 0 0116 0"/><path d="M11 12h2v3h-2z"/>', 'stroke="#4a2a0c"'),
+  pot: S('<path d="M5 11h14l-1.5 8h-11z"/><path d="M3 11h18"/><path d="M9 7c0-1.5 1-1.5 1-3M13 7c0-1.5 1-1.5 1-3"/>', 'stroke="#4a2a0c"'),
+  compass: S('<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>'),
+  save: S('<path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/>'),
+  gear: S('<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>'),
+  trophy: S('<path d="M8 4h8v5a4 4 0 01-8 0z"/><path d="M8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4M12 13v4M8 20h8"/>'),
+  swim: S('<path d="M3 17c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0"/><circle cx="15" cy="6" r="2"/><path d="M5 13l5-4 3 3 3-1"/>'),
 };

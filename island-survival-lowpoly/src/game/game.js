@@ -8,8 +8,11 @@ import { Input } from '../input/input.js';
 import { Effects } from '../fx/effects.js';
 import { Drops } from './drops.js';
 import { Animals, damageFor, TAME_COUNT, RABBIT_BUTTON_RANGE } from './animals.js';
-import { Campfire, House, Placer, houseModelGroup, HOUSE_W, HOUSE_D, FIRE_MAX_WOOD } from './buildings.js';
-import { Inventory, ITEMS, RECIPES } from './inventory.js';
+import { Campfire, House, Placer, Chest, Fence, Tiki, houseModelGroup, chestModelGroup, fenceModelGroup, tikiModelGroup, FIRE_MAX_WOOD, FIRE_FEAR_RADIUS, TIKI_FEAR_RADIUS } from './buildings.js';
+import { Inventory, ITEMS, RECIPES, COOKING, POT_COST, WEAPON_ORDER, BIG_SLOTS, SLOT_COUNT } from './inventory.js';
+import { CACHE_REWARDS } from '../world/landmarks.js';
+import { FORAGE } from '../world/resources.js';
+import { WORLD } from '../world/terrain.js';
 import { AudioSys } from '../audio/audio.js';
 import { UI } from '../ui/ui.js';
 import { renderIcons, shootObject, ICONS, GLYPH } from '../ui/icons.js';
@@ -32,7 +35,11 @@ const IRON_CHANCE = 0.18;         // digging: chance of iron, guaranteed after 7
 const IRON_PITY = 7;
 const RESPAWN_INVULN = 5;
 const AUTOSAVE_SECONDS = 60;
-const GOALS = ['g_chop', 'g_pick', 'g_stone', 'g_shovel', 'g_dig', 'g_fire', 'g_iron', 'g_house', 'g_tame', 'g_done'];
+const GOALS = ['g_chop', 'g_pick', 'g_stone', 'g_shovel', 'g_dig', 'g_fire', 'g_iron', 'g_house', 'g_tame', 'g_mine', 'g_explore', 'g_stew', 'g_done'];
+const MINE_IRON = 0.12, MINE_IRON_RICH = 0.35; // pickaxe: iron chance per strike (plain / iron-rich boulder)
+const FISH_CHANCE = 0.7;          // spear thrust success
+const TORCH_WEAR_SECONDS = 2;     // a held torch loses 1 durability every 2 s at night
+const FOG_N = 64;                 // explored-map grid
 const KEYS_FOR_ACTIONS = ['E', 'F', 'G', 'R'];
 
 const nextFrame = () => new Promise(r => requestAnimationFrame(() => r()));
@@ -58,6 +65,14 @@ export class Game {
     this.last = performance.now();
     this.events = [];
     this.fires = [];
+    this.chests = [];
+    this.fences = [];
+    this.tikis = [];
+    this.perks = {};
+    this.record = { kills: 0, crafted: 0, found: 0 };
+    this.explored = new Uint8Array(FOG_N * FOG_N);
+    this.openChest = null;
+    this.torchT = 0; this.discoverT = 0;
     this.house = null;
     this.placing = null;
     this.pending = null;
@@ -160,13 +175,19 @@ export class Game {
     this.held.scale.setScalar(0.85);
     this.player.char.J.foodSocket.add(this.held);
     // pre-created lights (constant light count = no shader recompiles)
-    this.fireLights = [0, 1, 2].map(() => { const l = new THREE.PointLight(0xff8a3a, 0, 13, 1.6); this.scene.add(l); return l; });
+    this.fireLights = [0, 1, 2, 3].map(() => { const l = new THREE.PointLight(0xff8a3a, 0, 13, 1.6); this.scene.add(l); return l; });
+    this.torchLight = new THREE.PointLight(0xffa24a, 0, 11, 1.5);
+    this.scene.add(this.torchLight);
     this.houseLight = new THREE.PointLight(0xffc47a, 0, 9, 1.4);
     this.scene.add(this.houseLight);
     ui.setLoading(0.72);
     await nextFrame();
     renderIcons(this.renderer);
     shootObject(this.renderer, houseModelGroup(3), 'house', [1, 0.85, 1.25], 0.55);
+    shootObject(this.renderer, houseModelGroup(5), 'houseUp', [1, 0.85, 1.25], 0.6);
+    shootObject(this.renderer, chestModelGroup(), 'chest', [1, 0.9, 1.3], 0.85);
+    shootObject(this.renderer, fenceModelGroup(), 'fence', [0.2, 0.5, 1.4], 2.0);
+    shootObject(this.renderer, tikiModelGroup(), 'tiki', [1, 0.55, 1.2], 1.4);
     ui.setMap(w.terrain.buildMapCanvas(256));
     ui.buildHotbar();
     this.applySettings();
@@ -182,12 +203,12 @@ export class Game {
     await nextFrame();
     this.state = 'title';
     this.titleA = 0.3;
-    ui.showTitle(Save.info());
+    ui.showTitle();
     ui.hideLoading();
     this.last = performance.now();
     requestAnimationFrame(this.loop);
     // optional cloud save (artifact storage) – never blocks the game
-    Save.initCloud().then(res => { if (res === 'pulled' && this.state === 'title') ui.showTitle(Save.info()); }).catch(() => {});
+    Save.initCloud().then(res => { if (res === 'pulled' && this.state === 'title') ui.showTitle(); }).catch(() => {});
   }
 
   loop = now => {
@@ -257,6 +278,14 @@ export class Game {
   resetWorld() {
     for (const f of this.fires) this.removeFire(f);
     this.fires = [];
+    for (const c of this.chests) c.dispose();
+    for (const f of this.fences) f.dispose();
+    for (const k of this.tikis) k.dispose();
+    this.chests = []; this.fences = []; this.tikis = [];
+    this.closeChest();
+    this.explored.fill(0);
+    this.world.landmarks.restore(null);
+    for (const f of this.world.life.fish) { f.alive = true; f.respawn = 0; }
     if (this.house) { this.house.dispose(); this.house = null; }
     this.world.vegetation.restoreArea(this.clearedVeg);
     this.clearedVeg = [];
@@ -273,16 +302,19 @@ export class Game {
     this.autosaveT = AUTOSAVE_SECONDS;
   }
 
-  async newGame() {
+  async newGame(slot) {
     this.audio.unlock();
+    if (slot) Save.setSlot(slot);
     this.ui.closeModal();
     this.ui.hideTitle();
     this.state = 'starting';
     await this.ui.fade(true, 400);
     this.resetWorld();
-    Save.clear();
+    Save.clear(Save.slot);
     this.animals.populate();
-    this.inv.restore([{ id: 'axe', count: 1, dur: ITEMS.axe.dur }]);
+    this.inv.restore([{ id: 'axe', count: 1, dur: ITEMS.axe.dur }], SLOT_COUNT);
+    this.perks = {};
+    this.record = { kills: 0, crafted: 0, found: 0 };
     this.equip(0);
     this.stats = { hp: BASE_HP, maxHp: BASE_HP, hunger: HUNGER_MAX, steps: 0 };
     this.goal = 0; this.flags = {};
@@ -304,9 +336,11 @@ export class Game {
     this.ui.fade(false, 1600);
   }
 
-  async continueGame() {
+  async continueGame(slot) {
     this.audio.unlock();
-    const d = Save.read();
+    if (!slot) { const l = Save.latest(); slot = l ? l.slot : Save.slot; }
+    Save.setSlot(slot);
+    const d = Save.read(slot);
     if (!d) { this.newGame(); return; }
     this.ui.closeModal();
     this.ui.hideTitle();
@@ -322,8 +356,9 @@ export class Game {
     this.toast('loaded', null, 'good');
   }
 
-  async loadGame() {
-    const d = Save.read();
+  async loadGame(slot = Save.slot) {
+    const d = Save.read(slot);
+    if (d) Save.setSlot(slot);
     if (!d) { this.toast('noSave'); return; }
     await this.ui.fade(true, 350);
     this.applySave(d);
@@ -340,7 +375,7 @@ export class Game {
     this.ui.showHUD(false);
     this.ui.setActions([]);
     this.player.state = 'title';
-    this.ui.showTitle(Save.info());
+    this.ui.showTitle();
   }
 
   // ------------------------------------------------------------------ save / load
@@ -352,7 +387,15 @@ export class Game {
       inv: this.inv.serialize(),
       eq: this.equippedSlot(),
       sky: { hour: +sky.hour.toFixed(3), day: sky.day },
-      fires: this.fires.map(f => [+f.x.toFixed(2), +f.z.toFixed(2), +f.fuel.toFixed(1)]),
+      fires: this.fires.map(f => [+f.x.toFixed(2), +f.z.toFixed(2), +f.fuel.toFixed(1), f.pot ? 1 : 0]),
+      chests: this.chests.map(c => ({ x: +c.x.toFixed(2), z: +c.z.toFixed(2), y: +c.y.toFixed(2), r: +c.ry.toFixed(3), s: c.slots.map(q => (q ? { ...q } : null)) })),
+      fences: this.fences.map(f => [+f.x.toFixed(2), +f.z.toFixed(2), +f.y.toFixed(2), +f.ry.toFixed(3)]),
+      tikis: this.tikis.map(k => [+k.x.toFixed(2), +k.z.toFixed(2), +k.y.toFixed(2)]),
+      invSize: this.inv.size,
+      perks: this.perks,
+      record: this.record,
+      marks: this.world.landmarks.serialize(),
+      fog: this.fogString(),
       house: this.house ? { x: this.house.x, z: this.house.z, rot: this.house.rot, y: this.house.floorY, level: this.house.level } : null,
       res: this.world.resources.serialize(),
       drops: this.drops.serialize(),
@@ -373,22 +416,32 @@ export class Game {
     this.autosaveT = AUTOSAVE_SECONDS;
     return ok;
   }
-  saveInfo() { return Save.info(); }
+  saveInfo(slot) { return Save.info(slot); }
+  get saveSlot() { return Save.slot; }
 
   applySave(d) {
     this.resetWorld();
     const w = this.world;
-    w.resources.restore(d.res);
-    for (const [x, z, fuel] of d.fires || []) this.addFire(x, z, fuel);
+    // v1 saves came from a smaller island layout: keep the progress, regrow the world
+    if (d.v >= 2) w.resources.restore(d.res);
+    for (const [x, z, fuel, pot] of d.fires || []) this.addFire(x, z, fuel, !!pot);
+    for (const c of d.chests || []) this.chests.push(new Chest(this.scene, w.colliders, c.x, c.y, c.z, c.r || 0, (c.s || []).map(q => (q && ITEMS[q.id] ? q : null))));
+    for (const [x, z, y, ry] of d.fences || []) this.fences.push(new Fence(this.scene, w.colliders, x, y, z, ry));
+    for (const [x, z, y] of d.tikis || []) this.tikis.push(new Tiki(this.scene, w.colliders, x, y, z));
+    w.landmarks.restore(d.marks);
+    this.fogLoad(d.fog);
+    this.perks = d.perks || {};
+    this.record = { kills: 0, crafted: 0, found: 0, ...(d.record || {}) };
     if (d.house) {
       this.house = new House(this.scene, w.colliders, d.house.x, d.house.z, d.house.rot, d.house.y, clamp(d.house.level | 0, 1, 5));
       this.applyHouseFootprint();
     }
     this.drops.restore(d.drops);
     this.animals.restore(d.animals || {});
-    this.inv.restore(d.inv);
+    this.inv.restore(d.inv, this.perks.bigpack ? BIG_SLOTS : (d.invSize || SLOT_COUNT));
     this.eqRef = null;
     if (d.eq >= 0 && this.inv.slots[d.eq] && ITEMS[this.inv.slots[d.eq].id].tool) this.equip(d.eq); else this.equip(-1);
+    this.onInventoryChange();
     this.updateMaxHp();
     this.stats.hp = clamp(+d.stats?.hp || this.stats.maxHp, 0.25, this.stats.maxHp);
     this.stats.hunger = clamp(Number(d.stats?.hunger ?? HUNGER_MAX) || 0, 0, HUNGER_MAX);
@@ -397,6 +450,7 @@ export class Game {
     sky.hour = clamp(+d.sky?.hour || 8, 0, 23.99);
     sky.day = Math.max(1, d.sky?.day | 0);
     this.goal = clamp(d.goal | 0, 0, GOALS.length - 1);
+    if (!(d.v >= 2) && this.goal >= 9) this.goal = 9; // old 'done' -> the new goals
     this.flags = d.flags || {};
     const p = d.player || this.spawnPoint;
     let x = +p.x, z = +p.z;
@@ -511,6 +565,58 @@ export class Game {
     }
     return best;
   }
+  // a burning campfire or tiki torch that scares predators away from (x, z)
+  fearAt(x, z) {
+    for (const f of this.fires) if (f.burning && (f.x - x) ** 2 + (f.z - z) ** 2 < (FIRE_FEAR_RADIUS + 1.5) ** 2) return f;
+    for (const k of this.tikis) if ((k.x - x) ** 2 + (k.z - z) ** 2 < (TIKI_FEAR_RADIUS + 1) ** 2) return k;
+    return null;
+  }
+  playerTorchLit() { return !!this.eqRef && this.eqRef.id === 'torch' && this.player.state === 'play' && !this.player.swimming; }
+  knockPlayer(from, k) {
+    const P = this.player.pos, dx = P.x - from.x, dz = P.z - from.z, d = Math.hypot(dx, dz) || 1;
+    this.player.vel.x += dx / d * k; this.player.vel.z += dz / d * k;
+    this.cam.shake = 0.45;
+  }
+  // explored map fog (64 x 64 cells over the whole world)
+  fogMark(x, z, r) {
+    const S = WORLD.half * 2 / FOG_N, cr = Math.ceil(r / S);
+    const ci = Math.floor((x + WORLD.half) / S), cj = Math.floor((z + WORLD.half) / S);
+    let changed = false;
+    for (let j = cj - cr; j <= cj + cr; j++) for (let i = ci - cr; i <= ci + cr; i++) {
+      if (i < 0 || j < 0 || i >= FOG_N || j >= FOG_N) continue;
+      const cx = -WORLD.half + (i + 0.5) * S, cz = -WORLD.half + (j + 0.5) * S;
+      if ((cx - x) ** 2 + (cz - z) ** 2 > r * r) continue;
+      if (!this.explored[j * FOG_N + i]) { this.explored[j * FOG_N + i] = 1; changed = true; }
+    }
+    if (changed) this.ui.fogDirty = true;
+  }
+  fogPercent() {
+    if (!this._fogMask) {
+      const S = WORLD.half * 2 / FOG_N;
+      this._fogMask = [];
+      for (let j = 0; j < FOG_N; j++) for (let i = 0; i < FOG_N; i++) {
+        if (this.world.getHeight(-WORLD.half + (i + 0.5) * S, -WORLD.half + (j + 0.5) * S) > -2.5) this._fogMask.push(j * FOG_N + i);
+      }
+    }
+    let n = 0;
+    for (const k of this._fogMask) if (this.explored[k]) n++;
+    return Math.round(n / Math.max(1, this._fogMask.length) * 100);
+  }
+  fogString() {
+    let bin = '';
+    for (let i = 0; i < this.explored.length; i += 8) { let b = 0; for (let k = 0; k < 8; k++) b |= (this.explored[i + k] ? 1 : 0) << k; bin += String.fromCharCode(b); }
+    return btoa(bin);
+  }
+  fogLoad(str) {
+    this.explored.fill(0);
+    if (typeof str === 'string') {
+      try {
+        const bin = atob(str);
+        for (let i = 0; i < bin.length && i * 8 < this.explored.length; i++) { const b = bin.charCodeAt(i); for (let k = 0; k < 8; k++) this.explored[i * 8 + k] = (b >> k) & 1; }
+      } catch (_) { /* ignore a broken fog string */ }
+    }
+    this.ui.fogDirty = true;
+  }
   dropItem(id, x, y, z, count = 1) { return this.drops.spawn(id, x, y, z, { count }); }
   dist(x, z) { return Math.hypot(x - this.player.pos.x, z - this.player.pos.z); }
   updateMaxHp() {
@@ -523,6 +629,7 @@ export class Game {
   // ------------------------------------------------------------------ inventory & equipment
   onInventoryChange() {
     if (this.eqRef && !this.inv.slots.includes(this.eqRef)) { this.eqRef = null; if (this.player) this.player.setTool(null); }
+    if (this.player) this.player.setGear({ armor: this.inv.count('armor') > 0, bigpack: this.inv.size > SLOT_COUNT });
     if (this.ui) this.ui.refreshHotbar();
     this.goalT = Math.min(this.goalT, 0.1);
   }
@@ -530,7 +637,7 @@ export class Game {
   equip(i) {
     const s = i >= 0 ? this.inv.slots[i] : null;
     this.eqRef = s && ITEMS[s.id].tool ? s : null;
-    if (this.player) this.player.setTool(this.eqRef ? ITEMS[this.eqRef.id].tool : null);
+    if (this.player) this.player.setTool(this.eqRef ? this.eqRef.id : null);
     this.ui.refreshHotbar();
   }
   // durability -1 on a tool (by reference); toast if it broke
@@ -548,8 +655,9 @@ export class Game {
     const P = this.player.pos;
     if (got > 0) {
       const a = at || P;
-      this.ui.floatText(`+${got} ${t(id)}`, a.x, (a.y ?? P.y) + 1.4, a.z, '#fff3b0');
+      void a;
       this.audio.play('pickup');
+      this.ui.feed(id, got);
     }
     if (left > 0) {
       this.drops.spawn(id, P.x, P.y + 1, P.z, { count: left });
@@ -577,6 +685,7 @@ export class Game {
     if (!s) return;
     const food = ITEMS[s.id].food;
     const st = this.stats;
+    if (food.hunger <= 0 && st.hp >= st.maxHp) { this.toast('fullHp'); return; }
     if (st.hunger >= HUNGER_MAX && !(food.hp > 0 && st.hp < st.maxHp)) { this.toast('fullHunger'); return; }
     if (this.player.anim.action && this.player.anim.action.name === 'eat') return;
     const id = s.id;
@@ -590,8 +699,8 @@ export class Game {
     this.audio.play('eat');
     st.hunger = Math.min(HUNGER_MAX, st.hunger + food.hunger);
     const P = this.player.pos;
-    this.ui.floatText(`+${food.hunger}`, P.x, P.y + 1.9, P.z, '#ffc98a');
-    if (food.hp > 0) st.hp = Math.min(st.maxHp, st.hp + food.hp);
+    if (food.hunger > 0) this.ui.floatText(`+${food.hunger}`, P.x, P.y + 1.9, P.z, '#ffc98a');
+    if (food.hp > 0) { st.hp = Math.min(st.maxHp, st.hp + food.hp); this.ui.floatText(`+${food.hp} ♥`, P.x + 0.3, P.y + 2.2, P.z, '#7dff9a'); if (ITEMS[id].med) this.fx.burst('sparkle', { x: P.x, y: P.y + 1.2, z: P.z }, 10); }
     if (food.hp < 0) {
       this.toast('rawHurts', null, 'bad');
       this.ui.hurtFlash();
@@ -622,6 +731,7 @@ export class Game {
     const r = RECIPES.find(x => x.id === id);
     if (!r) return { ok: false, reason: '' };
     if (id === 'house' && this.house) return { ok: false, reason: t('oneHouse') };
+    if (r.kind === 'perk' && this.perks[id]) return { ok: false, reason: t('haveIt') };
     if (id === 'houseUp') {
       if (!this.house) return { ok: false, reason: t('needHouse') };
       if (this.house.level >= 5) return { ok: false, reason: t('maxLevel') };
@@ -650,9 +760,23 @@ export class Game {
       this.fx.burst('sparkle', { x: P.x, y: P.y + 1, z: P.z }, 14);
       if (!this.player.anim.busy) this.player.anim.play('build');
       if (id === 'shovel') this.flags.shovel = true;
-      // auto-equip a new weapon if the hands are empty / holding a lesser tool
+      this.record.crafted++;
+      // auto-equip a new weapon / better tool if the hands are empty or hold a lesser one
       const i = this.inv.slots.findIndex(s => s && s.id === id && s.dur === ITEMS[id].dur);
-      if (id === 'sword' || !this.eqRef) this.equip(i);
+      if (ITEMS[id].tool && (id === 'sword' || id === 'iron_axe' || id === 'torch' || !this.eqRef)) this.equip(i);
+      this.ui.renderCraft();
+    } else if (r.kind === 'perk') {
+      this.inv.pay(r.cost);
+      this.perks[id] = true;
+      if (id === 'bigpack') this.inv.setSize(BIG_SLOTS);
+      this.record.crafted++;
+      this.audio.play('levelUp');
+      this.toast('bigpackDone', { n: BIG_SLOTS }, 'good');
+      const P = this.player.pos;
+      this.fx.burst('sparkle', { x: P.x, y: P.y + 1, z: P.z }, 20);
+      if (!this.player.anim.busy) this.player.anim.play('cheer');
+      this.onInventoryChange();
+      this.ui.buildHotbar();
       this.ui.renderCraft();
     } else if (r.kind === 'place') {
       this.ui.closeModal();
@@ -697,6 +821,16 @@ export class Game {
       this.toast('fireLit', null, 'good');
       this.audio.play('fire');
       this.flags.fire = true;
+    } else if (kind === 'chest') {
+      this.chests.push(new Chest(this.scene, this.world.colliders, x, y, z, pl.ry));
+      this.toast('built', { x: t('chest') }, 'good');
+    } else if (kind === 'fence') {
+      this.fences.push(new Fence(this.scene, this.world.colliders, x, y, z, pl.ry));
+      this.toast('built', { x: t('fence') }, 'good');
+    } else if (kind === 'tiki') {
+      this.tikis.push(new Tiki(this.scene, this.world.colliders, x, y, z));
+      this.toast('built', { x: t('tiki') }, 'good');
+      this.audio.play('fire');
     } else {
       this.house = new House(this.scene, this.world.colliders, x, z, pl.rot, y, 1);
       this.applyHouseFootprint();
@@ -708,13 +842,16 @@ export class Game {
     this.fx.burst('dust', { x, y, z, spread: kind === 'house' ? 6 : 1.2 }, kind === 'house' ? 24 : 10);
     this.audio.play('place');
     if (!this.player.anim.busy) this.player.anim.play('build');
+    this.record.crafted++;
+    // fences are usually built in rows: keep placing while there is wood
+    if (kind === 'fence' && this.inv.has(r.cost)) { this.placer.start('fence'); return this.saveGame(false, true); }
     this.placeCancel();
     this.saveGame(false, true);
   }
 
-  addFire(x, z, fuel) {
+  addFire(x, z, fuel, pot = false) {
     const y = this.world.getHeight(x, z);
-    const f = new Campfire(this.scene, x, y, z, fuel);
+    const f = new Campfire(this.scene, x, y, z, fuel, pot);
     f.collider = this.world.colliders.addCircle(x, z, 0.55, { type: 'fire', fire: f });
     this.fires.push(f);
     return f;
@@ -754,7 +891,7 @@ export class Game {
     const ui = this.ui;
     if (ui.modal) {
       if (code === 'Escape') { if (ui.modal !== 'death') ui.closeModal(); }
-      else if ((code === 'KeyC' && ui.modal === 'craft') || ((code === 'KeyB' || code === 'KeyI' || code === 'Tab') && ui.modal === 'bag') || (code === 'KeyM' && ui.modal === 'bigmap')) ui.closeModal();
+      else if ((code === 'KeyC' && ui.modal === 'craft') || ((code === 'KeyB' || code === 'KeyI' || code === 'Tab') && (ui.modal === 'bag' || ui.modal === 'chest')) || (code === 'KeyM' && ui.modal === 'bigmap') || (code === 'KeyE' && ui.modal === 'chest')) ui.closeModal();
       return;
     }
     if (this.state !== 'playing') return;
@@ -783,6 +920,7 @@ export class Game {
   canOpenPanels() { return this.state === 'playing' && this.player.state !== 'dead' && !this.placing; }
   onModal(open) {
     this.paused = open;
+    if (!open) this.closeChest();
     this.input.clear();
     this.cancelAuto();
   }
@@ -796,7 +934,9 @@ export class Game {
     rc.far = 60;
     rc.layers.set(0);
     const res = this.world.resources;
-    const objs = [this.drops.group, this.animals.group, ...res.palmMeshes, res.pileMesh, res.pebbleMesh, res.carrotMesh, ...this.fires.map(f => f.group), this.world.terrainMesh];
+    const objs = [this.drops.group, this.animals.group, ...res.palmMeshes, res.pileMesh, res.pebbleMesh, res.carrotMesh, ...res.boulderMeshes,
+      ...Object.values(res.forageMeshes), ...Object.values(res.fruitMeshes), this.world.landmarks.group,
+      ...this.fires.map(f => f.group), ...this.chests.map(c => c.group), ...this.fences.map(f => f.mesh), this.world.terrainMesh];
     const hits = rc.intersectObjects(objs, true);
     for (const h of hits) {
       const o = h.object;
@@ -820,6 +960,8 @@ export class Game {
     for (const p of res.pebbles) if (p.active) consider({ kind: 'pebble', obj: p }, p.x, p.y + 0.1, p.z);
     for (const c of res.carrots) if (c.active) consider({ kind: 'carrot', obj: c }, c.x, c.y + 0.2, c.z);
     for (const a of this.animals.list) if (!a.dead && !a.hidden) consider({ kind: 'animal', obj: a }, a.pos.x, a.pos.y + 0.4, a.pos.z);
+    if (this.inv.toolSlot('spear') >= 0) for (const f of this.world.life.fish) if (f.alive) consider({ kind: 'fish', obj: f }, f.x, f.y, f.z);
+    for (const f of res.forage) if (f.active) consider({ kind: 'forage', obj: f }, f.x, f.y + 0.5, f.z);
     return best;
   }
   targetFromObject(o, instanceId) {
@@ -828,7 +970,21 @@ export class Game {
     while (n) {
       if (n.userData.drop) return { kind: 'drop', obj: n.userData.drop };
       if (n.userData.animal) { const a = n.userData.animal; return a.dead || a.hidden ? null : { kind: 'animal', obj: a }; }
+      if (n.userData.cache) return n.userData.cache.opened ? null : { kind: 'cache', obj: n.userData.cache };
+      if (n.userData.chest) return { kind: 'chest', obj: n.userData.chest };
+      if (n.userData.fence) return { kind: 'fence', obj: n.userData.fence };
       n = n.parent;
+    }
+    const bk = res.boulderMeshes.indexOf(o);
+    if (bk >= 0 && instanceId != null) {
+      const b = res.boulders.find(q => q.v === bk && q.index === instanceId);
+      return b && b.state === 'whole' ? { kind: 'boulder', obj: b } : null;
+    }
+    for (const kind of Object.keys(res.forageMeshes)) {
+      if (o === res.forageMeshes[kind] || o === res.fruitMeshes[kind]) {
+        const f = res.forage.find(q => q.kind === kind && q.index === instanceId);
+        return f && f.active ? { kind: 'forage', obj: f } : null;
+      }
     }
     const pk = res.palmMeshes.indexOf(o);
     if (pk >= 0 && instanceId != null) {
@@ -845,7 +1001,12 @@ export class Game {
   targetRange(tg) {
     switch (tg.kind) {
       case 'drop': case 'pebble': case 'carrot': return 1.7;
-      case 'palm': return 1.75;
+      case 'palm': return tg.obj.kind === 'jungle' ? 2.1 : 1.75;
+      case 'boulder': return 2.2 * tg.obj.s;
+      case 'forage': return tg.obj.kind === 'banana' ? 2.0 : 1.8;
+      case 'cache': case 'chest': return 1.9;
+      case 'fence': return 2.0;
+      case 'fish': return 3.2;
       case 'pile': return 2.2;
       case 'fire': return 2.1;
       case 'animal': return tg.obj.def.radius + 1.45;
@@ -860,12 +1021,18 @@ export class Game {
       case 'palm': return o.state === 'alive';
       case 'animal': return !o.dead && !o.hidden;
       case 'fire': return this.fires.includes(o);
+      case 'boulder': return o.state === 'whole';
+      case 'forage': return o.active;
+      case 'cache': return !o.opened;
+      case 'chest': return this.chests.includes(o);
+      case 'fence': return this.fences.includes(o);
+      case 'fish': return o.alive;
       default: return true;
     }
   }
 
   onTap(e) {
-    if (this.state !== 'playing' || this.player.state !== 'play' || this.placing) return;
+    if (this.state !== 'playing' || this.player.state !== 'play' || this.placing || this.player.swimming) return;
     const tg = this.pickTargetAt(e.x, e.y);
     if (!tg) return;
     const p = this.targetPos(tg);
@@ -900,8 +1067,14 @@ export class Game {
       case 'palm': this.chop(o); break;
       case 'pile': this.dig(o); break;
       case 'fire':
-        if (o.burning && this.inv.count('raw_meat') > 0) this.cook(o); else this.addWood(o);
+        if (o.burning && (this.inv.count('raw_meat') > 0 || this.inv.count('raw_fish') > 0)) this.cook(o); else this.addWood(o);
         break;
+      case 'boulder': this.mine(o); break;
+      case 'forage': this.gather(o); break;
+      case 'cache': this.openCache(o); break;
+      case 'chest': this.openChestPanel(o); break;
+      case 'fish': this.spearFish(o); break;
+      case 'fence': break;
       case 'animal':
         if (o.tamed && o.species === 'dog') { if (o.hp < o.maxHp) this.healDog(o); }
         else if (o.tamed) { /* tamed rabbit: use its buttons */ }
@@ -935,6 +1108,10 @@ export class Game {
       case 'attack': this.finishAttack(p); break;
       case 'tame': this.finishTame(p.animal); break;
       case 'feed': this.finishFeed(p.animal); break;
+      case 'mine': this.finishMine(p); break;
+      case 'gather': this.finishGather(p.f); break;
+      case 'cache': this.finishCache(p.c); break;
+      case 'fish': this.finishFish(p); break;
       default: break;
     }
   }
@@ -953,7 +1130,7 @@ export class Game {
     if (tg.kind === 'drop') {
       const left = this.inv.add(o.id, o.count, o.dur);
       const got = o.count - left;
-      if (got > 0) { this.ui.floatText(`+${got} ${t(o.id)}`, o.x, o.y + 1.2, o.z, '#fff3b0'); this.audio.play('pickup'); this.flags.picked = true; }
+      if (got > 0) { this.audio.play('pickup'); this.flags.picked = true; this.ui.feed(o.id, got); }
       if (left > 0) { o.count = left; this.toast('backpackFull', null, 'bad'); } else this.drops.remove(o);
       this.fx.burst('sparkle', { x: o.x, y: o.y + 0.2, z: o.z }, 6);
     } else if (tg.kind === 'pebble') {
@@ -969,12 +1146,13 @@ export class Game {
     if (this.player.anim.busy) return;
     this.equip(slot);
     this.faceToward(palm.x, palm.z);
-    if (this.startAction('chop', { type: 'chop', palm, ref: this.inv.slots[slot] })) this.audio.play('swing');
+    const ref = this.inv.slots[slot];
+    if (this.startAction('chop', { type: 'chop', palm, ref, power: (ITEMS[ref.id].tier || 1) >= 2 ? 2 : 1 })) this.audio.play('swing');
   }
   finishChop(p) {
     const palm = p.palm;
-    if (palm.state !== 'alive' || this.dist(palm.x, palm.z) > 2.6) return;
-    const r = this.world.resources.hitPalm(palm, this.player.pos.x, this.player.pos.z);
+    if (palm.state !== 'alive' || this.dist(palm.x, palm.z) > 3.0) return;
+    const r = this.world.resources.hitPalm(palm, this.player.pos.x, this.player.pos.z, p.power || 1);
     if (!r) return;
     this.audio.play('chop', { at: palm });
     this.fx.burst('wood', { x: palm.x, y: palm.y + 1.1, z: palm.z, floor: palm.y }, 10);
@@ -994,9 +1172,10 @@ export class Game {
       while (k > 0.5 && w.getHeight(palm.x + sx * k, palm.z + sz * k) < -0.55) k -= 0.5;
       return { x: palm.x + sx * k, z: palm.z + sz * k };
     };
-    for (const d of [1.6, 3.0, 4.4]) { const q = spot(d); this.drops.spawn('wood', q.x, w.getHeight(q.x, q.z) + 0.6, q.z, { vy: 2, vx: (Math.random() - 0.5), vz: (Math.random() - 0.5) }); }
+    const jungle = palm.kind === 'jungle';
+    for (const d of jungle ? [1.6, 2.8, 4.0, 5.2] : [1.6, 3.0, 4.4]) { const q = spot(d); this.drops.spawn('wood', q.x, w.getHeight(q.x, q.z) + 0.6, q.z, { vy: 2, vx: (Math.random() - 0.5), vz: (Math.random() - 0.5) }); }
     const c = spot(6.3);
-    this.drops.spawn('coconut', c.x, w.getHeight(c.x, c.z) + 0.8, c.z, { vy: 3, vx: sx, vz: sz });
+    if (!jungle) this.drops.spawn('coconut', c.x, w.getHeight(c.x, c.z) + 0.8, c.z, { vy: 3, vx: sx, vz: sz });
     this.fx.burst('dust', { x: palm.x + sx * 4 * s, y: w.getHeight(palm.x + sx * 4, palm.z + sz * 4), z: palm.z + sz * 4 * s, spread: 4 }, 16);
     this.fx.burst('leaves', { x: c.x, y: w.getHeight(c.x, c.z) + 0.5, z: c.z, floor: w.getHeight(c.x, c.z) }, 14);
     this.audio.play('land', { at: palm });
@@ -1032,8 +1211,8 @@ export class Game {
 
   bestWeapon() {
     const eq = this.eqRef;
-    if (eq && (eq.id === 'sword' || eq.id === 'axe')) return { ref: eq, tool: eq.id };
-    for (const id of ['sword', 'axe']) { const i = this.inv.toolSlot(id); if (i >= 0) return { ref: this.inv.slots[i], tool: id }; }
+    if (eq && WEAPON_ORDER.includes(eq.id)) return { ref: eq, tool: eq.id };
+    for (const id of WEAPON_ORDER) { const i = this.inv.findSlot(id); if (i >= 0) return { ref: this.inv.slots[i], tool: id }; }
     return { ref: null, tool: null };
   }
   attack(a) {
@@ -1041,15 +1220,16 @@ export class Game {
     const w = this.bestWeapon();
     if (w.ref) { const i = this.inv.slots.indexOf(w.ref); if (i !== this.equippedSlot()) this.equip(i); }
     this.faceToward(a.pos.x, a.pos.z);
-    const anim = w.tool === 'sword' ? 'slash' : w.tool === 'axe' ? 'chop' : 'punch';
+    const anim = w.tool === 'sword' ? 'slash' : w.tool === 'spear' ? 'thrust' : w.tool === 'axe' || w.tool === 'iron_axe' ? 'chop' : 'punch';
     if (this.startAction(anim, { type: 'attack', animal: a, ...w })) this.audio.play('swing');
   }
   finishAttack(p) {
     const a = p.animal;
     if (a.dead || a.hidden) return;
-    if (this.dist(a.pos.x, a.pos.z) > a.def.radius + 2.2) return; // missed
+    if (this.dist(a.pos.x, a.pos.z) > a.def.radius + (p.tool === 'spear' ? 2.8 : 2.2)) return; // missed
     const dmg = damageFor(p.tool, a.species);
     a.takeDamage(dmg, this.player.pos);
+    if (a.dead) { this.record.kills++; this.ui.dirty = true; }
     this.audio.play('chop', { at: a.pos });
     this.audio.play(a.species === 'goat' ? 'goat' : a.species === 'dog' ? 'yelp' : a.def.hostile ? 'growl' : 'poof', { at: a.pos });
     this.cam.shake = 0.15;
@@ -1126,16 +1306,193 @@ export class Game {
     if (!was) this.toast('fireLit', null, 'good');
   }
   cook(f) {
-    const n = this.inv.count('raw_meat');
+    const nm = this.inv.count('raw_meat'), nf = this.inv.count('raw_fish');
+    const n = nm + nf;
     if (!n || !f.burning) return;
-    this.inv.remove('raw_meat', n);
-    this.give('cooked_meat', n, { x: f.x, y: f.y, z: f.z });
+    if (nm) { this.inv.remove('raw_meat', nm); this.give('cooked_meat', nm, { x: f.x, y: f.y, z: f.z }); }
+    if (nf) { this.inv.remove('raw_fish', nf); this.give('cooked_fish', nf, { x: f.x - 0.3, y: f.y, z: f.z }); }
     this.faceToward(f.x, f.z);
     if (!this.player.anim.busy) this.player.anim.play('feed');
     this.audio.play('cook', { at: f });
     this.fx.burst('smoke', { x: f.x, y: f.y + 0.8, z: f.z, color: 0xdddddd });
     this.fx.burst('sparkle', { x: f.x, y: f.y + 0.6, z: f.z }, 8);
     this.toast('cooked', { n }, 'good');
+  }
+
+  // ---- cooking pot & stews ----
+  hangPot(f) {
+    if (f.pot) return;
+    if (!this.inv.pay(POT_COST)) { this.audio.play('error'); this.toast('notEnough', null, 'bad'); return; }
+    f.setPot(true);
+    this.faceToward(f.x, f.z);
+    if (!this.player.anim.busy) this.player.anim.play('build');
+    this.audio.play('place', { at: f });
+    this.audio.play('craft');
+    this.fx.burst('sparkle', { x: f.x, y: f.y + 1, z: f.z }, 10);
+    this.toast('potHung', null, 'good');
+    this.record.crafted++;
+  }
+  cookStew(f, id) {
+    const rec = COOKING.find(c => c.id === id);
+    if (!rec || !f.pot || !f.burning) return;
+    if (!this.inv.pay(rec.from)) { this.audio.play('error'); this.toast('needIngredients', null, 'bad'); return; }
+    this.give(id, 1, { x: f.x, y: f.y + 0.6, z: f.z });
+    this.faceToward(f.x, f.z);
+    if (!this.player.anim.busy) this.player.anim.play('feed');
+    this.audio.play('cook', { at: f });
+    this.fx.burst('smoke', { x: f.x, y: f.y + 1.3, z: f.z, color: 0xffffff });
+    this.fx.burst('sparkle', { x: f.x, y: f.y + 1.1, z: f.z }, 10);
+    this.toast('stewDone', { x: t(id) }, 'good');
+    this.flags.stew = true;
+  }
+
+  // ---- mining boulders with a pickaxe ----
+  mine(b) {
+    const slot = this.inv.toolSlot('pickaxe');
+    if (slot < 0) { this.audio.play('error'); this.toast('needPickaxe', null, 'bad'); return; }
+    if (this.player.anim.busy) return;
+    this.equip(slot);
+    this.faceToward(b.x, b.z);
+    if (this.startAction('mine', { type: 'mine', b, ref: this.inv.slots[slot] })) this.audio.play('swing');
+  }
+  finishMine(p) {
+    const b = p.b, res = this.world.resources;
+    if (b.state !== 'whole' || this.dist(b.x, b.z) > 3.2) return;
+    const r = res.hitBoulder(b);
+    if (!r) return;
+    const at = { x: b.x, y: b.y + 0.9, z: b.z };
+    this.audio.play('mine', { at: b });
+    this.fx.burst('stone', { x: b.x, y: b.y + 0.9, z: b.z, floor: b.y }, 10);
+    this.fx.burst('sparkle', { x: b.x, y: b.y + 1.0, z: b.z }, 4);
+    this.cam.shake = 0.1;
+    this.wearTool(p.ref);
+    this.give('stone', r === 'broken' ? 3 : 1, at);
+    if (Math.random() < (b.iron ? MINE_IRON_RICH : MINE_IRON) || (r === 'broken' && b.iron)) {
+      this.give('iron', 1, { x: b.x, y: b.y + 1.3, z: b.z });
+      this.toast('foundIron', null, 'good');
+      this.audio.play('chime');
+    }
+    if (r === 'broken') {
+      this.fx.burst('dust', { x: b.x, y: b.y + 0.4, z: b.z, spread: 1.6, color: 0xa8a092 }, 16);
+      this.audio.play('treeFall', { at: b, vol: 0.6 });
+      this.cam.shake = 0.3;
+      this.flags.mined = true;
+    }
+  }
+
+  // ---- foraging: berries, bananas, herbs ----
+  gather(f) {
+    const def = FORAGE[f.kind];
+    if (this.inv.room(def.give) < 1) { this.audio.play('error'); this.toast('backpackFull', null, 'bad'); return; }
+    this.faceToward(f.x, f.z);
+    this.startAction('gather', { type: 'gather', f });
+  }
+  finishGather(f) {
+    if (!f.active || this.dist(f.x, f.z) > 2.8) return;
+    const def = FORAGE[f.kind];
+    if (this.give(def.give, def.n, { x: f.x, y: f.y + 0.8, z: f.z }) > 0) {
+      this.world.resources.setForage(f, false);
+      this.fx.burst('leaves', { x: f.x, y: f.y + (f.kind === 'banana' ? 1.8 : 0.6), z: f.z, floor: f.y }, 8);
+      this.audio.play('stepGrass', { at: f });
+      this.flags.picked = true;
+    }
+  }
+
+  // ---- treasure caches at landmarks ----
+  openCache(c) {
+    this.faceToward(c.x, c.z);
+    this.startAction('open', { type: 'cache', c });
+  }
+  finishCache(c) {
+    if (c.opened || this.dist(c.x, c.z) > 2.8) return;
+    this.world.landmarks.open(c);
+    this.audio.play('chestOpen', { at: c });
+    setTimeout(() => this.audio.play('chime'), 250);
+    this.fx.burst('sparkle', { x: c.x, y: c.y + 0.8, z: c.z }, 24);
+    const loot = CACHE_REWARDS[c.id] || { wood: 2 };
+    let k = 0;
+    for (const [id, n] of Object.entries(loot)) {
+      setTimeout(() => { if (this.state === 'playing') this.give(id, n, { x: c.x, y: c.y + 0.6 + k * 0.1, z: c.z }); }, 200 + (k++) * 260);
+    }
+    this.toast('cacheFound', null, 'good');
+    this.record.found++;
+    this.player.anim.play('cheer');
+    this.saveGame(false, true);
+  }
+
+  // ---- storage chests ----
+  openChestPanel(c) {
+    if (this.ui.modal) return;
+    this.faceToward(c.x, c.z);
+    this.openChest = c;
+    c.open = true;
+    this.audio.play('chestOpen', { at: c });
+    this.ui.openChest(c);
+  }
+  closeChest() {
+    if (!this.openChest) return;
+    this.openChest.open = false;
+    this.openChest = null;
+    if (this.audio) this.audio.play('place');
+  }
+  // move a whole stack between the backpack and the open chest
+  chestMove(fromChest, i) {
+    const c = this.openChest;
+    if (!c) return;
+    const src = fromChest ? c.slots : this.inv.slots;
+    const s = src[i];
+    if (!s) return;
+    if (fromChest) {
+      const left = this.inv.add(s.id, s.count, s.dur);
+      if (left === s.count) { this.audio.play('error'); this.toast('backpackFull', null, 'bad'); return; }
+      if (left > 0) s.count = left; else c.slots[i] = null;
+    } else {
+      if (s === this.eqRef) this.equip(-1);
+      const def = ITEMS[s.id];
+      let left = s.count;
+      if (def.stack > 1) for (const q of c.slots) { if (q && q.id === s.id && q.count < def.stack && left > 0) { const k = Math.min(left, def.stack - q.count); q.count += k; left -= k; } }
+      for (let k = 0; k < c.slots.length && left > 0; k++) if (!c.slots[k]) { c.slots[k] = { id: s.id, count: left, ...(s.dur != null ? { dur: s.dur } : {}) }; left = 0; }
+      if (left === s.count) { this.audio.play('error'); this.toast('chestFull', null, 'bad'); return; }
+      if (left > 0) s.count = left; else this.inv.slots[i] = null;
+      this.inv.changed();
+    }
+    this.audio.play('pickup');
+    this.ui.renderChest();
+  }
+  dismantle(kind, o) {
+    if (kind === 'chest') {
+      if (o.used > 0) { this.audio.play('error'); this.toast('chestNotEmpty', null, 'bad'); return; }
+      this.chests.splice(this.chests.indexOf(o), 1);
+    } else if (kind === 'fence') this.fences.splice(this.fences.indexOf(o), 1);
+    else if (kind === 'tiki') this.tikis.splice(this.tikis.indexOf(o), 1);
+    else return;
+    o.dispose();
+    this.fx.burst('wood', { x: o.x, y: o.y + 0.5, z: o.z, floor: o.y }, 12);
+    this.fx.burst('dust', { x: o.x, y: o.y, z: o.z, spread: 1 }, 8);
+    this.audio.play('chop', { at: o });
+    this.give('wood', kind === 'chest' ? 3 : 2, { x: o.x, y: o.y + 0.6, z: o.z });
+    if (!this.player.anim.busy) this.player.anim.play('build');
+  }
+
+  // ---- spear fishing in the shallows ----
+  spearFish(f) {
+    const slot = this.inv.toolSlot('spear');
+    if (slot < 0) { this.audio.play('error'); this.toast('needSpear', null, 'bad'); return; }
+    if (this.player.anim.busy) return;
+    this.equip(slot);
+    this.faceToward(f.x, f.z);
+    if (this.startAction('thrust', { type: 'fish', f, ref: this.inv.slots[slot] })) this.audio.play('swing');
+  }
+  finishFish(p) {
+    const f = p.f;
+    this.wearTool(p.ref);
+    this.audio.play('splash', { at: f });
+    this.fx.burst('splash', { x: f.x, y: 0.05, z: f.z }, 10);
+    if (!f.alive || this.dist(f.x, f.z) > 3.8 || Math.random() > FISH_CHANCE) { this.toast('fishMissed'); return; }
+    this.world.life.catchFish(f);
+    this.give('raw_fish', 1, { x: f.x, y: 0.6, z: f.z });
+    this.toast('fishCaught', null, 'good');
+    this.flags.fished = true;
   }
 
   rabbitSearch(r, on) {
@@ -1186,6 +1543,11 @@ export class Game {
     if (this.state !== 'playing' || this.player.state !== 'play') return;
     if (src !== 'starve' && this.invuln > 0) return;
     const st = this.stats;
+    // hide armour blocks a quarter heart of every attack (and wears out)
+    if (src !== 'starve' && amount >= 0.5) {
+      const ai = this.inv.findSlot('armor');
+      if (ai >= 0) { amount = round3(amount - 0.25); this.wearTool(this.inv.slots[ai]); this.fx.burst('stone', { x: this.player.pos.x, y: this.player.pos.y + 1.1, z: this.player.pos.z }, 3); }
+    }
     st.hp = Math.max(0, round3(st.hp - amount));
     this.ui.hurtFlash();
     this.audio.play('hurt');
@@ -1213,7 +1575,8 @@ export class Game {
     this.ui.closeModal();
     this.ui.setActions([]);
     this.audio.play('death');
-    setTimeout(() => this.ui.showDeath(() => this.respawn()), 1700);
+    const info = { day: this.world.sky.day, kills: this.record.kills, crafted: this.record.crafted, found: this.world.landmarks.discoveredCount, total: this.world.landmarks.list.length };
+    setTimeout(() => this.ui.showDeath(() => this.respawn(), info), 1700);
   }
 
   async respawn() {
@@ -1310,16 +1673,42 @@ export class Game {
     for (const f of this.fires) {
       if (f.update(dt, this.fx) && this.dist(f.x, f.z) < 30) this.toast('fireOut', null, 'bad');
     }
+    for (const k of this.tikis) k.update(dt, this.fx);
+    for (const c of this.chests) c.update(dt);
     if (this.house) {
-      this.house.update(dt, this.fx);
+      this.house.update(dt, this.fx, sky.state.night);
       this.house.setRoofVisible(!this.inside);
     }
     this.fx.update(dt, this.camera);
+    w.life.scare = player.swimming || player.speed > 3.2;
     w.update(dt, this.camera, P, this.elapsed, this.events);
     for (const ev of this.events) {
       if (ev.type === 'palmLanded') this.onPalmLanded(ev.palm, ev.dir);
     }
     this.events.length = 0;
+    for (const ev of w.life.events) {
+      if (ev.type === 'splash' && this.dist(ev.x, ev.z) < 40) { this.audio.play('splash', { at: { x: ev.x, y: 0, z: ev.z }, vol: 0.45 }); this.fx.burst('splash', { x: ev.x, y: 0.05, z: ev.z }, 6); }
+    }
+    w.life.events.length = 0;
+
+    // exploration: landmarks and the map fog
+    this.discoverT -= dt;
+    if (this.discoverT <= 0 && this.state === 'playing' && player.state === 'play') {
+      this.discoverT = 0.4;
+      this.fogMark(P.x, P.z, 20);
+      const L = w.landmarks.check(P.x, P.z);
+      if (L) {
+        this.ui.discover(t('lm_' + L.id), t('discovered', { n: w.landmarks.discoveredCount, m: w.landmarks.list.length }));
+        this.audio.play('discover');
+        this.fogMark(L.x, L.z, (L.r || 12) + 6);
+        this.saveGame(false, true);
+      }
+    }
+    // a held torch burns down at night
+    if (this.playerTorchLit() && sky.state.night > 0.5 && this.state === 'playing') {
+      this.torchT += dt;
+      if (this.torchT >= TORCH_WEAR_SECONDS) { this.torchT = 0; this.wearTool(this.eqRef); }
+    }
 
     // placement preview
     if (this.placing) {
@@ -1346,7 +1735,7 @@ export class Game {
     // audio
     const fire = this.nearestBurningFire(P.x, P.z, 10);
     const nearFire = fire ? clamp(1 - this.dist(fire.x, fire.z) / 10, 0, 1) : 0;
-    this.audio.update(dt, { listener: P, night: sky.state.night, nearFire, seaDist: w.terrain.getInland(P.x, P.z) * 55 });
+    this.audio.update(dt, { listener: P, night: sky.state.night, nearFire, seaDist: w.terrain.getInland(P.x, P.z) * 55, height: P.y, swimming: player.swimming, inside: this.inside, rain: 0 });
     this.hoverCursor(dt);
   }
 
@@ -1363,15 +1752,7 @@ export class Game {
     const P = this.player.pos;
     switch (e) {
       case 'step': {
-        const st = this.stats;
-        st.steps++;
-        if (st.steps >= STEPS_PER_HUNGER) {
-          st.steps = 0;
-          st.hunger = Math.max(0, st.hunger - 1);
-          this.ui.dirty = true;
-          if (st.hunger === 0) this.toast('starving', null, 'bad');
-          else if (st.hunger === 2) this.toast('starving', null, 'bad');
-        }
+        this.onPlayerEvent('hungerStep');
         const zone = this.world.terrain.zone(P.x, P.z);
         this.audio.play(this.player.wading ? 'stepWater' : this.inside ? 'step' : zone === 'grass' ? 'stepGrass' : 'step', { vol: this.player.speed > 5 ? 1.2 : 0.9 });
         if (this.player.wading && Math.random() < 0.5) this.fx.burst('splash', { x: P.x, y: 0.05, z: P.z }, 4);
@@ -1380,7 +1761,26 @@ export class Game {
       }
       case 'jump': this.audio.play('jump'); break;
       case 'landed': this.audio.play('land'); this.fx.burst('dust', { x: P.x, y: P.y, z: P.z, spread: 0.6, scale: 0.5, color: 0xf3e6c4 }, this.player.wading ? 0 : 6); if (this.player.wading) this.fx.burst('splash', { x: P.x, y: 0.05, z: P.z }, 10); break;
-      case 'deepWater': this.toast('tooDeep'); this.audio.play('splash'); this.fx.burst('splash', { x: P.x, y: 0.05, z: P.z }, 8); break;
+      case 'deepWater': case 'tooFar': this.toast('tooFar'); this.audio.play('splash'); this.fx.burst('splash', { x: P.x, y: 0.05, z: P.z }, 8); break;
+      case 'swimStart':
+        this.audio.play('splash'); this.fx.burst('splash', { x: P.x, y: 0.05, z: P.z }, 12);
+        this.cancelAuto(); this.pending = null;
+        if (!this.flags.swam) { this.flags.swam = true; this.toast('swimHint'); }
+        break;
+      case 'swimEnd': this.fx.burst('splash', { x: P.x, y: 0.05, z: P.z }, 6); break;
+      case 'stroke': this.audio.play('swim', { vol: 0.8 }); this.fx.burst('splash', { x: P.x + this.player.forward.x * 0.5, y: 0.05, z: P.z + this.player.forward.z * 0.5 }, 3); break;
+      case 'swimStep': this.onPlayerEvent('hungerStep'); break;
+      case 'hungerStep': {
+        const st = this.stats;
+        st.steps++;
+        if (st.steps >= STEPS_PER_HUNGER) {
+          st.steps = 0;
+          st.hunger = Math.max(0, st.hunger - 1);
+          this.ui.dirty = true;
+          if (st.hunger === 0 || st.hunger === 2) this.toast('starving', null, 'bad');
+        }
+        break;
+      }
       case 'hit': this.resolvePending(); break;
       case 'wakeDone':
         this.ui.hud.classList.remove('cine');
@@ -1408,15 +1808,22 @@ export class Game {
 
   updateLights(dt) {
     const P = this.player.pos, night = this.world.sky.state.night;
-    const burning = this.fires.filter(f => f.burning).sort((a, b) => this.dist(a.x, a.z) - this.dist(b.x, b.z));
+    const burning = [...this.fires.filter(f => f.burning), ...this.tikis].sort((a, b) => this.dist(a.x, a.z) - this.dist(b.x, b.z));
     this.fireLights.forEach((l, i) => {
       const f = burning[i];
       if (!f || this.dist(f.x, f.z) > 60) { l.intensity = 0; return; }
       const flick = 1 + Math.sin(this.elapsed * 13 + i) * 0.08 + Math.sin(this.elapsed * 29 + i * 2) * 0.05;
-      const fuelK = clamp(f.fuel / 40, 0.45, 1);
-      l.position.set(f.x, f.y + 1.1, f.z);
+      const tiki = f instanceof Tiki;
+      const fuelK = tiki ? 0.55 : clamp(f.fuel / 40, 0.45, 1);
+      l.position.set(f.x, f.y + (tiki ? 2.4 : 1.1), f.z);
       l.intensity = (4 + 22 * night) * flick * fuelK;
     });
+    const tl = this.torchLight;
+    if (this.playerTorchLit()) {
+      const f = this.player.forward;
+      tl.position.set(P.x + f.x * 0.4 + f.z * 0.3, P.y + 1.9, P.z + f.z * 0.4 - f.x * 0.3);
+      tl.intensity = (1.5 + 16 * night) * (1 + Math.sin(this.elapsed * 17) * 0.08 + Math.sin(this.elapsed * 31) * 0.05);
+    } else tl.intensity = 0;
     const h = this.house;
     if (h) {
       const c = h.toWorld(0, 0);
@@ -1431,7 +1838,7 @@ export class Game {
     const list = [];
     this.actionMap.clear();
     const player = this.player;
-    if (this.state !== 'playing' || player.state !== 'play' || this.placing) { this.actionList = []; this.ui.setActions([]); return; }
+    if (this.state !== 'playing' || player.state !== 'play' || this.placing || player.swimming) { this.actionList = []; this.ui.setActions([]); return; }
     const P = player.pos, inv = this.inv, res = this.world.resources;
     const add = (id, label, opts) => { list.push({ id, label, ...opts }); this.actionMap.set(id, opts); };
 
@@ -1441,6 +1848,13 @@ export class Game {
     if (dr) { pick = { kind: 'drop', obj: dr }; pd = this.dist(dr.x, dr.z); }
     for (const p of res.pebbles) { if (!p.active) continue; const d = this.dist(p.x, p.z); if (d < pd) { pd = d; pick = { kind: 'pebble', obj: p }; } }
     for (const c of res.carrots) { if (!c.active) continue; const d = this.dist(c.x, c.z); if (d < pd) { pd = d; pick = { kind: 'carrot', obj: c }; } }
+    // treasure cache
+    const cache = this.world.landmarks.nearestCache(P.x, P.z, 2.1);
+    if (cache) add('cache', t('openCache'), { glyph: GLYPH.chest, run: () => this.openCache(cache) });
+    // forage plants
+    let fo = null, fod = 2.1;
+    for (const f of res.forage) { if (!f.active) continue; const d = this.dist(f.x, f.z) - (f.kind === 'banana' ? 0.3 : 0); if (d < fod) { fod = d; fo = f; } }
+    if (fo) { const g = FORAGE[fo.kind].give; add('gather', `${t('gather')} ${t(g)}`, { img: ICONS[g], run: () => this.gather(fo) }); }
     if (pick) {
       const id = pick.kind === 'drop' ? pick.obj.id : pick.kind === 'pebble' ? 'stone' : 'carrot';
       const cnt = pick.kind === 'drop' && pick.obj.count > 1 ? ` ×${pick.obj.count}` : '';
@@ -1456,10 +1870,10 @@ export class Game {
         add('tame', t('tame'), { img: ICONS.carrot, off: blocked || inv.count('carrot') < TAME_COUNT, offMsg: blocked ? 'alreadyRabbit' : 'needCarrots', run: () => this.tameRabbit(an) });
       } else if (an.species === 'dog' && !an.tamed) {
         add('feed', t('feedDog', { n: an.fed || 0 }), { img: ICONS.cooked_meat, off: cooked < 1, offMsg: 'needCooked', run: () => this.feedDog(an) });
-        add('attack', `${t('attack')} ${t('dog')}`, { img: this.weaponIcon(), run: () => this.attack(an) });
+        add('attack', `${t('attack')} ${t('dog')}`, { img: this.weaponIcon(), glyph: GLYPH.fist, run: () => this.attack(an) });
       } else if (an.species === 'dog') {
         if (an.hp < an.maxHp) add('heal', t('healDog'), { img: ICONS.cooked_meat, off: cooked < 1, offMsg: 'needCooked', run: () => this.healDog(an) });
-      } else add('attack', `${t('attack')} ${t(an.species)}`, { img: this.weaponIcon(), run: () => this.attack(an) });
+      } else add('attack', `${t('attack')} ${t(an.species)}`, { img: this.weaponIcon(), glyph: GLYPH.fist, run: () => this.attack(an) });
     }
     // tamed rabbit commands (within 5 m)
     const rab = this.animals.tamedRabbit;
@@ -1472,14 +1886,38 @@ export class Game {
     let fire = null, fd = 2.3;
     for (const f of this.fires) { const d = this.dist(f.x, f.z); if (d < fd) { fd = d; fire = f; } }
     if (fire) {
-      if (fire.burning && inv.count('raw_meat') > 0) add('cook', t('cook'), { img: ICONS.raw_meat, run: () => this.cook(fire) });
+      const raw = inv.count('raw_meat') + inv.count('raw_fish');
+      if (fire.burning && raw > 0) add('cook', t('cook'), { img: ICONS[inv.count('raw_meat') ? 'raw_meat' : 'raw_fish'], run: () => this.cook(fire) });
+      if (fire.pot && fire.burning) {
+        for (const rec of COOKING) if (rec.pot && inv.has(rec.from)) add('stew_' + rec.id, `${t('cookStew')} ${t(rec.id)}`, { img: ICONS[rec.id], run: () => this.cookStew(fire, rec.id) });
+      } else if (!fire.pot) add('pot', t('hangPot'), { glyph: GLYPH.pot, off: !inv.has(POT_COST), offMsg: 'needPot', run: () => this.hangPot(fire) });
       const fuel = fire.burning ? `${fire.wood}/${FIRE_MAX_WOOD}` : t('unlit');
       add('addWood', `${t('addWood')} (${fuel})`, { img: ICONS.wood, off: inv.count('wood') < 1, offMsg: 'notEnough', run: () => this.addWood(fire) });
     }
     // palm / stone pile
     let palm = null, pdist = 1.8;
     for (const p of res.palms) { if (p.state !== 'alive') continue; const d = this.dist(p.x, p.z); if (d < pdist) { pdist = d; palm = p; } }
-    if (palm) add('chop', t('chop'), { img: ICONS.axe, off: inv.toolSlot('axe') < 0, offMsg: 'needAxe', run: () => this.chop(palm) });
+    for (const p of res.palms) { if (p.state !== 'alive' || p.kind !== 'jungle') continue; const d = this.dist(p.x, p.z) - 0.35; if (d < pdist) { pdist = d; palm = p; } }
+    if (palm) { const ax = inv.toolSlot('axe'); add('chop', t(palm.kind === 'jungle' ? 'chopTree' : 'chop'), { img: ICONS[ax >= 0 ? inv.slots[ax].id : 'axe'], off: ax < 0, offMsg: 'needAxe', run: () => this.chop(palm) }); }
+    let bo = null, bod = 2.4;
+    for (const b of res.boulders) { if (b.state !== 'whole') continue; const d = this.dist(b.x, b.z) - (b.s - 1); if (d < bod) { bod = d; bo = b; } }
+    if (bo) add('mine', t(bo.iron ? 'mineIron' : 'mine'), { img: ICONS.pickaxe, off: inv.toolSlot('pickaxe') < 0, offMsg: 'needPickaxe', run: () => this.mine(bo) });
+    // spear fishing
+    if (inv.toolSlot('spear') >= 0) {
+      const fish = this.world.life.nearestFish(P.x, P.z, 3.4);
+      if (fish) add('fish', t('spearFish'), { img: ICONS.spear, run: () => this.spearFish(fish) });
+    }
+    // storage chest, fences, tikis
+    let ch = null, chd = 2.0;
+    for (const c of this.chests) { const d = this.dist(c.x, c.z); if (d < chd) { chd = d; ch = c; } }
+    if (ch) {
+      add('chest', t('openChest'), { img: ICONS.chest, run: () => this.openChestPanel(ch) });
+      if (!ch.used) add('dismantle', t('dismantle'), { glyph: GLYPH.leave, run: () => this.dismantle('chest', ch) });
+    }
+    let dm = null, dmd = 1.9;
+    for (const f of this.fences) { const d = this.dist(f.x, f.z) - 0.6; if (d < dmd) { dmd = d; dm = ['fence', f]; } }
+    for (const k of this.tikis) { const d = this.dist(k.x, k.z); if (d < dmd) { dmd = d; dm = ['tiki', k]; } }
+    if (dm && !ch) add('dismantle', `${t('dismantle')} ${t(dm[0])}`, { glyph: GLYPH.leave, run: () => this.dismantle(dm[0], dm[1]) });
     let pile = null, pld = 2.3;
     for (const p of res.piles) { const d = this.dist(p.x, p.z); if (d < pld) { pld = d; pile = p; } }
     if (pile) add('dig', t('dig'), { img: ICONS.shovel, off: inv.toolSlot('shovel') < 0, offMsg: 'needShovel', run: () => this.dig(pile) });
@@ -1522,6 +1960,9 @@ export class Game {
       g_iron: () => inv.count('iron') >= 3 || !!this.house,
       g_house: () => !!this.house,
       g_tame: () => f.tamed || !!this.animals.tamedDog || !!this.animals.tamedRabbit,
+      g_mine: () => f.mined,
+      g_explore: () => this.world.landmarks.discoveredCount >= 3,
+      g_stew: () => f.stew,
     };
     let changed = false;
     while (this.goal < GOALS.length - 1 && done[GOALS[this.goal]]()) { this.goal++; changed = true; }

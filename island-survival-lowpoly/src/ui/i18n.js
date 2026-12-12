@@ -91,6 +91,70 @@ const S = {
   },
 };
 
+// ---- strings added by the full upgrade ----
+Object.assign(S.zh, {
+  hide: '兽皮', herb: '草药', banana: '香蕉', berries: '浆果', raw_fish: '生鱼', cooked_fish: '烤鱼', stew: '炖菜', fish_stew: '鱼汤', salve: '草药膏',
+  iron_axe: '铁斧', pickaxe: '镐', spear: '长矛', torch: '火把', armor: '皮甲', bigpack: '大背包', chest: '储物箱', fence: '木栅栏', tiki: '提基火炬',
+  d_iron: '用铲子挖石堆或用镐敲开矿石有机会获得。带锈色纹路的矿石含铁更多。', d_axe: '砍树、攻击动物。耐久 100。',
+  d_hide: '山羊和野猪会掉落，狼有一半几率。用来做皮甲和大背包。', d_herb: '长在遗迹和石阵附近。3 株可以做草药膏。',
+  d_banana: '香蕉林里能摘到。恢复 1 饥饿。', d_berries: '浆果丛上摘，恢复 0.5 饥饿和 0.25 颗心。',
+  d_raw_fish: '用长矛在浅水叉鱼获得。生吃会肚子疼，放进篝火烤熟。', d_cooked_fish: '恢复 1.5 饥饿和 0.5 颗心。',
+  d_stew: '锅里用生肉 + 胡萝卜 + 椰子炖成。恢复 4 饥饿和 1 颗心。', d_fish_stew: '锅里用生鱼 + 香蕉 + 浆果煮成。恢复 3.5 饥饿和 1.5 颗心。',
+  d_salve: '治疗 1.5 颗心，不占饥饿。', d_iron_axe: '砍树快一倍，攻击狼 0.75 颗心。耐久 250。', d_pickaxe: '敲开矿石获得石头，有几率得到铁。耐久 120。',
+  d_spear: '在浅水叉鱼，也是不错的武器（攻击距离更远）。耐久 120。', d_torch: '拿在手上照亮夜晚，狼不敢靠近。夜里会慢慢烧完。',
+  d_armor: '放在背包里就生效：每次受到攻击少损失 0.25 颗心。耐久 40。', d_bigpack: '背包从 10 格扩大到 15 格。',
+  d_chest: '放在营地里储存 10 格物品。', d_fence: '3 米长的栅栏，能挡住动物。可以连续放置。', d_tiki: '一直燃烧的火炬，照亮营地，5 米内的野兽会害怕。',
+  cat_tools: '工具', cat_weapons: '武器', cat_survival: '生存', cat_build: '建造',
+  gather: '采摘', mine: '采矿', mineIron: '采铁矿', chopTree: '砍大树', spearFish: '叉鱼', openCache: '打开宝箱', openChest: '打开储物箱',
+  dismantle: '拆除', hangPot: '挂上铁锅（1 铁 + 2 石头）', cookStew: '炖煮',
+  needPickaxe: '需要一把镐才能采矿', needSpear: '需要一把长矛', needPot: '挂锅需要 1 个铁和 2 个石头', needIngredients: '食材不够',
+  potHung: '铁锅挂好了！现在可以炖菜', stewDone: '做好了 {x}！', fishCaught: '叉到一条鱼！', fishMissed: '鱼跑掉了……',
+  cacheFound: '找到了宝藏！', chestFull: '储物箱满了', chestNotEmpty: '先把储物箱清空才能拆除', built: '建好了 {x}',
+  bigpackDone: '背包扩大到 {n} 格！', haveIt: '已经拥有', fullHp: '生命是满的', tooFar: '再往外就是茫茫大海了，回去吧',
+  swimHint: '你在游泳！游泳更消耗体力，也不能使用工具', discovered: '已发现地点 {n}/{m}',
+  lm_ruins: '古代遗迹', lm_grove: '香蕉林', lm_lookout: '瞭望塔', lm_stones: '远古石阵', lm_quarry: '废弃采石场', lm_arch: '海蚀石拱',
+  lm_wreck: '沉船海滩', lm_isletE: '东方小岛', lm_isletW: '西方小岛', lm_isletN: '北方小岛',
+  g_mine: '制作一把镐，敲开一块矿石', g_explore: '探索岛屿：发现 3 个地点（看地图）', g_stew: '在篝火上挂锅，炖一锅菜',
+  chestTitle: '储物箱', yourPack: '你的背包', tapToMove: '点击物品在背包和储物箱之间移动',
+  slot: '存档 {n}', emptySlot: '空存档位', chooseSlot: '选择存档位', overwriteSlot: '覆盖存档 {n}？之前的进度会丢失。', latest: '最近',
+  slotDay: '第 {d} 天 · {h} 颗心', statDays: '生存天数', statKills: '击败野兽', statCrafted: '制作物品', statFound: '发现地点',
+  legendYou: '你', legendHouse: '房屋', legendFire: '篝火', legendLandmark: '已发现地点', legendUnknown: '未探索的地点', legendPet: '宠物', legendCache: '宝箱',
+  explored: '已探索 {p}%', gear: '装备', armorOn: '皮甲已生效', slots: '{n} 格', secGeneral: '通用', secAudio: '声音', secControls: '操作', secGraphics: '画面',
+  cooking: '烹饪', fishHere: '浅水里有鱼',
+});
+Object.assign(S.en, {
+  hide: 'Hide', herb: 'Herb', banana: 'Banana', berries: 'Berries', raw_fish: 'Raw Fish', cooked_fish: 'Grilled Fish', stew: 'Stew', fish_stew: 'Fish Soup', salve: 'Herbal Salve',
+  iron_axe: 'Iron Axe', pickaxe: 'Pickaxe', spear: 'Spear', torch: 'Torch', armor: 'Hide Armor', bigpack: 'Big Backpack', chest: 'Storage Chest', fence: 'Wooden Fence', tiki: 'Tiki Torch',
+  d_iron: 'Dig stone piles with a shovel or break boulders with a pickaxe. Rust-streaked boulders hold more iron.', d_axe: 'Chops trees and fights animals. 100 uses.',
+  d_hide: 'Dropped by goats and boars, and by wolves half the time. Used for armor and the big backpack.', d_herb: 'Grows around the ruins and the standing stones. 3 make a salve.',
+  d_banana: 'Picked in the banana grove. Restores 1 hunger.', d_berries: 'Picked from berry bushes. Restores 0.5 hunger and 0.25 hearts.',
+  d_raw_fish: 'Speared in the shallows. Raw fish upsets your stomach — grill it on a campfire.', d_cooked_fish: 'Restores 1.5 hunger and 0.5 hearts.',
+  d_stew: 'Raw meat + carrot + coconut in a pot. Restores 4 hunger and 1 heart.', d_fish_stew: 'Raw fish + banana + berries in a pot. Restores 3.5 hunger and 1.5 hearts.',
+  d_salve: 'Heals 1.5 hearts without using hunger.', d_iron_axe: 'Chops twice as fast; 0.75 hearts of damage to wolves. 250 uses.', d_pickaxe: 'Breaks boulders for stone, with a chance of iron. 120 uses.',
+  d_spear: 'Spears fish in the shallows; also a long-reach weapon. 120 uses.', d_torch: 'Lights up the night and keeps wolves at a distance. Burns down slowly at night.',
+  d_armor: 'Works from your backpack: every attack hurts 0.25 hearts less. 40 hits.', d_bigpack: 'Expands your backpack from 10 to 15 slots.',
+  d_chest: 'Stores 10 slots of items at your camp.', d_fence: 'A 3 m fence section that blocks animals. Place several in a row.', d_tiki: 'An ever-burning torch that lights your camp and scares beasts within 5 m.',
+  cat_tools: 'Tools', cat_weapons: 'Weapons', cat_survival: 'Survival', cat_build: 'Build',
+  gather: 'Pick', mine: 'Mine', mineIron: 'Mine iron ore', chopTree: 'Chop big tree', spearFish: 'Spear fish', openCache: 'Open treasure', openChest: 'Open chest',
+  dismantle: 'Dismantle', hangPot: 'Hang pot (1 iron + 2 stone)', cookStew: 'Cook',
+  needPickaxe: 'You need a pickaxe to mine', needSpear: 'You need a spear', needPot: 'A pot needs 1 iron and 2 stone', needIngredients: 'Missing ingredients',
+  potHung: 'The pot is hung! You can cook stews now', stewDone: '{x} is ready!', fishCaught: 'You speared a fish!', fishMissed: 'The fish got away…',
+  cacheFound: 'You found treasure!', chestFull: 'The chest is full', chestNotEmpty: 'Empty the chest before dismantling it', built: 'Built a {x}',
+  bigpackDone: 'Your backpack now has {n} slots!', haveIt: 'Already owned', fullHp: 'Your health is full', tooFar: 'Only open ocean lies beyond — turn back',
+  swimHint: "You're swimming! It's tiring and you can't use tools", discovered: 'Places discovered {n}/{m}',
+  lm_ruins: 'Ancient Ruins', lm_grove: 'Banana Grove', lm_lookout: 'Lookout Tower', lm_stones: 'Standing Stones', lm_quarry: 'Old Quarry', lm_arch: 'Sea Arch',
+  lm_wreck: 'Shipwreck Beach', lm_isletE: 'East Islet', lm_isletW: 'West Islet', lm_isletN: 'North Islet',
+  g_mine: 'Craft a pickaxe and break a boulder', g_explore: 'Explore: discover 3 places (check the map)', g_stew: 'Hang a pot on a campfire and cook a stew',
+  chestTitle: 'Storage Chest', yourPack: 'Your backpack', tapToMove: 'Tap an item to move it between your backpack and the chest',
+  slot: 'Slot {n}', emptySlot: 'Empty slot', chooseSlot: 'Choose a save slot', overwriteSlot: 'Overwrite slot {n}? Its progress will be lost.', latest: 'Latest',
+  slotDay: 'Day {d} · {h} hearts', statDays: 'Days survived', statKills: 'Beasts defeated', statCrafted: 'Items crafted', statFound: 'Places found',
+  legendYou: 'You', legendHouse: 'House', legendFire: 'Campfire', legendLandmark: 'Discovered place', legendUnknown: 'Unexplored place', legendPet: 'Pet', legendCache: 'Treasure',
+  explored: 'Explored {p}%', gear: 'Gear', armorOn: 'Hide armor active', slots: '{n} slots', secGeneral: 'General', secAudio: 'Sound', secControls: 'Controls', secGraphics: 'Graphics',
+  cooking: 'Cooking', fishHere: 'Fish in the shallows',
+});
+S.zh.howRules = '规则：生命 3 颗心，饥饿 10。每走 400 步饥饿 -1（游泳消耗加倍），饥饿为 0 时每 2 秒 -0.25 颗心。背包 10 格（大背包 15 格），每格一种物品最多 20 个。夜晚会出现狼和野猪：狼会绕圈伺机扑咬，野猪会先刨地再冲锋——侧身躲开！靠近篝火、提基火炬，或手持火把会让它们保持距离，待在房屋里最安全。死亡后在海滩复活，物品保留。';
+S.en.howRules = 'Rules: 3 hearts of health and 10 hunger. Hunger drops by 1 every 400 steps (swimming costs double); at 0 you lose 0.25 hearts every 2 s. The backpack has 10 slots (15 with the big backpack), one item type per slot, up to 20 each. Wolves and boars roam at night: wolves circle and lunge, boars paw the ground and then charge — step aside! Campfires, tiki torches and a torch in your hand keep them back; your house is safest. If you faint you wake on the beach with your items.';
+
 let lang = 'zh';
 try {
   const stored = localStorage.getItem('isl-lang');

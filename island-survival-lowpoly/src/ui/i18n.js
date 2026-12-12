@@ -42,7 +42,7 @@ const S = {
     // how to
     howDesk: '电脑：WASD 移动 · Shift 奔跑 · 空格 跳跃 · 鼠标拖动 转视角 · 滚轮 缩放 · E/点击 交互 · F/G 其他操作 · 1-0 使用背包物品 · C 制作 · B 背包 · M 地图 · Esc 菜单',
     howTouch: 'iPad：左半屏拖动 = 移动（推到底奔跑）· 右半屏拖动 = 转视角 · 双指捏合 = 缩放 · 点击物体 = 交互 · 右下按钮 = 操作/跳跃',
-    howRules: '规则：生命 3 颗心，饥饿 10。每走 120 步饥饿 -1，饥饿为 0 时每 2 秒 -0.25 颗心。背包 10 格，每格一种物品最多 20 个。夜晚会出现狼和野猪，靠近篝火或待在房屋里就安全。死亡后在海滩复活，物品保留。',
+    howRules: '规则：生命 3 颗心，饥饿 10。每走 400 步饥饿 -1，饥饿为 0 时每 2 秒 -0.25 颗心。背包 10 格，每格一种物品最多 20 个。夜晚会出现狼和野猪，靠近篝火或待在房屋里就安全。死亡后在海滩复活，物品保留。',
     controls: '操作', rules: '规则', inside: '屋内', level: '{n} 级', fuel: '燃料 {s} 秒（{w}/20 木头）', unlit: '已熄灭',
     dog: '狗', rabbit: '兔子', wolf: '狼', boar: '野猪', goat: '山羊', recipe: '配方', have: '拥有',
     durability: '耐久', count: '数量', empty: '空', close: '关闭', craftBtn: '制作', build: '建造', nearHouse: '需要在房屋旁边',
@@ -83,7 +83,7 @@ const S = {
     quality: 'Graphics', low: 'Low', medium: 'Medium', high: 'High', showFps: 'Show FPS', fullscreen: 'Fullscreen', on: 'On', off: 'Off',
     howDesk: 'Desktop: WASD move · Shift run · Space jump · drag mouse to look · wheel zoom · E / click interact · F / G other actions · 1-0 use backpack slot · C craft · B backpack · M map · Esc menu',
     howTouch: 'iPad: drag on the left half to move (push fully to run) · drag on the right half to look · pinch to zoom · tap objects to interact · bottom-right buttons for actions and jump',
-    howRules: 'Rules: 3 hearts of health and 10 hunger. Hunger drops by 1 every 120 steps; at 0 you lose 0.25 hearts every 2 s. The backpack has 10 slots, one item type per slot, up to 20 each. Wolves and boars roam at night — stay near a campfire or inside your house. If you faint you wake on the beach with your items.',
+    howRules: 'Rules: 3 hearts of health and 10 hunger. Hunger drops by 1 every 400 steps; at 0 you lose 0.25 hearts every 2 s. The backpack has 10 slots, one item type per slot, up to 20 each. Wolves and boars roam at night — stay near a campfire or inside your house. If you faint you wake on the beach with your items.',
     controls: 'Controls', rules: 'Rules', inside: 'Inside', level: 'Level {n}', fuel: 'Fuel {s} s ({w}/20 wood)', unlit: 'Out',
     dog: 'Dog', rabbit: 'Rabbit', wolf: 'Wolf', boar: 'Boar', goat: 'Goat', recipe: 'Recipe', have: 'Have',
     durability: 'Durability', count: 'Count', empty: 'Empty', close: 'Close', craftBtn: 'Craft', build: 'Build', nearHouse: 'Stand next to your house',

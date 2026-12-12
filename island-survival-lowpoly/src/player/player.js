@@ -7,7 +7,7 @@ import { clamp, damp, dampAngle, angleDiff } from '../core/math.js';
 
 export const WALK_SPEED = 3.3;
 export const RUN_SPEED = 6.2;
-export const STEP_LENGTH = 0.75;   // metres per "step" (design doc: hunger -1 every 120 steps)
+export const STEP_LENGTH = 0.75;   // metres per "step" (hunger -1 every 400 steps)
 const GRAVITY = 18;
 const JUMP_V = 6.2;
 const RADIUS = 0.35;

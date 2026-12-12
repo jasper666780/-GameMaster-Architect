@@ -22,7 +22,7 @@ import { WAKE_DURATION } from '../player/animator.js';
 
 // ---- survival rules (design document) ----
 const HUNGER_MAX = 10;
-const STEPS_PER_HUNGER = 120;     // hunger -1 every 120 steps
+const STEPS_PER_HUNGER = 400;     // hunger -1 every 400 steps (300 m); the design doc's 120 drained too fast
 const STARVE_INTERVAL = 2;        // at 0 hunger: -0.25 hearts every 2 s
 const STARVE_DAMAGE = 0.25;
 const BASE_HP = 3;                // 3 hearts; +0.5 per house level above 1

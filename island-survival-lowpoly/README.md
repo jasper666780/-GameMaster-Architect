@@ -69,7 +69,7 @@ The original project is kept untouched in `../original_project/` (SHA-256 checks
 |---|---|
 | Start: small backpack + axe, 3 hearts, hunger 10, no thirst | ✔ |
 | Backpack: 10 slots, one item type per slot, max 20 per slot | ✔ `src/game/inventory.js` |
-| Hunger −1 per 120 steps; at 0 hunger −0.25 hearts every 2 s | ✔ (1 step = 0.75 m walked) |
+| Hunger −1 per 120 steps; at 0 hunger −0.25 hearts every 2 s | Changed to **400 steps** (1 step = 0.75 m walked), see below. Starvation as designed |
 | Coconut +0.5 hunger and some health · raw meat −0.5 hearts · cooked meat +1.5 hunger | ✔ |
 | Palm: chopping drops wood + 1 coconut; drops must be clicked or tapped to pick up | ✔ 4 axe hits; palms regrow |
 | Axe: 3 stone + 2 wood, durability 100 (−1 per tree hit or animal hit) | ✔ |
@@ -90,6 +90,9 @@ The original project is kept untouched in `../original_project/` (SHA-256 checks
 | Taming: a small animation and hearts for 3 s | ✔ |
 
 ### Deliberate additions and changes (all documented)
+
+- **Hunger drains more slowly:** −1 every 400 steps (300 m) instead of 120. At 120 a full bar emptied in about
+  2½ minutes of running. Now it lasts about 8 minutes of running (a full in-game day) or 15 minutes of walking.
 
 - **Camera-relative movement** replaces the prototype's tank controls (W/S forward, A/D turn). This is
   the norm for third-person games and is much easier with a touch joystick.

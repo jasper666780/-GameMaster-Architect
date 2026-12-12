@@ -62,8 +62,8 @@ and old saves load.
     5. Flag, weathervane, garden, lantern posts and a picket fence.
   - The windows glow at night.
 - **Smarter animals:**
-  - Wolves circle, then lunge, bite and back off. They won't lunge at someone holding a lit torch, and a
-    badly hurt wolf runs away.
+  - Wolves circle, then lunge and bite. After a bite they hold still for a moment (your chance to strike
+    back), then back off. They won't lunge at someone holding a lit torch, and a badly hurt wolf runs away.
   - Boars paw the ground and then charge in a straight line, so you can step aside. After a charge they
     stop to catch their breath.
   - Wolves, boars, dogs, goats and rabbits have new, more detailed models with moving jaws and ears.

@@ -1,9 +1,9 @@
 {
   "suite": "desktop",
-  "date": "2026-12-12T12:16:48.422Z",
-  "seconds": 322,
-  "passed": 77,
-  "failed": 1,
+  "date": "2026-12-12T12:25:46.971Z",
+  "seconds": 320,
+  "passed": 78,
+  "failed": 0,
   "results": [
     {
       "label": "loads to the title screen",
@@ -222,7 +222,7 @@
     },
     {
       "label": "axe kills a wolf (1 heart, 0.5 per hit) and it drops raw meat",
-      "pass": false,
+      "pass": true,
       "detail": ""
     },
     {

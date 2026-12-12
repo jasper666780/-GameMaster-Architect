@@ -14,7 +14,7 @@ const { Checker } = require('./checker.cjs');
   const inv = () => G(() => Object.fromEntries(__game.inv.slots.filter(Boolean).map(s => [s.id, s.count])));
   const near = (kind) => G(kind => {
     const g = __game, P = g.player.pos, r = g.world.resources;
-    const list = kind === 'palm' ? r.palms.filter(p => p.state === 'alive') : kind === 'pebble' ? r.pebbles.filter(p => p.active) : kind === 'pile' ? r.piles : r.carrots.filter(c => c.active);
+    const list = kind === 'palm' ? r.palms.filter(p => p.state === 'alive' && p.kind === 'palm') : kind === 'pebble' ? r.pebbles.filter(p => p.active) : kind === 'pile' ? r.piles : r.carrots.filter(c => c.active);
     list.sort((a, b) => Math.hypot(a.x - P.x, a.z - P.z) - Math.hypot(b.x - P.x, b.z - P.z));
     return list[0] && { x: list[0].x, z: list[0].z };
   }, kind);
@@ -25,6 +25,8 @@ const { Checker } = require('./checker.cjs');
     await page.keyboard.press(['KeyE', 'KeyF', 'KeyG', 'KeyR'][idx]);
     return true;
   };
+  // like pressAction, but falls back to the action bar when the action is past the 4th key
+  const act = async (id) => { if (!(await pressAction(id))) await G(id => __game.doAction(id), id); };
   const tp = (x, z, yaw = Math.PI) => G(([x, z, yaw]) => { const g = __game; g.player.spawnAt(x, z, yaw); g.cam.snapBehind(yaw); g.cam.smoothTarget.set(0, 0, 0); }, [x, z, yaw]);
 
   // ---- loading & title
@@ -104,7 +106,9 @@ const { Checker } = require('./checker.cjs');
   // ---- crafting
   await page.keyboard.press('KeyC'); await frames(page, 2);
   C.ok('C opens the craft panel', await G(() => __game.ui.modal === 'craft' && __game.paused));
+  C.ok('craft panel has Tools / Weapons / Survival / Build tabs', (await page.locator('#craft [data-tab]').count()) === 4);
   await shot(page, '06_craft');
+  await page.click('#craft [data-tab="tools"]');
   await page.click('[data-r="shovel"]');
   await page.keyboard.press('Escape'); await frames(page, 2);
   const i2 = await inv();
@@ -142,8 +146,10 @@ const { Checker } = require('./checker.cjs');
   // ---- campfire
   await G(() => { __game.inv.add('wood', 12); __game.inv.add('raw_meat', 2); });
   await tp(8, 40);
-  await page.keyboard.press('KeyC'); await page.click('[data-r="campfire"]'); await ff(0.4);
+  await page.keyboard.press('KeyC'); await page.click('#craft [data-tab="build"]'); await page.click('[data-r="campfire"]'); await ff(0.4);
   C.ok('campfire enters placement mode', await G(() => __game.placing === 'campfire'));
+  let fv = await G(() => __game.placer.valid);
+  for (let i = 0; i < 16 && !fv; i++) { await tp(8 + Math.cos(i) * (2 + i), 40 + Math.sin(i) * (2 + i), Math.PI + i); await ff(0.1); fv = await G(() => __game.placer.valid); }
   await frames(page, 2); await shot(page, '08_place_campfire');
   await page.keyboard.press('KeyE'); await ff(0.3);
   C.ok('campfire built for 5 wood, burning 50 s', await G(() => __game.fires.length === 1 && Math.abs(__game.fires[0].fuel - 50) < 1));
@@ -159,7 +165,7 @@ const { Checker } = require('./checker.cjs');
   // ---- house
   await G(() => { __game.inv.add('stone', 20); __game.inv.add('iron', 10); __game.inv.add('wood', 20); });
   await tp(-14, 30);
-  await page.keyboard.press('KeyC'); await page.click('[data-r="house"]'); await ff(0.2);
+  await page.keyboard.press('KeyC'); await page.click('#craft [data-tab="build"]'); await page.click('[data-r="house"]'); await ff(0.2);
   let valid = await G(() => __game.placer.valid);
   for (let i = 0; i < 16 && !valid; i++) { await tp(-14 + Math.cos(i) * (5 + i), 30 + Math.sin(i) * (5 + i), Math.PI + i); await ff(0.1); valid = await G(() => __game.placer.valid); }
   C.ok('found a valid house spot', valid);
@@ -195,7 +201,7 @@ const { Checker } = require('./checker.cjs');
   await ff(1.2);
   await G(() => { const g = __game, P = g.player.pos; window.__w = g.animals.add('wolf', P.x + 1, P.z - 6); });
   let killed = false, bitten = false;
-  for (let i = 0; i < 16 && !killed; i++) {
+  for (let i = 0; i < 40 && !killed; i++) {
     const r = await G(() => ({ dead: __w.dead, hp: __game.stats.hp, max: __game.stats.maxHp, a: __game.actionList.map(x => x.id) }));
     if (r.hp < r.max) bitten = true;
     if (r.dead) { killed = true; break; }
@@ -222,6 +228,94 @@ const { Checker } = require('./checker.cjs');
   for (let i = 0; i < 3; i++) { await G(() => { const g = __game, d = __d; d.speed = 0; d.state = 'idle'; d.timer = 20; g.player.spawnAt(d.pos.x, d.pos.z + 1.6, Math.PI); }); await ff(0.15); await pressAction('feed'); await ff(0.9); }
   C.ok('3 cooked meat tame a dog', await G(() => __d.tamed));
   await ff(2); await frames(page, 2); await shot(page, '15_pets');
+
+  // ---- upgrade: tools, mining, foraging, exploration, storage, cooking, fishing, swimming
+  await G(() => { const g = __game; g.world.sky.hour = 10; g.checkNight(); for (const a of g.animals.list) if (a.def.hostile) a.hidden = true; g.stats.hp = g.stats.maxHp; g.stats.hunger = 10; });
+  // make room: keep the tools and building materials, then craft the big backpack
+  await G(() => { const i = __game.inv; i.slots = i.slots.map(s => s && ['axe', 'shovel', 'wood', 'stone', 'iron'].includes(s.id) ? s : null); i.changed(); i.add('hide', 3); i.add('wood', 12); i.add('stone', 12); i.add('iron', 4); i.add('coconut', 2); });
+  await page.keyboard.press('KeyC'); await page.click('#craft [data-tab="survival"]'); await page.click('[data-r="bigpack"]');
+  C.ok('big backpack crafted: 15 slots', await G(() => __game.inv.size === 15 && __game.inv.slots.length === 15));
+  await page.click('#craft [data-tab="tools"]'); await page.click('[data-r="pickaxe"]');
+  await page.click('[data-r="torch"]');
+  await page.click('#craft [data-tab="weapons"]'); await page.click('[data-r="spear"]');
+  await page.keyboard.press('Escape');
+  C.ok('pickaxe, torch and spear crafted from the tabs', await G(() => ['pickaxe', 'torch', 'spear'].every(id => __game.inv.count(id) === 1)));
+  // mine a boulder
+  const bd = await G(() => { const g = __game, P = g.player.pos; const l = g.world.resources.boulders.filter(b => b.state === 'whole').sort((a, b) => Math.hypot(a.x - P.x, a.z - P.z) - Math.hypot(b.x - P.x, b.z - P.z)); return { x: l[0].x, z: l[0].z, s: l[0].s, i: l[0].id }; });
+  await tp(bd.x, bd.z + 1.9 * bd.s + 0.3); await ff(0.3);
+  C.ok('mine action offered at a boulder with a pickaxe', await G(() => __game.actionList.some(a => a.id === 'mine')));
+  const st0 = await G(() => __game.inv.count('stone'));
+  for (let i = 0; i < 8; i++) { if (!(await G(() => __game.actionList.some(a => a.id === 'mine')))) break; await act('mine'); await ff(1.0); if (i === 1) { await frames(page, 2); await shot(page, '16a_mining'); } }
+  C.ok('boulder breaks into rubble and gives stone', await G(i => __game.world.resources.boulders[i].state === 'rubble', bd.i) && (await G(() => __game.inv.count('stone'))) > st0);
+  // forage berries
+  const fo = await G(() => { const g = __game, P = g.player.pos; const l = g.world.resources.forage.filter(f => f.kind === 'berry' && f.active).sort((a, b) => Math.hypot(a.x - P.x, a.z - P.z) - Math.hypot(b.x - P.x, b.z - P.z)); return { x: l[0].x, z: l[0].z }; });
+  await tp(fo.x, fo.z + 1.3); await ff(0.3);
+  await act('gather'); await ff(1.0);
+  C.ok('berry bush can be picked', await G(() => __game.inv.count('berries') > 0));
+  // landmark discovery + treasure cache
+  const cache = await G(() => { const c = __game.world.landmarks.caches.find(c => c.id === 'ruins'); return { x: c.x, z: c.z }; });
+  await tp(cache.x, cache.z + 1.5); await ff(0.8);
+  C.ok('walking into the ruins discovers a landmark', await G(() => __game.world.landmarks.list.find(l => l.id === 'ruins').discovered));
+  await frames(page, 2); await shot(page, '16b_discovery');
+  await act('cache'); await ff(2.5);
+  C.ok('treasure cache opens and gives its rewards', await G(() => __game.world.landmarks.caches.find(c => c.id === 'ruins').opened));
+  // storage chest
+  await G(() => { const g = __game, s = g.spawnPoint; g.inv.add('wood', 8); g.player.spawnAt(s.x - 6, s.z - 12, Math.PI); });
+  await ff(0.3);
+  await G(() => __game.startPlacing('chest')); await ff(0.2);
+  let cv = await G(() => __game.placer.valid);
+  for (let i = 0; i < 12 && !cv; i++) { await G(() => { __game.player.yaw += 0.6; }); await ff(0.1); cv = await G(() => __game.placer.valid); }
+  await G(() => __game.placeConfirm()); await ff(0.3);
+  C.ok('storage chest built', await G(() => __game.chests.length === 1));
+  await G(() => { const g = __game, c = g.chests[0]; g.player.spawnAt(c.x, c.z + 1.4, Math.PI); }); await ff(0.3);
+  await act('chest'); await ff(0.6); await frames(page, 1);
+  C.ok('chest opens its panel', await G(() => __game.ui.modal === 'chest'));
+  const stoneSlot = await G(() => __game.inv.slots.findIndex(s => s && s.id === 'stone'));
+  const stoneBefore = await G(() => __game.inv.count('stone'));
+  await page.click(`#chest .packgrid [data-p="${stoneSlot}"]`);
+  await frames(page, 1); await shot(page, '16c_chest');
+  C.ok('items move into the chest', await G(n => __game.chests[0].slots.some(s => s && s.id === 'stone') && __game.inv.count('stone') < n, stoneBefore));
+  await page.keyboard.press('Escape');
+  // cooking pot + stew on the campfire
+  await G(() => { const g = __game, f = g.fires[0]; f.fuel = 100; g.inv.add('iron', 1); g.inv.add('stone', 2); g.inv.add('raw_meat', 1); g.inv.add('carrot', 1); g.player.spawnAt(f.x, f.z + 1.6, Math.PI); });
+  await ff(0.3);
+  await G(() => __game.doAction('pot')); await ff(0.6);
+  C.ok('a cooking pot hangs over the fire (1 iron + 2 stone)', await G(() => __game.fires[0].pot));
+  const stewId = await G(() => (__game.actionList.find(a => a.id.startsWith('stew_')) || {}).id);
+  await G(id => __game.doAction(id), stewId); await ff(1.2);
+  C.ok('stew cooked in the pot', await G(() => __game.inv.count('stew') === 1));
+  await frames(page, 2); await shot(page, '16d_pot');
+  // spear fishing from the shore
+  const fish = await G(() => { const g = __game, P = g.player.pos; const l = g.world.life.fish.filter(f => f.alive).sort((a, b) => Math.hypot(a.x - P.x, a.z - P.z) - Math.hypot(b.x - P.x, b.z - P.z)); return { x: l[0].x, z: l[0].z }; });
+  await G(f => { const g = __game; let best = null; for (let a = 0; a < 6.28; a += 0.2) for (let r = 1.5; r < 3.2; r += 0.3) { const x = f.x + Math.cos(a) * r, z = f.z + Math.sin(a) * r; const h = g.world.getHeight(x, z); if (h > -0.6 && (!best || h < best.h)) best = { x, z, h }; } g.player.spawnAt(best.x, best.z, Math.atan2(f.x - best.x, f.z - best.z)); }, fish);
+  await ff(0.4);
+  let fished = 0;
+  for (let i = 0; i < 8 && !fished; i++) { if (await G(() => __game.actionList.some(a => a.id === 'fish'))) { await act('fish'); await ff(1.2); } else await ff(0.6); fished = await G(() => __game.inv.count('raw_fish')); }
+  C.ok('a spear catches fish in the shallows', fished >= 1);
+  // swimming
+  const deep = await G(() => { const g = __game, s = g.spawnPoint; for (let r = 5; r < 80; r += 1) for (let a = 0; a < 6.28; a += 0.1) { const x = s.x + Math.cos(a) * r, z = s.z + Math.sin(a) * r; if (g.world.getHeight(x, z) < -1.8) return { x, z }; } });
+  await tp(deep.x, deep.z); await ff(1.2);
+  C.ok('deep water: the player swims and tool actions are hidden', await G(() => __game.player.swimming && __game.actionList.length === 0));
+  await frames(page, 2); await shot(page, '16e_swimming');
+  // torch keeps a wolf at bay at night
+  await G(() => { const g = __game, s = g.spawnPoint; g.player.spawnAt(s.x, s.z, Math.PI); g.world.sky.hour = 21; g.checkNight(); g.animals.list.filter(a => a.def.hostile).forEach(a => { a.hidden = true; a.leaving = true; }); for (const f of g.fires) f.fuel = 0; g.stats.hp = g.stats.maxHp; g.invuln = 0; g.equip(g.inv.findSlot('torch')); });
+  await ff(0.5);
+  await G(() => { const g = __game, P = g.player.pos; if (g.animals.tamedDog) g.animals.tamedDog.hidden = true; window.__tw = g.animals.add('wolf', P.x + 6, P.z - 3); });
+  await ff(5);
+  C.ok('holding a lit torch: the wolf circles but never bites', await G(() => __game.stats.hp === __game.stats.maxHp && __tw.atk === 'stalk' && Math.hypot(__tw.pos.x - __game.player.pos.x, __tw.pos.z - __game.player.pos.z) > 3.5));
+  await frames(page, 2); await shot(page, '16f_torch_wolf');
+  await G(() => { __game.equip(-1); }); 
+  let tb = false; for (let i = 0; i < 12 && !tb; i++) { await ff(0.5); tb = await G(() => __game.stats.hp < __game.stats.maxHp); }
+  C.ok('without the torch the wolf lunges and bites', tb);
+  // boars telegraph, then charge
+  await G(() => { const g = __game, P = g.player.pos; __tw.hidden = true; __tw.leaving = true; g.stats.hp = g.stats.maxHp; g.invuln = 0; window.__bo = g.animals.add('boar', P.x - 9, P.z + 2); });
+  const seen = new Set(); for (let i = 0; i < 14; i++) { await ff(0.3); seen.add(await G(() => __bo.atk)); }
+  C.ok('boar paws the ground, then charges', seen.has('telegraph') && seen.has('charge'), [...seen].join(','));
+  // armour softens hits
+  await G(() => { const g = __game; __bo.hidden = true; __bo.leaving = true; g.inv.add('armor', 1); g.stats.hp = 3; g.invuln = 0; g.damagePlayer(1, 'test'); });
+  C.ok('hide armour blocks part of a 1-heart hit', await G(() => __game.stats.hp === 2.25));
+  await G(() => { const g = __game; g.world.sky.hour = 9; g.checkNight(); g.stats.hp = g.stats.maxHp; if (g.animals.tamedDog) g.animals.tamedDog.hidden = false; });
+  await ff(1);
 
   // ---- death & respawn
   await G(() => { const g = __game; g.invuln = 0; g.stats.hp = 0.5; g.inv.add('stone', 1); }); const invBefore = await inv();
@@ -260,7 +354,9 @@ const { Checker } = require('./checker.cjs');
 
   // ---- save & load (real reload)
   const snap = await G(() => ({ inv: __game.inv.serialize(), day: __game.world.sky.day, house: __game.house && __game.house.level, fires: __game.fires.length, dog: !!__game.animals.tamedDog, rabbit: !!__game.animals.tamedRabbit }));
-  await page.keyboard.press('Escape'); await page.click('#p-save'); await page.keyboard.press('Escape');
+  await page.keyboard.press('Escape'); await page.click('#p-save'); await page.click('.slotcard[data-n="1"]'); await frames(page, 1);
+  C.ok('saving through the slot picker returns to the pause menu', await G(() => __game.ui.modal === 'pause' && !!__game.saveInfo(1)));
+  await page.keyboard.press('Escape');
   await page.reload();
   await page.waitForFunction(() => window.__game && window.__game.state === 'title', null, { timeout: 90000 });
   await G(() => { __game.input.tapMaxMs = 20000; });

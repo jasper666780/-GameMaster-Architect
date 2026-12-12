@@ -1888,11 +1888,12 @@ export class Game {
     if (fire) {
       const raw = inv.count('raw_meat') + inv.count('raw_fish');
       if (fire.burning && raw > 0) add('cook', t('cook'), { img: ICONS[inv.count('raw_meat') ? 'raw_meat' : 'raw_fish'], run: () => this.cook(fire) });
+      // E keeps its classic meaning at a fire: cook if there is raw food, otherwise add wood
+      const fuel = fire.burning ? `${fire.wood}/${FIRE_MAX_WOOD}` : t('unlit');
+      add('addWood', `${t('addWood')} (${fuel})`, { img: ICONS.wood, off: inv.count('wood') < 1, offMsg: 'notEnough', run: () => this.addWood(fire) });
       if (fire.pot && fire.burning) {
         for (const rec of COOKING) if (rec.pot && inv.has(rec.from)) add('stew_' + rec.id, `${t('cookStew')} ${t(rec.id)}`, { img: ICONS[rec.id], run: () => this.cookStew(fire, rec.id) });
       } else if (!fire.pot) add('pot', t('hangPot'), { glyph: GLYPH.pot, off: !inv.has(POT_COST), offMsg: 'needPot', run: () => this.hangPot(fire) });
-      const fuel = fire.burning ? `${fire.wood}/${FIRE_MAX_WOOD}` : t('unlit');
-      add('addWood', `${t('addWood')} (${fuel})`, { img: ICONS.wood, off: inv.count('wood') < 1, offMsg: 'notEnough', run: () => this.addWood(fire) });
     }
     // palm / stone pile
     let palm = null, pdist = 1.8;

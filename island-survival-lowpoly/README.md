@@ -18,6 +18,68 @@ The original project is kept untouched in `../original_project/` (SHA-256 checks
 | ![Wake up](docs/screenshots/02_wake_up.png) | ![Spawn](docs/screenshots/03_spawn.png) |
 | ![Chopping](docs/screenshots/04_chopping.png) | ![Inside the house at night](docs/screenshots/12_night_house.png) |
 | ![Rabbit found a carrot](docs/screenshots/14_rabbit_found_carrot.png) | ![iPad](docs/screenshots/ipad_02_hud.png) |
+| ![Mining a boulder](docs/screenshots/16a_mining.png) | ![Discovering a landmark](docs/screenshots/16b_discovery.png) |
+| ![Cooking pot](docs/screenshots/16d_pot.png) | ![Torch keeps a wolf back](docs/screenshots/16f_torch_wolf.png) |
+
+## Full game upgrade (version 2)
+
+This version is an upgrade of the remake above, not a new game. Everything from version 1 still works,
+and old saves load.
+
+- **World and visuals:**
+  - Warm sunrise and sunset glow along the horizon, an orange low sun, and a shaded moon with a halo.
+  - Coloured, twinkling stars, a faint Milky Way, and more clouds that catch the sunset colours.
+  - The ocean has a glittering sun and moon path and drifting colour patches. The shallow seabed has
+    animated caustics, and a dark wet-sand band shows where the waves wash up.
+  - The camera no longer clips into steep slopes. Rocks and boulders dither away when they come between
+    the camera and the player.
+- **New places to explore:**
+  - Ten landmarks: Ancient Ruins, Banana Grove, Lookout Tower, Standing Stones, Quarry, Sea Arch, the
+    Shipwreck, and three islets. Each one is announced with a banner when you discover it.
+  - Nine of the ten landmarks hide a treasure cache with rewards.
+  - The island map has fog of war, landmark markers ("?" until found, ★ for an unopened cache) and an
+    explored percentage.
+- **Living island:** gulls by day and bats at night, schools of fish that scatter and jump, crabs that hide
+  on the beaches, butterflies, and fireflies at night.
+- **New resources:** boulders (some iron-rich) for a pickaxe, berry bushes, banana plants, medicinal herbs,
+  jungle trees (6 hits, 4 wood), and fish to spear in the shallows.
+- **Tools, weapons and gear:**
+  - Iron axe (chops twice as fast), pickaxe, spear (longer reach, catches fish) and torch (lights the night
+    and keeps wolves back).
+  - Hide armour, which blocks 0.25 of a hit and is visible on the character.
+  - Big backpack (15 slots), also visible on the character.
+  - Every tool has durability shown in the hotbar.
+- **Cooking:** hang a pot (1 iron + 2 stone) over a campfire to cook stews. You can also cook fish, and
+  herbs make a healing salve.
+- **Building:**
+  - Storage chests (10 slots each), fences you can lay in rows, and tiki torches that scare wolves away.
+  - Empty chests, fences and tiki torches can be dismantled to get their wood back.
+  - The house has five visibly different levels:
+    1. Stone hut with a thatched roof.
+    2. Windows, shutters, a door and furniture.
+    3. Timber-framed upper floor, red tile roof, chimney and a bed.
+    4. Porch with a lantern.
+    5. Flag, weathervane, garden, lantern posts and a picket fence.
+  - The windows glow at night.
+- **Smarter animals:**
+  - Wolves circle, then lunge, bite and back off. They won't lunge at someone holding a lit torch, and a
+    badly hurt wolf runs away.
+  - Boars paw the ground and then charge in a straight line, so you can step aside. After a charge they
+    stop to catch their breath.
+  - Wolves, boars, dogs, goats and rabbits have new, more detailed models with moving jaws and ears.
+    Taming works as before.
+- **Player:**
+  - New animations: mining, spear thrust, gathering, opening and cheering.
+  - Swimming in deep water, with strokes, treading water and a limit on how far out you can go.
+- **Sound:** new effects for mining, rock breaking, swimming, boar snorts, chests, discoveries, equipping,
+  healing and saving. The ambience adds gulls near the coast, frogs and owls at night, rustling leaves,
+  stronger wind on high ground, quieter sound indoors and a muffled underwater effect while swimming.
+- **Interface:**
+  - The craft panel has Tools / Weapons / Survival / Build tabs, with badges for what you can make.
+  - There are three save slots (Continue / New Game / Load on the title screen, Save / Load in the pause menu).
+  - Also new: a pickup feed, discovery banners, a chest panel, gear in the backpack panel, and survival
+    stats on the game-over screen.
+  - All buttons are at least 44 px for fingers.
 
 ## Controls
 
@@ -44,8 +106,9 @@ The original project is kept untouched in `../original_project/` (SHA-256 checks
   reflection and sun glitter. **High** quality adds real-time planar reflections.
 - **Day and night:** one in-game hour is 20 s, so a full day lasts 8 minutes. The sky has a sun, a moon,
   stars and clouds that turn sunset-coloured. Shadows are dynamic.
-- **Survival:** hearts, hunger, a 10-slot backpack, gathering, crafting, campfires, a house you can upgrade
-  five times, cooking, sleeping, death and respawn.
+- **Survival:** hearts, hunger, a 10-slot backpack (15 with the big backpack), gathering, mining, foraging,
+  fishing, crafting, campfires with a cooking pot, storage chests, fences, tiki torches, a house you can
+  upgrade five times, cooking, sleeping, death and respawn.
 - **Animals:** wolves and boars hunt at night. Goats fight back if you hit them. Dogs can be tamed and
   defend you. Rabbits can be tamed and sniff out carrots for you.
 - **Tutorial goals** guide a new player from chopping the first palm to taming a pet.
@@ -57,8 +120,9 @@ The original project is kept untouched in `../original_project/` (SHA-256 checks
   immediately and recovers, or offers a one-tap reload that continues from the save.
 - **Synthesised audio:** footsteps for each surface, tool sounds, animal calls, surf, wind, birds,
   crickets, a crackling fire, and gentle generative music that changes at night. No audio files are used.
-- **Save and load:** the game autosaves every 60 s, when you sleep and when you leave the page. You can
-  also save manually from the menu. **Continue** appears on the title screen.
+- **Save and load:** there are three save slots. The game autosaves to the current slot every 60 s, when you
+  sleep and when you leave the page. You can also save to any slot from the menu. **Continue** on the title
+  screen loads the most recent save.
 - **Settings:** language, master/music/effects/ambience volume, camera sensitivity, invert Y,
   graphics quality (low/medium/high), FPS counter and fullscreen.
   The game also adjusts its resolution automatically to keep the frame rate smooth on slower devices.
@@ -117,15 +181,16 @@ island-survival-lowpoly/
     game/game.js             game loop, rules, interactions, save/load, settings
     game/inventory.js        items, backpack, recipes
     game/animals.js          animal AI (wolf, boar, dog, goat, rabbit; taming; carrot search)
-    game/buildings.js        campfire, house (levels 1–5), placement preview
+    game/buildings.js        campfire (+ cooking pot), house (levels 1–5), chest, fence, tiki torch, placement
     game/drops.js            items on the ground
-    world/                   terrain, ocean shader, sky / day-night, resources, vegetation
+    world/                   terrain (+ caustics), ocean shader, sky / day-night, resources, vegetation,
+                             landmarks (discoveries, treasure caches), life (birds, fish, crabs, insects)
     models/                  procedural low-poly models (character, animals, nature, props, items)
     player/                  controller, procedural animation, orbit camera
     input/input.js           keyboard, mouse, multi-touch joystick / look / pinch / tap
     ui/                      HUD, menus, icons rendered from the 3D models, CSS, 中文/English text
     audio/audio.js           WebAudio sound effects, ambience and music
-    save/save.js             localStorage save (guarded), optional cloud mirror
+    save/save.js             localStorage save in 3 slots (guarded, v1 saves still load), optional cloud mirror
   tests/                     Playwright end-to-end tests (desktop + iPad emulation)
   docs/                      original analysis, test report, screenshots
 ```

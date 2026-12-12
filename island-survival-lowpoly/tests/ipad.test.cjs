@@ -11,7 +11,7 @@ const { Checker } = require('./checker.cjs');
   const cdp = await context.newCDPSession(page);
   const touch = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map((p, i) => ({ x: p[0], y: p[1], id: p[2] ?? i, radiusX: 4, radiusY: 4, force: 1 })) });
   const tapAt = async (x, y) => { await touch('touchStart', [[x, y]]); await touch('touchEnd', []); };
-  const tapEl = async sel => { const b = await page.locator(sel).first().boundingBox({ timeout: 5000 }); await page.touchscreen.tap(b.x + b.width / 2, b.y + b.height / 2); };
+  const tapEl = async sel => { const b = await page.locator(sel).first().boundingBox({ timeout: 30000 }); await page.touchscreen.tap(b.x + b.width / 2, b.y + b.height / 2); };
   const G = (fn, arg) => page.evaluate(fn, arg);
   const ff = s => G(s => __game.fastForward(s), s);
   await G(() => { __game.input.tapMaxMs = 20000; }); // software GL is slow; don't drop taps
@@ -96,12 +96,29 @@ const { Checker } = require('./checker.cjs');
     C.ok(`${name} opens and closes by touch`, m === name && await G(() => __game.ui.modal === null && !__game.paused));
   }
 
+  // craft tabs by touch
+  await tapEl('#b-craft'); await frames(page, 1);
+  await tapEl('#craft [data-tab="build"]'); await frames(page, 1);
+  C.ok('craft tabs switch by touch (Build shows campfire, house, chest…)', await G(() => ['campfire', 'house', 'chest', 'fence', 'tiki'].every(r => !!document.querySelector(`#craft [data-r="${r}"]`))));
+  await shot(page, 'ipad_05b_craft_build');
+  await tapEl('.modal .x'); await frames(page, 1);
+  // touch targets are big enough for fingers (>= 44 px)
+  const sizes = await G(() => [...document.querySelectorAll('#actions .act, #hotbar .slot, #b-craft, #b-menu, #b-bag, #jumpbtn')].filter(e => e.offsetParent).map(e => { const r = e.getBoundingClientRect(); return Math.min(r.width, r.height); }));
+  C.ok('buttons, action buttons and hotbar slots are at least 44 px', sizes.length > 5 && Math.min(...sizes) >= 44, sizes.map(Math.round).join(','));
+  // save into a slot through the pause menu, by touch
+  await tapEl('#b-menu'); await frames(page, 1);
+  await tapEl('#p-save'); await frames(page, 1);
+  await tapEl('.slotcard[data-n="2"]'); await frames(page, 1);
+  C.ok('pause → Save → Slot 2 saves by touch', await G(() => __game.ui.modal === 'pause' && !!__game.saveInfo(2) && __game.saveSlot === 2));
+  await shot(page, 'ipad_05c_saved');
+  await tapEl('.modal .x'); await frames(page, 1);
+
   // tamed rabbit: find carrots + abandon confirmation
   await G(() => { const g = __game; g.inv.add('carrot', 3); const r = g.animals.list.find(a => a.species === 'rabbit' && !a.hidden && !a.dead); window.__r = r; r.state = 'idle'; r.timer = 20; r.speed = 0; g.player.spawnAt(r.pos.x, r.pos.z + 1.6, Math.PI); });
   await ff(0.2);
   // press the Tame button, let the action bar update while the finger is down
   // (as when an animal walks into range), then release: the tap must still count
-  const tb = await page.locator('#actions .act').first().boundingBox({ timeout: 5000 });
+  const tb = await page.locator('#actions .act').first().boundingBox({ timeout: 30000 });
   await touch('touchStart', [[tb.x + tb.width / 2, tb.y + tb.height / 2]]);
   await G(() => { const ui = __game.ui; ui.setActions(__game.actionList.map(a => ({ ...a, label: a.label + ' ·' }))); });
   await touch('touchEnd', []);

@@ -96,11 +96,13 @@ const frag = /* glsl */`
     float spec = pow(max(dot(n, H), 0.0), 180.0) * 2.2 + pow(max(dot(n, H), 0.0), 24.0) * 0.12;
     col += uSunColor * spec * (1.0 - uNight * 0.6);
     // glittering path of sun (or moon) light: tiny jittered micro-facets
-    vec2 gp = vWorld.xz * 2.2;
-    vec3 mn = normalize(n + vec3(vnoise(gp + uTime * 1.3) - 0.5, 0.0, vnoise(gp.yx - uTime * 1.1) - 0.5) * 0.5);
-    float glint = pow(max(dot(mn, H), 0.0), 600.0) * 9.0;
     float fade = 1.0 - smoothstep(60.0, 260.0, vFogDepth);
-    col += mix(uSunColor, vec3(0.75, 0.85, 1.0) * 0.8, uNight) * glint * fade * (0.4 + 0.6 * smoothstep(0.1, 0.6, depth));
+    if (dot(n, H) > 0.86 && fade > 0.0) {
+      vec2 gp = vWorld.xz * 2.2;
+      vec3 mn = normalize(n + vec3(vnoise(gp + uTime * 1.3) - 0.5, 0.0, vnoise(gp.yx - uTime * 1.1) - 0.5) * 0.5);
+      float glint = pow(max(dot(mn, H), 0.0), 600.0) * 9.0;
+      col += mix(uSunColor, vec3(0.75, 0.85, 1.0) * 0.8, uNight) * glint * fade * (0.4 + 0.6 * smoothstep(0.1, 0.6, depth));
+    }
 
     // shoreline foam: animated bands where the water is shallow
     float shore = 1.0 - smoothstep(0.0, 0.13, depth);

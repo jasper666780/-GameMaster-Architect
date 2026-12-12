@@ -50,13 +50,15 @@ const skyFrag = /* glsl */`
     float md = dot(d, uMoonDir);
     col += vec3(0.6, 0.72, 1.0) * pow(max(md, 0.0), 40.0) * 0.16 * uNight;
     col += vec3(0.75, 0.82, 1.0) * pow(max(md, 0.0), 400.0) * 0.25 * uNight;
-    float moon = smoothstep(0.99925, 0.99945, md);
-    vec3 mt = normalize(cross(uMoonDir, vec3(0.0, 1.0, 0.0)));
-    vec3 mb = cross(mt, uMoonDir);
-    vec2 mu = vec2(dot(d, mt), dot(d, mb)) * 30.0;
-    float maria = smoothstep(0.55, 0.75, vn(vec3(mu * 1.8, 3.0)));
-    float lit = 0.82 + 0.18 * smoothstep(-0.9, 0.9, mu.x);
-    col = mix(col, vec3(0.93, 0.95, 1.0) * lit * (1.0 - maria * 0.18), moon * uNight);
+    if (md > 0.999 && uNight > 0.01) {
+      float moon = smoothstep(0.99925, 0.99945, md);
+      vec3 mt = normalize(cross(uMoonDir, vec3(0.0, 1.0, 0.0)));
+      vec3 mb = cross(mt, uMoonDir);
+      vec2 mu = vec2(dot(d, mt), dot(d, mb)) * 30.0;
+      float maria = smoothstep(0.55, 0.75, vn(vec3(mu * 1.8, 3.0)));
+      float lit = 0.82 + 0.18 * smoothstep(-0.9, 0.9, mu.x);
+      col = mix(col, vec3(0.93, 0.95, 1.0) * lit * (1.0 - maria * 0.18), moon * uNight);
+    }
     // stars: two sizes, a little colour, twinkling; a faint milky way band
     if (uNight > 0.01 && e > -0.02) {
       float fade = uNight * smoothstep(-0.02, 0.22, e);
@@ -155,8 +157,6 @@ export class Sky {
         const r = rng.range(5, 10) * (1 - Math.abs(b - (blobs - 1) / 2) / blobs * 0.6);
         lp.add(G.ico(r, 0), 0xffffff, { p: [b * 7 - blobs * 3.5 + rng.range(-2, 2), rng.range(-0.5, 2.5), rng.range(-4, 4)], s: [1, 0.55, 0.8], jitter: 1.5, shade: 0.06 });
       }
-      // flat grey-ish underside
-      lp.add(G.box(blobs * 7, 1.2, 7), 0xdfe4ec, { p: [0, -1.4, 0], jitter: 1.2, shade: 0.04 });
       const m = new THREE.Mesh(lp.build(), mat0);
       const a = rng.range(0, Math.PI * 2), rad = i < 10 ? rng.range(260, 380) : rng.range(150, 320);
       m.position.set(Math.cos(a) * rad, i < 10 ? rng.range(32, 50) : rng.range(60, 95), Math.sin(a) * rad);

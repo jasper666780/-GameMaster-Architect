@@ -448,6 +448,8 @@ export class UI {
     m.className = 'modal';
     m.id = name;
     m.innerHTML = `<div class="panel ${narrow ? 'narrow' : ''}">${html}</div>`;
+    // menus opened from the title screen must sit above it
+    if (!this.titleEl.classList.contains('hidden')) m.style.zIndex = 45;
     m.addEventListener('pointerdown', e => { if (e.target === m && name !== 'death' && name !== 'confirm') { this.closeModal(); } });
     this.modals.appendChild(m);
     m.querySelectorAll('.x').forEach(b => b.addEventListener('click', () => { this.click(); this.closeModal(); }));

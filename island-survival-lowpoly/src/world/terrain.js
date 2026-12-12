@@ -262,11 +262,13 @@ export class Terrain {
             return c / 3.0;
           }`)
         .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
-          {
+          if (vTW.y < 0.6 && vTW.y > -5.6) {
             float under = 1.0 - smoothstep(-0.35, 0.05, vTW.y);
             float deepFade = 1.0 - smoothstep(1.5, 5.5, -vTW.y);
-            float c = causticAt(vTW.xz, uTime);
-            totalEmissiveRadiance += vec3(0.55, 0.85, 0.95) * c * under * deepFade * uCaustic * 0.55;
+            if (under * deepFade * uCaustic > 0.01) {
+              float c = causticAt(vTW.xz, uTime);
+              totalEmissiveRadiance += vec3(0.55, 0.85, 0.95) * c * under * deepFade * uCaustic * 0.55;
+            }
             // wet band just above the waterline
             float wet = (1.0 - smoothstep(0.05, 0.55, vTW.y)) * smoothstep(-0.3, 0.0, vTW.y);
             diffuseColor.rgb *= 1.0 - wet * 0.22;

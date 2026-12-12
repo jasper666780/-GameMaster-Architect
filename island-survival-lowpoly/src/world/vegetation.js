@@ -5,6 +5,7 @@ import * as N from '../models/nature.js';
 import * as P from '../models/props.js';
 import { flatMaterial, windMaterial } from '../core/lowpoly.js';
 import { RNG } from '../core/math.js';
+import { trailDist } from './terrain.js';
 
 const _m = new THREE.Matrix4();
 const _q = new THREE.Quaternion();
@@ -56,20 +57,9 @@ export class Vegetation {
       }
       return out;
     };
-    const spawnClear = (x, z) => Math.hypot(x - T.spawn.x, z - T.spawn.z) > 7;
+    const spawnClear = (x, z) => Math.hypot(x - T.spawn.x, z - T.spawn.z) > 7 && trailDist(x, z) > 1.8;
+    const offTrail = (x, z) => trailDist(x, z) > 1.3;
     this.addProps(world, rng);
-
-    // Jungle trees inland (solid: register colliders)
-    const jt = [N.jungleTree(1), N.jungleTree(2), N.jungleTree(3)];
-    const jtMat = windMaterial(0.0035, 3.5, { fade: true, fadeR: 4.6 });
-    const jtItems = [[], [], []];
-    for (const p of scatter(46, ['grass'], 4.0, (x, z) => T.getInland(x, z) > 0.92 && T.getHeight(x, z) < 13 && Math.hypot(x - T.spawn.x, z - T.spawn.z) > 22)) {
-      const k = rng.int(0, 2);
-      jtItems[k].push({ ...p, y: p.y - 0.1, ry: rng.range(0, 6.28), s: rng.range(0.85, 1.25) });
-      occupied.push({ x: p.x, z: p.z, r: 1.6 });
-      world.colliders.addCircle(p.x, p.z, 0.45, { type: 'tree' });
-    }
-    jt.forEach((g, k) => this.group.add(instanced(g, jtMat, jtItems[k])));
 
     // Rocks (solid)
     const rockGeos = [N.rock(1, 1.0, true), N.rock(2, 1.3, false), N.rock(3, 0.8, true), N.rock(4, 1.6, false)];
@@ -87,7 +77,7 @@ export class Vegetation {
     const bushGeos = [N.bush(1), N.bush(2, true), N.bush(3), N.bush(4, true)];
     const bushMat = windMaterial(0.05, 0.2, { fade: true, fadeR: 1.4 });
     const bushItems = bushGeos.map(() => []);
-    for (const p of scatter(150, ['grass'], 1.2, spawnClear)) {
+    for (const p of scatter(170, ['grass'], 1.2, spawnClear)) {
       const k = rng.int(0, 3);
       bushItems[k].push({ ...p, ry: rng.range(0, 6.28), s: rng.range(0.7, 1.3) });
     }
@@ -95,27 +85,37 @@ export class Vegetation {
 
     // Ferns
     const fernGeo = N.fern(5);
-    const fernItems = scatter(180, ['grass'], 0.6, (x, z) => T.getInland(x, z) > 0.8).map(p => ({ ...p, ry: rng.range(0, 6.28), s: rng.range(0.8, 1.4) }));
+    const fernItems = scatter(240, ['grass'], 0.6, (x, z) => T.getInland(x, z) > 0.8 && offTrail(x, z)).map(p => ({ ...p, ry: rng.range(0, 6.28), s: rng.range(0.8, 1.4) }));
     this.group.add(instanced(fernGeo, windMaterial(0.12, 0.0), fernItems, { cast: false, layer: 1 }));
 
     // Grass tufts (lots, no shadows, not reflected)
     const grassGeo = N.grassTuft(3);
-    const grassItems = [];
-    const gc = world.quality === 'low' ? 2500 : 6500;
-    for (let i = 0; i < gc * 3 && grassItems.length < gc; i++) {
+    const grassItems = [], tallItems = [], dryItems = [];
+    const gc = world.quality === 'low' ? 3000 : 9000;
+    for (let i = 0; i < gc * 3 && grassItems.length + tallItems.length + dryItems.length < gc; i++) {
       const a = rng.range(0, Math.PI * 2), rad = Math.sqrt(rng.next()) * 98;
       const x = Math.cos(a) * rad, z = Math.sin(a) * rad;
       const zone = T.zone(x, z);
-      if (zone !== 'grass' && !(zone === 'beach' && T.getInland(x, z) > 0.32 && rng.chance(0.3))) continue;
-      grassItems.push({ x, z, y: T.getHeight(x, z) - 0.02, ry: rng.range(0, 6.28), s: rng.range(0.8, 1.5) });
+      const inl = T.getInland(x, z);
+      if (trailDist(x, z) < 1.0) continue;
+      const it = { x, z, y: T.getHeight(x, z) - 0.02, ry: rng.range(0, 6.28), s: rng.range(0.8, 1.5) };
+      if (zone === 'beach') { if (inl > 0.3 && rng.chance(0.35)) dryItems.push(it); continue; }
+      if (zone !== 'grass') continue;
+      if (inl > 0.97 && rng.chance(0.35)) tallItems.push({ ...it, s: rng.range(1.0, 1.6) });
+      else if (inl < 0.6 && rng.chance(0.5)) dryItems.push(it);
+      else grassItems.push(it);
     }
-    this.grass = instanced(grassGeo, windMaterial(0.9, 0.0, { side: THREE.DoubleSide }), grassItems, { cast: false, layer: 1 });
+    const grassMat = windMaterial(0.9, 0.0, { side: THREE.DoubleSide });
+    this.grass = instanced(grassGeo, grassMat, grassItems, { cast: false, layer: 1 });
     this.group.add(this.grass);
+    this.grassTall = instanced(N.tallGrass(5), windMaterial(0.55, 0.0, { side: THREE.DoubleSide }), tallItems, { cast: false, layer: 1 });
+    this.grassDry = instanced(N.grassTuft(9, [0xc9cf6a, 0xb8c25a, 0xd6d47c]), grassMat, dryItems, { cast: false, layer: 1 });
+    this.grass.add(this.grassTall, this.grassDry);
 
     // Flowers
     const flowerGeos = [N.flower(1), N.flower(2), N.flower(3), N.flower(4)];
     const flowerItems = flowerGeos.map(() => []);
-    for (const p of scatter(260, ['grass'], 0)) flowerItems[rng.int(0, 3)].push({ ...p, ry: rng.range(0, 6.28), s: rng.range(0.9, 1.4) });
+    for (const p of scatter(420, ['grass'], 0, offTrail)) flowerItems[rng.int(0, 3)].push({ ...p, ry: rng.range(0, 6.28), s: rng.range(0.9, 1.4) });
     flowerGeos.forEach((g, k) => this.group.add(instanced(g, windMaterial(0.6, 0.0), flowerItems[k], { cast: false, layer: 1 })));
 
     // Beach details: shells / starfish, driftwood
@@ -188,7 +188,7 @@ export class Vegetation {
       world.colliders.addCircle(wx + lx, wz + lz, 1.5, { type: 'prop' });
     }
     world.occupied.push({ x: wx, z: wz, r: 6 });
-    const bG = P.barrel(), cG = P.crate(), cG2 = P.crate(0.6), chG = P.chest();
+    const bG = P.barrel(), cG = P.crate(), cG2 = P.crate(0.6);
     place(bG, sp.x + 9, sp.z - 4, 0.3, 0.42);
     place(bG, sp.x + 9.8, sp.z - 3.1, 1.2, 0.42);
     const tipped = place(bG, sp.x - 13, sp.z - 1, 0, 0.45);
@@ -196,7 +196,6 @@ export class Vegetation {
     place(cG, sp.x + 6.5, sp.z - 6.5, 0.5, 0.55);
     place(cG2, sp.x + 7.3, sp.z - 5.6, 1.1, 0.45);
     place(cG, sp.x - 17, sp.z + 1.5, 0.2, 0.55);
-    place(chG, sp.x - 15.5, sp.z - 1.5, 2.6, 0.55);
     place(P.rowboat(), sp.x + 15, sp.z + 1.5, 2.2, 0.9, 1, 0.15);
   }
 }

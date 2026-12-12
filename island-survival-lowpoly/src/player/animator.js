@@ -35,6 +35,7 @@ function fill(p, def) {
   for (const j of JOINTS) { const v = def[j]; p[j][0] = v ? v[0] : 0; p[j][1] = v ? v[1] : 0; p[j][2] = v ? v[2] : 0; }
 }
 const _ka = newPose(), _kb = newPose();
+const newPoseCache = newPose();
 function sampleSeq(out, seq, t) {
   let i = 0;
   while (i < seq.length - 2 && seq[i + 1][0] <= t) i++;
@@ -55,6 +56,11 @@ export const ACTIONS = {
   feed: { dur: 0.8, hit: 0.45, lock: true },
   build: { dur: 0.9, hit: 0.5, lock: true },
   hurt: { dur: 0.35, hit: 0.0, lock: false },
+  mine: { dur: 0.78, hit: 0.5, lock: true },
+  thrust: { dur: 0.5, hit: 0.3, lock: true },
+  gather: { dur: 0.6, hit: 0.4, lock: true },
+  open: { dur: 0.9, hit: 0.55, lock: true },
+  cheer: { dur: 1.1, hit: 0.5, lock: false },
 };
 
 function actionPose(p, name, k) {
@@ -130,6 +136,51 @@ function actionPose(p, name, k) {
       p.shoulderR[0] = -2.0 * up - 0.8 * hit; p.elbowR[0] = -0.8 * up; p.shoulderL[0] = -0.7; p.elbowL[0] = -0.6;
       break;
     }
+    case 'mine': {
+      // big overhead pickaxe swing down to the ground
+      const up = ss(0.0, 0.48) * (1 - ss(0.5, 0.6));
+      const down = ss(0.5, 0.62) * (1 - ss(0.78, 1.0));
+      p.spine[0] = -0.25 * up + 0.6 * down; p.hips[0] = 0.15 * down;
+      p.shoulderR[0] = -3.0 * up - 1.0 * down; p.shoulderL[0] = -2.7 * up - 0.9 * down;
+      p.shoulderR[2] = -0.15 * up; p.shoulderL[2] = -0.4 * (up + down);
+      p.elbowR[0] = -0.5 * up; p.elbowL[0] = -0.6 * up - 0.2 * down;
+      p.handR[0] = 0.6 * down;
+      p.thighL[0] = -0.45 * down; p.kneeL[0] = 0.55 * down; p.kneeR[0] = 0.3 * down;
+      p.head[0] = -0.3 * up + 0.25 * down; p.y = -0.08 * down;
+      break;
+    }
+    case 'thrust': {
+      const back = ss(0.0, 0.35) * (1 - ss(0.35, 0.45));
+      const jab = ss(0.38, 0.5) * (1 - ss(0.65, 1.0));
+      p.spine[1] = 0.45 * back - 0.25 * jab; p.spine[0] = 0.25 * jab;
+      p.shoulderR[0] = -0.6 * back - 1.55 * jab; p.elbowR[0] = -1.7 * back - 0.1 * jab; p.handR[0] = -0.6 * jab - 0.2;
+      p.shoulderL[0] = -1.0 * back - 1.2 * jab; p.elbowL[0] = -1.0 + 0.6 * jab; p.shoulderL[2] = -0.3;
+      p.thighL[0] = -0.55 * jab; p.kneeL[0] = 0.6 * jab; p.thighR[0] = 0.25 * jab;
+      break;
+    }
+    case 'gather': {
+      const d = ss(0.0, 0.35) * (1 - ss(0.6, 1.0));
+      p.spine[0] = 0.4 * d; p.head[0] = -0.1 * d;
+      p.shoulderR[0] = -1.3 * d; p.elbowR[0] = -0.3 * d; p.shoulderL[0] = -0.9 * d; p.elbowL[0] = -0.8 * d;
+      p.thighL[0] = -0.3 * d; p.kneeL[0] = 0.5 * d; p.y = -0.08 * d;
+      break;
+    }
+    case 'open': {
+      const d = ss(0.0, 0.35) * (1 - ss(0.8, 1.0));
+      const lift = ss(0.45, 0.65);
+      p.spine[0] = 0.45 * d - 0.25 * lift * d; p.hips[0] = 0.15 * d;
+      p.thighL[0] = -1.2 * d; p.kneeL[0] = 1.6 * d; p.thighR[0] = -0.5 * d; p.kneeR[0] = 1.8 * d; p.footR[0] = 0.5 * d;
+      p.shoulderR[0] = (-1.0 - 0.9 * lift) * d; p.shoulderL[0] = (-1.0 - 0.9 * lift) * d; p.elbowR[0] = -0.3 * d; p.elbowL[0] = -0.3 * d;
+      p.y = -0.38 * d;
+      break;
+    }
+    case 'cheer': {
+      const d = ss(0.0, 0.2) * (1 - ss(0.75, 1.0));
+      const w = Math.sin(k * 26) * 0.25;
+      p.shoulderR[0] = -2.8 * d; p.shoulderR[2] = (-0.3 + w) * d; p.elbowR[0] = -0.2 * d;
+      p.shoulderL[0] = -0.3 * d; p.head[0] = -0.2 * d; p.y = Math.abs(Math.sin(k * Math.PI * 2)) * 0.08 * d;
+      break;
+    }
     case 'hurt': {
       const h = Math.sin(k * Math.PI);
       p.spine[0] = -0.3 * h; p.head[0] = -0.3 * h; p.shoulderL[2] = 0.4 * h; p.shoulderR[2] = -0.4 * h;
@@ -154,6 +205,9 @@ export class Animator {
     this.fullW = 0;
     this.prevFull = newPose();
     this.lookYaw = 0;
+    this.swimW = 0;
+    this.landT = 0;
+    this.wasAir = false;
   }
 
   play(name) {
@@ -170,8 +224,13 @@ export class Animator {
   }
 
   // Returns true on the frame the current action reaches its hit time.
-  update(dt, { speed = 0, grounded = true, wading = false }) {
+  update(dt, { speed = 0, grounded = true, wading = false, swimming = false }) {
     this.time += dt;
+    this.swimW += ((swimming ? 1 : 0) - this.swimW) * (1 - Math.exp(-6 * dt));
+    if (swimming) grounded = true;
+    if (this.wasAir && grounded && !swimming) this.landT = 0.22;
+    this.wasAir = !grounded;
+    if (this.landT > 0) this.landT -= dt;
     const target = clamp(speed / 3.2, 0, 2);
     this.speedW += (target - this.speedW) * (1 - Math.exp(-10 * dt));
     this.airW += ((grounded ? 0 : 1) - this.airW) * (1 - Math.exp(-12 * dt));
@@ -223,6 +282,33 @@ export class Animator {
       p.shoulderL[0] = lerp(p.shoulderL[0], -0.4, a); p.shoulderR[0] = lerp(p.shoulderR[0], -0.4, a);
     }
     p.head[1] += this.lookYaw;
+    // landing squash
+    if (this.landT > 0) {
+      const q = Math.sin((1 - this.landT / 0.22) * Math.PI);
+      p.y -= 0.09 * q; p.thighL[0] -= 0.35 * q; p.thighR[0] -= 0.35 * q; p.kneeL[0] += 0.6 * q; p.kneeR[0] += 0.6 * q; p.spine[0] += 0.12 * q;
+    }
+    // swimming: front crawl when moving, treading water when still
+    if (this.swimW > 0.01) {
+      const w = this.swimW, mv = clamp(speed / 1.6, 0, 1);
+      const sp2 = this.time * (mv > 0.2 ? 5.2 : 3.2);
+      const sw = newPoseCache;
+      fill(sw, STAND);
+      const s1 = Math.sin(sp2), c1 = Math.cos(sp2);
+      // crawl
+      sw.hips[0] = 1.28 * mv + 0.12 * (1 - mv);
+      sw.head[0] = -1.0 * mv + 0.1 * (1 - mv); sw.head[1] = 0.25 * s1 * mv;
+      sw.spine[1] = 0.18 * s1 * mv;
+      sw.shoulderL[0] = (-1.55 + 1.55 * s1) * mv + (-0.5 + 0.25 * s1) * (1 - mv);
+      sw.shoulderR[0] = (-1.55 - 1.55 * s1) * mv + (-0.5 - 0.25 * s1) * (1 - mv);
+      sw.shoulderL[2] = 0.25 * mv + (0.9 + 0.2 * c1) * (1 - mv);
+      sw.shoulderR[2] = -0.25 * mv - (0.9 + 0.2 * c1) * (1 - mv);
+      sw.elbowL[0] = -0.35 - 0.3 * Math.max(0, c1); sw.elbowR[0] = -0.35 - 0.3 * Math.max(0, -c1);
+      sw.thighL[0] = 0.3 * Math.sin(sp2 * 2.2) * mv + (-0.6 + 0.4 * s1) * (1 - mv);
+      sw.thighR[0] = -0.3 * Math.sin(sp2 * 2.2) * mv + (-0.6 - 0.4 * s1) * (1 - mv);
+      sw.kneeL[0] = 0.2 * mv + (0.9 + 0.4 * c1) * (1 - mv); sw.kneeR[0] = 0.2 * mv + (0.9 - 0.4 * c1) * (1 - mv);
+      sw.footL[0] = 0.6 * mv; sw.footR[0] = 0.6 * mv;
+      blendInto(p, sw, w);
+    }
 
     // action overlay
     let hitNow = false;

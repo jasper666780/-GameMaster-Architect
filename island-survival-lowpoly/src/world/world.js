@@ -5,6 +5,8 @@ import { Water } from './water.js';
 import { Sky } from './sky.js';
 import { Resources } from './resources.js';
 import { Vegetation } from './vegetation.js';
+import { Landmarks } from './landmarks.js';
+import { Life } from './life.js';
 import { Colliders } from '../core/colliders.js';
 import { windUniforms } from '../core/lowpoly.js';
 
@@ -24,10 +26,12 @@ export class World {
     scene.add(this.water.mesh);
 
     this.sky = new Sky(scene);
+    this.landmarks = new Landmarks(this, scene);
     this.resources = new Resources(this);
     scene.add(this.resources.group);
     this.vegetation = new Vegetation(this);
     scene.add(this.vegetation.group);
+    this.life = new Life(this, scene, quality);
     this._c = new THREE.Color();
   }
 
@@ -50,5 +54,7 @@ export class World {
     u.uFogFar.value = this.scene.fog.far * 1.6;
     u.uNight.value = s.night;
     this.resources.update(dt, events);
+    this.landmarks.update(dt, s.night, elapsed);
+    this.life.update(dt, camera, focus, s, elapsed);
   }
 }

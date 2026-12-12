@@ -7,15 +7,52 @@ import { Simplex, smoothstep, clamp, lerp, hash2 } from '../core/math.js';
 
 export const WORLD = {
   half: 150,      // grid covers [-half, half]
-  cells: 136,     // cells per side
+  cells: 164,     // cells per side (~1.8 m triangles)
   seaLevel: 0,
 };
 
+// Points of interest. Positions were chosen on the generated island; the
+// terrain flattens clearings for some of them and trails connect them.
+export const LANDMARKS = [
+  { id: 'ruins', x: -46, z: 10, r: 11, flat: 9 },
+  { id: 'grove', x: 24, z: 32, r: 9 },
+  { id: 'lookout', x: 34, z: -2, r: 8 },
+  { id: 'stones', x: 30, z: -49, r: 9, flat: 7 },
+  { id: 'quarry', x: 10, z: -43, r: 9, flat: 7 },
+  { id: 'arch', x: 84, z: 1, r: 9 },
+  { id: 'wreck', x: -22, z: 62, r: 10 },
+  { id: 'isletE', x: 112, z: 58, r: 9 },
+  { id: 'isletW', x: -118, z: -36, r: 10 },
+  { id: 'isletN', x: 40, z: -122, r: 7 },
+];
+export const TRAILS = [
+  [[0, 58], [6, 48], [16, 39], [24, 32], [30, 18], [34, 4], [34, -2], [33, -18], [31, -34], [30, -49], [20, -46], [10, -43]],
+  [[-3, 57], [-14, 46], [-26, 32], [-38, 18], [-46, 10]],
+  [[34, -2], [50, 0], [66, 1], [78, 1]],
+  [[-46, 10], [-30, 6], [-14, 8], [2, 14], [16, 22], [24, 32]],
+];
+
 const COL = {
-  deep: 0x2a6f78, shallowSand: 0xc9b883, wetSand: 0xd8c08a, sand: 0xf2dca4, sand2: 0xead096,
-  grass1: 0x86c95a, grass2: 0x6cb84d, grass3: 0x58a443, jungle: 0x46923d, dirt: 0xa98c5c,
-  rock1: 0x9a958c, rock2: 0x86827b, rock3: 0xb0aaa0, cliff: 0x7c7368, snowish: 0xc9c4b8,
+  deep: 0x1f6f80, shallowSand: 0xd8c690, wetSand: 0xdcc28a, sand: 0xf6e3ad, sand2: 0xefd79c, sand3: 0xfaeabf,
+  dryGrass: 0xb9c766, meadow: 0x9fd35c, grass1: 0x8bcb55, grass2: 0x74bd4b, grass3: 0x5fab45, jungle: 0x438f3f, moss: 0x6aa846,
+  dirt: 0xb48d5a, dirt2: 0xa07a4b, rock1: 0x9c958a, rock2: 0x8a8379, rock3: 0xb2aa9c, cliff: 0x7f7468, cliff2: 0x958676,
+  basalt: 0x5f5853, ash: 0x77706a,
 };
+const _tc = new THREE.Color();
+function segDist(px, pz, ax, az, bx, bz) {
+  const dx = bx - ax, dz = bz - az;
+  const t = Math.max(0, Math.min(1, ((px - ax) * dx + (pz - az) * dz) / (dx * dx + dz * dz || 1)));
+  return Math.hypot(px - ax - dx * t, pz - az - dz * t);
+}
+export function trailDist(x, z) {
+  let d = 1e9;
+  for (const tr of TRAILS) for (let i = 0; i < tr.length - 1; i++) {
+    const a = tr[i], b = tr[i + 1];
+    if (x < Math.min(a[0], b[0]) - 6 || x > Math.max(a[0], b[0]) + 6 || z < Math.min(a[1], b[1]) - 6 || z > Math.max(a[1], b[1]) + 6) continue;
+    d = Math.min(d, segDist(x, z, a[0], a[1], b[0], b[1]));
+  }
+  return d;
+}
 
 export class Terrain {
   constructor(seed = 1337) {
@@ -74,12 +111,30 @@ export class Terrain {
       const vd = Math.hypot(x - 2, z - 40);
       inland -= 1.2 * Math.max(0, 1 - vd / 30);
       h = lerp(beach, Math.max(beach, inland), t);
+      // flat clearings for landmarks
+      for (const L of LANDMARKS) {
+        if (!L.flat) continue;
+        const ld = Math.hypot(x - L.x, z - L.z);
+        if (ld < L.flat * 1.8) {
+          const k = smoothstep(L.flat * 1.8, L.flat * 0.8, ld);
+          h = lerp(h, L.fh ?? (L.fh = this.baseHeightAt(L.x, L.z)), k);
+        }
+      }
     }
     // islets offshore
     h = Math.max(h, this.islet(x, z, 112, 58, 11, 3.2), this.islet(x, z, -118, -36, 13, 5.5), this.islet(x, z, 40, -122, 8, 2.2));
     // micro facets
     h += (hash2(Math.round(x * 3), Math.round(z * 3), 5) - 0.5) * 0.18 * (h > 0.6 ? 1 : 0.3);
     return { h, t: d >= 1 ? 0 : t };
+  }
+
+  // land height at a point ignoring clearings (used to level them)
+  baseHeightAt(x, z) {
+    const saved = LANDMARKS.map(L => L.flat);
+    LANDMARKS.forEach(L => { L.flat = 0; });
+    const h = this.rawHeight(x, z).h;
+    LANDMARKS.forEach((L, i) => { L.flat = saved[i]; });
+    return h;
   }
 
   islet(x, z, cx, cz, rad, height) {
@@ -190,32 +245,55 @@ export class Terrain {
     return mesh;
   }
 
-  faceColor(c, x, z, h, t, ny) {
-    const n1 = this.noise2.noise(x * 0.045, z * 0.045);
+  faceColor(c, x, z, h, t, ny, forMap = false) {
+    const n1 = this.noise2.noise(x * 0.04, z * 0.04);
     const n2 = this.noise.noise(x * 0.11 + 7, z * 0.11);
-    const jitter = 1 + (hash2(Math.round(x * 7), Math.round(z * 7), 3) - 0.5) * 0.07;
+    const n3 = this.noise2.noise(x * 0.19 - 3, z * 0.19 + 5);
+    const jitter = 1 + (hash2(Math.round(x * 7), Math.round(z * 7), 3) - 0.5) * 0.08;
+    const L = (hex, k) => c.lerp(_tc.set(hex), k);
     if (h < -0.2) {
-      // under water: sand fading into deep teal
+      // under water: pale sand with ripples fading into deep teal
       const dpt = clamp(-h / 9, 0, 1);
-      c.set(COL.shallowSand).lerp(new THREE.Color(COL.deep), dpt * 0.85);
-    } else if (h < 0.45) {
+      c.set(n3 > 0.3 ? COL.sand3 : COL.shallowSand);
+      L(COL.deep, dpt * 0.8);
+    } else if (h < 0.4) {
       c.set(COL.wetSand);
-    } else if ((t < 0.5 && h < 2.4) || (h < 1.2)) {
-      c.set(n2 > 0.2 ? COL.sand2 : COL.sand);
-      // soft blend into grass at the edge of the beach
-      if (t > 0.38 && h > 1.0) c.lerp(new THREE.Color(COL.grass1), 0.45);
-    } else if (ny < 0.72 || h > 16.5) {
-      c.set(ny < 0.55 ? COL.cliff : (n2 > 0 ? COL.rock1 : COL.rock2));
-      if (h > 20) c.lerp(new THREE.Color(COL.rock3), 0.5);
+      if (n2 > 0.35) L(0xc9ad78, 0.4);
+    } else if ((t < 0.5 && h < 2.4) || (h < 1.15)) {
+      c.set(n2 > 0.25 ? COL.sand2 : n3 > 0.45 ? COL.sand3 : COL.sand);
+      if (h < 0.75) L(COL.wetSand, 0.35 * (1 - (h - 0.4) / 0.35));
+      // soft, dry-grass edge where the beach meets the meadows
+      if (t > 0.36 && h > 0.95) L(COL.dryGrass, clamp((t - 0.36) * 4, 0, 0.6));
+    } else if (ny < 0.7 || h > 17.5) {
+      // banded cliffs, dark volcanic rock near the summit
+      const band = Math.sin(h * 1.9 + n2 * 1.5);
+      c.set(ny < 0.5 ? (band > 0.2 ? COL.cliff2 : COL.cliff) : (n2 > 0 ? COL.rock1 : COL.rock2));
+      if (h > 21) L(COL.basalt, clamp((h - 21) / 6, 0, 0.75));
+      else if (h > 17.5) L(COL.ash, 0.35);
+      if (ny > 0.62 && h < 14) L(COL.moss, 0.35);
     } else {
-      if (n1 > 0.35) c.set(COL.jungle);
-      else if (n1 > 0.05) c.set(COL.grass3);
-      else if (n1 > -0.3) c.set(COL.grass2);
-      else c.set(COL.grass1);
-      if (h > 11) c.lerp(new THREE.Color(COL.rock1), clamp((h - 11) / 6, 0, 0.7));
-      if (ny < 0.82) c.lerp(new THREE.Color(COL.dirt), 0.35);
+      if (n1 > 0.38) c.set(COL.jungle);
+      else if (n1 > 0.1) c.set(COL.grass3);
+      else if (n1 > -0.18) c.set(COL.grass2);
+      else if (n1 > -0.42) c.set(COL.grass1);
+      else c.set(COL.meadow);
+      if (n3 > 0.55 && n1 < 0.2) L(COL.meadow, 0.5);
+      if (h > 11) L(COL.rock1, clamp((h - 11) / 7, 0, 0.7));
+      if (ny < 0.83) L(COL.dirt2, 0.3);
+      // trails
+      const td = trailDist(x, z);
+      if (td < 2.2) {
+        const k = td < 1.1 ? 1 : 1 - (td - 1.1) / 1.1;
+        L(n2 > 0.2 ? COL.dirt2 : COL.dirt, 0.85 * k);
+      }
+      // bare earth in clearings
+      for (const LM of LANDMARKS) {
+        if (!LM.flat) continue;
+        const ld = Math.hypot(x - LM.x, z - LM.z);
+        if (ld < LM.flat) L(LM.id === 'quarry' ? COL.rock2 : COL.dirt, (1 - ld / LM.flat) * (LM.id === 'quarry' ? 0.75 : 0.55) * (0.8 + n3 * 0.3));
+      }
     }
-    c.multiplyScalar(jitter);
+    if (!forMap) c.multiplyScalar(jitter);
   }
 
   // Depth texture for the water shader (R = depth 0..1 over 0..8 m).

@@ -68,15 +68,21 @@ const frag = /* glsl */`
     float inside = step(0.0, duv.x) * step(duv.x, 1.0) * step(0.0, duv.y) * step(duv.y, 1.0);
     float depth = mix(1.0, texture2D(uDepth, clamp(duv, 0.0, 1.0)).r, inside);
 
-    // base colour by depth
+    // base colour by depth, with broad drifting patches out at sea
     vec3 col = mix(uShallow, uDeep, smoothstep(0.0, 0.75, depth));
+    float patches = vnoise(vWorld.xz * 0.018 + uTime * 0.01) * 0.6 + vnoise(vWorld.xz * 0.05 - uTime * 0.02) * 0.4;
+    col *= mix(0.86, 1.14, patches * smoothstep(0.3, 0.8, depth));
+    col = mix(col, uShallow * 0.9, (1.0 - smoothstep(0.0, 0.3, depth)) * 0.25 * (0.5 + 0.5 * sin(vWorld.x * 0.15 + vWorld.z * 0.1 + uTime * 0.6)));
     float diff = max(dot(n, uSunDir), 0.0);
     col *= uAmbient + uSunColor * (0.35 + 0.65 * diff);
 
     // fresnel reflection of the sky (and the island when planar reflections are on)
     float fres = pow(1.0 - max(dot(n, V), 0.0), 3.0);
-    fres = clamp(0.08 + 0.85 * fres, 0.0, 1.0);
-    vec3 refl = mix(uHorizon, uSkyColor, clamp(reflect(-V, n).y * 2.0, 0.0, 1.0));
+    fres = clamp(0.08 + 0.78 * fres, 0.0, 1.0);
+    vec3 R = reflect(-V, n);
+    vec3 refl = mix(uHorizon, uSkyColor, clamp(R.y * 2.0, 0.0, 1.0));
+    // the bright part of the sky around the sun shows up in the reflection
+    refl += uSunColor * pow(max(dot(R, uSunDir), 0.0), 6.0) * 0.35;
     if (uReflOn > 0.5) {
       vec2 ruv = vReflUv.xy / vReflUv.w + n.xz * 0.035;
       vec4 r = texture2D(uRefl, ruv);
@@ -89,6 +95,12 @@ const frag = /* glsl */`
     vec3 H = normalize(uSunDir + V);
     float spec = pow(max(dot(n, H), 0.0), 180.0) * 2.2 + pow(max(dot(n, H), 0.0), 24.0) * 0.12;
     col += uSunColor * spec * (1.0 - uNight * 0.6);
+    // glittering path of sun (or moon) light: tiny jittered micro-facets
+    vec2 gp = vWorld.xz * 2.2;
+    vec3 mn = normalize(n + vec3(vnoise(gp + uTime * 1.3) - 0.5, 0.0, vnoise(gp.yx - uTime * 1.1) - 0.5) * 0.5);
+    float glint = pow(max(dot(mn, H), 0.0), 600.0) * 9.0;
+    float fade = 1.0 - smoothstep(60.0, 260.0, vFogDepth);
+    col += mix(uSunColor, vec3(0.75, 0.85, 1.0) * 0.8, uNight) * glint * fade * (0.4 + 0.6 * smoothstep(0.1, 0.6, depth));
 
     // shoreline foam: animated bands where the water is shallow
     float shore = 1.0 - smoothstep(0.0, 0.13, depth);

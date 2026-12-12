@@ -1,6 +1,6 @@
 // Assembles the island: terrain, ocean, sky/day-night, resources and scatter.
 import * as THREE from 'three';
-import { Terrain } from './terrain.js';
+import { Terrain, terrainUniforms } from './terrain.js';
 import { Water } from './water.js';
 import { Sky } from './sky.js';
 import { Resources } from './resources.js';
@@ -53,6 +53,8 @@ export class World {
     u.uFogNear.value = this.scene.fog.near;
     u.uFogFar.value = this.scene.fog.far * 1.6;
     u.uNight.value = s.night;
+    terrainUniforms.uTime.value = elapsed;
+    terrainUniforms.uCaustic.value = Math.max(0.12, s.daylight) * Math.min(1, s.intensity / 2.2 + 0.25);
     this.resources.update(dt, events);
     this.landmarks.update(dt, s.night, elapsed);
     this.life.update(dt, camera, focus, s, elapsed);

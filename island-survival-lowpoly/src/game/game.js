@@ -411,7 +411,7 @@ export class Game {
     const ok = Save.write(this.serialize());
     if (!silent) {
       if (!Save.available && !this._warnedSave) { this._warnedSave = true; this.toast('saveFail', null, 'bad'); }
-      else if (manual) this.toast('saved', null, 'good');
+      else if (manual) { this.toast('saved', null, 'good'); this.audio.play('save'); }
     }
     this.autosaveT = AUTOSAVE_SECONDS;
     return ok;
@@ -676,7 +676,7 @@ export class Game {
     if (def.food) this.eat(i);
     else if (def.tool) {
       this.equip(this.equippedSlot() === i ? -1 : i);
-      this.audio.play('click');
+      this.audio.play('equip');
     } else this.ui.toast(t(s.id) + ' — ' + t('d_' + s.id));
   }
 
@@ -700,7 +700,7 @@ export class Game {
     st.hunger = Math.min(HUNGER_MAX, st.hunger + food.hunger);
     const P = this.player.pos;
     if (food.hunger > 0) this.ui.floatText(`+${food.hunger}`, P.x, P.y + 1.9, P.z, '#ffc98a');
-    if (food.hp > 0) { st.hp = Math.min(st.maxHp, st.hp + food.hp); this.ui.floatText(`+${food.hp} ♥`, P.x + 0.3, P.y + 2.2, P.z, '#7dff9a'); if (ITEMS[id].med) this.fx.burst('sparkle', { x: P.x, y: P.y + 1.2, z: P.z }, 10); }
+    if (food.hp > 0) { st.hp = Math.min(st.maxHp, st.hp + food.hp); this.ui.floatText(`+${food.hp} ♥`, P.x + 0.3, P.y + 2.2, P.z, '#7dff9a'); if (ITEMS[id].med) { this.fx.burst('sparkle', { x: P.x, y: P.y + 1.2, z: P.z }, 10); this.audio.play('heal'); } }
     if (food.hp < 0) {
       this.toast('rawHurts', null, 'bad');
       this.ui.hurtFlash();
@@ -1374,7 +1374,7 @@ export class Game {
     }
     if (r === 'broken') {
       this.fx.burst('dust', { x: b.x, y: b.y + 0.4, z: b.z, spread: 1.6, color: 0xa8a092 }, 16);
-      this.audio.play('treeFall', { at: b, vol: 0.6 });
+      this.audio.play('rockBreak', { at: b });
       this.cam.shake = 0.3;
       this.flags.mined = true;
     }
@@ -1433,7 +1433,7 @@ export class Game {
     if (!this.openChest) return;
     this.openChest.open = false;
     this.openChest = null;
-    if (this.audio) this.audio.play('place');
+    if (this.audio) this.audio.play('chestClose');
   }
   // move a whole stack between the backpack and the open chest
   chestMove(fromChest, i) {

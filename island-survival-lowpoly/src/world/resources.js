@@ -175,7 +175,7 @@ export class Resources {
     }
     this.boulderGeos = [N.boulder(7, false), N.boulder(8, true)];
     this.boulderMeshes = this.boulderGeos.map((g, k) => {
-      const m = instanced(g, flatMaterial(), bItems[k]);
+      const m = instanced(g, this.boulderMat || (this.boulderMat = windMaterial(0, 0, { fade: true, fadeR: 2.0 })), bItems[k]);
       m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
       this.group.add(m);
       return m;

@@ -54,6 +54,8 @@ export function trailDist(x, z) {
   return d;
 }
 
+export const terrainUniforms = { uTime: { value: 0 }, uCaustic: { value: 1 } };
+
 export class Terrain {
   constructor(seed = 1337) {
     this.noise = new Simplex(seed);
@@ -238,6 +240,38 @@ export class Terrain {
     g.computeVertexNormals();
     g.computeBoundingSphere();
     const m = new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.95, metalness: 0 });
+    // animated caustics on the sea floor and a darker, glistening band of
+    // wet sand where the waves wash up
+    m.onBeforeCompile = (sh) => {
+      sh.uniforms.uTime = terrainUniforms.uTime;
+      sh.uniforms.uCaustic = terrainUniforms.uCaustic;
+      sh.vertexShader = sh.vertexShader
+        .replace('#include <common>', '#include <common>\nvarying vec3 vTW;')
+        .replace('#include <project_vertex>', '#include <project_vertex>\nvTW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+      sh.fragmentShader = sh.fragmentShader
+        .replace('#include <common>', `#include <common>
+          varying vec3 vTW;
+          uniform float uTime, uCaustic;
+          float causticAt(vec2 p, float t) {
+            vec2 q = p * 0.42;
+            float c = 0.0;
+            for (int i = 0; i < 3; i++) {
+              q += vec2(sin(q.y * 1.7 + t * 0.8 + float(i)), cos(q.x * 1.4 - t * 0.6 - float(i))) * 0.55;
+              c += pow(0.5 + 0.5 * sin(q.x * 2.2 + q.y * 1.6 + t * 0.9), 7.0);
+            }
+            return c / 3.0;
+          }`)
+        .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+          {
+            float under = 1.0 - smoothstep(-0.35, 0.05, vTW.y);
+            float deepFade = 1.0 - smoothstep(1.5, 5.5, -vTW.y);
+            float c = causticAt(vTW.xz, uTime);
+            totalEmissiveRadiance += vec3(0.55, 0.85, 0.95) * c * under * deepFade * uCaustic * 0.55;
+            // wet band just above the waterline
+            float wet = (1.0 - smoothstep(0.05, 0.55, vTW.y)) * smoothstep(-0.3, 0.0, vTW.y);
+            diffuseColor.rgb *= 1.0 - wet * 0.22;
+          }`);
+    };
     const mesh = new THREE.Mesh(g, m);
     mesh.receiveShadow = true;
     mesh.castShadow = true;

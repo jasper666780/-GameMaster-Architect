@@ -57,7 +57,12 @@ export class OrbitCam {
     }
     const pos = this.camera.position;
     pos.set(T.x + dir.x * d, T.y + dir.y * d, T.z + dir.z * d);
-    const gh = this.world.getHeight(pos.x, pos.z) + 0.4;
+    // keep clear of steep slopes beside the camera too (the near plane would cut into them)
+    let gh = this.world.getHeight(pos.x, pos.z) + 0.4;
+    for (let k = 0; k < 4; k++) {
+      const a = k * Math.PI / 2;
+      gh = Math.max(gh, this.world.getHeight(pos.x + Math.cos(a) * 0.7, pos.z + Math.sin(a) * 0.7) + 0.25);
+    }
     if (pos.y < gh) pos.y = gh;
     if (pos.y < 0.35) pos.y = 0.35; // stay above the water surface
     if (this.shake > 0) {

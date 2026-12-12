@@ -164,6 +164,59 @@ export class AudioSys {
         break;
       }
       case 'cricket': for (let i = 0; i < 3; i++) this.tone({ f0: 4400 + R() * 200, dur: 0.035, vol: 0.02 * v, at: i * 0.06, out: this.amb }); break;
+      // ---- added in the upgrade ----
+      case 'mine':
+        // pickaxe on rock: bright metallic ping + gritty crunch
+        this.tone({ type: 'triangle', f0: 2100 + R() * 300, f1: 1500, dur: 0.12, vol: 0.16 * v });
+        this.tone({ type: 'square', f0: 3300, f1: 2600, dur: 0.05, vol: 0.03 * v, filter: { type: 'bandpass', f: 3000, q: 4 } });
+        this.noiseBurst({ dur: 0.16, vol: 0.22 * v, type: 'bandpass', f: 900, q: 0.9 });
+        for (let i = 0; i < 3; i++) this.noiseBurst({ dur: 0.03, vol: 0.06 * v, type: 'highpass', f: 2500, at: 0.08 + i * 0.05 + R() * 0.03 });
+        break;
+      case 'rockBreak':
+        this.tone({ f0: 120, f1: 50, dur: 0.4, vol: 0.4 * v });
+        this.noiseBurst({ dur: 0.5, vol: 0.28 * v, type: 'lowpass', f: 1200, f1: 300 });
+        for (let i = 0; i < 6; i++) this.tone({ type: 'triangle', f0: 900 + R() * 1400, dur: 0.04, vol: 0.05 * v, at: 0.15 + i * 0.07 + R() * 0.04 });
+        break;
+      case 'swim':
+        this.noiseBurst({ dur: 0.32, vol: 0.12 * v, type: 'bandpass', f: 700 + R() * 300, f1: 1600, q: 0.7 });
+        this.noiseBurst({ dur: 0.2, vol: 0.05 * v, type: 'highpass', f: 3500, at: 0.12 });
+        break;
+      case 'snort':
+        this.noiseBurst({ dur: 0.14, vol: 0.2 * v, type: 'bandpass', f: 380, q: 1.8 });
+        this.noiseBurst({ dur: 0.18, vol: 0.18 * v, type: 'bandpass', f: 320, q: 1.6, at: 0.2 });
+        this.tone({ type: 'sawtooth', f0: 110, f1: 80, dur: 0.18, vol: 0.06 * v, at: 0.2, filter: { type: 'lowpass', f: 500 } });
+        break;
+      case 'squeal': this.tone({ type: 'sawtooth', f0: 900, f1: 1400, dur: 0.25, vol: 0.07 * v, filter: { type: 'bandpass', f: 1200, q: 2 } }); break;
+      case 'chestOpen':
+        // wooden creak + latch
+        this.tone({ type: 'triangle', f0: 1800, dur: 0.03, vol: 0.12 * v });
+        this.tone({ type: 'sawtooth', f0: 180, f1: 260, dur: 0.35, vol: 0.05 * v, at: 0.04, filter: { type: 'bandpass', f: 700, q: 6 } });
+        this.noiseBurst({ dur: 0.25, vol: 0.05 * v, type: 'bandpass', f: 600, q: 3, at: 0.05 });
+        break;
+      case 'chestClose': this.tone({ f0: 160, f1: 90, dur: 0.12, vol: 0.22 * v }); this.noiseBurst({ dur: 0.08, vol: 0.1 * v, type: 'lowpass', f: 800 }); break;
+      case 'discover':
+        [523.3, 659.3, 784, 987.8, 1318.5].forEach((f, i) => this.tone({ type: 'triangle', f0: f, dur: 0.7 - i * 0.08, vol: 0.1 * v, at: i * 0.11 }));
+        this.tone({ f0: 261.6, dur: 1.4, vol: 0.07 * v, attack: 0.1 });
+        this.tone({ f0: 392, dur: 1.4, vol: 0.05 * v, attack: 0.1 });
+        break;
+      case 'gull': {
+        const base = 1250 + R() * 400, n = 2 + Math.floor(R() * 3);
+        for (let i = 0; i < n; i++) this.tone({ type: 'sawtooth', f0: base, f1: base * 0.62, dur: 0.16, vol: 0.022 * v, at: i * 0.2, attack: 0.02, out: this.amb, filter: { type: 'bandpass', f: base, q: 4 } });
+        break;
+      }
+      case 'frog': {
+        const base = 180 + R() * 80, n = 1 + Math.floor(R() * 3);
+        for (let i = 0; i < n; i++) this.tone({ type: 'square', f0: base, f1: base * 0.8, dur: 0.07, vol: 0.025 * v, at: i * 0.16, out: this.amb, filter: { type: 'lowpass', f: 700 } });
+        break;
+      }
+      case 'owl': this.tone({ f0: 420, f1: 380, dur: 0.35, vol: 0.04 * v, attack: 0.06, out: this.amb }); this.tone({ f0: 400, f1: 360, dur: 0.5, vol: 0.04 * v, at: 0.45, attack: 0.06, out: this.amb }); break;
+      case 'leaves': this.noiseBurst({ dur: 0.6 + R() * 0.6, vol: 0.03 * v, type: 'highpass', f: 2800 + R() * 1500, attack: 0.2, out: this.amb }); break;
+      case 'hover': this.tone({ type: 'triangle', f0: 1400, dur: 0.02, vol: 0.04 * v }); break;
+      case 'open': this.tone({ type: 'triangle', f0: 600, f1: 900, dur: 0.07, vol: 0.08 * v }); break;
+      case 'close': this.tone({ type: 'triangle', f0: 800, f1: 540, dur: 0.07, vol: 0.07 * v }); break;
+      case 'equip': this.tone({ type: 'triangle', f0: 1200, f1: 1500, dur: 0.05, vol: 0.09 * v }); this.noiseBurst({ dur: 0.06, vol: 0.05 * v, type: 'highpass', f: 3000, at: 0.02 }); break;
+      case 'heal': [659, 880, 1175].forEach((f, i) => this.tone({ f0: f, dur: 0.3, vol: 0.08 * v, at: i * 0.07 })); break;
+      case 'save': this.tone({ type: 'triangle', f0: 880, dur: 0.1, vol: 0.08 * v }); this.tone({ type: 'triangle', f0: 1320, dur: 0.18, vol: 0.07 * v, at: 0.09 }); break;
       default: break;
     }
   }
@@ -179,6 +232,7 @@ export class AudioSys {
     const lg = c.createGain(); lg.gain.value = 0.04;
     lfo.connect(lg); lg.connect(sg.gain);
     surf.connect(lp); lp.connect(sg); sg.connect(this.amb);
+    this.surfLP = lp;
     surf.start(); lfo.start();
     this.surfGain = sg;
     // wind: band-passed noise with a slow filter sweep
@@ -190,22 +244,44 @@ export class AudioSys {
     wind.connect(bp); bp.connect(wg); wg.connect(this.amb);
     wind.start(); wlfo.start();
     this.windGain = wg;
+    // underwater: everything (except music) passes through a lowpass that
+    // closes while the player is swimming
+    this.under = c.createBiquadFilter(); this.under.type = 'lowpass'; this.under.frequency.value = 20000;
+    this.amb.disconnect(); this.sfx.disconnect();
+    this.amb.connect(this.under); this.sfx.connect(this.under); this.under.connect(this.master);
+    this.gullT = 3; this.frogT = 2; this.owlT = 20; this.leafT = 4;
     this.ambT = 0; this.musicT = 0; this.beat = 0; this.chordT = 0;
   }
 
-  update(dt, { listener, night, nearFire, seaDist }) {
+  update(dt, { listener, night, nearFire, seaDist, height = 2, swimming = false, inside = false }) {
     if (!this.ctx || this.ctx.state !== 'running') return;
     this.listener = listener;
     this.night = night;
-    // surf louder near the coast
-    const surfVol = 0.02 + 0.06 * Math.max(0, 1 - seaDist / 45);
-    this.surfGain.gain.setTargetAtTime(surfVol, this.ctx.currentTime, 0.5);
+    const now = this.ctx.currentTime;
+    const coast = Math.max(0, 1 - seaDist / 45);
+    // surf louder (and brighter) near the coast, softer indoors
+    const surfVol = (0.02 + 0.07 * coast) * (inside ? 0.45 : 1) * (swimming ? 1.4 : 1);
+    this.surfGain.gain.setTargetAtTime(surfVol, now, 0.5);
+    this.surfLP.frequency.setTargetAtTime(420 + coast * 380, now, 0.6);
+    // wind picks up on high ground and at night, drops indoors
+    const windVol = (0.018 + Math.min(1, Math.max(0, (height - 4) / 18)) * 0.05 + night * 0.008) * (inside ? 0.3 : 1);
+    this.windGain.gain.setTargetAtTime(windVol, now, 0.8);
+    this.under.frequency.setTargetAtTime(swimming ? 650 : 20000, now, 0.12);
     this.ambT -= dt;
     if (this.ambT <= 0) {
       this.ambT = 0.4 + Math.random() * 1.6;
-      if (night < 0.5) { if (Math.random() < 0.55) this.play('chirp'); }
-      else if (Math.random() < 0.8) this.play('cricket');
+      const away = inside ? 0.4 : 1;
+      if (night < 0.5) { if (Math.random() < 0.55 * (1 - coast * 0.6)) this.play('chirp', { vol: away }); }
+      else if (Math.random() < 0.8) this.play('cricket', { vol: away });
     }
+    this.gullT -= dt;
+    if (this.gullT <= 0) { this.gullT = 4 + Math.random() * 9; if (night < 0.4 && coast > 0.25) this.play('gull', { vol: coast }); }
+    this.frogT -= dt;
+    if (this.frogT <= 0) { this.frogT = 1.2 + Math.random() * 3; if (night > 0.5 && coast < 0.85) this.play('frog', { vol: 0.8 }); }
+    this.owlT -= dt;
+    if (this.owlT <= 0) { this.owlT = 18 + Math.random() * 30; if (night > 0.6 && coast < 0.6) this.play('owl'); }
+    this.leafT -= dt;
+    if (this.leafT <= 0) { this.leafT = 3 + Math.random() * 6; if (!inside && !swimming) this.play('leaves', { vol: 0.8 + night * 0.4 }); }
     if (nearFire > 0 && Math.random() < dt * 9 * nearFire) this.play('crackle', { vol: nearFire });
     // generative music: soft marimba over a slow pad, pentatonic
     this.musicT -= dt;

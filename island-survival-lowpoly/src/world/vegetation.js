@@ -71,7 +71,9 @@ export class Vegetation {
       occupied.push({ x: p.x, z: p.z, r: 1.4 * s });
       world.colliders.addCircle(p.x, p.z, 1.0 * s * (k === 3 ? 1.4 : 1), { type: 'rock' });
     }
-    rockGeos.forEach((g, k) => this.group.add(instanced(g, flatMaterial(), rockItems[k])));
+    // rocks dither away like foliage when the camera ends up behind/inside one
+    const rockMat = windMaterial(0, 0, { fade: true, fadeR: 1.7 });
+    rockGeos.forEach((g, k) => this.group.add(instanced(g, rockMat, rockItems[k])));
 
     // Bushes
     const bushGeos = [N.bush(1), N.bush(2, true), N.bush(3), N.bush(4, true)];

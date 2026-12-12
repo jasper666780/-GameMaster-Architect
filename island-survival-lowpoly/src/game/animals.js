@@ -81,6 +81,7 @@ export class Animal {
     this.deadT = 0;
     this.hitT = 0;
     this.mode = 'follow'; // tamed rabbit: follow | search | found | return
+    this.atk = 'approach'; // wolves/boars: approach | stalk | lunge | retreat | telegraph | charge | rest
     this.carrot = null;
     this.iconSeen = false;
     this.sleeping = false;
@@ -199,8 +200,8 @@ export class Animal {
     else if (this.species === 'rabbit' || (this.species === 'dog' && !this.tamed)) { this.fleeFrom = from ? { x: from.x, z: from.z } : null; this.state = 'flee'; this.timer = 6; }
     else if (this.def.hostile) {
       this.attackTarget = 'player';
-      if (this.species === 'wolf' && this.hp <= this.maxHp * 0.5) { this.state = 'hurtFlee'; this.timer = 3.5; this.mode = 'approach'; g.audio.play('yelp', { at: this.pos }); }
-      else if (this.species === 'boar' && this.mode === 'charge') { this.mode = 'rest'; this.modeT = 1.6; }
+      if (this.species === 'wolf' && this.hp <= this.maxHp * 0.5) { this.state = 'hurtFlee'; this.timer = 3.5; this.atk = 'approach'; g.audio.play('yelp', { at: this.pos }); }
+      else if (this.species === 'boar' && this.atk === 'charge') { this.atk = 'rest'; this.atkT = 1.6; }
     }
   }
 
@@ -288,7 +289,7 @@ export class Animal {
     }
     // fear of fire: a burning campfire or tiki torch nearby, or the player standing by a fire
     const fear = g.fearAt(this.pos.x, this.pos.z);
-    if (fear) { this.moveAway(fear.x, fear.z, this.def.run, dt); this.scared = 1.5; this.mode = 'approach'; return; }
+    if (fear) { this.moveAway(fear.x, fear.z, this.def.run, dt); this.scared = 1.5; this.atk = 'approach'; return; }
     const pf = g.nearestBurningFire(p.x, p.z, FIRE_FEAR_RADIUS);
     if (pf && this.dist2To(pf) < (FIRE_FEAR_RADIUS + 7) ** 2) { this.moveAway(pf.x, pf.z, this.def.run * 0.8, dt); this.scared = 1.5; return; }
     if (this.scared > 0) { this.scared -= dt; this.wander(dt); return; }
@@ -310,11 +311,11 @@ export class Animal {
       this.circleA = (this.circleA ?? Math.atan2(this.pos.z - h.z, this.pos.x - h.x)) + dt * 0.35;
       const tx = h.x + Math.cos(this.circleA) * 7, tz = h.z + Math.sin(this.circleA) * 7;
       this.moveToward(tx, tz, this.def.walk * 1.3, dt, 0.5);
-      this.mode = 'approach';
+      this.atk = 'approach';
       return;
     }
     if (!target) {
-      this.mode = 'approach';
+      this.atk = 'approach';
       this.wander(dt, 1.2);
       if (Math.random() < dt * 0.02) g.audio.play(this.species === 'wolf' ? 'howl' : 'snort', { at: this.pos });
       return;
@@ -332,24 +333,24 @@ export class Animal {
     const reach = this.def.radius + (isDog ? 0.32 : 0.35) + 0.75;
     const dx = target.x - this.pos.x, dz = target.z - this.pos.z, d = Math.hypot(dx, dz);
     const torch = !isDog && g.playerTorchLit();
-    this.modeT = (this.modeT || 0) - dt;
-    if (!this.mode || this.mode === 'approach') {
-      if (d < (torch ? 7 : 5.5)) { this.mode = 'stalk'; this.modeT = 0.8 + Math.random() * 1.6; this.circleDir = Math.random() < 0.5 ? 1 : -1; }
+    this.atkT = (this.atkT || 0) - dt;
+    if (!this.atk || this.atk === 'approach') {
+      if (d < (torch ? 7 : 5.5)) { this.atk = 'stalk'; this.atkT = 0.8 + Math.random() * 1.6; this.circleDir = Math.random() < 0.5 ? 1 : -1; }
       else this.moveToward(target.x, target.z, this.def.run, dt, 0.5);
       return;
     }
-    if (this.mode === 'stalk') {
+    if (this.atk === 'stalk') {
       // circle around the target at ~4.5 m (6.5 m when a torch is held)
       const R = torch ? 6.5 : 4.5;
       const a = Math.atan2(this.pos.z - target.z, this.pos.x - target.x) + this.circleDir * 0.6;
       const tx = target.x + Math.cos(a) * R, tz = target.z + Math.sin(a) * R;
       this.moveToward(tx, tz, this.def.walk * 1.5, dt, 0.2);
-      if (d > 9) this.mode = 'approach';
-      if (this.modeT <= 0 && !torch) { this.mode = 'lunge'; this.modeT = 1.6; g.audio.play('growl', { at: this.pos }); }
-      if (torch && this.modeT <= 0) { this.modeT = 1.5; if (Math.random() < 0.35) g.audio.play('growl', { at: this.pos }); }
+      if (d > 9) this.atk = 'approach';
+      if (this.atkT <= 0 && !torch) { this.atk = 'lunge'; this.atkT = 1.6; g.audio.play('growl', { at: this.pos }); }
+      if (torch && this.atkT <= 0) { this.atkT = 1.5; if (Math.random() < 0.35) g.audio.play('growl', { at: this.pos }); }
       return;
     }
-    if (this.mode === 'lunge') {
+    if (this.atk === 'lunge') {
       if (this.moveToward(target.x, target.z, this.def.run * 1.15, dt, reach)) {
         this.yaw = dampAngle(this.yaw, Math.atan2(dx, dz), 10, dt);
         if (this.biteT <= 0) {
@@ -357,15 +358,15 @@ export class Animal {
           this.lunge = 0.3;
           if (isDog) dog.takeDamageFrom(0.1, this);     // wolves deal 0.1 hearts to dogs
           else if (!g.isPlayerSafe()) g.damagePlayer(this.def.bite, this);
-          this.mode = 'retreat'; this.modeT = 0.7;
+          this.atk = 'retreat'; this.atkT = 0.7;
         }
       }
-      if (this.modeT <= 0) { this.mode = 'stalk'; this.modeT = 1; }
+      if (this.atkT <= 0) { this.atk = 'stalk'; this.atkT = 1; }
       return;
     }
-    if (this.mode === 'retreat') {
+    if (this.atk === 'retreat') {
       this.moveAway(target.x, target.z, this.def.run * 0.7, dt);
-      if (this.modeT <= 0) { this.mode = 'stalk'; this.modeT = 0.9 + Math.random() * 1.4; this.circleDir = -this.circleDir; }
+      if (this.atkT <= 0) { this.atk = 'stalk'; this.atkT = 0.9 + Math.random() * 1.4; this.circleDir = -this.circleDir; }
     }
   }
 
@@ -374,20 +375,20 @@ export class Animal {
   boarAttack(dt, target, isDog, dog) {
     const g = this.sys.game;
     const dx = target.x - this.pos.x, dz = target.z - this.pos.z, d = Math.hypot(dx, dz);
-    this.modeT = (this.modeT || 0) - dt;
-    if (!this.mode || this.mode === 'approach' || this.mode === 'stalk') {
-      if (d < 8.5) { this.mode = 'telegraph'; this.modeT = 0.9; g.audio.play('snort', { at: this.pos }); }
+    this.atkT = (this.atkT || 0) - dt;
+    if (!this.atk || this.atk === 'approach' || this.atk === 'stalk') {
+      if (d < 8.5) { this.atk = 'telegraph'; this.atkT = 0.9; g.audio.play('snort', { at: this.pos }); }
       else this.moveToward(target.x, target.z, this.def.run * 0.8, dt, 0.5);
       return;
     }
-    if (this.mode === 'telegraph') {
+    if (this.atk === 'telegraph') {
       this.stop(dt);
       this.yaw = dampAngle(this.yaw, Math.atan2(dx, dz), 8, dt);
       if (Math.random() < dt * 8) g.fx.burst('dust', { x: this.pos.x - Math.sin(this.yaw) * 0.3, y: this.pos.y, z: this.pos.z - Math.cos(this.yaw) * 0.3, spread: 0.4, scale: 0.5, color: 0xb59a74 }, 2);
-      if (this.modeT <= 0) { this.mode = 'charge'; this.modeT = 1.5; this.chargeYaw = Math.atan2(dx, dz); this.hitDone = false; }
+      if (this.atkT <= 0) { this.atk = 'charge'; this.atkT = 1.5; this.chargeYaw = Math.atan2(dx, dz); this.hitDone = false; }
       return;
     }
-    if (this.mode === 'charge') {
+    if (this.atk === 'charge') {
       this.yaw = dampAngle(this.yaw, this.chargeYaw, 1.2, dt); // barely steers
       this.speed = damp(this.speed, 8.2, 5, dt);
       if (!this.hitDone && d < this.def.radius + 0.85) {
@@ -395,14 +396,14 @@ export class Animal {
         this.lunge = 0.3;
         if (isDog) dog.takeDamageFrom(0.25, this);
         else if (!g.isPlayerSafe()) { g.damagePlayer(this.def.bite, this); g.knockPlayer(this.pos, 7); }
-        this.modeT = Math.min(this.modeT, 0.25);
+        this.atkT = Math.min(this.atkT, 0.25);
       }
-      if (this.modeT <= 0 || this.stuckT > 0.3) { this.mode = 'rest'; this.modeT = 1.4; }
+      if (this.atkT <= 0 || this.stuckT > 0.3) { this.atk = 'rest'; this.atkT = 1.4; }
       return;
     }
-    if (this.mode === 'rest') {
+    if (this.atk === 'rest') {
       this.stop(dt);
-      if (this.modeT <= 0) this.mode = 'approach';
+      if (this.atkT <= 0) this.atk = 'approach';
     }
   }
 
@@ -558,14 +559,14 @@ export class Animal {
     if (this.hitT > 0) { pitch -= 0.25 * (this.hitT / 0.25); }
     // attack poses: low head while stalking, pawing before a boar charge, panting after
     if (this.def.hostile) {
-      if (this.mode === 'stalk') { headX += 0.28; bodyY -= 0.04; }
-      else if (this.mode === 'telegraph') { headX += 0.5; pitch += 0.1; FR.rotation.x = Math.sin(this.t * 16) * 0.6; }
-      else if (this.mode === 'rest') headX += 0.35 + Math.sin(this.t * 6) * 0.1;
+      if (this.atk === 'stalk') { headX += 0.28; bodyY -= 0.04; }
+      else if (this.atk === 'telegraph') { headX += 0.5; pitch += 0.1; FR.rotation.x = Math.sin(this.t * 16) * 0.6; }
+      else if (this.atk === 'rest') headX += 0.35 + Math.sin(this.t * 6) * 0.1;
       else if (this.state === 'hurtFlee') headX += 0.2;
     }
     // jaw opens to bite / bark / pant; ears twitch or flatten
     if (m.jaw) {
-      const open = this.lunge > 0 ? 0.55 : this.def.hostile && this.mode === 'rest' ? 0.25 + Math.sin(this.t * 9) * 0.1 : (this.barkT > 0 ? 0.4 : 0.03);
+      const open = this.lunge > 0 ? 0.55 : this.def.hostile && this.atk === 'rest' ? 0.25 + Math.sin(this.t * 9) * 0.1 : (this.barkT > 0 ? 0.4 : 0.03);
       m.jaw.rotation.x = damp(m.jaw.rotation.x, open, 14, dt);
     }
     if (this.barkT > 0) this.barkT -= dt;
@@ -573,7 +574,7 @@ export class Animal {
       this.earT = (this.earT ?? Math.random() * 3) - dt;
       let twitch = 0;
       if (this.earT < 0) { twitch = Math.sin(-this.earT * 30) * 0.4; if (this.earT < -0.2) this.earT = 1.5 + Math.random() * 4; }
-      const flat = this.def.hostile && this.mode && this.mode !== 'approach' ? -0.7 : 0;
+      const flat = this.def.hostile && this.atk && this.atk !== 'approach' ? -0.7 : 0;
       m.ears[0].rotation.x = damp(m.ears[0].rotation.x, flat + twitch, 10, dt);
       m.ears[1].rotation.x = damp(m.ears[1].rotation.x, flat - twitch * 0.5, 10, dt);
     }
@@ -583,7 +584,7 @@ export class Animal {
     if (m.tail) {
       if (this.species === 'dog') m.tail.rotation.y = Math.sin(this.t * (this.tamed ? 16 : 6)) * (this.tamed ? 0.7 : 0.3);
       else m.tail.rotation.y = Math.sin(this.t * 3) * 0.15;
-      if (this.species === 'wolf') m.tail.rotation.x = damp(m.tail.rotation.x, this.mode === 'stalk' || this.mode === 'lunge' ? 0.5 : this.state === 'hurtFlee' ? 0.9 : 0, 6, dt);
+      if (this.species === 'wolf') m.tail.rotation.x = damp(m.tail.rotation.x, this.atk === 'stalk' || this.atk === 'lunge' ? 0.5 : this.state === 'hurtFlee' ? 0.9 : 0, 6, dt);
     }
     if (this.icon) {
       const g = this.sys.game;

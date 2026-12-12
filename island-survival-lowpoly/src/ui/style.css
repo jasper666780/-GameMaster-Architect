@@ -107,6 +107,7 @@ button { font: inherit; color: inherit; touch-action: manipulation; }
 .act .ic img, .act .ic svg { width: 30px; height: 30px; }
 .act kbd { font: 800 12px/1 system-ui, sans-serif; padding: 4px 6px; border-radius: 6px; background: rgba(0,0,0,.18); }
 .act:active { transform: translateY(3px); }
+.act > *, #hotbar .slot > * { pointer-events: none; }
 #jumpbtn { position: absolute; right: calc(16px + var(--sar)); bottom: calc(14px + var(--sab)); width: 64px; height: 64px; border-radius: 50%; border: 0; background: rgba(5,30,40,.6); box-shadow: inset 0 0 0 3px rgba(255,240,210,.4); display: grid; place-items: center; }
 #jumpbtn svg { width: 30px; height: 30px; }
 body:not(.touch) #jumpbtn { display: none; }

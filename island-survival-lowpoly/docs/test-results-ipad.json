@@ -1,0 +1,134 @@
+{
+  "suite": "ipad",
+  "date": "2026-12-12T06:40:24.212Z",
+  "seconds": 76,
+  "passed": 25,
+  "failed": 0,
+  "results": [
+    {
+      "label": "touch device detected (touch UI, medium quality default)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "tapping New Game starts the game",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "touch-only controls visible (jump button, joystick hint)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "half-push joystick walks",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "full-push joystick runs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "joystick moves the player",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "joystick resets on release",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "drag on the right side rotates the camera",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "pinch zooms the camera",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "tapping a palm walks to it",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "…and chops it",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "tapping the action button keeps chopping until it falls",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "tapping a dropped item picks it up",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "tapping a food slot eats it",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "long-pressing a slot opens the backpack on that item",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "craft opens and closes by touch",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "pause opens and closes by touch",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "bigmap opens and closes by touch",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "tame button tames the rabbit, even if the buttons update mid-tap",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "rabbit within 5 m shows \"Find carrots\" and \"Abandon\"",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "find carrots → rabbit searches, button becomes \"Stop searching\"",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "abandon asks for confirmation (centered dialog, dimmed background)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "cancel keeps the rabbit",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "jump button jumps",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "no console errors",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

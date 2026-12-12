@@ -256,20 +256,28 @@ export class UI {
   }
 
   setActions(list) {
-    const sig = getLang() + JSON.stringify(list.map(a => [a.id, a.label, a.off, a.primary, a.key]));
+    const sig = getLang() + JSON.stringify(list.map(a => [a.id, a.label, a.off, a.primary, a.key, a.img ? a.img.length : 0]));
     if (sig === this.actionSig) return;
     this.actionSig = sig;
+    // Buttons are kept and updated in place: rebuilding them while a finger is
+    // down (an animal walks into range, a label changes) would swallow the tap.
     const box = $(this.root, '#actions');
-    box.innerHTML = '';
-    for (const a of list) {
-      const b = document.createElement('button');
+    const btns = this.actionBtns || (this.actionBtns = []);
+    list.forEach((a, i) => {
+      let b = btns[i];
+      if (!b) {
+        b = btns[i] = document.createElement('button');
+        b.addEventListener('pointerdown', e => e.stopPropagation());
+        b.addEventListener('click', e => { e.stopPropagation(); if (b.dataset.id) this.game.doAction(b.dataset.id); });
+        box.appendChild(b);
+      }
+      b.dataset.id = a.id;
       b.className = 'act hit' + (a.primary ? '' : ' sec') + (a.off ? ' off' : '');
       const icon = a.img ? `<img src="${a.img}" alt="">` : (a.glyph || '');
-      b.innerHTML = `<span class="ic">${icon}</span><span>${esc(a.label)}</span>${a.key ? `<kbd>${a.key}</kbd>` : ''}`;
-      b.addEventListener('pointerdown', e => e.stopPropagation());
-      b.addEventListener('click', e => { e.stopPropagation(); this.game.doAction(a.id); });
-      box.appendChild(b);
-    }
+      const html = `<span class="ic">${icon}</span><span>${esc(a.label)}</span>${a.key ? `<kbd>${a.key}</kbd>` : ''}`;
+      if (b._html !== html) { b.innerHTML = html; b._html = html; }
+    });
+    while (btns.length > list.length) btns.pop().remove();
   }
 
   setPlaceBar(on, valid) {

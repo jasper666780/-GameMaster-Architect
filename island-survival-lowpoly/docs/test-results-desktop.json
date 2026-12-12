@@ -1,0 +1,299 @@
+{
+  "suite": "desktop",
+  "date": "2026-12-12T06:39:07.992Z",
+  "seconds": 148,
+  "passed": 58,
+  "failed": 0,
+  "results": [
+    {
+      "label": "loads to the title screen",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "canvas is not blank",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "new game starts the wake-up sequence",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "player stands up and faces inland",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "starts with 3 hearts, 10 hunger, HUD shown",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "starts with an axe in the small backpack",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "W moves the player",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "D strafes right / Shift runs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "Space jumps",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "mouse drag orbits the camera",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "mouse wheel zooms",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "chop action offered next to a palm",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "felled palm drops 3 wood + 1 coconut",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "axe lost 4 durability",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "clicking a drop walks to it",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "drops picked up (click / E)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "drops must be picked up manually (none auto-collected)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "beach stones picked up",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "C opens the craft panel",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "shovel = 2 stone + 1 wood",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "closing the panel resumes the game",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "dig action offered at a stone pile",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "each dig gives 2 stones",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "digging yields iron (guaranteed within 7 digs)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "coconut: +0.5 hunger and +0.5 hp",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "120 steps cost 1 hunger",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "starving: -0.25 hearts every 2 s",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "campfire enters placement mode",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "campfire built for 5 wood, burning 50 s",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "campfire cooks raw meat instantly",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "adding wood: +10 s",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "campfire holds at most 20 wood (200 s)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "found a valid house spot",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "house built (10 stone + 3 iron + 10 wood)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "walk in through the door",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "upgrade offered inside",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "upgrade to level 2: max hp 3.5",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "level 5 house: 5 hearts",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "night spawns wolves and boars",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "safe from wolves inside the house",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "sleeping skips to 6:00 next day and restores health",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "wolves attack the player at night",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "axe kills a wolf (1 heart, 0.5 per hit) and it drops raw meat",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "3 carrots tame a rabbit",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "tamed rabbit finds a carrot within 50 m and waits beside it",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "carrot icon shown above the rabbit",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "3 cooked meat tame a dog",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "death shows the faint screen",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "respawn on the beach with full health",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "items kept after death",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "Esc opens the pause menu",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "language switches to Chinese",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "graphics quality applies (low: no reflections, no grass)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "M opens the island map",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "B opens the backpack",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "title offers Continue after saving",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "save/load restores backpack, day, house, fires and pets",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "no console errors",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

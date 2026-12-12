@@ -173,13 +173,13 @@ const FADE_VERT_BODY = `
     vFadeO = (modelMatrix * fo).xyz;
   }`;
 const FADE_FRAG_HEAD = `varying vec3 vFadeW; varying vec3 vFadeO; uniform float uFadeOn; uniform vec3 uCamPos; uniform vec3 uFadeTarget;
+float fadeB2(vec2 a) { return mod(2.0 * a.x + 3.0 * a.y, 4.0); }
 float fadeBayer(vec2 p) {
+  // 4x4 ordered dither: 16 distinct thresholds
   vec2 q = mod(floor(p), 4.0);
-  float i = q.x + q.y * 4.0;
-  // 4x4 ordered dither thresholds
-  return fract(i * 0.4375 + floor(i * 0.25) * 0.3125 + 0.03125);
+  return (4.0 * fadeB2(mod(q, 2.0)) + fadeB2(floor(q * 0.5)) + 0.5) / 16.0;
 }`;
-const FADE_FRAG_BODY = `
+const fadeFragBody = (radius) => `
   if (uFadeOn > 0.5) {
     vec3 seg = uFadeTarget - uCamPos;
     float L = max(length(seg), 0.001);
@@ -194,10 +194,10 @@ const FADE_FRAG_BODY = `
       vec2 d2 = s2 / L2;
       vec2 o2 = vFadeO.xz - uCamPos.xz;
       float t2 = dot(o2, d2);
-      if (t2 > -0.5 && t2 < L2 - 0.7) keep = smoothstep(1.2, 1.45, length(o2 - d2 * t2));
+      if (t2 > -0.5 && t2 < L2 - 0.7) keep = step(1.3, length(o2 - d2 * t2));
       // or it stands right by the camera (a high camera sits inside canopies)
-      float nr = 1.4 + 0.16 * L2;
-      keep = min(keep, smoothstep(nr, nr + 0.25, length(o2)));
+      float nr = ${radius.toFixed(2)} + 0.1 * L2;
+      keep = min(keep, step(nr, length(o2)));
     }
     // any fragment inside a cone around the line of sight
     if (t > 0.0 && t < L - 0.45) {
@@ -205,14 +205,16 @@ const FADE_FRAG_BODY = `
       float r = mix(1.0, 1.9, clamp(t / L, 0.0, 1.0));
       keep = min(keep, smoothstep(r * 0.8, r, d));
     }
-    float nearR = clamp(0.2 * L, 1.0, 3.5);
-    keep = min(keep, smoothstep(nearR, nearR + 1.0, length(rel)));
+    // anything in the front part of the view, closer than ~45% of the way to
+    // the player, is in the way (a pulled-back camera sits among canopies)
+    float nearD = max(1.2, 0.45 * L);
+    keep = min(keep, smoothstep(nearD, nearD + 0.8, t));
     if (keep < 0.999 && keep < fadeBayer(gl_FragCoord.xy)) discard;
   }`;
 
 export function windMaterial(strength = 0.06, pivot = 0, opts = {}) {
   const m = new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.85, metalness: 0, side: opts.side ?? THREE.FrontSide });
-  const fade = !!opts.fade;
+  const fade = !!opts.fade, fadeR = opts.fadeR ?? 1.6; // fadeR: object's canopy radius
   m.onBeforeCompile = (sh) => {
     sh.uniforms.uTime = windUniforms.uTime;
     sh.uniforms.uWind = windUniforms.uWind;
@@ -223,7 +225,7 @@ export function windMaterial(strength = 0.06, pivot = 0, opts = {}) {
         .replace('#include <project_vertex>', `#include <project_vertex>${FADE_VERT_BODY}`);
       sh.fragmentShader = sh.fragmentShader
         .replace('#include <common>', `#include <common>\n${FADE_FRAG_HEAD}`)
-        .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>${FADE_FRAG_BODY}`);
+        .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>${fadeFragBody(fadeR)}`);
     }
     sh.vertexShader = sh.vertexShader
       .replace('#include <common>', `#include <common>\nuniform float uTime; uniform float uWind;`)
@@ -241,7 +243,7 @@ export function windMaterial(strength = 0.06, pivot = 0, opts = {}) {
           transformed.z += cos(uTime * 1.3 + ph) * amt * 0.6;
         }`);
   };
-  m.customProgramCacheKey = () => `wind${strength}_${pivot}_${fade ? 'f' : ''}`;
+  m.customProgramCacheKey = () => `wind${strength}_${pivot}_${fade ? 'f' + fadeR : ''}`;
   return m;
 }
 

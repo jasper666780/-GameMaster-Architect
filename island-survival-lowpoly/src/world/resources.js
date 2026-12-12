@@ -33,7 +33,7 @@ export class Resources {
 
     // ---------- Palms ----------
     this.palmGeos = [N.palmTree(11, 7.2), N.palmTree(12, 8.2), N.palmTree(13, 6.6)];
-    this.palmMat = windMaterial(0.0028, 1.5, { fade: true });
+    this.palmMat = windMaterial(0.0028, 1.5, { fade: true, fadeR: 3.4 });
     this.palms = [];
     const palmPos = [];
     // a guaranteed small grove near the spawn so the first goal is close

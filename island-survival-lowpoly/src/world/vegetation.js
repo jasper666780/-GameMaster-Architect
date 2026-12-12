@@ -61,7 +61,7 @@ export class Vegetation {
 
     // Jungle trees inland (solid: register colliders)
     const jt = [N.jungleTree(1), N.jungleTree(2), N.jungleTree(3)];
-    const jtMat = windMaterial(0.0035, 3.5, { fade: true });
+    const jtMat = windMaterial(0.0035, 3.5, { fade: true, fadeR: 4.6 });
     const jtItems = [[], [], []];
     for (const p of scatter(46, ['grass'], 4.0, (x, z) => T.getInland(x, z) > 0.92 && T.getHeight(x, z) < 13 && Math.hypot(x - T.spawn.x, z - T.spawn.z) > 22)) {
       const k = rng.int(0, 2);
@@ -85,7 +85,7 @@ export class Vegetation {
 
     // Bushes
     const bushGeos = [N.bush(1), N.bush(2, true), N.bush(3), N.bush(4, true)];
-    const bushMat = windMaterial(0.05, 0.2, { fade: true });
+    const bushMat = windMaterial(0.05, 0.2, { fade: true, fadeR: 1.4 });
     const bushItems = bushGeos.map(() => []);
     for (const p of scatter(150, ['grass'], 1.2, spawnClear)) {
       const k = rng.int(0, 3);

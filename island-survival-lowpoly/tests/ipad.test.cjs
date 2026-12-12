@@ -78,7 +78,9 @@ const { Checker } = require('./checker.cjs');
   const slot = await G(() => __game.inv.slots.findIndex(s => s && s.id === 'coconut'));
   await tapEl(`#hotbar .slot[data-i="${slot}"]`); await ff(0.2);
   C.ok('tapping a food slot eats it', await G(() => __game.stats.hunger === 7.5));
-  const sb = await page.locator(`#hotbar .slot[data-i="${slot}"]`).boundingBox();
+  const slotEl = page.locator(`#hotbar .slot[data-i="${slot}"]`);
+  await slotEl.waitFor({ state: 'visible', timeout: 10000 });
+  const sb = await slotEl.boundingBox();
   await touch('touchStart', [[sb.x + sb.width / 2, sb.y + sb.height / 2]]); await sleep(900); await touch('touchEnd', []);
   await frames(page, 1);
   C.ok('long-pressing a slot opens the backpack on that item', await G(() => __game.ui.modal === 'bag'));
@@ -96,8 +98,15 @@ const { Checker } = require('./checker.cjs');
 
   // tamed rabbit: find carrots + abandon confirmation
   await G(() => { const g = __game; g.inv.add('carrot', 3); const r = g.animals.list.find(a => a.species === 'rabbit' && !a.hidden && !a.dead); window.__r = r; r.state = 'idle'; r.timer = 20; r.speed = 0; g.player.spawnAt(r.pos.x, r.pos.z + 1.6, Math.PI); });
-  await ff(0.2); await tapEl('#actions .act'); await ff(0.7);
-  C.ok('tame button tames the rabbit', await G(() => __r.tamed));
+  await ff(0.2);
+  // press the Tame button, let the action bar update while the finger is down
+  // (as when an animal walks into range), then release: the tap must still count
+  const tb = await page.locator('#actions .act').first().boundingBox({ timeout: 5000 });
+  await touch('touchStart', [[tb.x + tb.width / 2, tb.y + tb.height / 2]]);
+  await G(() => { const ui = __game.ui; ui.setActions(__game.actionList.map(a => ({ ...a, label: a.label + ' ·' }))); });
+  await touch('touchEnd', []);
+  await ff(0.7);
+  C.ok('tame button tames the rabbit, even if the buttons update mid-tap', await G(() => __r.tamed));
   await ff(0.5);
   const labels = await page.locator('#actions .act').allTextContents();
   C.ok('rabbit within 5 m shows "Find carrots" and "Abandon"', labels.some(l => /Find carrots|寻找胡萝卜/.test(l)) && labels.some(l => /Abandon|放弃/.test(l)), labels.join('|'));

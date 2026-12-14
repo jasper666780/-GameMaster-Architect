@@ -1,8 +1,8 @@
 {
   "suite": "expansion",
-  "date": "2026-12-14T11:05:22.814Z",
-  "seconds": 95,
-  "passed": 32,
+  "date": "2026-12-14T11:30:32.571Z",
+  "seconds": 113,
+  "passed": 42,
   "failed": 0,
   "results": [
     {
@@ -151,7 +151,57 @@
       "detail": ""
     },
     {
-      "label": "save/load keeps settlers, the trade route, the pen, buildings, recipes and coins",
+      "label": "actions earn skill XP (gathering, farming, ranching, cooking, seafaring, trade)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "levelling a branch gives skill points",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "learning a perk from the Skills page makes chopping stronger",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "studying at the research desk gives research points and takes time",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "analysing a relic gives research points",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "the Forge is hidden until researched",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "researching the Forge unlocks it",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "the workbench repairs a worn copper axe",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "the iron sword needs a forge",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "the forge makes an iron sword",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "save/load keeps settlers, the trade route, the pen, buildings, recipes, coins, skills and research",
       "pass": true,
       "detail": ""
     },

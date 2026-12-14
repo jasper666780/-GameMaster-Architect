@@ -27,6 +27,7 @@ import { Discoveries } from './discoveries.js';
 import { Empire } from './empire.js';
 import { Modes } from './modes.js';
 import { Achievements } from './achievements.js';
+import { Wildlife } from './wildlife.js';
 import { Inventory, ITEMS, RECIPES, COOKING, POT_COST, WEAPON_ORDER, BIG_SLOTS, SLOT_COUNT, ARMOR_BLOCK } from './inventory.js';
 import { CACHE_REWARDS } from '../world/landmarks.js';
 import { FORAGE } from '../world/resources.js';
@@ -220,6 +221,7 @@ export class Game {
     this.addSystem(new Discoveries(this));
     this.addSystem(new Empire(this));
     this.addSystem(new Modes(this));
+    this.addSystem(new Wildlife(this));
     this.addSystem(new Achievements(this));
     // the first world was built before the systems existed
     for (const sy of this.systems) if (sy.onWorld) sy.onWorld(this.world);
@@ -2192,7 +2194,8 @@ export class Game {
         add('attack', `${t('attack')} ${t('dog')}`, { img: this.weaponIcon(), glyph: GLYPH.fist, run: () => this.attack(an) });
       } else if (an.species === 'dog') {
         if (an.hp < an.maxHp) add('heal', t('healDog'), { img: ICONS.cooked_meat, off: cooked < 1, offMsg: 'needCooked', run: () => this.healDog(an) });
-      } else add('attack', `${t('attack')} ${t(an.species)}`, { img: this.weaponIcon(), glyph: GLYPH.fist, run: () => this.attack(an) });
+      } else if (!(an.def.rare && !an.def.hostile)) add('attack', `${t('attack')} ${t(an.species)}`, { img: this.weaponIcon(), glyph: GLYPH.fist, run: () => this.attack(an) });
+      // (the golden hare and the Elder Ram are met, not hunted: see wildlife.js)
     }
     // tamed rabbit commands (within 5 m)
     const rab = this.animals.tamedRabbit;

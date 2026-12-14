@@ -1,8 +1,8 @@
 {
   "suite": "expansion",
-  "date": "2026-12-14T18:28:27.387Z",
-  "seconds": 223,
-  "passed": 84,
+  "date": "2026-12-14T19:07:33.826Z",
+  "seconds": 244,
+  "passed": 89,
   "failed": 0,
   "results": [
     {
@@ -376,6 +376,31 @@
       "detail": ""
     },
     {
+      "label": "the home goats live in herds, each herd with a ram",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "swimming in deep water brings a shark",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "…a spear strike as it charges drives it off",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "a rare day: a whale breaches offshore (Rare wildlife collection)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "field notes record the animals met",
+      "pass": true,
+      "detail": ""
+    },
+    {
       "label": "normal mode: no challenge rules changed anything",
       "pass": true,
       "detail": ""
@@ -396,7 +421,7 @@
       "detail": ""
     },
     {
-      "label": "save/load keeps settlers, the trade route, the pen, buildings, recipes, coins, skills, research, puzzles, bosses, maps, the company, achievements and the mode",
+      "label": "save/load keeps settlers, the trade route, the pen, buildings, recipes, coins, skills, research, puzzles, bosses, maps, the company, achievements, the mode and field notes",
       "pass": true,
       "detail": ""
     },

@@ -9,7 +9,7 @@ same simulation step as a normal frame.
 |---|---|---|---|---|---|
 | desktop | Desktop 1280×800, keyboard + mouse | 78 | 0 | 7 min | 2026-12-14 |
 | ipad | iPad Pro 11" landscape emulation, multi-touch (CDP touch events) | 28 | 0 | 3 min | 2026-12-14 |
-| expansion | Desktop 1280×800, the expansion systems end to end | 84 | 0 | 4 min | 2026-12-14 |
+| expansion | Desktop 1280×800, the expansion systems end to end | 89 | 0 | 4 min | 2026-12-14 |
 
 ## Desktop — 78/78
 
@@ -123,7 +123,7 @@ same simulation step as a normal frame.
 - ✅ jump button jumps
 - ✅ no console errors
 
-## Expansion — 84/84
+## Expansion — 89/89
 
 - ✅ structures placed on the home island
 - ✅ a farm plot offers planting when you carry seeds
@@ -199,11 +199,16 @@ same simulation step as a normal frame.
 - ✅ the cargo ship sails for the outpost
 - ✅ …and unloads its cargo into the settlement stockpile
 - ✅ the Botanical Garden is finished: crops grow 20% faster
+- ✅ the home goats live in herds, each herd with a ram
+- ✅ swimming in deep water brings a shark
+- ✅ …a spear strike as it charges drives it off
+- ✅ a rare day: a whale breaches offshore (Rare wildlife collection)
+- ✅ field notes record the animals met
 - ✅ normal mode: no challenge rules changed anything
 - ✅ achievements were earned along the way
 - ✅ collections filled from play: scorpions, places
 - ✅ the Achievements tab lists achievements and collections
-- ✅ save/load keeps settlers, the trade route, the pen, buildings, recipes, coins, skills, research, puzzles, bosses, maps, the company, achievements and the mode
+- ✅ save/load keeps settlers, the trade route, the pen, buildings, recipes, coins, skills, research, puzzles, bosses, maps, the company, achievements, the mode and field notes
 - ✅ settlers are back on the island after loading
 - ✅ the Challenges menu offers seven challenges
 - ✅ One Island: sailing away is refused, the goal is on the HUD

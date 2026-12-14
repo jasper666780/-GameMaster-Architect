@@ -3,7 +3,7 @@
 // settler work, the stockpile), diving, skills, research, bosses, the
 // Tide-keeper puzzles, the Gate and the ending, regional night predators and
 // the archipelago company (headquarters, cargo ship, outpost, grand project),
-// achievements and collections — all in one save that is then reloaded — and
+// achievements and collections, the wildlife (herds, a shark, a whale) — all in one save that is then reloaded — and
 // a challenge game in a second slot. Run: node tests/expansion.test.cjs (after building dist/).
 const { launch, frames, sleep } = require('./harness.cjs');
 const { Checker } = require('./checker.cjs');
@@ -284,6 +284,24 @@ const { Checker } = require('./checker.cjs');
   await G(() => { const g = __game; g.inv.slots.fill(null); g.inv.changed(); for (const [id, n] of Object.entries({ glass: 12, plank: 20, compost: 15, herb: 10 })) g.inv.add(id, n); for (const id of ['glass', 'plank', 'compost', 'herb']) g.empire.contribute('garden', id, 'inv'); });
   C.ok('the Botanical Garden is finished: crops grow 20% faster', await G(() => !!__game.empire.done.garden && Math.abs(__game.empire.mul('grow') - 1.2) < 1e-9));
 
+  // ---- the wildlife ecosystem: herds with a ram, a shark in deep water, a whale, field notes
+  const herds = await G(() => { const gs = __game.animals.list.filter(a => a.species === 'goat'); return { n: gs.length, rams: gs.filter(a => a.ram).length, homes: gs.every(a => a.home) }; });
+  C.ok('the home goats live in herds, each herd with a ram', herds.n >= 3 && herds.rams >= 1 && herds.homes, JSON.stringify(herds));
+  const deepAt = await G(() => { const g = __game, w = g.world; g.world.sky.hour = 10; for (let r = 60; r < 92; r += 2) for (let k = 0; k < 24; k++) { const a = k / 24 * 6.28, x = Math.cos(a) * r, z = Math.sin(a) * r; if (w.getHeight(x, z) < -4 && w.getHeight(Math.cos(a) * (r + 8), Math.sin(a) * (r + 8)) < -4) { g.player.spawnAt(x, z, 0); g.player.state = 'play'; return true; } } return false; });
+  await ff(1);
+  await G(() => { const W = __game.wildlife; W.sharkCd = 0; W.deepT = 30; });
+  await ff(0.5);
+  C.ok('swimming in deep water brings a shark', deepAt && await G(() => !!__game.wildlife.shark && __game.player.swimming));
+  const shark = await G(() => { const g = __game, S = g.wildlife.shark, P = g.player.pos; g.inv.slots.fill(null); g.inv.changed(); g.inv.add('spear', 1); S.x = P.x + 2; S.z = P.z; S.st = 'charge'; S.t = 0; g.updateActions(); const a = g.actionList.find(a => a.id === 'sharkHit'); if (!a) return 'no action'; a.run(); return { st: S.st, hp: S.hp }; });
+  C.ok('…a spear strike as it charges drives it off', shark.st === 'flee' && shark.hp < 3, JSON.stringify(shark));
+  await G(() => { const g = __game, P = g.spawnPoint; g.player.spawnAt(P.x, P.z, 0); g.player.state = 'play'; });
+  await ff(7);
+  await G(() => { const g = __game, W = g.wildlife; W.roll('whale'); g.world.sky.hour = W.enc.at + 0.01; });
+  let whale = false;
+  for (let i = 0; i < 10 && !whale; i++) { await ff(1); whale = await G(() => !!__game.achievements.col.wild.whale); }
+  C.ok('a rare day: a whale breaches offshore (Rare wildlife collection)', whale);
+  C.ok('field notes record the animals met', await G(() => ['rabbit', 'scorpion', 'shark', 'whale'].every(k => __game.wildlife.seen[k])), await G(() => JSON.stringify(__game.wildlife.seen)));
+
   // ---- achievements and collections followed the whole adventure (normal mode)
   await ff(2.5);
   const ach = await G(() => { const A = __game.achievements; return { got: Object.keys(A.got), beasts: A.col.beasts, places: Object.keys(A.col.places), mode: __game.modes.id, mul: ['hunger', 'thirst', 'danger', 'hurt', 'price', 'sell'].map(k => __game.modes.mul(k)) }; });
@@ -291,18 +309,18 @@ const { Checker } = require('./checker.cjs');
   C.ok('achievements were earned along the way', ['first_night', 'sailor', 'city_lights', 'first_settler', 'warden_slayer', 'riddle_solver', 'heart', 'tycoon'].every(id => ach.got.includes(id)), JSON.stringify(ach.got));
   C.ok('collections filled from play: scorpions, places', !!ach.beasts.scorpion && ['home', 'city', 'desert'].every(p => ach.places.includes(p)), JSON.stringify(ach));
   await G(() => { __game.ui.closeModal(); __game.journal.open('achievements'); }); await sleep(200);
-  C.ok('the Achievements tab lists achievements and collections', await G(() => /Achievements \d+\/33/.test(document.querySelector('#journal').textContent) && document.querySelectorAll('#journal .ach').length === 33 && document.querySelectorAll('#journal .cent').length > 40));
+  C.ok('the Achievements tab lists achievements and collections', await G(() => /Achievements \d+\/36/.test(document.querySelector('#journal').textContent) && document.querySelectorAll('#journal .ach').length === 36 && document.querySelectorAll('#journal .cent').length > 40));
   await G(() => __game.ui.closeModal());
 
   // ---- save and reload
   await G(() => { const g = __game, P = g.spawnPoint; g.player.spawnAt(P.x, P.z, 0); }); await ff(0.5);
-  const snap = await G(() => ({ settlers: __game.settlement.list.map(s => s.id + ':' + s.job), route: __game.settlement.route, pen: __game.structures.list.find(s => s.kind === 'pen').data.animals.length, kinds: __game.structures.list.map(s => s.kind), known: __game.cooking.isKnown('omelette'), coins: __game.coins, skills: __game.skills.serialize(), research: __game.research.serialize(), anc: __game.ancients.serialize(), boss: __game.bosses.defeated, disc: __game.discoveries.serialize(), emp: __game.empire.serialize(), ach: __game.achievements.serialize(), mode: __game.modes.serialize() }));
+  const snap = await G(() => ({ settlers: __game.settlement.list.map(s => s.id + ':' + s.job), route: __game.settlement.route, pen: __game.structures.list.find(s => s.kind === 'pen').data.animals.length, kinds: __game.structures.list.map(s => s.kind), known: __game.cooking.isKnown('omelette'), coins: __game.coins, skills: __game.skills.serialize(), research: __game.research.serialize(), anc: __game.ancients.serialize(), boss: __game.bosses.defeated, disc: __game.discoveries.serialize(), emp: __game.empire.serialize(), ach: __game.achievements.serialize(), mode: __game.modes.serialize(), wild: __game.wildlife.serialize() }));
   await G(() => __game.saveGame(false, true));
   await page.reload();
   await page.waitForFunction(() => window.__game && window.__game.state === 'title', null, { timeout: 90000 });
   await page.click('#t-cont'); await sleep(1500); await ff(0.5);
-  const snap2 = await G(() => ({ settlers: __game.settlement.list.map(s => s.id + ':' + s.job), route: __game.settlement.route, pen: __game.structures.list.find(s => s.kind === 'pen').data.animals.length, kinds: __game.structures.list.map(s => s.kind), known: __game.cooking.isKnown('omelette'), coins: __game.coins, skills: __game.skills.serialize(), research: __game.research.serialize(), anc: __game.ancients.serialize(), boss: __game.bosses.defeated, disc: __game.discoveries.serialize(), emp: __game.empire.serialize(), ach: __game.achievements.serialize(), mode: __game.modes.serialize() }));
-  C.eq('save/load keeps settlers, the trade route, the pen, buildings, recipes, coins, skills, research, puzzles, bosses, maps, the company, achievements and the mode', snap2, snap);
+  const snap2 = await G(() => ({ settlers: __game.settlement.list.map(s => s.id + ':' + s.job), route: __game.settlement.route, pen: __game.structures.list.find(s => s.kind === 'pen').data.animals.length, kinds: __game.structures.list.map(s => s.kind), known: __game.cooking.isKnown('omelette'), coins: __game.coins, skills: __game.skills.serialize(), research: __game.research.serialize(), anc: __game.ancients.serialize(), boss: __game.bosses.defeated, disc: __game.discoveries.serialize(), emp: __game.empire.serialize(), ach: __game.achievements.serialize(), mode: __game.modes.serialize(), wild: __game.wildlife.serialize() }));
+  C.eq('save/load keeps settlers, the trade route, the pen, buildings, recipes, coins, skills, research, puzzles, bosses, maps, the company, achievements, the mode and field notes', snap2, snap);
   C.ok('settlers are back on the island after loading', await G(() => __game.people.npcs.some(n => n.id === 'bram' && n.kind === 'settler')));
 
   // ---- a challenge in another slot leaves this game alone

@@ -1,27 +1,37 @@
 // Animal AI, implementing the design document rules for wolves, boars, dogs,
-// goats and rabbits (including rabbit taming and carrot finding).
+// goats and rabbits (including rabbit taming and carrot finding), and the
+// wildlife ecosystem: animals get hungry and thirsty and go to graze or drink,
+// goats live in herds that bed down at noon and at night with a ram on guard,
+// prey runs from predators, dogs chase rabbits, night predators hunt goats and
+// rabbits and stop to feed, and smaller hunters keep clear of bigger ones.
 import * as THREE from 'three';
 import { wolfModel, boarModel, dogModel, goatModel, rabbitModel, RABBIT_COLORS } from '../models/animals.js';
 import { clamp, damp, dampAngle, angleDiff, RNG } from '../core/math.js';
 import { FIRE_FEAR_RADIUS } from './buildings.js';
 import { REGIONAL_MODELS } from '../models/bosses.js';
+import { RARE_LAND_MODELS } from '../models/wildlife.js';
 import { addStrings } from '../ui/i18n.js';
 
 export const SPECIES = {
-  wolf: { hp: 1, walk: 2.0, run: 6.0, radius: 0.42, hostile: true, bite: 0.5, biteCd: 1.3, meat: true, aggro: 17, gait: 2.3, style: 'stalk', flee: 0.5, snd: ['howl', 'growl', 'whimper'] },
+  wolf: { hp: 1, walk: 2.0, run: 6.0, radius: 0.42, hostile: true, bite: 0.5, biteCd: 1.3, meat: true, aggro: 17, gait: 2.3, style: 'stalk', flee: 0.5, snd: ['howl', 'growl', 'whimper'], hunts: ['goat', 'rabbit'] },
   boar: { hp: 2, walk: 1.8, run: 5.4, radius: 0.5, hostile: true, bite: 0.5, biteCd: 1.3, meat: true, aggro: 15, gait: 3.0, style: 'charge', snd: ['snort', 'snort', 'whimper'] }, // = wolf + 1 heart
   // regional night predators of the wild islands. style: stalk = circles and
   // lunges like a wolf, charge = telegraphs and charges like a boar.
-  panther: { hp: 2, walk: 2.2, run: 6.6, radius: 0.45, hostile: true, bite: 0.5, biteCd: 1.2, meat: true, aggro: 18, gait: 2.4, style: 'stalk', flee: 0.4, snd: ['growl', 'growl', 'whimper'], loot: [['hide', 0.6], ['bone', 0.4]], region: 'jungle' },
-  croc: { hp: 3, walk: 1.2, run: 4.6, radius: 0.55, hostile: true, bite: 0.75, biteCd: 1.6, meat: true, aggro: 12, gait: 3.2, style: 'charge', charge: 7.0, snd: ['snort', 'growl', 'whimper'], loot: [['hide', 0.8], ['bone', 0.5]], region: 'swamp' },
+  panther: { hp: 2, walk: 2.2, run: 6.6, radius: 0.45, hostile: true, bite: 0.5, biteCd: 1.2, meat: true, aggro: 18, gait: 2.4, style: 'stalk', flee: 0.4, snd: ['growl', 'growl', 'whimper'], loot: [['hide', 0.6], ['bone', 0.4]], region: 'jungle', hunts: ['goat', 'rabbit'] },
+  croc: { hp: 3, walk: 1.2, run: 4.6, radius: 0.55, hostile: true, bite: 0.75, biteCd: 1.6, meat: true, aggro: 12, gait: 3.2, style: 'charge', charge: 7.0, snd: ['snort', 'growl', 'whimper'], loot: [['hide', 0.8], ['bone', 0.5]], region: 'swamp', hunts: ['goat'] },
   scorpion: { hp: 1.5, walk: 1.6, run: 5.2, radius: 0.42, hostile: true, bite: 0.5, biteCd: 1.4, aggro: 14, gait: 3.6, style: 'stalk', venom: 20, snd: ['snort', 'snort', 'poof'], loot: [['bone', 0.6], ['gold', 0.15]], region: 'desert' },
-  bear: { hp: 4, walk: 1.6, run: 5.6, radius: 0.6, hostile: true, bite: 1, biteCd: 1.6, meat: 2, aggro: 15, gait: 2.4, style: 'charge', charge: 7.6, snd: ['snort', 'growl', 'whimper'], loot: [['hide', 1], ['hide', 0.6], ['bone', 0.5]], region: 'frozen' },
-  lizard: { hp: 1.5, walk: 2.0, run: 6.2, radius: 0.38, hostile: true, bite: 0.5, biteCd: 1.2, meat: true, aggro: 16, gait: 4.0, style: 'stalk', flee: 0.34, snd: ['snort', 'snort', 'poof'], loot: [['sulfur', 0.5], ['obsidian', 0.15]], region: 'volcanic' },
+  bear: { hp: 4, walk: 1.6, run: 5.6, radius: 0.6, hostile: true, bite: 1, biteCd: 1.6, meat: 2, aggro: 15, gait: 2.4, style: 'charge', charge: 7.6, snd: ['snort', 'growl', 'whimper'], loot: [['hide', 1], ['hide', 0.6], ['bone', 0.5]], region: 'frozen', hunts: ['goat', 'rabbit'] },
+  lizard: { hp: 1.5, walk: 2.0, run: 6.2, radius: 0.38, hostile: true, bite: 0.5, biteCd: 1.2, meat: true, aggro: 16, gait: 4.0, style: 'stalk', flee: 0.34, snd: ['snort', 'snort', 'poof'], loot: [['sulfur', 0.5], ['obsidian', 0.15]], region: 'volcanic', hunts: ['rabbit', 'goat'] },
   sentinel: { hp: 3, walk: 1.4, run: 4.4, radius: 0.5, hostile: true, bite: 0.75, biteCd: 1.6, aggro: 16, gait: 2.6, style: 'charge', charge: 6.8, snd: ['hover', 'stone', 'rockBreak'], loot: [['stone', 1], ['stone', 0.7], ['ancient_coin', 0.35], ['relic', 0.06]], region: 'ancient' },
   dog: { hp: 2, walk: 1.9, run: 6.6, radius: 0.32, gait: 3.4 },
   goat: { hp: 2, walk: 1.2, run: 4.4, radius: 0.4, meat: true, gait: 2.8 },
   rabbit: { hp: 0.5, walk: 1.3, run: 3.6, radius: 0.2, gait: 4.0 }, // not fast: can be chased
+  // rare animals (see wildlife.js): variants of the island animals
+  golden_hare: { hp: 0.5, walk: 1.5, run: 5.6, radius: 0.2, gait: 4.0, base: 'rabbit', rare: true },
+  elder_ram: { hp: 4, walk: 0.9, run: 3.6, radius: 0.55, gait: 2.2, base: 'goat', rare: true, size: 1.4 },
+  ghost_wolf: { hp: 3, walk: 2.2, run: 6.8, radius: 0.45, hostile: true, bite: 0.5, biteCd: 1.1, meat: true, aggro: 20, gait: 2.3, style: 'stalk', flee: 0.34, base: 'wolf', rare: true, size: 1.12, snd: ['howl', 'growl', 'whimper'], loot: [['hide', 1], ['hide', 0.8], ['pearl', 0.6], ['crystal', 0.4]], hunts: ['goat', 'rabbit'] },
 };
+const isRunning = p => Math.hypot(p.vel.x, p.vel.z) > 4.4;
 export const RABBIT_SEARCH_RANGE = 50;
 export const RABBIT_ICON_RANGE = 20;
 export const RABBIT_BUTTON_RANGE = 5;
@@ -65,7 +75,8 @@ export class Animal {
     this.species = species;
     this.def = SPECIES[species];
     this.color = opts.color ?? (species === 'rabbit' ? RABBIT_COLORS[Math.floor(Math.random() * 3)] : null);
-    this.m = species === 'wolf' ? wolfModel() : species === 'boar' ? boarModel() : species === 'dog' ? dogModel()
+    this.base = this.def.base || species;
+    this.m = RARE_LAND_MODELS[species] ? RARE_LAND_MODELS[species]() : species === 'wolf' ? wolfModel() : species === 'boar' ? boarModel() : species === 'dog' ? dogModel()
       : species === 'goat' ? goatModel() : REGIONAL_MODELS[species] ? REGIONAL_MODELS[species]() : rabbitModel(this.color);
     this.obj = this.m.root;
     this.obj.userData.animal = this;
@@ -101,6 +112,13 @@ export class Animal {
     this.detourT = 0; this.detourDir = 1;
     this.lastPos = this.pos.clone();
     this.t = Math.random() * 10;
+    // ecosystem: hunger and thirst (1 = full), the herd's home ground, the ram
+    this.food = 0.45 + Math.random() * 0.55;
+    this.water = 0.4 + Math.random() * 0.6;
+    this.home = opts.home ? { x: opts.home.x, z: opts.home.z } : { x, z };
+    this.ram = !!opts.ram;
+    this.size = (this.def.size || 1) * (this.ram ? 1.15 : 1);
+    this.act = null; this.actT = 0; this.goal = null; this.goalT = 0;
     if (species === 'rabbit') {
       this.icon = new THREE.Sprite(new THREE.SpriteMaterial({ map: carrotIconTexture(), depthTest: false, sizeAttenuation: false, transparent: true }));
       this.icon.scale.set(0.07, 0.07, 1);
@@ -196,7 +214,9 @@ export class Animal {
       this.stop(dt);
       this.timer -= dt;
       if (this.timer <= 0) {
-        const p = this.randomLandPoint(this.pos.x, this.pos.z, 12);
+        // goats graze around their herd's home ground; others roam freely
+        const herd = this.base === 'goat' && !this.def.rare;
+        const p = herd ? this.randomLandPoint(this.home.x, this.home.z, 9) : this.randomLandPoint(this.pos.x, this.pos.z, 12);
         if (p) { this.target = p; this.state = 'walk'; this.timer = 10; }
         else this.timer = 1;
       }
@@ -212,6 +232,8 @@ export class Animal {
   // ---- damage ----
   takeDamage(amount, from) {
     if (this.dead) return;
+    // a predator busy feeding is caught off guard: the first blow lands twice as hard
+    if (this.feedT > 0 && from) { amount = +(amount * 2).toFixed(3); this.feedT = 0; this.sys.game.toast('caughtFeeding', null, 'good'); }
     this.hp = Math.max(0, +(this.hp - amount).toFixed(3));
     this.hitT = 0.25;
     const g = this.sys.game;
@@ -223,7 +245,8 @@ export class Animal {
       const dx = this.pos.x - from.x, dz = this.pos.z - from.z, d = Math.hypot(dx, dz) || 1;
       this.pos.x += dx / d * 0.35; this.pos.z += dz / d * 0.35;
     }
-    if (this.species === 'goat') { this.angryT = 20; g.toast('goatAngry'); }
+    if (this.def.rare && !this.def.hostile) { this.leaving = true; this.sys.game.emit('rareFled', this.species); }
+    else if (this.species === 'goat') { this.angryT = 20; g.toast('goatAngry'); this.sys.alarm(this, from); }
     else if (this.species === 'rabbit' || (this.species === 'dog' && !this.tamed)) { this.fleeFrom = from ? { x: from.x, z: from.z } : null; this.state = 'flee'; this.timer = 6; }
     else if (this.def.hostile) {
       this.attackTarget = 'player';
@@ -250,14 +273,14 @@ export class Animal {
       const k = clamp(this.deadT / 0.5, 0, 1);
       this.obj.rotation.z = k * Math.PI / 2;
       this.obj.position.y = this.pos.y + k * 0.05;
-      if (this.deadT > 2.2) { const s = Math.max(0.001, 1 - (this.deadT - 2.2) / 0.5); this.obj.scale.setScalar(s); }
+      if (this.deadT > 2.2) { const s = Math.max(0.001, 1 - (this.deadT - 2.2) / 0.5); this.obj.scale.setScalar(s * this.size); }
       return this.deadT > 2.7;
     }
     // fade in/out (day-only animals at night, hostiles leaving at dawn)
     const want = this.hidden ? 0 : 1;
     this.fade = damp(this.fade, want, 4, dt);
     this.obj.visible = this.fade > 0.02 && this.dist2To(player.pos) < 120 * 120;
-    this.obj.scale.setScalar(Math.max(0.001, this.fade));
+    this.obj.scale.setScalar(Math.max(0.001, this.fade) * this.size);
     if (this.hidden && this.fade < 0.03) return false;
 
     if (this.biteT > 0) this.biteT -= dt;
@@ -274,8 +297,25 @@ export class Animal {
     return false;
   }
 
+  flee(from, sec) { this.fleeFrom = { x: from.x, z: from.z }; this.state = 'flee'; this.timer = sec; this.act = null; this.goal = null; this.guard = null; }
+
+  // hunger and thirst fall over game time (one in-game hour = 20 s)
+  needsTick(dt) {
+    this.food = Math.max(0, this.food - dt * (this.base === 'rabbit' ? 0.02 : 0.014));
+    this.water = Math.max(0, this.water - dt * 0.008);
+  }
+
   updateWild(dt) {
     const g = this.sys.game, p = g.player.pos;
+    this.needsTick(dt);
+    if (this.leaving) {
+      // a rare animal that was startled (or has had its moment) slips away
+      this.act = null;
+      this.moveAway(p.x, p.z, this.def.run, dt);
+      this.leaveT = (this.leaveT || 0) + dt;
+      if (this.leaveT > 1.8) this.hidden = true;
+      return;
+    }
     if (this.state === 'flee' && this.fleeFrom) {
       this.timer -= dt;
       this.moveAway(this.fleeFrom.x, this.fleeFrom.z, this.def.run, dt);
@@ -283,6 +323,7 @@ export class Animal {
       return;
     }
     if (this.species === 'goat' && this.angryT > 0 && g.player.alive) {
+      this.act = null;
       const d2 = this.dist2To(p);
       if (d2 > 22 * 22) { this.angryT = 0; return; }
       if (this.moveToward(p.x, p.z, this.def.run, dt, 1.25)) {
@@ -290,12 +331,129 @@ export class Animal {
       }
       return;
     }
-    this.wander(dt);
+    // danger: prey runs from predators (and rabbits from a dog giving chase); the herd follows
+    this.senseT = (this.senseT ?? Math.random() * 0.3) - dt;
+    if (this.senseT <= 0) {
+      this.senseT = 0.3;
+      const th = this.sys.threatFor(this);
+      if (th) { this.flee(th.pos, 3.5); this.sys.alarm(this, th.pos); return; }
+      // the golden hare bolts if you come running
+      if (this.species === 'golden_hare' && this.dist2To(p) < 8 * 8 && isRunning(g.player)) { this.leaving = true; g.emit('rareFled', this.species); return; }
+    }
+    if (this.def.rare) { this.rareIdle(dt); return; }
+    if (this.ram && this.guardHerd(dt)) return;
+    this.ecology(dt);
     // idle sounds
-    if (Math.random() < dt * 0.05 && this.dist2To(p) < 20 * 20) {
+    if (Math.random() < dt * 0.05 && this.dist2To(p) < 20 * 20 && this.act !== 'sleep') {
       if (this.species === 'goat') g.audio.play('goat', { at: this.pos });
       else if (this.species === 'dog') { g.audio.play('bark', { at: this.pos }); this.barkT = 0.35; }
     }
+  }
+
+  // rare animals keep to their spot, nibbling and looking about
+  rareIdle(dt) {
+    const d = Math.hypot(this.home.x - this.pos.x, this.home.z - this.pos.z);
+    if (d > 7) { this.act = null; this.moveToward(this.home.x, this.home.z, this.def.walk, dt, 1); return; }
+    if (this.act === 'graze') { this.stop(dt); if ((this.actT -= dt) <= 0) { this.act = null; this.state = 'idle'; this.timer = 1 + Math.random() * 2; } return; }
+    if (this.state !== 'walk' && Math.random() < dt * 0.25) { this.act = 'graze'; this.actT = 2 + Math.random() * 3; return; }
+    this.wander(dt, 0.7);
+  }
+
+  // daily life: rest and sleep, drink, graze, chase, wander near home
+  ecology(dt) {
+    const g = this.sys.game, sky = g.world.sky, h = sky.hour, night = sky.isNight;
+    // a goat herd beds down together on its home ground at night and in the midday heat
+    if (this.base === 'goat' && (night || (h >= 12 && h < 14))) {
+      const slot = (this.slot ?? (this.slot = Math.random() * 6.28));
+      const tx = this.home.x + Math.cos(slot) * 1.6, tz = this.home.z + Math.sin(slot) * 1.6;
+      if (this.act !== 'rest' && this.act !== 'sleep') {
+        if (!this.moveToward(tx, tz, this.def.walk * 1.4, dt, 0.7)) { this.act = 'home'; this.homeT = (this.homeT || 0) + dt; if (this.homeT < 45) return; }
+        this.homeT = 0;
+      }
+      this.stop(dt);
+      this.act = night ? 'sleep' : 'rest';
+      return;
+    }
+    if (this.act === 'rest' || this.act === 'sleep' || this.act === 'home') { this.act = null; this.state = 'idle'; this.timer = 0.5 + Math.random() * 2; }
+    // busy eating, drinking or sniffing about
+    if (this.act === 'graze' || this.act === 'drink' || this.act === 'sniff') {
+      this.stop(dt);
+      if (this.act === 'drink' && this.goal) this.yaw = dampAngle(this.yaw, Math.atan2(this.goal.wx - this.pos.x, this.goal.wz - this.pos.z), 5, dt);
+      if ((this.actT -= dt) <= 0) {
+        if (this.act === 'drink') this.water = 1; else this.food = 1;
+        this.act = null; this.goal = null; this.state = 'idle'; this.timer = 1 + Math.random() * 3;
+      }
+      return;
+    }
+    // thirsty: walk to the nearest spring or the water's edge and drink
+    if (this.water < 0.3) {
+      if (!this.goal || this.goal.kind !== 'water') { this.goal = this.sys.waterPoint(this.pos); this.goalT = 30; }
+      if (!this.goal) { this.water = 1; return; }
+      this.act = 'toWater';
+      this.goalT -= dt;
+      if (this.moveToward(this.goal.x, this.goal.z, this.def.walk * 1.3, dt, 0.9) || this.goalT <= 0) { this.act = 'drink'; this.actT = 4 + Math.random() * 2; }
+      return;
+    }
+    // hungry
+    if (this.food < 0.35) {
+      if (this.base === 'dog') {
+        // dogs run down a rabbit for fun (they never catch one), then nose about for scraps
+        if (this.chase && !this.chase.dead && !this.chase.hidden && (this.chaseT -= dt) > 0) {
+          this.act = 'chase';
+          this.moveToward(this.chase.pos.x, this.chase.pos.z, this.def.run * 0.85, dt, 0.8);
+          return;
+        }
+        if (this.chase) { this.chase = null; this.act = 'sniff'; this.actT = 4; return; }
+        const r = night ? null : this.sys.nearestAnimal(this.pos, 14, a => a.species === 'rabbit' && !a.tamed);
+        if (r) { this.chase = r; this.chaseT = 5; this.sys.game.audio.play('bark', { at: this.pos }); this.barkT = 0.35; return; }
+        this.act = 'sniff'; this.actT = 4;
+        return;
+      }
+      // goats and rabbits graze where there is grass, or go looking for some
+      const zone = this.sys.world.terrain.zone(this.pos.x, this.pos.z);
+      this.searchT = (this.searchT || 0) + dt;
+      if (zone === 'grass' || this.searchT > 8) { this.act = 'graze'; this.actT = 5 + Math.random() * 4; this.searchT = 0; this.goal = null; return; }
+      if (!this.goal || this.goal.kind !== 'grass') this.goal = this.sys.grassPoint(this.pos);
+      if (this.goal) { this.act = 'toFood'; this.moveToward(this.goal.x, this.goal.z, this.def.walk, dt, 0.8); return; }
+    }
+    this.act = null;
+    // goats drift back towards their home ground
+    if (this.base === 'goat' && this.state !== 'walk' && Math.hypot(this.home.x - this.pos.x, this.home.z - this.pos.z) > 16) {
+      this.target = { x: this.home.x + (Math.random() - 0.5) * 8, z: this.home.z + (Math.random() - 0.5) * 8 }; this.state = 'walk'; this.timer = 12;
+    }
+    this.wander(dt);
+  }
+
+  // the ram guards its resting herd: it stamps a warning, then butts once if you stay
+  guardHerd(dt) {
+    const g = this.sys.game, p = g.player.pos;
+    if (this.angryT > 0) return false;
+    if (this.calmT > 0) { this.calmT -= dt; if (!this.guard) return false; }
+    if (!this.guard && this.act !== 'rest' && this.act !== 'sleep') return false;
+    const d = Math.sqrt(this.dist2To(p));
+    if (!this.guard) {
+      if (d > 5 || !g.player.alive || g.isPlayerSafe() || g.player.state !== 'play') return false;
+      this.guard = 'warn'; this.guardT = 2.4; this.act = 'stomp';
+      g.audio.play('goat', { at: this.pos });
+      g.toast('ramWarn');
+      g.emit('ramWarn');
+    }
+    if (d > 7.5 || !g.player.alive) { this.guard = null; this.act = null; this.calmT = 5; return false; }
+    this.guardT -= dt;
+    if (this.guard === 'warn') {
+      this.stop(dt);
+      this.act = 'stomp';
+      this.yaw = dampAngle(this.yaw, Math.atan2(p.x - this.pos.x, p.z - this.pos.z), 6, dt);
+      if (this.guardT <= 0) { if (d < 3.6) { this.guard = 'butt'; this.guardT = 1.4; } else { this.guard = null; this.act = null; this.calmT = 8; } }
+      return true;
+    }
+    // butt
+    this.act = null;
+    if (this.moveToward(p.x, p.z, this.def.run, dt, this.def.radius + 0.7)) {
+      if (!g.isPlayerSafe()) { g.damagePlayer(0.25, this); g.knockPlayer(this.pos, 5); }
+      this.lunge = 0.3; this.guard = null; this.calmT = 30;
+    } else if (this.guardT <= 0) { this.guard = null; this.calmT = 10; }
+    return true;
   }
 
   updateHostile(dt) {
@@ -329,7 +487,9 @@ export class Animal {
       if (dd < 9 * 9 && (dog.attackTarget === this || dd < this.dist2To(p))) { target = dog.pos; isDog = true; }
     }
     const pd2 = this.dist2To(p);
-    if (!target && player.alive && pd2 < this.def.aggro ** 2) target = p;
+    // a predator feeding on a kill only looks up if you come very close
+    const aggro = this.feedT > 0 ? 4 : this.def.aggro;
+    if (!target && player.alive && pd2 < aggro ** 2) target = p;
     if (!target && this.attackTarget === 'player' && pd2 < (this.def.aggro * 1.6) ** 2 && player.alive) target = p;
 
     if (target && !isDog && g.isPlayerInHouse()) {
@@ -343,14 +503,54 @@ export class Animal {
     }
     if (!target) {
       this.atk = 'approach';
+      // smaller hunters keep clear of bigger ones (wolves give a bear room)
+      const big = this.sys.biggerPredatorNear(this, 8);
+      if (big) { this.act = null; this.moveAway(big.pos.x, big.pos.z, this.def.walk * 1.6, dt); return; }
+      if (this.hunt(dt)) return;
+      this.act = null;
       this.wander(dt, 1.2);
       if (Math.random() < dt * 0.02) g.audio.play(this.def.snd ? this.def.snd[0] : 'snort', { at: this.pos });
       return;
     }
+    this.act = null; this.feedT = 0; this.prey = null;
     if (!this.growlT || this.growlT < 0) { this.growlT = 4 + Math.random() * 4; g.audio.play(this.def.snd ? this.def.snd[1] : 'snort', { at: this.pos }); }
     this.growlT -= dt;
     if (this.def.style === 'charge') this.boarAttack(dt, target, isDog, dog);
     else this.wolfAttack(dt, target, isDog, dog);
+  }
+
+  // Night predators hunt goats and rabbits when you are not about. A chase is
+  // given up after a few seconds; a kill is eaten on the spot (no meat for you)
+  // and the predator is fed for the night.
+  hunt(dt) {
+    const H = this.def.hunts;
+    if (!H) return false;
+    if (this.feedT > 0) {
+      this.feedT -= dt; this.act = 'feed'; this.stop(dt);
+      if (this.feedT <= 0) this.act = null;
+      return true;
+    }
+    if (this.full) return false;
+    if (this.prey && (this.prey.dead || this.prey.hidden || this.huntT <= 0)) { this.prey = null; this.huntCd = 15; }
+    if (!this.prey) {
+      this.huntCd = (this.huntCd || 0) - dt;
+      this.scanT = (this.scanT || 0) - dt;
+      if (this.huntCd > 0 || this.scanT > 0) return false;
+      this.scanT = 1;
+      const q = this.sys.nearestAnimal(this.pos, 24, a => H.includes(a.base) && !a.tamed && !a.def.rare && !a.def.hostile);
+      if (!q) return false;
+      this.prey = q; this.huntT = 9;
+    }
+    this.huntT -= dt; this.act = 'hunt';
+    const q = this.prey;
+    if (this.moveToward(q.pos.x, q.pos.z, this.def.run * 0.95, dt, this.def.radius + q.def.radius + 0.35)) {
+      q.killedBy = this.species;
+      q.takeDamage(q.hp + 1, this.pos);
+      this.prey = null; this.lunge = 0.3; this.feedT = 22; this.full = true; this.act = 'feed';
+      this.sys.game.audio.play('growl', { at: this.pos });
+      this.sys.game.emit('wildKill', this.species, q.species);
+    }
+    return true;
   }
 
   // Wolves stalk in a circle, then lunge in to bite and back off again.
@@ -558,7 +758,7 @@ export class Animal {
     const s = Math.sin(this.phase);
     const [FL, FR, BL, BR] = m.legs;
     let bodyY = m.baseY, pitch = 0, headX = 0;
-    if (this.species === 'rabbit') {
+    if (this.base === 'rabbit') {
       const hop = sp > 0.2 ? Math.abs(Math.sin(this.phase * 0.5)) : 0;
       bodyY += hop * (running ? 0.16 : 0.1);
       pitch = sp > 0.2 ? -Math.cos(this.phase * 0.5) * 0.25 : 0;
@@ -576,9 +776,23 @@ export class Animal {
     }
     // idle behaviours
     if (sp < 0.2) {
-      if (this.species === 'goat' || (this.species === 'rabbit' && !this.tamed)) headX = 0.6 + Math.sin(this.t * 2) * 0.15; // grazing / sniffing
+      if (this.base === 'goat' || (this.base === 'rabbit' && !this.tamed)) headX = 0.6 + Math.sin(this.t * 2) * 0.15; // grazing / sniffing
       else headX = Math.sin(this.t * 0.7) * 0.1;
     }
+    // ecosystem poses: grazing, drinking, nosing about, feeding on a kill, stamping, lying down
+    const A = this.act;
+    if (A === 'graze') headX = 0.95 + Math.sin(this.t * 3) * 0.12;
+    else if (A === 'drink') { headX = 1.05 + Math.sin(this.t * 5) * 0.05; pitch += 0.12; }
+    else if (A === 'sniff') headX = 0.75 + Math.sin(this.t * 5) * 0.12;
+    else if (A === 'feed') { headX = 0.9 + Math.sin(this.t * 8) * 0.12; pitch += 0.08; }
+    else if (A === 'stomp') { headX = 0.45; FR.rotation.x = Math.max(0, Math.sin(this.t * 10)) * 0.7; }
+    else if ((A === 'rest' || A === 'sleep') && sp < 0.2) {
+      bodyY = m.baseY - (m.legLen || 0.2) * 0.72;
+      FL.rotation.x = FR.rotation.x = -1.35; BL.rotation.x = BR.rotation.x = 1.35;
+      headX = A === 'sleep' ? 0.55 : Math.sin(this.t * 0.5) * 0.15;
+      if (A === 'sleep' && Math.random() < dt * 0.25 && this.dist2To(this.sys.game.player.pos) < 25 * 25) this.sys.game.fx.burst('zzz', { x: this.pos.x, y: this.pos.y + 0.6, z: this.pos.z });
+    }
+    if (m.spark) { m.spark.rotation.y += dt * 3; m.spark.position.y = 0.42 + Math.sin(this.t * 3) * 0.04; }
     // sleeping (rabbit in the house at night)
     if (this.sleeping) {
       bodyY = m.baseY - 0.08;
@@ -622,7 +836,7 @@ export class Animal {
     if (m.tail) {
       if (this.species === 'dog') m.tail.rotation.y = Math.sin(this.t * (this.tamed ? 16 : 6)) * (this.tamed ? 0.7 : 0.3);
       else m.tail.rotation.y = Math.sin(this.t * 3) * 0.15;
-      if (this.species === 'wolf') m.tail.rotation.x = damp(m.tail.rotation.x, this.atk === 'stalk' || this.atk === 'lunge' ? 0.5 : this.state === 'hurtFlee' ? 0.9 : 0, 6, dt);
+      if (this.base === 'wolf') m.tail.rotation.x = damp(m.tail.rotation.x, this.atk === 'stalk' || this.atk === 'lunge' ? 0.5 : this.state === 'hurtFlee' ? 0.9 : 0, 6, dt);
     }
     if (this.icon) {
       const g = this.sys.game;
@@ -676,18 +890,94 @@ export class Animals {
 
   add(species, x, z, opts) { const a = new Animal(this, species, x, z, opts); this.list.push(a); return a; }
 
+  // ---- ecosystem helpers
+  // what a wild animal should run from: a hunting predator nearby, or a dog chasing it
+  threatFor(prey) {
+    const R = prey.act === 'sleep' || prey.act === 'rest' ? 8 : 12;
+    let best = null, bd = R * R;
+    for (const a of this.list) {
+      if (a === prey || a.dead || a.hidden || a.leaving) continue;
+      if (a.def.hostile) { if (a.feedT > 0) continue; }
+      else if (!(a.chase === prey && a.chaseT > 0)) continue;
+      const d = a.dist2To(prey.pos);
+      if (d < bd) { bd = d; best = a; }
+    }
+    return best;
+  }
+  // a frightened animal sets its herd running too
+  alarm(prey, from) {
+    const src = from || prey.pos;
+    for (const a of this.list) {
+      if (a === prey || a.species !== prey.species || a.tamed || a.dead || a.hidden || a.angryT > 0 || a.state === 'flee') continue;
+      if (a.dist2To(prey.pos) < 12 * 12) a.flee(src, 3);
+    }
+  }
+  biggerPredatorNear(me, r) {
+    for (const a of this.list) {
+      if (a === me || a.dead || a.hidden || a.leaving || !a.def.hostile || a.def.hp <= me.def.hp) continue;
+      if (a.dist2To(me.pos) < r * r) return a;
+    }
+    return null;
+  }
+  // somewhere to drink: a spring, or the edge of the sea (animals do not swim)
+  waterPoint(pos) {
+    const w = this.world;
+    let best = null, bd = 45 * 45;
+    for (const s of w.springs || []) {
+      const d = (s.x - pos.x) ** 2 + (s.z - pos.z) ** 2;
+      if (d < bd) { bd = d; const r = (s.r || 2) + 0.9, a = Math.atan2(pos.z - s.z, pos.x - s.x); best = { kind: 'water', x: s.x + Math.cos(a) * r, z: s.z + Math.sin(a) * r, wx: s.x, wz: s.z }; }
+    }
+    if (best) return best;
+    for (let k = 0; k < 16; k++) {
+      const a = k / 16 * Math.PI * 2 + (pos.x * 0.37 % 1), c = Math.cos(a), sn = Math.sin(a);
+      let last = null;
+      for (let d = 2; d <= 44; d += 2) {
+        const x = pos.x + c * d, z = pos.z + sn * d, h = w.getHeight(x, z);
+        if (h < 0.1) { if (last && d * d < bd) { bd = d * d; best = { kind: 'water', x: last.x, z: last.z, wx: x, wz: z }; } break; }
+        if (h < 0.7 && this.world.colliders.free(x, z, 0.4)) last = { x, z }; else if (h >= 0.7) last = null;
+      }
+    }
+    return best;
+  }
+  grassPoint(pos) {
+    const T = this.world.terrain;
+    for (let i = 0; i < 14; i++) {
+      const a = Math.random() * Math.PI * 2, d = 4 + Math.random() * 18, x = pos.x + Math.cos(a) * d, z = pos.z + Math.sin(a) * d;
+      if (T.zone(x, z) === 'grass' && this.world.getHeight(x, z) > 0.4 && this.world.colliders.free(x, z, 0.5)) return { kind: 'grass', x, z };
+    }
+    return null;
+  }
+  // goats live in small herds; the first of a herd of two or more is its ram
+  addHerd(n, minFromPlayer, zones) {
+    let left = n;
+    while (left > 0) {
+      const k = Math.min(left, left >= 5 ? 3 : left);
+      const c = this.spawnPoint(minFromPlayer, zones);
+      for (let i = 0; i < k; i++) {
+        let x = c.x, z = c.z;
+        for (let tries = 0; tries < 6 && i > 0; tries++) {
+          const tx = c.x + (Math.random() - 0.5) * 5, tz = c.z + (Math.random() - 0.5) * 5;
+          if (this.world.getHeight(tx, tz) > 0.4 && this.world.colliders.free(tx, tz, 0.5)) { x = tx; z = tz; break; }
+        }
+        this.add('goat', x, z, { home: c, ram: i === 0 && k >= 2 });
+      }
+      left -= k;
+    }
+  }
+
   populate() {
     const F = this.fauna;
     if (F) {
       for (const [sp, n] of Object.entries(F)) {
         if (!SPECIES[sp]) continue;
+        if (sp === 'goat') { this.addHerd(n, 20, ['grass', 'beach', 'rock', 'snow', 'sand']); continue; }
         for (let i = 0; i < n; i++) { const p = this.spawnPoint(sp === 'rabbit' ? 12 : 20, ['grass', 'beach', 'rock', 'snow', 'sand']); this.add(sp, p.x, p.z); }
       }
       return;
     }
     // initial island population (design doc: 10 rabbits at start)
     for (let i = 0; i < 10; i++) { const p = this.spawnPoint(12, ['grass']); this.add('rabbit', p.x, p.z); }
-    for (let i = 0; i < 5; i++) { const p = this.spawnPoint(25, ['grass']); this.add('goat', p.x, p.z); }
+    this.addHerd(5, 25, ['grass']);
     for (let i = 0; i < 2; i++) { const p = this.spawnPoint(25, ['grass', 'beach']); this.add('dog', p.x, p.z); }
     // one friendly rabbit and goat close to the spawn so the island feels alive
     const sp = this.world.spawn;
@@ -698,6 +988,14 @@ export class Animals {
   onDeath(a) {
     const g = this.game;
     g.audio.play(a.def.snd ? a.def.snd[2] : 'poof', { at: a.pos });
+    // taken by a predator: it eats the meat; only a bone may be left
+    if (a.killedBy) {
+      if (Math.random() < 0.5) g.dropItem('bone', a.pos.x, a.pos.y + 0.4, a.pos.z);
+      if (a.species === 'rabbit') this.respawns.push({ species: 'rabbit', t: RABBIT_RESPAWN });
+      if (a.species === 'goat') this.respawns.push({ species: 'goat', t: 90 });
+      g.ui.dirty = true;
+      return;
+    }
     for (let i = 0; i < (a.def.meat === true ? 1 : a.def.meat || 0); i++) g.dropItem('raw_meat', a.pos.x - i * 0.3, a.pos.y + 0.4, a.pos.z);
     if (a.def.loot) a.def.loot.forEach(([id, p], i) => { if (Math.random() < p) g.dropItem(id, a.pos.x + 0.3 - i * 0.2, a.pos.y + 0.5, a.pos.z + 0.25); });
     if (a.species === 'goat' || a.species === 'boar' || (a.species === 'wolf' && Math.random() < 0.5)) g.dropItem('hide', a.pos.x + 0.3, a.pos.y + 0.5, a.pos.z);
@@ -810,8 +1108,9 @@ export class Animals {
 
   serialize() {
     return {
-      list: this.list.filter(a => !a.dead && !a.def.hostile).map(a => ({
+      list: this.list.filter(a => !a.dead && !a.def.hostile && !a.def.rare).map(a => ({
         s: a.species, x: +a.pos.x.toFixed(2), z: +a.pos.z.toFixed(2), hp: a.hp, t: a.tamed ? 1 : 0, c: a.color, f: a.fed,
+        ...(a.species === 'goat' ? { h: [+a.home.x.toFixed(1), +a.home.z.toFixed(1)], r: a.ram ? 1 : 0 } : {}),
       })),
       respawns: this.respawns.map(r => [r.species, +r.t.toFixed(1)]),
     };
@@ -821,8 +1120,8 @@ export class Animals {
     this.list = [];
     this.respawns = (d.respawns || []).map(([species, t]) => ({ species, t }));
     for (const o of d.list || []) {
-      if (!SPECIES[o.s] || SPECIES[o.s].hostile) continue;
-      this.add(o.s, o.x, o.z, { hp: o.hp, tamed: !!o.t, color: o.c, fed: o.f });
+      if (!SPECIES[o.s] || SPECIES[o.s].hostile || SPECIES[o.s].rare) continue;
+      this.add(o.s, o.x, o.z, { hp: o.hp, tamed: !!o.t, color: o.c, fed: o.f, home: o.h ? { x: o.h[0], z: o.h[1] } : null, ram: !!o.r });
     }
   }
 }

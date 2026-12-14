@@ -21,13 +21,13 @@ The original project is kept untouched in `../original_project/` (SHA-256 checks
 | ![Mining a boulder](docs/screenshots/16a_mining.png) | ![Discovering a landmark](docs/screenshots/16b_discovery.png) |
 | ![Cooking pot](docs/screenshots/16d_pot.png) | ![Torch keeps a wolf back](docs/screenshots/16f_torch_wolf.png) |
 
-## Version 3 — City contact and archipelago expansion (in progress)
+## Version 3 — City contact and archipelago expansion
 
 This is a gameplay expansion of the same game, built in stages. Graphics, the character and movement
 are unchanged. Normal mode is kept, and saves from versions 1 and 2 load (save format v3).
 Each stage is playable and tested before the next one starts.
 
-**Done and tested so far:**
+**Done and tested:**
 
 - **Archipelago and travel:**
   - Seven islands besides Port Haven: Castaway Isle (home), Verdant Isle (jungle), Mire Isle (swamp),
@@ -240,9 +240,32 @@ Each stage is playable and tested before the next one starts.
   finds and places visited. Each fills as you play, and finishing one pays a coin reward.
 - The **Achievements** tab of the journal shows the challenge, every achievement and every collection.
 
-**Next stage:**
-- Wildlife ecosystem (animals that feed, drink, rest, defend territory and react to each other, rare
-  encounters) and deep-water predators.
+- **Wildlife ecosystem:**
+  - Wild animals get hungry and thirsty. Goats and rabbits graze (or go looking for grass); thirsty
+    animals walk to a spring or the water's edge to drink.
+  - Goats live in small herds around a home ground. They bed down together in the midday heat and sleep
+    there at night. The herd's ram (a little bigger) guards a resting herd: walk up and it stamps a
+    warning; stay and it butts you once (a quarter heart), then calms down.
+  - Prey runs from predators, and a frightened goat sets its herd running. Dogs chase rabbits for fun
+    (they never catch one), then nose about for scraps.
+  - At night, predators hunt goats and rabbits when you are not about. A kill is eaten on the spot (only
+    a bone may be left) and the animal returns later. A predator feeding on a kill only looks up if you
+    come very close, and your first blow on it lands twice as hard.
+  - Smaller hunters keep clear of bigger ones (wolves give an ice bear room).
+- **Sharks (deep-water predators):** swim long enough in deep water off an island and a fin starts to
+  circle you. It closes in, growls, then charges (half a heart). Strike it as it comes with a blade or
+  spear (one and a half times the damage during a charge), or kick it (a fair chance). Reaching the
+  shallows or climbing back into the boat makes it give up. Beat it for fish and a bone.
+- **Rare encounters** (about one day in three, on the island you are on):
+  - A golden hare: walk up slowly and offer it a carrot for a golden seed. It bolts if you come running.
+  - The Elder Ram on the island's heights: greet him for wool and the Rested buff.
+  - A ghost wolf on some nights: faster and tougher, with hides, pearls and crystals.
+  - A sea turtle crawling up a moonlit beach to lay her eggs: watch quietly nearby; don't run at her.
+  - A whale breaching offshore.
+  - Each one counts for the new Rare wildlife collection (150 coins), and the map marks them.
+- **Field notes:** the journal's new Nature tab has an entry for every animal you have seen up close
+  (17 in all): where you met it, what it eats, when it is out and how to deal with it.
+- Three new achievements (Naturalist, A rare sight, Shark bane): 36 in all.
 
 ## Full game upgrade (version 2)
 
@@ -403,7 +426,8 @@ island-survival-lowpoly/
     main.js                  entry point (shows a message instead of a black screen if WebGL fails)
     game/game.js             game loop, rules, interactions, save/load, settings
     game/inventory.js        items, backpack, recipes
-    game/animals.js          animal AI (wolf, boar, dog, goat, rabbit; taming; carrot search)
+    game/animals.js          animal AI (taming, carrot search, regional predators, the ecosystem: needs,
+                             herds, rest, hunting, fleeing)
     game/buildings.js        campfire (+ cooking pot), house (levels 1–5), chest, fence, tiki torch, placement
     game/drops.js            items on the ground
     game/structures.js       placeable buildings: levels, condition, repair, panels, per-island state
@@ -427,8 +451,10 @@ island-survival-lowpoly/
     game/empire.js           headquarters, outposts, cargo fleet, grand projects, the Company tab
     game/modes.js            challenge modes, custom world settings, goals, permadeath
     game/achievements.js     achievements, collections, the cross-game profile, the Achievements tab
+    game/wildlife.js         field notes, rare encounters, sharks, the sea turtle and the whale
     models/bosses.js         the boss models and the regional predators (panther, crocodile, scorpion,
                              ice bear, fire lizard, stone sentinel)
+    models/wildlife.js       the shark, sea turtle and whale, and the rare animal variants
     world/                   terrain (+ caustics), ocean shader, sky / day-night, resources, vegetation,
                              landmarks (discoveries, treasure caches), life (birds, fish, crabs, insects)
     models/                  procedural low-poly models (character, animals, nature, props, items)

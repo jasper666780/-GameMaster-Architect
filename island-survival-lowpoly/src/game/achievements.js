@@ -10,6 +10,7 @@ import { esc } from '../ui/ui.js';
 import { BRANCHES } from './skills.js';
 import { DISHES } from './cooking.js';
 import { CROPS } from './farming.js';
+import { RARE, NOTES } from './wildlife.js';
 
 const PROFILE_KEY = 'island-survival-profile';
 export function readProfile() { try { return JSON.parse(localStorage.getItem(PROFILE_KEY)) || { ach: {}, wins: {} }; } catch (e) { return { ach: {}, wins: {} }; } }
@@ -24,6 +25,7 @@ export const COLLECTIONS = {
   dishes: { kind: 'item', list: ['cooked_meat', 'cooked_fish', ...DISHES.map(d => d.id), 'jerky', 'smoked_fish', 'dried_fruit'], reward: { coins: 120 } },
   sea: { kind: 'item', list: ['raw_fish', 'golden_fish', 'seaweed', 'coral', 'pearl', 'scrap'], reward: { coins: 60 } },
   places: { kind: 'place', list: ['home', 'city', 'jungle', 'swamp', 'desert', 'frozen', 'volcanic', 'ancient'], reward: { coins: 100 } },
+  wild: { kind: 'beast', list: RARE, reward: { coins: 150 } },
 };
 
 // [id, test(g, A)] — checked on events and every couple of seconds
@@ -59,6 +61,9 @@ const ACH = [
   ['legacy', g => !!g.empire && Object.keys(g.empire.done).length >= 5],
   ['centurion', g => g.world.sky.day >= 100],
   ['challenger', g => !!g.modes && g.modes.won],
+  ['naturalist', g => !!g.wildlife && NOTES.filter(sp => g.wildlife.seen[sp]).length >= 12],
+  ['rare_sight', (g, A) => A.have('wild') >= 1],
+  ['shark_bane', g => !!g.wildlife && (g.wildlife.stats.driven + g.wildlife.stats.kills) >= 1],
   ['collector', (g, A) => Object.keys(COLLECTIONS).some(k => A.done(k))],
   ['curator', (g, A) => Object.keys(COLLECTIONS).every(k => A.done(k))],
 ];
@@ -186,6 +191,7 @@ addStrings({
   col_harvest: ['Harvest', '收获'], cold_harvest: ['Harvest every crop, fruit and farm good. Reward: {n} coins.', '收获每种作物、水果和农产品。奖励：{n} 金币。'],
   col_dishes: ['Cookbook', '食谱'], cold_dishes: ['Cook every dish. Reward: {n} coins.', '烹饪每一道菜。奖励：{n} 金币。'],
   col_sea: ['Gifts of the sea', '海洋馈赠'], cold_sea: ['Fish up everything the sea offers. Reward: {n} coins.', '钓起大海馈赠的一切。奖励：{n} 金币。'],
+  col_wild: ['Rare wildlife', '稀有野生动物'], cold_wild: ['Meet every rare animal: feed the golden hare, greet the Elder Ram, face the ghost wolf, watch the sea turtle, see the whale. Reward: {n} coins.', '遇见所有稀有动物：喂金兔、向长老公羊致意、直面幽灵狼、观看海龟产卵、看到鲸鱼。奖励：{n} 金币。'],
   col_places: ['Places', '地点'], cold_places: ['Set foot on every island and the city. Reward: {n} coins.', '踏足每座岛屿和城市。奖励：{n} 金币。'],
   ach_first_night: ['First night', '第一夜'], achd_first_night: ['Live to see day 2.', '活到第2天。'],
   ach_fire: ['Fire!', '生火！'], achd_fire: ['Light a campfire.', '点燃篝火。'],
@@ -218,6 +224,9 @@ addStrings({
   ach_legacy: ['Legacy', '传奇'], achd_legacy: ['Finish all five grand projects.', '完成全部五项宏伟工程。'],
   ach_centurion: ['Centurion', '百日'], achd_centurion: ['Reach day 100.', '到达第100天。'],
   ach_challenger: ['Challenger', '挑战者'], achd_challenger: ['Win a challenge mode.', '赢得一项挑战模式。'],
+  ach_naturalist: ['Naturalist', '博物学家'], achd_naturalist: ['Fill 12 field notes in the Nature tab.', '在自然页填写12条野外笔记。'],
+  ach_rare_sight: ['A rare sight', '罕见一幕'], achd_rare_sight: ['Meet a rare animal.', '遇见一只稀有动物。'],
+  ach_shark_bane: ['Shark bane', '鲨鱼克星'], achd_shark_bane: ['Drive off or beat a shark.', '击退或击败一条鲨鱼。'],
   ach_collector: ['Collector', '收藏家'], achd_collector: ['Complete a collection.', '完成一项收藏。'],
   ach_curator: ['Curator', '馆长'], achd_curator: ['Complete every collection.', '完成全部收藏。'],
 });

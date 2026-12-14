@@ -1,8 +1,8 @@
 {
   "suite": "expansion",
-  "date": "2026-12-14T12:14:17.179Z",
-  "seconds": 178,
-  "passed": 64,
+  "date": "2026-12-14T17:45:46.356Z",
+  "seconds": 203,
+  "passed": 77,
   "failed": 0,
   "results": [
     {
@@ -311,7 +311,72 @@
       "detail": ""
     },
     {
-      "label": "save/load keeps settlers, the trade route, the pen, buildings, recipes, coins, skills, research, puzzles, bosses and maps",
+      "label": "the headquarters can be built at home once a settler has joined",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "the company is founded and outposts unlock (wild islands only)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "a cargo ship is commissioned from the headquarters panel",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "sailing to the desert",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "the desert sends giant scorpions out at night",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "a scorpion sting hurts and poisons",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "the scorpion falls to a steel sword and drops its loot, with combat practice",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "an outpost can be built on a wild island",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "the outpost stores desert goods every day",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "sailing home again",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "the cargo ship sails for the outpost",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "…and unloads its cargo into the settlement stockpile",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "the Botanical Garden is finished: crops grow 20% faster",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "save/load keeps settlers, the trade route, the pen, buildings, recipes, coins, skills, research, puzzles, bosses, maps and the company",
       "pass": true,
       "detail": ""
     },

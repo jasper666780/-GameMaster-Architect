@@ -78,7 +78,7 @@ export class Research {
     this.game.updateMaxHp();
   }
   has(k) { if (this.done[k]) return true; for (const id of Object.keys(this.done)) if (PROJ[id].flag === k) return true; return false; }
-  addRp(n, quiet) { if (n <= 0) return; this.rp += n; if (!quiet) this.game.toast('rpGained', { n }, 'good'); this.game.ui.dirty = true; }
+  addRp(n, quiet) { if (n <= 0) return; n = Math.round(n * this.game.modMul('rp')); this.rp += n; if (!quiet) this.game.toast('rpGained', { n }, 'good'); this.game.ui.dirty = true; }
 
   // ---------------------------------------------------------------- bonuses
   table() {

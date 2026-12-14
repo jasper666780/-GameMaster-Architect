@@ -4,10 +4,20 @@ import * as THREE from 'three';
 import { wolfModel, boarModel, dogModel, goatModel, rabbitModel, RABBIT_COLORS } from '../models/animals.js';
 import { clamp, damp, dampAngle, angleDiff, RNG } from '../core/math.js';
 import { FIRE_FEAR_RADIUS } from './buildings.js';
+import { REGIONAL_MODELS } from '../models/bosses.js';
+import { addStrings } from '../ui/i18n.js';
 
 export const SPECIES = {
-  wolf: { hp: 1, walk: 2.0, run: 6.0, radius: 0.42, hostile: true, bite: 0.5, biteCd: 1.3, meat: true, aggro: 17, gait: 2.3 },
-  boar: { hp: 2, walk: 1.8, run: 5.4, radius: 0.5, hostile: true, bite: 0.5, biteCd: 1.3, meat: true, aggro: 15, gait: 3.0 }, // = wolf + 1 heart
+  wolf: { hp: 1, walk: 2.0, run: 6.0, radius: 0.42, hostile: true, bite: 0.5, biteCd: 1.3, meat: true, aggro: 17, gait: 2.3, style: 'stalk', flee: 0.5, snd: ['howl', 'growl', 'whimper'] },
+  boar: { hp: 2, walk: 1.8, run: 5.4, radius: 0.5, hostile: true, bite: 0.5, biteCd: 1.3, meat: true, aggro: 15, gait: 3.0, style: 'charge', snd: ['snort', 'snort', 'whimper'] }, // = wolf + 1 heart
+  // regional night predators of the wild islands. style: stalk = circles and
+  // lunges like a wolf, charge = telegraphs and charges like a boar.
+  panther: { hp: 2, walk: 2.2, run: 6.6, radius: 0.45, hostile: true, bite: 0.5, biteCd: 1.2, meat: true, aggro: 18, gait: 2.4, style: 'stalk', flee: 0.4, snd: ['growl', 'growl', 'whimper'], loot: [['hide', 0.6], ['bone', 0.4]], region: 'jungle' },
+  croc: { hp: 3, walk: 1.2, run: 4.6, radius: 0.55, hostile: true, bite: 0.75, biteCd: 1.6, meat: true, aggro: 12, gait: 3.2, style: 'charge', charge: 7.0, snd: ['snort', 'growl', 'whimper'], loot: [['hide', 0.8], ['bone', 0.5]], region: 'swamp' },
+  scorpion: { hp: 1.5, walk: 1.6, run: 5.2, radius: 0.42, hostile: true, bite: 0.5, biteCd: 1.4, aggro: 14, gait: 3.6, style: 'stalk', venom: 20, snd: ['snort', 'snort', 'poof'], loot: [['bone', 0.6], ['gold', 0.15]], region: 'desert' },
+  bear: { hp: 4, walk: 1.6, run: 5.6, radius: 0.6, hostile: true, bite: 1, biteCd: 1.6, meat: 2, aggro: 15, gait: 2.4, style: 'charge', charge: 7.6, snd: ['snort', 'growl', 'whimper'], loot: [['hide', 1], ['hide', 0.6], ['bone', 0.5]], region: 'frozen' },
+  lizard: { hp: 1.5, walk: 2.0, run: 6.2, radius: 0.38, hostile: true, bite: 0.5, biteCd: 1.2, meat: true, aggro: 16, gait: 4.0, style: 'stalk', flee: 0.34, snd: ['snort', 'snort', 'poof'], loot: [['sulfur', 0.5], ['obsidian', 0.15]], region: 'volcanic' },
+  sentinel: { hp: 3, walk: 1.4, run: 4.4, radius: 0.5, hostile: true, bite: 0.75, biteCd: 1.6, aggro: 16, gait: 2.6, style: 'charge', charge: 6.8, snd: ['hover', 'stone', 'rockBreak'], loot: [['stone', 1], ['stone', 0.7], ['ancient_coin', 0.35], ['relic', 0.06]], region: 'ancient' },
   dog: { hp: 2, walk: 1.9, run: 6.6, radius: 0.32, gait: 3.4 },
   goat: { hp: 2, walk: 1.2, run: 4.4, radius: 0.4, meat: true, gait: 2.8 },
   rabbit: { hp: 0.5, walk: 1.3, run: 3.6, radius: 0.2, gait: 4.0 }, // not fast: can be chased
@@ -56,7 +66,7 @@ export class Animal {
     this.def = SPECIES[species];
     this.color = opts.color ?? (species === 'rabbit' ? RABBIT_COLORS[Math.floor(Math.random() * 3)] : null);
     this.m = species === 'wolf' ? wolfModel() : species === 'boar' ? boarModel() : species === 'dog' ? dogModel()
-      : species === 'goat' ? goatModel() : rabbitModel(this.color);
+      : species === 'goat' ? goatModel() : REGIONAL_MODELS[species] ? REGIONAL_MODELS[species]() : rabbitModel(this.color);
     this.obj = this.m.root;
     this.obj.userData.animal = this;
     this.obj.traverse(o => { if (o.isMesh) o.userData.animal = this; });
@@ -104,6 +114,7 @@ export class Animal {
   }
 
   get alive() { return !this.dead; }
+  get venom() { return this.def.venom || 0; } // read by the needs system when this animal bites
   dist2To(p) { return (p.x - this.pos.x) ** 2 + (p.z - this.pos.z) ** 2; }
 
   syncObj() {
@@ -216,8 +227,8 @@ export class Animal {
     else if (this.species === 'rabbit' || (this.species === 'dog' && !this.tamed)) { this.fleeFrom = from ? { x: from.x, z: from.z } : null; this.state = 'flee'; this.timer = 6; }
     else if (this.def.hostile) {
       this.attackTarget = 'player';
-      if (this.species === 'wolf' && this.hp <= this.maxHp * 0.5) { this.state = 'hurtFlee'; this.timer = 3.5; this.atk = 'approach'; g.audio.play('yelp', { at: this.pos }); }
-      else if (this.species === 'boar' && this.atk === 'charge') { this.atk = 'rest'; this.atkT = 1.6; }
+      if (this.def.flee && this.hp <= this.maxHp * this.def.flee) { this.state = 'hurtFlee'; this.timer = 3.5; this.atk = 'approach'; g.audio.play('yelp', { at: this.pos }); }
+      else if (this.def.style === 'charge' && this.atk === 'charge') { this.atk = 'rest'; this.atkT = 1.6; }
     }
   }
 
@@ -333,12 +344,12 @@ export class Animal {
     if (!target) {
       this.atk = 'approach';
       this.wander(dt, 1.2);
-      if (Math.random() < dt * 0.02) g.audio.play(this.species === 'wolf' ? 'howl' : 'snort', { at: this.pos });
+      if (Math.random() < dt * 0.02) g.audio.play(this.def.snd ? this.def.snd[0] : 'snort', { at: this.pos });
       return;
     }
-    if (!this.growlT || this.growlT < 0) { this.growlT = 4 + Math.random() * 4; g.audio.play(this.species === 'wolf' ? 'growl' : 'snort', { at: this.pos }); }
+    if (!this.growlT || this.growlT < 0) { this.growlT = 4 + Math.random() * 4; g.audio.play(this.def.snd ? this.def.snd[1] : 'snort', { at: this.pos }); }
     this.growlT -= dt;
-    if (this.species === 'boar') this.boarAttack(dt, target, isDog, dog);
+    if (this.def.style === 'charge') this.boarAttack(dt, target, isDog, dog);
     else this.wolfAttack(dt, target, isDog, dog);
   }
 
@@ -413,7 +424,7 @@ export class Animal {
     }
     if (this.atk === 'charge') {
       this.yaw = dampAngle(this.yaw, this.chargeYaw, 1.2, dt); // barely steers
-      this.speed = damp(this.speed, 8.2, 5, dt);
+      this.speed = damp(this.speed, this.def.charge || 8.2, 5, dt);
       if (!this.hitDone && d < this.def.radius + 0.85) {
         this.hitDone = true;
         this.lunge = 0.3;
@@ -601,6 +612,10 @@ export class Animal {
       m.ears[0].rotation.x = damp(m.ears[0].rotation.x, flat + twitch, 10, dt);
       m.ears[1].rotation.x = damp(m.ears[1].rotation.x, flat - twitch * 0.5, 10, dt);
     }
+    // six-legged walkers copy the gait onto their middle pair; claws snap and the tail strikes on a lunge
+    for (let i = 4; i < m.legs.length; i++) m.legs[i].rotation.x = -m.legs[i - 4].rotation.x;
+    if (m.claws && m.claws.length) { const pinch = this.lunge > 0 ? 0.45 : this.atk === 'stalk' ? Math.sin(this.t * 7) * 0.15 : 0; m.claws[0].rotation.y = -pinch; m.claws[1].rotation.y = pinch; }
+    if (m.kind === 'bug' && m.tail) m.tail.rotation.x = damp(m.tail.rotation.x, this.lunge > 0 ? 0.55 : 0, 12, dt);
     m.body.position.y = bodyY;
     m.body.rotation.x = pitch;
     m.head.rotation.x = damp(m.head.rotation.x, headX, 6, dt);
@@ -682,8 +697,9 @@ export class Animals {
 
   onDeath(a) {
     const g = this.game;
-    g.audio.play(a.species === 'wolf' || a.species === 'boar' ? 'whimper' : 'poof', { at: a.pos });
-    if (a.def.meat) g.dropItem('raw_meat', a.pos.x, a.pos.y + 0.4, a.pos.z);
+    g.audio.play(a.def.snd ? a.def.snd[2] : 'poof', { at: a.pos });
+    for (let i = 0; i < (a.def.meat === true ? 1 : a.def.meat || 0); i++) g.dropItem('raw_meat', a.pos.x - i * 0.3, a.pos.y + 0.4, a.pos.z);
+    if (a.def.loot) a.def.loot.forEach(([id, p], i) => { if (Math.random() < p) g.dropItem(id, a.pos.x + 0.3 - i * 0.2, a.pos.y + 0.5, a.pos.z + 0.25); });
     if (a.species === 'goat' || a.species === 'boar' || (a.species === 'wolf' && Math.random() < 0.5)) g.dropItem('hide', a.pos.x + 0.3, a.pos.y + 0.5, a.pos.z);
     if (a.species === 'rabbit') {
       if (a.tamed) g.toast('rabbitDied', null, 'bad');
@@ -762,7 +778,7 @@ export class Animals {
         if (a.farT < 0.25) continue;
         const done = a.update(a.farT);
         a.farT = 0;
-        if (done) { a.remove(); this.list.splice(i, 1); }
+        if (done || (a.leaving && a.fade < 0.03)) { a.remove(); this.list.splice(i, 1); }
         continue;
       }
       const done = a.update(dt);
@@ -810,3 +826,8 @@ export class Animals {
     }
   }
 }
+
+addStrings({
+  panther: ['Panther', '黑豹'], croc: ['Crocodile', '鳄鱼'], scorpion: ['Giant Scorpion', '巨蝎'],
+  bear: ['Ice Bear', '冰熊'], lizard: ['Fire Lizard', '火蜥蜴'], sentinel: ['Stone Sentinel', '石哨兵'],
+});

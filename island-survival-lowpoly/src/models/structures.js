@@ -186,7 +186,7 @@ export const STRUCTURE_GEO = {
     for (let k = 0; k < 6; k++) lp.add(G.box(0.7, 0.06, 0.1), WOOD_L, { p: [0, 0.6 + k * (H / 6.5), 1.0] });
     return lp.build();
   },
-  headquarters(level = 1) {
+  headquarters(level = 1, done = null) {
     const lp = new LP(48);
     const W = 7, D = 6, H = 3 + level * 0.6;
     lp.add(G.box(W + 0.6, 0.4, D + 0.6), STONE_D, { p: [0, 0.2, 0] });
@@ -198,15 +198,63 @@ export const STRUCTURE_GEO = {
     post(lp, W / 2 - 0.4, D / 2 - 0.4, H + 3.5, WOOD_D, 0.1);
     lp.add(G.box(1.2, 0.7, 0.04), 0xe8402a, { p: [W / 2 + 0.25, H + 3.1, D / 2 - 0.4] });
     if (level >= 3) { lp.add(G.cyl(0.9, 1.1, 2.0, 8), STONE, { p: [-W / 2, H + 1.0, -D / 2] }); lp.add(G.cone(1.2, 1.2, 8), 0x3a6a8a, { p: [-W / 2, H + 2.6, -D / 2] }); }
+    // finished grand projects show around the building
+    const P = done || {};
+    if (P.market) { // striped market stall, front left
+      const x = -W / 2 - 0.2, z = D / 2 + 0.9;
+      for (const dx of [-0.7, 0.7]) for (const dz of [-0.45, 0.45]) post(lp, x + dx, z + dz, 1.9, WOOD_D, 0.08);
+      lp.add(G.box(1.5, 0.6, 0.9), WOOD, { p: [x, 0.3, z] });
+      for (let i = 0; i < 4; i++) lp.add(G.box(0.4, 0.08, 1.2), i % 2 ? 0xf4ecd8 : 0xd8402a, { p: [x - 0.6 + i * 0.4, 2.0, z], r: [0.25, 0, 0] });
+      for (const [dx, c] of [[-0.45, 0xff8a1c], [0, 0x6ab04a], [0.45, 0xe8c050]]) lp.add(G.ico(0.15, 0), c, { p: [x + dx, 0.72, z] });
+    }
+    if (P.garden) { // glass greenhouse on the right
+      const x = W / 2 + 0.95, z = 0.3;
+      lp.add(G.box(1.5, 0.25, 3.0), STONE_D, { p: [x, 0.12, z] });
+      lp.add(G.box(1.4, 1.3, 2.9), 0xbfe6f0, { p: [x, 0.9, z] });
+      lp.add(G.taper(1.4, 2.9, 0.1, 2.9, 0.6), 0xd8f2f8, { p: [x, 1.55, z] });
+      for (const dz of [-0.9, 0, 0.9]) lp.add(G.ico(0.3, 0), 0x3f9a3a, { p: [x, 0.75, z + dz] });
+    }
+    if (P.lighthouse) { // a striped lighthouse at the back right, seen from the sea
+      const x = W / 2 - 0.3, z = -D / 2 - 0.6, h = 1.4;
+      for (let i = 0; i < 5; i++) lp.add(G.cyl(0.62 - i * 0.05, 0.68 - i * 0.05, h, 8), i % 2 ? 0xd8402a : 0xf4f0e8, { p: [x, 0.7 + i * h, z] });
+      lp.add(G.cyl(0.55, 0.55, 0.9, 8), 0xffe680, { p: [x, 5 * h + 0.45, z] });
+      lp.add(G.cone(0.7, 0.8, 8), 0x2a3a4a, { p: [x, 5 * h + 1.3, z] });
+    }
+    if (P.academy) { // a domed hall on the left side
+      const x = -W / 2 - 0.95, z = -0.6;
+      lp.add(G.box(1.5, 2.2, 2.4), 0xe8dcc0, { p: [x, 1.1, z] });
+      for (const dz of [-0.8, 0, 0.8]) lp.add(G.cyl(0.1, 0.1, 2.0, 6), 0xf4ecd8, { p: [x + 0.8, 1.0, z + dz] });
+      lp.add(G.ico(0.95, 1), 0x6a9ac0, { p: [x, 2.25, z], s: [0.8, 0.7, 1] });
+    }
+    if (P.monument) { // a golden castaway on a pedestal, front right
+      const x = W / 2 + 0.3, z = D / 2 + 1.0, gold = 0xe8c050;
+      lp.add(G.box(1.1, 0.9, 1.1), STONE, { p: [x, 0.45, z] });
+      lp.add(G.box(0.8, 0.12, 0.8), STONE_D, { p: [x, 0.96, z] });
+      lp.add(G.box(0.36, 0.7, 0.22), gold, { p: [x, 1.55, z] });
+      for (const dx of [-0.1, 0.1]) lp.add(G.box(0.13, 0.55, 0.15), gold, { p: [x + dx, 0.95 + 0.3, z] });
+      lp.add(G.ico(0.17, 1), gold, { p: [x, 2.05, z] });
+      lp.add(G.box(0.1, 0.6, 0.1), gold, { p: [x + 0.25, 2.1, z], r: [0, 0, -0.3] });
+      lp.add(G.cyl(0.28, 0.28, 0.06, 8), gold, { p: [x, 2.2, z] }); // hat brim
+    }
     return lp.build();
   },
   outpost(level = 1) {
     const lp = new LP(49);
     lp.add(G.box(2.8, 0.2, 2.4), STONE, { p: [0, 0.1, 0] });
-    lp.add(G.taper(3.2, 2.6, 0.2, 2.6, 2.2), 0xc8b088, { p: [0, 0.2, 0] });
+    lp.add(G.taper(3.2, 2.6, 0.2, 2.6, 2.2), level >= 3 ? 0xe0cfa8 : 0xc8b088, { p: [0, 0.2, 0] });
     post(lp, 1.4, 1.2, 3.4, WOOD_D, 0.08);
     lp.add(G.box(0.9, 0.5, 0.04), 0x3a8a5a, { p: [1.85, 3.1, 1.2] });
     lp.add(G.box(0.8, 0.5, 0.6), WOOD, { p: [-0.6, 0.45, 0.6] });
+    if (level >= 2) { // a store shed and stacked crates
+      lp.add(G.box(1.0, 1.0, 1.2), WOOD_L, { p: [-1.9, 0.5, -0.4] });
+      lp.add(G.taper(1.2, 1.4, 0.1, 1.4, 0.5), 0x7a5232, { p: [-1.9, 1.0, -0.4] });
+      lp.add(G.box(0.5, 0.5, 0.5), WOOD, { p: [1.5, 0.25, -0.7] });
+    }
+    if (level >= 3) { // a lookout post with a lamp
+      post(lp, -1.4, -1.2, 3.0, WOOD_D, 0.1);
+      lp.add(G.box(0.7, 0.08, 0.7), WOOD_L, { p: [-1.4, 3.0, -1.2] });
+      lp.add(G.box(0.22, 0.3, 0.22), 0xffe680, { p: [-1.4, 3.2, -1.2] });
+    }
     return lp.build();
   },
 };

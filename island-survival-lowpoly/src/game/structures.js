@@ -34,7 +34,7 @@ export class Structures {
     iconSource(kind, () => new THREE.Mesh(def.geo(def.iconLevel || 1, null), flatMaterial()), [1, 0.85, 1.3], 0.6);
     const hw = (def.place && def.place.hw) || 1, hd = (def.place && def.place.hd) || 1;
     registerPlaceable(kind, { dist: Math.max(2.2, Math.max(hw, hd) + 1.6), hw, hd, slope: (def.place && def.place.slope) || 1.0, floor: def.place && def.place.floor, probeR: 0.5 }, () => [def.geo(1, null)]);
-    if (!def.noRecipe && !RECIPES.some(r => r.id === kind)) RECIPES.push({ id: kind, cat: 'build', cost: def.cost, kind: 'place', sys: def.sys, need: def.need });
+    if (!def.noRecipe && !RECIPES.some(r => r.id === kind)) RECIPES.push({ id: kind, cat: 'build', cost: def.cost, kind: 'place', sys: def.sys, need: def.need, where: def.where });
   }
 
   // ---------------------------------------------------------------- instances

@@ -24,6 +24,7 @@ import { Research } from './research.js';
 import { Bosses } from './bosses.js';
 import { Ancients } from './ancients.js';
 import { Discoveries } from './discoveries.js';
+import { Empire } from './empire.js';
 import { Inventory, ITEMS, RECIPES, COOKING, POT_COST, WEAPON_ORDER, BIG_SLOTS, SLOT_COUNT, ARMOR_BLOCK } from './inventory.js';
 import { CACHE_REWARDS } from '../world/landmarks.js';
 import { FORAGE } from '../world/resources.js';
@@ -215,6 +216,7 @@ export class Game {
     this.addSystem(new Ancients(this));
     this.addSystem(new Bosses(this));
     this.addSystem(new Discoveries(this));
+    this.addSystem(new Empire(this));
     // the first world was built before the systems existed
     for (const sy of this.systems) if (sy.onWorld) sy.onWorld(this.world);
     this.defaultRes = JSON.parse(JSON.stringify(w.resources.serialize()));
@@ -934,6 +936,7 @@ export class Game {
     if (!this.recipeVisible(r)) return { ok: false, reason: '' };
     if (id === 'house' && this.house) return { ok: false, reason: t('oneHouse') };
     if (r.kind === 'perk' && this.perks[id]) return { ok: false, reason: t('haveIt') };
+    if (r.where) { const why = r.where(this); if (why) return { ok: false, reason: why }; } // where it may be built
     if (id === 'houseUp') {
       if (!this.house) return { ok: false, reason: t('needHouse') };
       if (this.house.level >= 5) return { ok: false, reason: t('maxLevel') };

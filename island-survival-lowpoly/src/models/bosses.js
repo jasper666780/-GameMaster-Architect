@@ -228,3 +228,82 @@ export function guardianModel() {
 }
 
 export const BOSS_MODELS = { panther: pantherModel, croc: crocModel, bear: bearModel, scorpion: scorpionModel, golem: golemModel, guardian: guardianModel };
+
+// ---------------------------------------------------------------- regional night predators
+// Fire lizard of the volcanic isle: low, quick, with glowing back plates.
+export function lizardModel() {
+  const c = 0x4a2a22, cd = 0x2e1a16, cb = 0x8a5a3a, lava = 0xff7a20;
+  const m = quadRig({
+    seed: 601, legLen: 0.24, bodyH: 0.26, bodyL: 1.0, legX: 0.24, headY: 0.04,
+    bodyFn: lp => {
+      lp.add(G.box(0.42, 0.26, 1.0), c, { jitter: 0.03 });
+      lp.add(G.box(0.34, 0.06, 0.9), cb, { p: [0, -0.13, 0] });
+      lp.add(G.ico(0.2, 0), c, { p: [0, 0.02, 0.42], s: [1.1, 0.8, 1] });
+    },
+    headFn: lp => {
+      lp.add(G.box(0.3, 0.18, 0.3), c, { p: [0, 0.02, 0.12], jitter: 0.02 });
+      lp.add(G.box(0.22, 0.12, 0.24), cd, { p: [0, -0.01, 0.34] });
+      for (const s of [-1, 1]) lp.add(G.cone(0.04, 0.14, 3), cd, { p: [s * 0.12, 0.12, 0.02], r: [-1.2, 0, 0] });
+    },
+    jawY: -0.07, jawZ: 0.14,
+    jawFn: lp => { lp.add(G.box(0.18, 0.04, 0.3), cb, { p: [0, -0.01, 0.14] }); },
+    legFn: (lp, f, side) => {
+      lp.add(G.box(0.1, 0.2, 0.1), c, { p: [side * 0.06, -0.08, 0], r: [0, 0, side * 0.5] });
+      lp.add(G.box(0.16, 0.04, 0.18), cd, { p: [side * 0.12, -0.2, 0.05] });
+    },
+    tailY: 0.0,
+    tailFn: lp => lp.add(G.taper(0.3, 0.2, 0.04, 0.03, 1.1), c, { r: [-Math.PI / 2 - 0.12, 0, 0], p: [0, -0.04, 0.02] }),
+  }, 0xffd040, 0.1, 0.08, 0.27);
+  for (let i = 0; i < 4; i++) { const p = glowMesh(new THREE.ConeGeometry(0.06, 0.16, 3), lava, [0, 0.18, 0.3 - i * 0.22]); m.body.add(p); m.glow.push(p); }
+  return m;
+}
+
+// Stone sentinel of the ancient isle: a hound of carved blocks with rune eyes.
+export function sentinelModel() {
+  const s1 = 0xc8bea6, s2 = 0x9a907a, rune = 0x5ff0ff;
+  const m = quadRig({
+    seed: 611, legLen: 0.5, bodyH: 0.5, bodyL: 1.25, legX: 0.24, headY: 0.22,
+    bodyFn: lp => {
+      lp.add(G.box(0.62, 0.5, 1.2), s1, { jitter: 0.04 });
+      lp.add(G.box(0.7, 0.12, 0.5), s2, { p: [0, 0.27, 0.32] });
+      lp.add(G.box(0.5, 0.14, 0.4), s2, { p: [0, 0.27, -0.36] });
+    },
+    headFn: lp => {
+      lp.add(G.box(0.46, 0.38, 0.42), s1, { p: [0, 0.06, 0.16], jitter: 0.02 });
+      lp.add(G.box(0.3, 0.2, 0.26), s2, { p: [0, -0.04, 0.42] });
+    },
+    jawY: -0.12, jawZ: 0.24,
+    jawFn: lp => lp.add(G.box(0.28, 0.07, 0.28), s2, { p: [0, -0.02, 0.14] }),
+    earX: 0.16, earY: 0.26, earZ: 0.04,
+    earFn: lp => lp.add(G.box(0.1, 0.18, 0.06), s2, { p: [0, 0.08, 0] }),
+    legFn: (lp, f) => {
+      lp.add(G.box(0.2, 0.32, 0.22), s1, { p: [0, -0.18, 0] });
+      lp.add(G.box(0.16, 0.24, 0.18), s2, { p: [0, -0.4, f ? 0.02 : -0.02] });
+      lp.add(G.box(0.22, 0.06, 0.26), s2, { p: [0, -0.52, 0.04] });
+    },
+    tailY: 0.12,
+    tailFn: lp => lp.add(G.box(0.12, 0.12, 0.42), s2, { p: [0, 0.06, -0.18], r: [-0.5, 0, 0] }),
+  }, rune, 0.11, 0.1, 0.38);
+  const band = glowMesh(new THREE.BoxGeometry(0.64, 0.05, 0.05), rune, [0, 0.05, 0.61]);
+  const spine = glowMesh(new THREE.BoxGeometry(0.05, 0.05, 0.9), rune, [0, 0.34, 0]);
+  m.body.add(band, spine); m.glow.push(band, spine);
+  return m;
+}
+
+// Wrap a rig in an inner scaled group: the animal system scales the root for
+// its fade in/out, so the size has to live one level down.
+function sized(m, s) {
+  const inner = new THREE.Group();
+  while (m.root.children.length) inner.add(m.root.children[0]);
+  inner.scale.setScalar(s);
+  m.root.add(inner);
+  return m;
+}
+export const REGIONAL_MODELS = {
+  panther: () => sized(pantherModel(), 0.72),
+  croc: () => sized(crocModel(), 0.62),
+  scorpion: () => sized(scorpionModel(), 0.6),
+  bear: () => sized(bearModel(), 0.78),
+  lizard: () => sized(lizardModel(), 1.0),
+  sentinel: () => sized(sentinelModel(), 0.9),
+};

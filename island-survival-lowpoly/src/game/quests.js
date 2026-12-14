@@ -56,6 +56,8 @@ export const QUESTS = {
   // side stories
   s_wardens: { giver: null, auto: g => g.bosses && g.bosses.count >= 1, objs: [{ t: 'flag', f: 'wardens', n: 5 }], reward: { coins: 200, items: { relic: 2 } } },
   s_riddles: { giver: null, auto: g => g.ancients && Object.keys(g.ancients.solved).length >= 1, objs: [{ t: 'flag', f: 'puzzles', n: 4 }], reward: { coins: 100, items: { crystal: 3 } } },
+  s_company: { giver: null, auto: g => g.empire && g.empire.hq >= 1, objs: [{ t: 'flag', f: 'outposts', n: 2 }, { t: 'flag', f: 'ships', n: 1 }, { t: 'flag', f: 'projects', n: 1 }], reward: { coins: 150, items: { gears: 2, sailcloth: 1 } } },
+  s_legacy: { giver: null, auto: g => g.empire && Object.keys(g.empire.done).length >= 1, objs: [{ t: 'flag', f: 'hq', n: 3 }, { t: 'flag', f: 'outposts', n: 6 }, { t: 'flag', f: 'projects', n: 5 }], reward: { coins: 600, items: { relic: 2 } } },
 };
 
 export class Quests {
@@ -187,7 +189,7 @@ export class Quests {
     if (f === 'rep') return g.economy ? g.economy.rep : 0;
     if (f === 'house') return g.house ? 1 : 0;
     if (f === 'pier') return g.dockRepaired ? 1 : 0;
-    if (g.ancients) { const v = g.ancients.flagValue(f); if (v != null) return v; }
+    for (const sy of g.systems) if (sy !== this && sy.flagValue) { const v = sy.flagValue(f); if (v != null) return v; }
     return g.flags[f] ? 1 : 0;
   }
   ready(q) { return q.objs.every(o => this.objDone(q, o)); }
@@ -369,6 +371,9 @@ addStrings({
   q_ch4: ['Chapter 4 — The three keys', '第四章 —— 三把钥匙'], qd_ch4: ['Find the Sun Key (desert temple, at noon), the Moon Key (frozen shrine, at night) and the Tide Key (a drowned shrine off the Isle of Echoes).', '找到太阳钥匙（沙漠神庙，正午）、月亮钥匙（冰冻神殿，夜晚）和潮汐钥匙（回声岛外海的淹没神殿）。'],
   q_ch5: ['Chapter 5 — The Gate', '第五章 —— 大门'], qd_ch5: ['Open the Gate on the Isle of Echoes, defeat its Guardian and restore the Heart of the Isles. Boss cores set in the Gate weaken the Guardian.', '打开回声岛上的大门，击败守卫者，让群岛之心归位。放入大门的首领核心会削弱守卫者。'],
   q_s_wardens: ['The wardens of the isles', '群岛的守护兽'], qd_s_wardens: ['A great beast guards an arena on each wild island. Defeat all five.', '每座荒岛的竞技场都有一只巨兽守护。击败全部五只。'],
+  q_s_company: ['The archipelago company', '群岛公司'], qd_s_company: ['Your headquarters stands. Put outposts on two wild islands, commission a cargo ship and finish a grand project.', '总部落成了。在两座荒岛建立据点，委托建造一艘货船，并完成一项宏伟工程。'],
+  q_s_legacy: ['A legacy in stone', '石铸的传奇'], qd_s_legacy: ['Raise the headquarters to level 3, hold an outpost on every wild island and finish all five grand projects.', '把总部升到3级，在每座荒岛建立据点，并完成全部五项宏伟工程。'],
+  qf_hq: ['Headquarters level', '总部等级'], qf_outposts: ['Outposts', '据点'], qf_ships: ['Cargo ships', '货船'], qf_projects: ['Grand projects', '宏伟工程'],
   q_s_riddles: ['Riddles of the Tide-keepers', '潮汐守护者之谜'], qd_s_riddles: ['Solve the four puzzles of the Tide-keepers: the rune stones, the sundial, the moon basin and the star dials.', '解开潮汐守护者的四个谜题：符文石柱、日晷、月亮石盆和星盘。'],
   qf_house: ['Build a shelter', '建造住所'], qf_bottleRead: ['Read the message in the bottle', '阅读漂流瓶里的信'], qf_pier: ['Repair the pier', '修好码头'],
   qf_visitedCity: ['Visit Port Haven', '到访港湾城'], qf_islands: ['Wild islands visited', '到访的荒岛'], qf_journals: ['Journals found', '找到的日志'],

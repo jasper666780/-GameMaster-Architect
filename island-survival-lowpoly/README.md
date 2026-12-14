@@ -188,8 +188,34 @@ Each stage is playable and tested before the next one starts.
   - Most mornings the sea leaves something on the beach of the island you are on: driftwood, rope, cloth,
     coconuts, coral, now and then a pearl, an old coin or a map in a bottle.
 
-**Next stages:**
-- Regional enemies and endgame projects.
+- **Regional night predators:** each wild island now has its own hunters after dark, besides wolves.
+  - Verdant Isle: panthers (stalk and lunge like wolves, run off when badly hurt).
+  - Mire Isle: crocodiles (slow on land, but charge hard).
+  - Sunscorch Isle: giant scorpions (their sting poisons; an antidote cures it).
+  - Frostfang Isle: ice bears (the toughest: 4 hearts, a heavy charge).
+  - Emberpeak: fire lizards (small and quick).
+  - Isle of Echoes: stone sentinels (rune-eyed hounds of carved stone).
+  - They all fear fire and the outposts, leave at dawn, and drop their own loot (hide, bone, sulfur,
+    obsidian, gold, ancient coins, now and then a relic). Tougher ones give more combat practice.
+  - Predators that left at dawn far from you are now removed properly instead of piling up unseen.
+- **The archipelago company (endgame):**
+  - **Headquarters** (Build menu, home island only, needs one settler; levels 1-3). It unlocks outposts,
+    a cargo fleet (1 / 3 / 5 ships) and grand projects, and raises outpost output (+25% / +50%).
+  - **Outposts** (one per wild island, levels 1-3) make that island's goods every day, even while you
+    are away: wood and bananas, fibre and herbs, sand and salt, stone and iron, sulfur and obsidian, coral
+    and old coins. Collect them in person, or let the ships fetch them. Predators keep away from an
+    outpost, and you can sleep in it at night.
+  - **Cargo ships** (commissioned at the headquarters) set out each morning for the fullest outpost and
+    bring the goods to the settlement stockpile. They wait out storms; each can be switched to manual
+    and sent by hand.
+  - **Grand projects** take materials from the backpack, the stockpile and coins, and each one appears on
+    the headquarters: the Great Market (sell +15%, buy 7% cheaper), the Botanical Garden (crops +20% faster),
+    the Great Lighthouse (shorter voyages, less storm damage, shorter cargo trips), the Academy (+30%
+    research, settlers work harder) and, last, the Monument to the Castaway (+1 heart, faster trust).
+  - Two side stories follow it (The archipelago company; A legacy in stone), and the Company tab of the
+    journal shows the outposts, the fleet and the projects from anywhere.
+
+**Next stage:**
 - Achievements, collections, challenge modes and custom world settings.
 
 ## Full game upgrade (version 2)
@@ -372,7 +398,9 @@ island-survival-lowpoly/
     game/bosses.js           the six bosses: arenas, telegraphed attacks, health bar, loot
     game/ancients.js         the Tide-keeper puzzles, the keys, the Gate, the ending, the Adventure tab
     game/discoveries.js      treasure maps and beach finds
-    models/bosses.js         the boss models
+    game/empire.js           headquarters, outposts, cargo fleet, grand projects, the Company tab
+    models/bosses.js         the boss models and the regional predators (panther, crocodile, scorpion,
+                             ice bear, fire lizard, stone sentinel)
     world/                   terrain (+ caustics), ocean shader, sky / day-night, resources, vegetation,
                              landmarks (discoveries, treasure caches), life (birds, fish, crabs, insects)
     models/                  procedural low-poly models (character, animals, nature, props, items)

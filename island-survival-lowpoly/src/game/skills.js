@@ -214,7 +214,7 @@ export class Skills {
       case 'bossDefeated': this.gain('combat', 120); break;
       case 'kill': {
         const hostile = !!(SPECIES[a] && SPECIES[a].hostile);
-        this.gain('combat', hostile ? 20 : 10);
+        this.gain('combat', hostile ? 20 + Math.max(0, SPECIES[a].hp - 2) * 8 : 10); // tougher predators teach more
         if (Math.random() < g.modAdd('huntLoot')) g.give(Math.random() < 0.5 ? 'raw_meat' : 'hide', 1);
         break;
       }

@@ -1,8 +1,9 @@
 // End-to-end test of the expansion systems: the trip to Port Haven, the
 // harbour services, farming, ranching, cooking, the settlement (recruiting,
 // settler work, the stockpile), diving, skills, research, bosses, the
-// Tide-keeper puzzles, the Gate and the ending — all in one save that is then
-// reloaded. Run: node tests/expansion.test.cjs (after building dist/).
+// Tide-keeper puzzles, the Gate and the ending, regional night predators and
+// the archipelago company (headquarters, cargo ship, outpost, grand project) —
+// all in one save that is then reloaded. Run: node tests/expansion.test.cjs (after building dist/).
 const { launch, frames, sleep } = require('./harness.cjs');
 const { Checker } = require('./checker.cjs');
 
@@ -193,14 +194,16 @@ const { Checker } = require('./checker.cjs');
   await G(() => __game.doAction('digTreasure')); await ff(1.5);
   C.ok('digging at the X of a treasure map finds buried treasure', await G(c => __game.discoveries.dug === 1 && __game.coins > c, coinsT));
   C.ok('things wash up on the beach', await G(() => { const n = __game.drops.list.length; return __game.discoveries.washUp(2) > 0 && __game.drops.list.length > n; }));
+  // the puzzles below hand out keys: keep room in the backpack (keys and the sword stay)
+  const tidy = () => G(() => { const g = __game; g.inv.slots = g.inv.slots.map(s => s && ['sun_key', 'moon_key', 'tide_key', 'steel_sword'].includes(s.id) ? s : null); g.inv.changed(); });
+  await tidy();
   C.eq('sailing to Sunscorch Isle', await sail('desert'), 'desert');
   await G(() => { __game.world.sky.hour = 9; }); await tpSite('ds_temple', 0, 2.6);
   await G(() => __game.doAction('sundial')); await ff(0.1);
   await G(() => document.querySelector('#sundial [data-wait]').click()); await sleep(900); await ff(0.2);
-  C.ok('the sundial door opens at noon and gives the Sun Key', await G(() => __game.inv.count('sun_key') === 1 && Math.abs(__game.world.sky.hour - 12) < 0.5));
+  C.ok('the sundial door opens at noon and gives the Sun Key', await G(() => __game.inv.count('sun_key') === 1 && Math.abs(__game.world.sky.hour - 12) < 0.5), await G(() => JSON.stringify([__game.inv.count('sun_key'), __game.world.sky.hour, __game.ui.modal, __game.player.state, __game.inv.slots.filter(Boolean).length, __game.ancients.solved, __game.stats.hp, __game.animals.list.filter(a => a.def.hostile).map(a => a.species + ':' + Math.hypot(a.pos.x - __game.player.pos.x, a.pos.z - __game.player.pos.z).toFixed(1))])));
   await G(() => __game.ui.closeModal());
   C.eq('sailing to Frostfang Isle', await sail('frozen'), 'frozen');
-  const tidy = () => G(() => { const g = __game; g.inv.slots = g.inv.slots.map(s => s && ['sun_key', 'moon_key', 'tide_key', 'steel_sword'].includes(s.id) ? s : null); g.inv.changed(); });
   await tidy();
   await G(() => { __game.world.sky.hour = 14; __game.inv.add('water', 1); }); await tpSite('fr_shrine', 0, 1.2);
   await G(() => __game.doAction('moonBasin')); await ff(0.1);
@@ -234,15 +237,61 @@ const { Checker } = require('./checker.cjs');
   C.ok('the story chapters and side quests follow the progress', await G(() => __game.quests.flagValue('keys') === 3 && __game.quests.flagValue('puzzles') === 4 && !!__game.quests.done.s_riddles));
   C.eq('sailing home', await sail('home'), 'home');
 
+  // ---- the archipelago company: headquarters, a cargo ship, an outpost, a grand project
+  const freeSpot = (r, zones) => G(([r, zones]) => { const g = __game; for (let k = 0; k < 600; k++) { const p = g.animals.spawnPoint(0, zones); if (g.world.getHeight(p.x, p.z) > 0.8 && g.world.colliders.free(p.x, p.z, r) && !g.structures.overlaps(p.x, p.z, r)) return p; } return null; }, [r, zones]);
+  const hqAt = await freeSpot(4.6, ['grass', 'beach']);
+  await G(p => { const g = __game; g.inv.slots.fill(null); g.inv.changed(); for (const [id, n] of Object.entries({ plank: 24, stone: 30, brick: 12, glass: 4, rope: 8 })) g.inv.add(id, n); g.player.spawnAt(p.x, p.z + 7, Math.PI); g.player.state = 'play'; g.player.anim.setFull(null); }, hqAt);
+  C.ok('the headquarters can be built at home once a settler has joined', await G(() => __game.craftStatus('headquarters').ok));
+  await G(p => { const g = __game; g.inv.pay({ plank: 24, stone: 30, brick: 12, glass: 4, rope: 8 }); g.structures.place('headquarters', p.x, p.z, 0, g.world.getHeight(p.x, p.z)); }, hqAt);
+  C.ok('the company is founded and outposts unlock (wild islands only)', await G(() => __game.empire.hq === 1 && __game.recipeUnlocked('hq') && !__game.craftStatus('outpost').ok));
+  await G(() => { const g = __game; g.coins = Math.max(g.coins, 100); g.inv.slots.fill(null); g.inv.changed(); g.inv.add('plank', 16); g.inv.add('rope', 6); g.inv.add('sailcloth', 1); });
+  await near('headquarters', 5.2);
+  await G(() => { const g = __game; g.structures.openPanel(g.structures.list.find(s => s.kind === 'headquarters')); });
+  await page.click('#structure [data-ship]'); await ff(0.2);
+  C.ok('a cargo ship is commissioned from the headquarters panel', await G(() => __game.empire.ships.length === 1 && __game.inv.count('plank') === 0));
+  await G(() => __game.ui.closeModal());
+  C.eq('sailing to the desert', await sail('desert'), 'desert');
+  await G(() => { const g = __game; g.player.state = 'play'; g.player.anim.setFull(null); });
+  const night = await G(() => { const g = __game; for (const a of g.animals.list.filter(a => a.def.hostile)) { a.remove(); g.animals.list.splice(g.animals.list.indexOf(a), 1); } g.animals.nightSpawned = false; g.animals.setNight(true, 9); const c = {}; for (const a of g.animals.list) if (a.def.hostile) c[a.species] = (c[a.species] || 0) + 1; g.animals.setNight(false, 10); return c; });
+  C.ok('the desert sends giant scorpions out at night', night.scorpion >= 3, JSON.stringify(night));
+  await ff(3);
+  // a scorpion on open ground: it stalks, stings (poison) and drops its loot
+  const arena = await G(() => { const g = __game; for (let k = 0; k < 400; k++) { const p = g.animals.spawnPoint(0, ['sand', 'rock', 'grass', 'beach']); const q = { x: p.x + 6, z: p.z }; if (g.world.getHeight(p.x, p.z) > 0.6 && g.world.getHeight(q.x, q.z) > 0.6 && g.world.colliders.free(p.x, p.z, 0.8) && g.world.colliders.free(q.x, q.z, 0.8) && !g.fearAt(q.x, q.z)) return [p, q]; } return null; });
+  await G(([p, q]) => { const g = __game; g.stats.hp = g.stats.maxHp; g.invuln = 0; g.needs.cureAll(); g.player.spawnAt(p.x, p.z, 0); g.player.state = 'play'; g.player.anim.setFull(null); window.__sc = g.animals.add('scorpion', q.x, q.z); }, arena);
+  for (let i = 0; i < 24 && await G(() => __game.stats.hp >= __game.stats.maxHp); i++) await ff(0.5);
+  C.ok('a scorpion sting hurts and poisons', await G(() => __game.stats.hp < __game.stats.maxHp && __game.needs.ail.poison != null));
+  const xpC = await G(() => __game.skills.xp.combat);
+  await G(() => { const g = __game; g.needs.cureAll(); g.invuln = 999; g.inv.slots.fill(null); g.inv.changed(); g.inv.add('steel_sword', 1); g.drops.list.slice().forEach(d => g.drops.remove(d)); });
+  await G(() => { window.__rnd = Math.random; Math.random = () => 0.05; }); // a lucky loot roll
+  for (let i = 0; i < 6 && !(await G(() => __sc.dead)); i++) { await G(() => { const g = __game, a = __sc, P = g.player.pos; a.pos.set(P.x + 1.3, a.pos.y, P.z); a.atk = 'rest'; a.atkT = 9; g.attack(a); }); await ff(0.8); }
+  await G(() => { Math.random = window.__rnd; });
+  await ff(1);
+  C.ok('the scorpion falls to a steel sword and drops its loot, with combat practice', await G(x => __sc.dead && __game.drops.list.some(d => d.id === 'bone') && __game.drops.list.some(d => d.id === 'gold') && __game.skills.xp.combat - x >= 20, xpC), await G(() => JSON.stringify([__sc.dead, __sc.hp, __game.drops.list.map(d => d.id)])));
+  await G(() => { __game.invuln = 0; });
+  // an outpost on the desert isle makes goods every day
+  const opAt = await freeSpot(2.2, ['sand', 'rock', 'grass', 'beach']);
+  await G(p => { const g = __game; g.inv.slots.fill(null); g.inv.changed(); for (const [id, n] of Object.entries({ plank: 12, rope: 6, stone: 10, cloth: 2 })) g.inv.add(id, n); }, opAt);
+  C.ok('an outpost can be built on a wild island', await G(() => __game.craftStatus('outpost').ok));
+  await G(p => { const g = __game; g.inv.pay({ plank: 12, rope: 6, stone: 10, cloth: 2 }); g.structures.place('outpost', p.x, p.z, 0, g.world.getHeight(p.x, p.z)); }, opAt);
+  await G(() => { __game.empire.ships[0].auto = false; __game.timeSkip(48); });
+  C.ok('the outpost stores desert goods every day', await G(() => { const st = __game.empire.outposts.desert.store; return (st.sand || 0) >= 6 && !!__game.fearAt(__game.structures.list.find(s => s.kind === 'outpost').x + 5, __game.structures.list.find(s => s.kind === 'outpost').z); }), await G(() => JSON.stringify(__game.empire.outposts.desert)));
+  C.eq('sailing home again', await sail('home'), 'home');
+  await G(() => { const g = __game; g.weather.cur = 'clear'; g.empire.ships[0].auto = true; g.timeSkip(24); });
+  C.ok('the cargo ship sails for the outpost', await G(() => __game.empire.ships[0].st === 'sea' && __game.empire.ships[0].loc === 'desert'));
+  await G(() => __game.timeSkip(24 * __game.empire.ships[0].days));
+  C.ok('…and unloads its cargo into the settlement stockpile', await G(() => __game.empire.hauled > 0 && (__game.settlement.stock.sand || 0) > 0), await G(() => JSON.stringify([__game.empire.hauled, __game.settlement.stock, __game.empire.ships[0], __game.world.sky.day, __game.empire.day])));
+  await G(() => { const g = __game; g.inv.slots.fill(null); g.inv.changed(); for (const [id, n] of Object.entries({ glass: 12, plank: 20, compost: 15, herb: 10 })) g.inv.add(id, n); for (const id of ['glass', 'plank', 'compost', 'herb']) g.empire.contribute('garden', id, 'inv'); });
+  C.ok('the Botanical Garden is finished: crops grow 20% faster', await G(() => !!__game.empire.done.garden && Math.abs(__game.empire.mul('grow') - 1.2) < 1e-9));
+
   // ---- save and reload
   await G(() => { const g = __game, P = g.spawnPoint; g.player.spawnAt(P.x, P.z, 0); }); await ff(0.5);
-  const snap = await G(() => ({ settlers: __game.settlement.list.map(s => s.id + ':' + s.job), route: __game.settlement.route, pen: __game.structures.list.find(s => s.kind === 'pen').data.animals.length, kinds: __game.structures.list.map(s => s.kind), known: __game.cooking.isKnown('omelette'), coins: __game.coins, skills: __game.skills.serialize(), research: __game.research.serialize(), anc: __game.ancients.serialize(), boss: __game.bosses.defeated, disc: __game.discoveries.serialize() }));
+  const snap = await G(() => ({ settlers: __game.settlement.list.map(s => s.id + ':' + s.job), route: __game.settlement.route, pen: __game.structures.list.find(s => s.kind === 'pen').data.animals.length, kinds: __game.structures.list.map(s => s.kind), known: __game.cooking.isKnown('omelette'), coins: __game.coins, skills: __game.skills.serialize(), research: __game.research.serialize(), anc: __game.ancients.serialize(), boss: __game.bosses.defeated, disc: __game.discoveries.serialize(), emp: __game.empire.serialize() }));
   await G(() => __game.saveGame(false, true));
   await page.reload();
   await page.waitForFunction(() => window.__game && window.__game.state === 'title', null, { timeout: 90000 });
   await page.click('#t-cont'); await sleep(1500); await ff(0.5);
-  const snap2 = await G(() => ({ settlers: __game.settlement.list.map(s => s.id + ':' + s.job), route: __game.settlement.route, pen: __game.structures.list.find(s => s.kind === 'pen').data.animals.length, kinds: __game.structures.list.map(s => s.kind), known: __game.cooking.isKnown('omelette'), coins: __game.coins, skills: __game.skills.serialize(), research: __game.research.serialize(), anc: __game.ancients.serialize(), boss: __game.bosses.defeated, disc: __game.discoveries.serialize() }));
-  C.eq('save/load keeps settlers, the trade route, the pen, buildings, recipes, coins, skills, research, puzzles, bosses and maps', snap2, snap);
+  const snap2 = await G(() => ({ settlers: __game.settlement.list.map(s => s.id + ':' + s.job), route: __game.settlement.route, pen: __game.structures.list.find(s => s.kind === 'pen').data.animals.length, kinds: __game.structures.list.map(s => s.kind), known: __game.cooking.isKnown('omelette'), coins: __game.coins, skills: __game.skills.serialize(), research: __game.research.serialize(), anc: __game.ancients.serialize(), boss: __game.bosses.defeated, disc: __game.discoveries.serialize(), emp: __game.empire.serialize() }));
+  C.eq('save/load keeps settlers, the trade route, the pen, buildings, recipes, coins, skills, research, puzzles, bosses, maps and the company', snap2, snap);
   C.ok('settlers are back on the island after loading', await G(() => __game.people.npcs.some(n => n.id === 'bram' && n.kind === 'settler')));
 
   C.eq('no console errors', errors, []);

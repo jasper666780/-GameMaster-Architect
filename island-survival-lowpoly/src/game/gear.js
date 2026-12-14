@@ -106,8 +106,11 @@ export class Gear {
     if (!hit) { g.toast('reelEmpty'); return; }
     const table = CATCH[g.world.loc] || CATCH.default;
     let tot = 0; for (const [, w] of table) tot += w;
-    let r = Math.random() * tot, id = 'raw_fish';
-    for (const [k, w] of table) { r -= w; if (r <= 0) { id = k; break; } }
+    const roll = () => { let r = Math.random() * tot; for (const [k, w] of table) { r -= w; if (r <= 0) return k; } return 'raw_fish'; };
+    let id = roll();
+    // a fine rod gets a second chance at something rarer
+    const fine = L.ref && (ITEMS[L.ref.id] || {}).tier >= 2;
+    if (fine && id === 'raw_fish') id = roll();
     if (!ITEMS[id]) id = 'raw_fish';
     if (L.ref && g.inv.slots.includes(L.ref)) g.wearTool(L.ref);
     g.give(id, 1, { x: L.x, y: 0.6, z: L.z });
@@ -130,7 +133,7 @@ export class Gear {
       if (L.bite <= 0) { g.toast('fishGotAway'); L.wait = 2 + Math.random() * 4; }
     } else {
       L.wait -= dt;
-      if (L.wait <= 0) { L.bite = BITE_WINDOW + (g.skills && g.skills.biteBonus ? g.skills.biteBonus() : 0); g.audio.play('splash', { at: { x: L.x, y: 0, z: L.z } }); g.toast('fishBite', null, 'good'); g.ui.dirty = true; }
+      if (L.wait <= 0) { L.bite = BITE_WINDOW + (L.ref && (ITEMS[L.ref.id] || {}).tier >= 2 ? 0.8 : 0) + (g.skills && g.skills.biteBonus ? g.skills.biteBonus() : 0); g.audio.play('splash', { at: { x: L.x, y: 0, z: L.z } }); g.toast('fishBite', null, 'good'); g.ui.dirty = true; }
     }
     // bobber and line
     const tm = g.elapsed;

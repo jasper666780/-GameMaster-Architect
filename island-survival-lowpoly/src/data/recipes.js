@@ -18,6 +18,9 @@ export const MATERIAL_RECIPES = [
   { id: 'gears', cat: 'materials', cost: { iron: 1, copper: 1 }, kind: 'item' },
   { id: 'gears_scrap', out: 'gears', cat: 'materials', cost: { scrap: 3 }, kind: 'item' },
   { id: 'salt', cat: 'materials', cost: { water: 2 }, near: 'fire', kind: 'item' },
+  { id: 'steel_bulk', out: 'steel', cat: 'materials', cost: { iron: 3, charcoal: 2 }, n: 2, near: 'forge', need: 'steelworks', kind: 'item' },
+  { id: 'cloth_wool', out: 'cloth', cat: 'materials', cost: { wool: 2 }, n: 3, near: 'loom', sys: 'ranch', kind: 'item' },
+  { id: 'sailcloth_loom', out: 'sailcloth', cat: 'materials', cost: { cloth: 2, rope: 1 }, near: 'loom', kind: 'item' },
 ];
 
 export const TOOL_RECIPES = [
@@ -31,15 +34,18 @@ export const TOOL_RECIPES = [
   { id: 'spyglass', cat: 'tools', cost: { glass: 2, copper: 2 }, kind: 'item' },
   { id: 'compass', cat: 'tools', cost: { iron: 1, glass: 1, copper: 1 }, kind: 'item' },
   { id: 'watering_can', cat: 'tools', cost: { copper: 2 }, sys: 'farming', kind: 'item' },
+  { id: 'fine_rod', cat: 'tools', cost: { plank: 2, rope: 2, copper: 1 }, near: 'workbench', kind: 'item' },
 ];
 
 export const WEAPON_RECIPES = [
   { id: 'steel_sword', cat: 'weapons', cost: { steel: 3, plank: 1 }, kind: 'item' },
   { id: 'chain_armor', cat: 'weapons', cost: { iron: 4, rope: 2 }, kind: 'item' },
   { id: 'steel_armor', cat: 'weapons', cost: { steel: 4, hide: 2 }, kind: 'item' },
-  { id: 'relic_blade', cat: 'weapons', cost: { relic: 4, steel: 2, crystal: 1 }, need: 'relicSmith', kind: 'item' },
-  { id: 'relic_pickaxe', cat: 'tools', cost: { relic: 3, steel: 2 }, need: 'relicSmith', kind: 'item' },
-  { id: 'relic_armor', cat: 'weapons', cost: { relic: 5, steel: 3, crystal: 2 }, need: 'relicSmith', kind: 'item' },
+  { id: 'iron_sword', cat: 'weapons', cost: { iron: 3, plank: 1 }, near: 'forge', kind: 'item' },
+  { id: 'relic_blade', cat: 'weapons', cost: { relic: 4, steel: 2, crystal: 1 }, need: 'relicSmith', near: 'forge', kind: 'item' },
+  { id: 'relic_pickaxe', cat: 'tools', cost: { relic: 3, steel: 2 }, need: 'relicSmith', near: 'forge', kind: 'item' },
+  { id: 'relic_axe', cat: 'tools', cost: { relic: 3, steel: 2 }, need: 'relicSmith', near: 'forge', kind: 'item' },
+  { id: 'relic_armor', cat: 'weapons', cost: { relic: 5, steel: 3, crystal: 2 }, need: 'relicSmith', near: 'forge', kind: 'item' },
 ];
 
 export const GEAR_RECIPES = [
@@ -52,6 +58,7 @@ export const GEAR_RECIPES = [
   { id: 'air_tank', cat: 'gear', cost: { copper: 4, iron: 2, gears: 1 }, sys: 'diving', kind: 'item' },
   { id: 'deep_suit', cat: 'gear', cost: { steel: 2, cloth: 4, glass: 1 }, sys: 'diving', kind: 'item' },
   { id: 'warm_coat', cat: 'gear', cost: { hide: 3, cloth: 2 }, sys: 'needs', kind: 'item' },
+  { id: 'wool_coat', cat: 'gear', cost: { wool: 4, cloth: 2 }, near: 'loom', sys: 'needs', kind: 'item' },
   { id: 'sun_hat', cat: 'gear', cost: { fiber: 6 }, sys: 'needs', kind: 'item' },
   { id: 'rain_cloak', cat: 'gear', cost: { cloth: 2, resin: 1 }, sys: 'needs', kind: 'item' },
 ];
@@ -60,7 +67,7 @@ export const GEAR_RECIPES = [
 export const ITEM_SYS = {
   watering_can: 'farming', hay: 'ranch', compost: 'farming', golden_seed: 'farming',
   diving_mask: 'diving', fins: 'diving', air_tank: 'diving', deep_suit: 'diving',
-  warm_coat: 'needs', sun_hat: 'needs', rain_cloak: 'needs',
+  warm_coat: 'needs', sun_hat: 'needs', rain_cloak: 'needs', wool_coat: 'needs',
   // crops and animal products that only farms and pens produce
   potato: 'farming', wheat: 'farming', corn: 'farming', tomato: 'farming', pumpkin: 'farming', rice: 'farming', melon: 'farming', cotton: 'farming',
   wool: 'ranch', feast: 'cooking',

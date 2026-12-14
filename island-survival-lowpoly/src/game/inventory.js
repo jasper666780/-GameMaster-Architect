@@ -44,7 +44,7 @@ for (const [id, f] of Object.entries(BASE_FOOD_EXTRA)) if (ITEMS[id]) ITEMS[id].
 // damage reduction of worn armour (the original hide armour blocks a quarter heart)
 export const ARMOR_BLOCK = { chain_armor: 0.4, steel_armor: 0.55, relic_armor: 0.7 };
 // strongest weapon first; everything here can be swung at animals and enemies
-export const WEAPON_ORDER = ['relic_blade', 'steel_sword', 'sword', 'steel_axe', 'iron_axe', 'copper_axe', 'spear', 'axe'];
+export const WEAPON_ORDER = ['relic_blade', 'steel_sword', 'iron_sword', 'sword', 'relic_axe', 'steel_axe', 'iron_axe', 'copper_axe', 'spear', 'axe'];
 
 export const RECIPES = [
   { id: 'axe', cat: 'tools', cost: { stone: 3, wood: 2 }, kind: 'item' },

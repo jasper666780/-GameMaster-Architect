@@ -123,8 +123,36 @@ Each stage is playable and tested before the next one starts.
   - A trade route (needs ♥2 with Odile and 100¢): every morning her boat sells whatever the stockpile has
     more than 25 of, and the coins come to you. You can stop it at any time.
 
+- **Skills (10 branches):**
+  - Survival, Gathering, Combat, Crafting, Farming, Ranching, Cooking, Seafaring, Diving and Trade.
+  - Each grows with what you do: chopping and mining train Gathering, voyages and fishing train
+    Seafaring, selling and quests train Trade, and so on.
+  - Each level (up to 10) gives a small automatic bonus and one skill point.
+  - Each branch has four perks, unlocked in order at levels 2, 4, 6 and 8, bought with skill points
+    (40 perks in all). Examples: Second Wind, Lumberjack, Parry, Thrifty, Seed Saver, Big Pot,
+    Navigator, Treasure Hunter, Haggler, Leader.
+  - The Skills journal tab shows levels, XP and the perk tree. A ★ chip in the HUD shows unspent points.
+- **Research (9 fields, 27 projects):**
+  - Agriculture, Husbandry, Cuisine, Engineering, Metallurgy, Navigation, Medicine, Defence and Archaeology,
+    three projects each, done in order.
+  - Build a research desk. Study there (2 game hours per session), analyse curiosities (old coins, relics,
+    crystals, gold, pearls…) or let a settler scholar write notes to earn research points.
+  - Projects cost research points and some materials. The desk's level (1–3) sets which tier you can reach.
+  - Projects unlock the Forge, the Watchtower, a bulk steel recipe and ancient (relic) smithing, or give lasting
+    bonuses: no crop-rotation penalty, slower spoiling, stronger buildings, shorter voyages, a tougher hull,
+    faster healing, more maximum health and more.
+  - The Research journal tab shows the whole tree.
+- **Work stations and equipment tiers:**
+  - Tools and weapons run from stone through copper, iron and steel to ancient (relic) gear. New in this stage:
+    the iron sword, the ancient axe, the fine fishing rod (more time to reel in, rarer catches) and the wool coat
+    (much warmer, and keeps some rain off).
+  - The workbench repairs worn tools and armour (up to iron; every tier at level 2) and makes the fine rod.
+    The repair cost depends on how worn the item is.
+  - The forge (needs research) smelts without a campfire, repairs any tier and makes iron and ancient weapons.
+  - The loom weaves wool into cloth, makes sailcloth more cheaply and makes the wool coat.
+  - The watchtower (needs research) keeps predators away from a wide area.
+
 **Next stages:**
-- A skill tree, research and equipment tiers.
 - The story chapters and their ending, puzzles and discoveries.
 - Regional enemies, bosses and endgame projects.
 - Achievements, collections, challenge modes and custom world settings.
@@ -304,6 +332,8 @@ island-survival-lowpoly/
     game/ranch.js            animal pen, livestock, feeding, produce, breeding
     game/cooking.js          pot, oven, smoker, drying rack, dishes and recipes
     game/settlement.js       settlers, huts, jobs, stockpile, shipping and the trade route
+    game/skills.js           ten skill branches, XP, levels and perks
+    game/research.js         research desk, projects, workbench, forge, loom, watchtower, repairs
     world/                   terrain (+ caustics), ocean shader, sky / day-night, resources, vegetation,
                              landmarks (discoveries, treasure caches), life (birds, fish, crabs, insects)
     models/                  procedural low-poly models (character, animals, nature, props, items)

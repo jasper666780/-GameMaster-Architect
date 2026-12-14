@@ -19,7 +19,7 @@ export const RABBIT_RESPAWN = 30;
 export const TAME_COUNT = 3;
 
 // Player damage against each species (hearts), by weapon.
-const PREDATOR_DMG = { sword: 1, iron_axe: 0.75, spear: 0.75, axe: 0.5, copper_axe: 0.6, steel_axe: 1, steel_sword: 1.5, relic_blade: 2.25 };
+const PREDATOR_DMG = { sword: 1, iron_axe: 0.75, spear: 0.75, axe: 0.5, copper_axe: 0.6, steel_axe: 1, steel_sword: 1.5, relic_blade: 2.25, iron_sword: 1.25, relic_axe: 1.25 };
 export function damageFor(weapon, species) {
   if (SPECIES[species] && SPECIES[species].hostile) return PREDATOR_DMG[weapon] ?? 0.25;
   return weapon && PREDATOR_DMG[weapon] ? 0.5 : 0.25;

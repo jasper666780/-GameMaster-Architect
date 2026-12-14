@@ -104,7 +104,8 @@ export class Needs {
     if (g.isPlayerInHouse()) a = a * 0.4 + (cold ? 1 : 0);
     if (g.nearestBurningFire(P.x, P.z, 5)) a += 2.4;
     if (this.wet > 50) a -= 1;
-    if (g.inv.count('warm_coat') && a < 0) a = Math.min(0, a + 2.2);
+    if (g.inv.count('wool_coat') && a < 0) a = Math.min(0, a + 3.4);
+    else if (g.inv.count('warm_coat') && a < 0) a = Math.min(0, a + 2.2);
     if (g.inv.count('sun_hat') && a > 0) a = Math.max(0, a - 1.6);
     if (this.buff('warm') && a < 0) a = Math.min(0, a + 1.8);
     if (this.buff('cool') && a > 0) a = Math.max(0, a - 1.8);
@@ -150,7 +151,7 @@ export class Needs {
     if (p.swimming) this.wet = 100;
     else {
       const raining = g.weather && g.weather.raining() && !g.isPlayerInHouse();
-      if (raining && !g.inv.count('rain_cloak')) this.wet = Math.min(100, this.wet + dt * 6);
+      if (raining && !g.inv.count('rain_cloak')) this.wet = Math.min(100, this.wet + dt * (g.inv.count('wool_coat') ? 3 : 6));
       else this.wet = Math.max(0, this.wet - dt * (g.nearestBurningFire(p.pos.x, p.pos.z, 5) ? 8 : sky.state.night > 0.5 ? 1 : 2.5));
     }
     // stamina: sprinting and fast swimming tire you, resting restores

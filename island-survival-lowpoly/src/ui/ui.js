@@ -500,7 +500,7 @@ export class UI {
       }).join('');
       const icon = ICONS[oid] || ICONS[r.id === 'houseUp' ? 'house' : r.id] || '';
       const owned = ITEMS[oid] ? inv.count(oid) : 0;
-      const tags = (r.n > 1 ? ` ×${r.n}` : '') + (r.near === 'fire' ? ` · 🔥 ${t('atFire')}` : '');
+      const tags = (r.n > 1 ? ` ×${r.n}` : '') + (r.near === 'fire' ? ` · 🔥 ${t('atFire')}` : r.near ? ` · ${t('atStation', { x: t(r.near) })}` : '');
       return `<div class="recipe ${status.ok ? 'can' : ''}"><img src="${icon}" alt=""><div class="nm">${esc(t(oid) + tags)}${r.id === 'houseUp' && g.house ? ' · ' + esc(t('level', { n: g.house.level })) : ''}${owned ? `<span class="own">${esc(t('have'))} ${owned}</span>` : ''}</div>
         <div class="ds">${esc(t('d_' + oid))}</div><div class="costs">${costs}</div>
         <button class="btn small" data-r="${r.id}" ${status.ok ? '' : 'disabled'}>${esc(status.ok ? (r.kind === 'item' || r.kind === 'perk' ? t('craftBtn') : t('build')) : status.reason)}</button></div>`;

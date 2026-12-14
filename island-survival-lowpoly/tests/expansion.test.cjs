@@ -118,15 +118,53 @@ const { Checker } = require('./checker.cjs');
   C.ok('diving takes you underwater', await G(() => __game.diving.diving), await G(() => JSON.stringify([__game.diving.diving, __game.player.swimming, __game.player.pos.y])));
   await G(() => __game.diving.surface ? __game.diving.surface() : null); await ff(2);
 
+  // ---- skills: what you did earlier already trained some branches
+  C.ok('actions earn skill XP (gathering, farming, ranching, cooking, seafaring, trade)', await G(() => { const x = __game.skills.xp; return x.farming > 0 && x.ranching > 0 && x.cooking > 0 && x.seafaring > 0 && x.trade > 0; }));
+  await G(() => { const g = __game; for (let i = 0; i < 25; i++) g.emit('chop', 'palm'); });
+  C.ok('levelling a branch gives skill points', await G(() => __game.skills.level('gathering') >= 2 && __game.skills.points >= 2));
+  const chop0 = await G(() => __game.chopMul());
+  await G(() => __game.journal.open('skills')); await ff(0.2);
+  await G(() => document.querySelector('[data-perk="lumberjack"]').click()); await ff(0.2);
+  C.ok('learning a perk from the Skills page makes chopping stronger', await G(c => !!__game.skills.perks.lumberjack && __game.chopMul() > c * 1.25, chop0));
+  await G(() => __game.ui.closeModal());
+
+  // ---- research desk, workbench and forge
+  await G(() => { const g = __game, h = g.structures.list.find(s => s.kind === 'hut'); g.inv.slots.fill(null); g.inv.changed();
+    const place = (k, dx, dz) => g.structures.place(k, h.x + dx, h.z + dz, 0, g.world.getHeight(h.x + dx, h.z + dz));
+    place('research_desk', 6, 0); place('workbench', 6, 5); });
+  await near('research_desk', 1.8); await ff(0.3);
+  await G(() => __game.doAction('studyDesk')); await sleep(1500); await ff(0.3);
+  C.ok('studying at the research desk gives research points and takes time', await G(() => __game.research.rp >= 3));
+  await G(() => { const g = __game; g.inv.add('relic', 1); g.inv.add('stone', 10); g.inv.add('iron', 2); });
+  await G(() => __game.doAction('researchOpen')); await ff(0.2);
+  await G(() => document.querySelector('[data-an="relic"]').click()); await ff(0.2);
+  C.ok('analysing a relic gives research points', await G(() => __game.research.rp >= 13 && __game.inv.count('relic') === 0));
+  await G(() => { __game.research.rp = Math.max(__game.research.rp, 20); __game.structures.openPanel(__game.structures.list.find(s => s.kind === 'research_desk')); }); await ff(0.2);
+  C.ok('the Forge is hidden until researched', await G(() => !__game.recipeVisible({ need: 'forge' })));
+  await G(() => document.querySelector('[data-rs="forge"]').click()); await ff(0.2);
+  C.ok('researching the Forge unlocks it', await G(() => __game.research.has('forge') && __game.recipeVisible({ need: 'forge' })));
+  await G(() => __game.ui.closeModal());
+  await G(() => { const g = __game; g.inv.add('copper_axe', 1); g.inv.slots.find(s => s && s.id === 'copper_axe').dur = 30; g.inv.add('copper', 2); });
+  await near('workbench', 1.6); await ff(0.3);
+  await G(() => __game.doAction('useBench')); await ff(0.2);
+  await G(() => { const i = __game.inv.slots.findIndex(s => s && s.id === 'copper_axe'); document.querySelector(`[data-fix="${i}"]`).click(); }); await ff(0.2);
+  C.ok('the workbench repairs a worn copper axe', await G(() => __game.inv.slots.find(s => s && s.id === 'copper_axe').dur === 160));
+  await G(() => __game.ui.closeModal());
+  await G(() => { const g = __game, b = g.structures.list.find(s => s.kind === 'workbench'); g.structures.place('forge', b.x + 5, b.z, 0, g.world.getHeight(b.x + 5, b.z)); g.inv.add('iron', 3); g.inv.add('plank', 1); });
+  C.ok('the iron sword needs a forge', await G(() => !__game.craftStatus('iron_sword').ok));
+  await near('forge', 1.8); await ff(0.3);
+  await G(() => __game.craft('iron_sword')); await ff(0.2);
+  C.ok('the forge makes an iron sword', await G(() => __game.inv.count('iron_sword') === 1));
+
   // ---- save and reload
   await G(() => { const g = __game, P = g.spawnPoint; g.player.spawnAt(P.x, P.z, 0); }); await ff(0.5);
-  const snap = await G(() => ({ settlers: __game.settlement.list.map(s => s.id + ':' + s.job), route: __game.settlement.route, pen: __game.structures.list.find(s => s.kind === 'pen').data.animals.length, kinds: __game.structures.list.map(s => s.kind), known: __game.cooking.isKnown('omelette'), coins: __game.coins }));
+  const snap = await G(() => ({ settlers: __game.settlement.list.map(s => s.id + ':' + s.job), route: __game.settlement.route, pen: __game.structures.list.find(s => s.kind === 'pen').data.animals.length, kinds: __game.structures.list.map(s => s.kind), known: __game.cooking.isKnown('omelette'), coins: __game.coins, skills: __game.skills.serialize(), research: __game.research.serialize() }));
   await G(() => __game.saveGame(false, true));
   await page.reload();
   await page.waitForFunction(() => window.__game && window.__game.state === 'title', null, { timeout: 90000 });
   await page.click('#t-cont'); await sleep(1500); await ff(0.5);
-  const snap2 = await G(() => ({ settlers: __game.settlement.list.map(s => s.id + ':' + s.job), route: __game.settlement.route, pen: __game.structures.list.find(s => s.kind === 'pen').data.animals.length, kinds: __game.structures.list.map(s => s.kind), known: __game.cooking.isKnown('omelette'), coins: __game.coins }));
-  C.eq('save/load keeps settlers, the trade route, the pen, buildings, recipes and coins', snap2, snap);
+  const snap2 = await G(() => ({ settlers: __game.settlement.list.map(s => s.id + ':' + s.job), route: __game.settlement.route, pen: __game.structures.list.find(s => s.kind === 'pen').data.animals.length, kinds: __game.structures.list.map(s => s.kind), known: __game.cooking.isKnown('omelette'), coins: __game.coins, skills: __game.skills.serialize(), research: __game.research.serialize() }));
+  C.eq('save/load keeps settlers, the trade route, the pen, buildings, recipes, coins, skills and research', snap2, snap);
   C.ok('settlers are back on the island after loading', await G(() => __game.people.npcs.some(n => n.id === 'bram' && n.kind === 'settler')));
 
   C.eq('no console errors', errors, []);

@@ -19,6 +19,8 @@ import { Farming } from './farming.js';
 import { Ranch } from './ranch.js';
 import { Cooking } from './cooking.js';
 import { Settlement } from './settlement.js';
+import { Skills } from './skills.js';
+import { Research } from './research.js';
 import { Inventory, ITEMS, RECIPES, COOKING, POT_COST, WEAPON_ORDER, BIG_SLOTS, SLOT_COUNT, ARMOR_BLOCK } from './inventory.js';
 import { CACHE_REWARDS } from '../world/landmarks.js';
 import { FORAGE } from '../world/resources.js';
@@ -205,6 +207,8 @@ export class Game {
     this.addSystem(new Story(this));
     this.addSystem(new Gear(this));
     this.addSystem(new Diving(this));
+    this.addSystem(new Skills(this));
+    this.addSystem(new Research(this));
     // the first world was built before the systems existed
     for (const sy of this.systems) if (sy.onWorld) sy.onWorld(this.world);
     this.defaultRes = JSON.parse(JSON.stringify(w.resources.serialize()));
@@ -930,7 +934,8 @@ export class Game {
       if (this.dist(this.house.x, this.house.z) > 9) return { ok: false, reason: t('nearHouse') };
     }
     if (!this.inv.has(r.cost)) return { ok: false, reason: t('notEnough') };
-    if (r.near === 'fire' && !this.nearestBurningFire(this.player.pos.x, this.player.pos.z, 4.5)) return { ok: false, reason: t('needFire') };
+    if (r.near === 'fire' && !this.nearestBurningFire(this.player.pos.x, this.player.pos.z, 4.5) && !(this.structures && this.structures.nearestOf('forge', 4.5))) return { ok: false, reason: t('needFire') };
+    if (r.near && r.near !== 'fire' && !(this.structures && this.structures.nearestOf(r.near, 4.5))) return { ok: false, reason: t('needStation', { x: t(r.near) }) };
     const out = r.out || id, nOut = r.n || 1;
     if (r.kind === 'item' && this.inv.room(out) < nOut) {
       // paying might free a slot

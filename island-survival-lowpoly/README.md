@@ -96,8 +96,34 @@ Each stage is playable and tested before the next one starts.
     or by paying Lena at the inn.
   - The Cookbook journal tab lists every recipe.
 
+- **The settlement on Castaway Isle:**
+  - Ten survivors in Port Haven can move to your island: Juno (farmer), Piet (rancher), Kai (fisher),
+    Bram (woodcutter), Yara (miner), Nico (builder), Ama (cook), Sol (medic), Rex (guard) and Elif (scholar).
+    Castaways rescued at sea can join too.
+  - To invite someone, you need their friendship (♥1), a free bed in a settler hut and the items they ask for.
+    If something is missing, they tell you what.
+  - Settler huts sleep 2, 3 or 4 people by level. Better huts raise how happy settlers can get.
+    You can also sleep in a hut.
+  - Settlers live on the island: they walk to their workplace in the morning, work through the day,
+    go home at dusk and sleep at night. Guards stay on watch at night.
+  - Each settler has a specialty but can be given any job (with less output). Jobs:
+    - Farmers water, harvest and replant your fields.
+    - Ranchers collect produce, fill troughs, pet animals and treat sick ones.
+    - Builders repair damaged buildings and the boat.
+    - Cooks turn stockpile ingredients into meals.
+    - Medics make bandages and salves, and heal you fully when you sleep at home.
+    - Guards keep predators away from the huts.
+    - Scholars write research notes and chart unknown islands.
+    - Fishers, woodcutters and miners gather resources.
+  - Their work goes into a shared stockpile; take it at any hut. Settlers eat from the stockpile:
+    fed settlers are happy and work harder, hungry ones lose morale.
+  - The Settlement journal tab shows every settler, their mood and job, the stockpile and the daily report.
+- **City and island trade (Odile at the harbour):**
+  - Ship goods from your backpack to your island's stockpile for a small fee.
+  - A trade route (needs ♥2 with Odile and 100¢): every morning her boat sells whatever the stockpile has
+    more than 25 of, and the coins come to you. You can stop it at any time.
+
 **Next stages:**
-- A settlement with 10 recruitable survivor roles and jobs.
 - A skill tree, research and equipment tiers.
 - The story chapters and their ending, puzzles and discoveries.
 - Regional enemies, bosses and endgame projects.
@@ -265,6 +291,19 @@ island-survival-lowpoly/
     game/animals.js          animal AI (wolf, boar, dog, goat, rabbit; taming; carrot search)
     game/buildings.js        campfire (+ cooking pot), house (levels 1–5), chest, fence, tiki torch, placement
     game/drops.js            items on the ground
+    game/structures.js       placeable buildings: levels, condition, repair, panels, per-island state
+    game/sailing.js          dock, boats, sea chart, voyages and sea events
+    game/npcs.js             Port Haven people: schedules, dialogue, friendship, gifts, services
+    game/economy.js          shops, daily stock, prices, reputation
+    game/quests.js, story.js requests, story quests, parcels, journals
+    game/needs.js            thirst, temperature, wetness, stamina, ailments, spoilage, buffs; well, rain barrel
+    game/weather.js          seasons and weather
+    game/diving.js           diving, oxygen, seabed, wrecks and caves
+    game/gear.js             fishing rod, spyglass, compass
+    game/farming.js          crops, plots, greenhouse, sprinkler, compost, fruit trees
+    game/ranch.js            animal pen, livestock, feeding, produce, breeding
+    game/cooking.js          pot, oven, smoker, drying rack, dishes and recipes
+    game/settlement.js       settlers, huts, jobs, stockpile, shipping and the trade route
     world/                   terrain (+ caustics), ocean shader, sky / day-night, resources, vegetation,
                              landmarks (discoveries, treasure caches), life (birds, fish, crabs, insects)
     models/                  procedural low-poly models (character, animals, nature, props, items)
@@ -273,7 +312,7 @@ island-survival-lowpoly/
     ui/                      HUD, menus, icons rendered from the 3D models, CSS, 中文/English text
     audio/audio.js           WebAudio sound effects, ambience and music
     save/save.js             localStorage save in 3 slots (guarded, v1 saves still load), optional cloud mirror
-  tests/                     Playwright end-to-end tests (desktop + iPad emulation)
+  tests/                     Playwright end-to-end tests (desktop, iPad emulation, expansion systems)
   docs/                      original analysis, test report, screenshots
 ```
 
@@ -286,7 +325,7 @@ external assets, so nothing can fail to load.
 npm install
 npm run build          # → dist/index.html (minified)
 node build.mjs --dev   # unminified build
-npm test               # desktop + iPad end-to-end suites (needs Playwright + Chromium)
+npm test               # desktop, iPad and expansion end-to-end suites (needs Playwright + Chromium)
 ```
 
 The test results are in [docs/TEST_REPORT.md](docs/TEST_REPORT.md).

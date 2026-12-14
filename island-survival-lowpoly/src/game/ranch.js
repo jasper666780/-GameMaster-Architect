@@ -64,15 +64,16 @@ export class Ranch {
       if (a.fed) { d.feed = Math.round((d.feed - L.eat) * 100) / 100; a.hap = Math.min(100, a.hap + 6 + (s.level >= 3 ? 4 : 0)); if (!a.sick) a.hp = Math.min(100, a.hp + 10); }
       else { a.hap = Math.max(0, a.hap - 20); a.hp = Math.max(0, a.hp - 8); }
       if (a.pet) a.hap = Math.min(100, a.hap + 8);
+      if (a.fed) a.hap = Math.min(100, a.hap + g.modAdd('happy'));
       a.pet = false;
-      if (!a.sick && (Math.random() < (a.hap < 40 ? 0.2 : 0.02) + (stormy ? 0.03 : 0))) a.sick = true;
+      if (!a.sick && (Math.random() < ((a.hap < 40 ? 0.2 : 0.02) + (stormy ? 0.03 : 0)) * g.modMul('sick'))) a.sick = true;
       if (a.sick) a.hp = Math.max(0, a.hp - 12);
       if (a.hp <= 0) { d.animals.splice(d.animals.indexOf(a), 1); if (!away) g.toast('animalDied', { x: a.name }, 'bad'); else d.lost = (d.lost || 0) + 1; continue; }
       if (a.age >= ADULT && a.fed && !a.sick) {
         a.t++;
         if (a.t >= L.every) {
           a.t = 0;
-          const n = L.n + (a.hap >= 85 ? 1 : 0);
+          const n = L.n + (a.hap >= 85 ? 1 : 0) + (Math.random() < g.modAdd('produceExtra') ? 1 : 0);
           d.ready[L.prod] = Math.min((d.ready[L.prod] || 0) + n, 12);
         }
       }
@@ -81,7 +82,7 @@ export class Ranch {
     for (const k of Object.keys(LIVESTOCK)) {
       if (d.animals.length >= this.cap(s)) break;
       const pair = d.animals.filter(a => a.k === k && a.age >= ADULT && a.hap >= 70 && !a.sick);
-      if (pair.length >= 2 && Math.random() < 0.3) {
+      if (pair.length >= 2 && Math.random() < 0.3 * g.modMul('breed')) {
         const b = this.newAnimal(k, 0, d.animals.map(a => a.name)); b.hap = 80;
         d.animals.push(b);
         this.born++;
@@ -99,7 +100,7 @@ export class Ranch {
     const n = Math.min(g.inv.count(id), Math.floor(room / FEED[id] + 0.001), all ? 99 : 1);
     if (n <= 0) return 0;
     g.inv.remove(id, n);
-    d.feed = Math.round((d.feed + n * FEED[id]) * 100) / 100;
+    d.feed = Math.min(this.feedCap(s), Math.round((d.feed + n * FEED[id] * g.modMul('feed')) * 100) / 100);
     g.audio.play('dig');
     return n;
   }

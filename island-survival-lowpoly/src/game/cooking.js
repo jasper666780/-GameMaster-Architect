@@ -49,6 +49,7 @@ export class Cooking {
   serialize() { return { k: Object.keys(this.known), n: this.cooked }; }
   restore(d) { this.known = {}; for (const k of (d && d.k) || []) this.known[k] = true; this.cooked = (d && d.n) || 0; }
   newGame() { this.known = {}; this.cooked = 0; }
+  isDish(id) { return !!DISH[id]; }
   isKnown(id) { return !!(DISH[id] && (DISH[id].known || this.known[id])); }
   learn(id, how) {
     if (!DISH[id] || this.isKnown(id)) return false;
@@ -75,13 +76,14 @@ export class Cooking {
     if (!c.ok) { g.audio.play('error'); g.ui.toast(c.why, 'bad'); return false; }
     g.inv.pay(r.from);
     if (r.st === 'oven' && s) s.data.fuel -= 1;
-    g.give(r.id, 1, at);
+    const extra = Math.random() < g.modAdd('cookExtra') ? 1 : 0;
+    g.give(r.id, 1 + extra, at);
     this.cooked++;
     if (!g.player.anim.busy) g.player.anim.play('feed');
     g.audio.play('cook');
     if (at) g.fx.burst('smoke', { x: at.x, y: at.y + 0.6, z: at.z, color: 0xffffff });
-    g.toast('stewDone', { x: t(r.id) }, 'good');
-    g.emit('cook', r.id, 1);
+    g.toast('stewDone', { x: t(r.id) + (extra ? ' ×2' : '') }, 'good');
+    g.emit('cook', r.id, 1 + extra);
     return true;
   }
   // try a combination of ingredients at a station

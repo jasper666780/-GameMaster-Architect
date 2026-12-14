@@ -486,7 +486,7 @@ export class Sailing {
   // ---------------------------------------------------------------- sea chart & voyages
   voyageHours(from, to) {
     const a = LOCATIONS[from].chart, b = LOCATIONS[to].chart;
-    const mul = this.game.gear ? this.game.gear.voyageMul() : 1;
+    const mul = (this.game.gear ? this.game.gear.voyageMul() : 1) * this.game.modMul('voyage');
     return Math.max(1, Math.round(Math.hypot(a[0] - b[0], a[1] - b[1]) * HOURS_PER_UNIT * mul / this.speedFactor() * 2) / 2);
   }
   canSailTo(dest) {
@@ -660,7 +660,7 @@ const EVENTS = [
   } },
   { id: 'storm', w: 2, choices: 2, resolve(g, s, c) {
     if (c === 1) return { msg: t('evr_waited'), hours: 3 };
-    const dmg = Math.round((18 + Math.random() * 14) * (s.boat.up.hull ? 0.5 : 1));
+    const dmg = Math.round((18 + Math.random() * 14) * (s.boat.up.hull ? 0.5 : 1) * g.modMul('hull'));
     s.boat.hp = Math.max(1, s.boat.hp - dmg);
     if (g.needs) g.needs.wet = 100;
     return { msg: t('evr_storm', { n: dmg }) };
@@ -686,7 +686,7 @@ const EVENTS = [
   } },
   { id: 'fog', w: 2, choices: 2, resolve(g, s, c) {
     if (c === 0) return { msg: t('evr_fogSlow'), hours: 2 };
-    if (!(g.gear && g.gear.hasCompass()) && Math.random() < 0.5) { s.boat.hp = Math.max(1, s.boat.hp - 12); return { msg: t('evr_fogHit') }; }
+    if (!(g.gear && g.gear.hasCompass()) && Math.random() < 0.5) { s.boat.hp = Math.max(1, s.boat.hp - Math.round(12 * g.modMul('hull'))); return { msg: t('evr_fogHit') }; }
     return { msg: t('evr_fogOk') };
   } },
   { id: 'bottle', w: 2, choices: 1, resolve(g, s) {

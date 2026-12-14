@@ -135,6 +135,7 @@ export class Weather {
   }
   // rafts stay in port in storms and rough seas; nothing sails in a hurricane
   blocksSailing(tier = 1) {
+    tier += this.game.modAdd('stormTier');
     if (this.cur === 'hurricane') return true;
     if ((this.cur === 'storm' || this.cur === 'rough') && tier <= 1) return true;
     return false;
@@ -146,16 +147,16 @@ export class Weather {
   stormHits() {
     const g = this.game;
     const s = g.sailing;
-    if (s && s.boat && !s.aboard && g.world.loc !== 'city' && !g.flags.harbourCrane) { s.boat.hp = Math.max(5, s.boat.hp - 8); }
+    if (s && s.boat && !s.aboard && g.world.loc !== 'city' && !g.flags.harbourCrane) { s.boat.hp = Math.max(5, s.boat.hp - 8 * g.modMul('hull')); }
   }
   hurricaneHits() {
     const g = this.game;
     const s = g.sailing;
-    if (s && s.boat && !s.aboard) s.boat.hp = Math.max(5, s.boat.hp - (g.world.loc === 'city' || g.flags.harbourCrane ? 6 : 25));
+    if (s && s.boat && !s.aboard) s.boat.hp = Math.max(5, s.boat.hp - (g.world.loc === 'city' || g.flags.harbourCrane ? 6 : 25) * g.modMul('hull'));
     let hit = 0;
     if (g.structures) for (const st of g.structures.list) {
       if (st.kind === 'greenhouse' || Math.random() < 0.5) continue;
-      st.data.dmg = Math.min(100, (st.data.dmg || 0) + 30 + Math.random() * 30); hit++;
+      st.data.dmg = Math.min(100, (st.data.dmg || 0) + (30 + Math.random() * 30) * g.modMul('storm')); hit++;
       if (g.structures.defs[st.kind].refresh) g.structures.defs[st.kind].refresh(st);
     }
     if (hit) g.toast('hurricaneDamage', { n: hit }, 'bad');

@@ -1,7 +1,7 @@
 {
   "suite": "desktop",
-  "date": "2026-12-12T12:25:46.971Z",
-  "seconds": 320,
+  "date": "2026-12-14T10:57:02.869Z",
+  "seconds": 361,
   "passed": 78,
   "failed": 0,
   "results": [
@@ -66,7 +66,7 @@
       "detail": ""
     },
     {
-      "label": "felled palm drops 3 wood + 1 coconut",
+      "label": "felled palm drops 3 wood + 1 coconut + 1 fiber",
       "pass": true,
       "detail": ""
     },
@@ -101,7 +101,7 @@
       "detail": ""
     },
     {
-      "label": "craft panel has Tools / Weapons / Survival / Build tabs",
+      "label": "craft panel has Tools / Weapons / Survival / Gear / Materials / Build tabs",
       "pass": true,
       "detail": ""
     },
@@ -386,7 +386,7 @@
       "detail": ""
     },
     {
-      "label": "save/load restores backpack, day, house, fires and pets",
+      "label": "save/load restores backpack (with food freshness), day, house, fires and pets",
       "pass": true,
       "detail": ""
     },

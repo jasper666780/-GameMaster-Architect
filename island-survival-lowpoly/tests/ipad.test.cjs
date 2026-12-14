@@ -19,6 +19,7 @@ const { Checker } = require('./checker.cjs');
   C.ok('touch device detected (touch UI, medium quality default)', await G(() => __game.input.touchMode && document.body.classList.contains('touch') && __game.settings.quality === 'medium'));
   await frames(page, 2); await shot(page, 'ipad_01_title');
   await tapEl('#t-new'); await sleep(800);
+  await page.waitForFunction(() => __game.state === 'playing', null, { timeout: 15000 }).catch(() => {});
   C.ok('tapping New Game starts the game', await G(() => __game.state === 'playing'));
   await ff(10); await sleep(1600); await frames(page, 2);
   await shot(page, 'ipad_02_hud');

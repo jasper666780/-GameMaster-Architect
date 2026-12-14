@@ -145,7 +145,7 @@ export class Needs {
     if (ts !== this.lastTs) { if (ts === 'freezing' || ts === 'hot') g.toast('temp_' + ts, null, 'bad'); this.lastTs = ts; g.ui.dirty = true; }
     // thirst: heat makes you thirsty
     const heat = ts === 'hot' ? 1.8 : ts === 'warm' ? 1.3 : 1;
-    if (p.state === 'play' || p.state === 'boat') this.thirst = Math.max(0, this.thirst - dt / THIRST_SEC * heat * (g.diffMul ? g.diffMul('needs') : 1));
+    if (p.state === 'play' || p.state === 'boat') this.thirst = Math.max(0, this.thirst - dt / THIRST_SEC * heat * (g.diffMul ? g.diffMul('needs') : 1) * g.modMul('thirst'));
     // wetness
     if (p.swimming) this.wet = 100;
     else {
@@ -183,7 +183,7 @@ export class Needs {
   }
   // food rots: raw food first; salt in the same container keeps meat and fish
   spoil(sec) {
-    const g = this.game, days = sec / DAY_SEC;
+    const g = this.game, days = sec / DAY_SEC * g.modMul('spoil');
     const tick = (slots) => {
       const salted = slots.some(s => s && s.id === 'salt');
       let changed = false;

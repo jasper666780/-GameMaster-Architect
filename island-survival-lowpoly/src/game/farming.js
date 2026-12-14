@@ -70,7 +70,7 @@ export class Farming {
       // crops wait while you are away; at home they wilt after a few dry days
       if (away) { b.w = false; return; }
       b.dry++;
-      const limit = ((g.weather && g.weather.cropWaterMul() > 1) || C.wet ? 2 : 3) + (sheltered ? 1 : 0);
+      const limit = ((g.weather && g.weather.cropWaterMul() > 1) || C.wet ? 2 : 3) + (sheltered ? 1 : 0) + g.modAdd('dryDays');
       if (b.dry >= limit) { b.dead = true; }
       b.w = false;
       return;
@@ -97,7 +97,7 @@ export class Farming {
     if (C.minFert && b.fert < C.minFert) { g.toast('needRichSoil', { n: C.minFert }, 'bad'); return false; }
     g.inv.remove(seed, 1);
     // rotation: the same family again drains the soil
-    const same = b.last === C.fam;
+    const same = b.last === C.fam && !g.modAdd('rotation');
     b.fert = Math.max(0, b.fert - (same ? 25 : 10));
     if (same) g.toast('sameFamily');
     Object.assign(b, { crop, g: 0, dry: 0, dead: false, frost: 0 });
@@ -124,9 +124,9 @@ export class Farming {
     // grain leaves straw for the animals
     if ((b.crop === 'wheat' || b.crop === 'rice') && g.ranch) g.give('hay', 1 + Math.floor(Math.random() * 2), at);
     // seeds come back sometimes
-    if (Math.random() < 0.5 && ITEMS[C.seed] && C.seed !== id) g.give(C.seed, 1, at);
+    if (Math.random() < 0.5 + g.modAdd('seedBack') && ITEMS[C.seed] && C.seed !== id) g.give(C.seed, 1, at);
     // cross-pollination with a different ripe neighbour
-    if (neighbours.some(o => o !== b && this.ripe(o) && o.crop !== b.crop) && Math.random() < 0.1) { g.give('golden_seed', 1, at); g.toast('crossPollinated', null, 'good'); g.emit('breed', 'crop'); }
+    if (neighbours.some(o => o !== b && this.ripe(o) && o.crop !== b.crop) && Math.random() < 0.1 * g.modMul('golden')) { g.give('golden_seed', 1, at); g.toast('crossPollinated', null, 'good'); g.emit('breed', 'crop'); }
     b.last = C.fam;
     b.fert = Math.max(0, b.fert - 8);
     this.harvested += n;

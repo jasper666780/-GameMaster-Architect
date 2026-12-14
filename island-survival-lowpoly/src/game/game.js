@@ -18,6 +18,7 @@ import { Diving } from './diving.js';
 import { Farming } from './farming.js';
 import { Ranch } from './ranch.js';
 import { Cooking } from './cooking.js';
+import { Settlement } from './settlement.js';
 import { Inventory, ITEMS, RECIPES, COOKING, POT_COST, WEAPON_ORDER, BIG_SLOTS, SLOT_COUNT, ARMOR_BLOCK } from './inventory.js';
 import { CACHE_REWARDS } from '../world/landmarks.js';
 import { FORAGE } from '../world/resources.js';
@@ -196,6 +197,7 @@ export class Game {
     this.addSystem(new Farming(this));
     this.addSystem(new Ranch(this));
     this.addSystem(new Cooking(this));
+    this.addSystem(new Settlement(this));
     this.addSystem(new Sailing(this));
     this.addSystem(new Economy(this));
     this.addSystem(new People(this));
@@ -356,6 +358,9 @@ export class Game {
   gameHours() { const sky = this.world.sky; return (sky.day - 1) * 24 + sky.hour; }
   get locDef() { return LOCATIONS[this.loc]; }
   chopMul() { let m = 1; for (const sy of this.systems) if (sy.chopMul) m *= sy.chopMul(); return m; }
+  // skills, research (and later challenge modes) feed bonuses through these two
+  modMul(k) { let m = 1; for (const sy of this.systems) if (sy.mul) { const v = sy.mul(k); if (v != null) m *= v; } return m; }
+  modAdd(k) { let a = 0; for (const sy of this.systems) if (sy.add) { const v = sy.add(k); if (v) a += v; } return a; }
   extraStatsHTML() { let h = ''; for (const sy of this.systems) if (sy.hudChips) h += sy.hudChips(); return h; }
   addSystem(sy) { this.systems.push(sy); if (sy.name) this[sy.name] = sy; return sy; }
   // tell every system something happened (quests, achievements, story…)
@@ -741,6 +746,7 @@ export class Game {
   fearAt(x, z) {
     for (const f of this.fires) if (f.burning && (f.x - x) ** 2 + (f.z - z) ** 2 < (FIRE_FEAR_RADIUS + 1.5) ** 2) return f;
     for (const k of this.tikis) if ((k.x - x) ** 2 + (k.z - z) ** 2 < (TIKI_FEAR_RADIUS + 1) ** 2) return k;
+    for (const sy of this.systems) if (sy.fearAt) { const f = sy.fearAt(x, z); if (f) return f; }
     return null;
   }
   playerTorchLit() { return !!this.eqRef && ITEMS[this.eqRef.id] && ITEMS[this.eqRef.id].tool === 'torch' && this.player.state === 'play' && !this.player.swimming; }
@@ -797,7 +803,7 @@ export class Game {
   }
   updateMaxHp() {
     const lvl = this.homeHouseLevel();
-    this.stats.maxHp = BASE_HP + 0.5 * (lvl - 1);
+    this.stats.maxHp = BASE_HP + 0.5 * (lvl - 1) + this.modAdd('maxHp');
     this.stats.hp = Math.min(this.stats.hp, this.stats.maxHp);
     this.ui.dirty = true;
   }
@@ -822,6 +828,7 @@ export class Game {
     const i = this.inv.slots.indexOf(ref);
     if (i < 0) return;
     const id = ref.id;
+    if (Math.random() < Math.min(0.75, this.modAdd('wearSave'))) return;
     if (this.inv.wear(i)) { this.toast('broke', { x: t(id) }, 'bad'); this.audio.play('stone'); this.fx.burst('wood', { x: this.player.pos.x, y: this.player.pos.y + 1.2, z: this.player.pos.z }, 8); }
   }
   // give items, overflow is dropped at the player's feet
@@ -1795,11 +1802,18 @@ export class Game {
     if (this.state !== 'playing' || this.player.state !== 'play') return;
     if (src !== 'starve' && this.invuln > 0) return;
     const st = this.stats;
+    if (src !== 'starve' && src !== 'drown' && amount >= 0.25 && Math.random() < this.modAdd('dodge')) {
+      const P = this.player.pos;
+      this.ui.floatText(t('dodged'), P.x, P.y + 2.0, P.z, '#9fe8ff');
+      this.audio.play('swing');
+      return;
+    }
     // hide armour blocks a quarter heart of every attack (and wears out)
     if (src !== 'starve' && amount >= 0.5) {
       let ai = -1, best = 0.25;
       for (const id of Object.keys(ARMOR_BLOCK)) { const i = this.inv.findSlot(id); if (i >= 0 && ARMOR_BLOCK[id] > best) { ai = i; best = ARMOR_BLOCK[id]; } }
       if (ai < 0) { ai = this.inv.findSlot('armor'); best = 0.25; }
+      if (ai >= 0) best += this.modAdd('armorBlock');
       if (ai >= 0) { amount = round3(Math.max(0.1, amount - best)); this.wearTool(this.inv.slots[ai]); this.fx.burst('stone', { x: this.player.pos.x, y: this.player.pos.y + 1.1, z: this.player.pos.z }, 3); }
       for (const sy of this.systems) if (sy.onHurt) amount = sy.onHurt(amount, src);
     }
@@ -2039,7 +2053,7 @@ export class Game {
       case 'swimStep': this.onPlayerEvent('hungerStep'); break;
       case 'hungerStep': {
         const st = this.stats;
-        st.steps++;
+        st.steps += this.modMul('hunger');
         if (st.steps >= STEPS_PER_HUNGER) {
           st.steps = 0;
           st.hunger = Math.max(0, st.hunger - 1);
@@ -2069,7 +2083,7 @@ export class Game {
     } else this.starveT = 0;
     if (st.hunger >= REGEN_MIN_HUNGER && st.hp < st.maxHp && !(this.needs && this.needs.regenBlocked())) {
       this.regenT += dt;
-      if (this.regenT >= REGEN_INTERVAL) { this.regenT = 0; st.hp = Math.min(st.maxHp, st.hp + 0.25); this.ui.dirty = true; }
+      if (this.regenT >= REGEN_INTERVAL * this.modMul('regen')) { this.regenT = 0; st.hp = Math.min(st.maxHp, st.hp + 0.25); this.ui.dirty = true; }
     } else this.regenT = 0;
   }
 

@@ -20,7 +20,7 @@ export const TRUST_LEVELS = [0, 10, 30, 60, 90];
 // portraits: the head of each person, rendered on first use
 for (const [id, P] of Object.entries(PEOPLE)) iconSource('npc_' + id, () => portrait(P.look), [0, 0.15, 1], 0);
 iconSource('npc_townsfolk', () => portrait(randomLook(new RNG(5))), [0, 0.15, 1], 0);
-function portrait(look) {
+export function portrait(look) {
   const ch = buildCharacter(look);
   const head = ch.J.head;
   head.parent.remove(head);
@@ -115,7 +115,7 @@ export class People {
   trustLevel(id) { const v = this.trust(id); let k = 0; TRUST_LEVELS.forEach((x, i) => { if (v >= x) k = i; }); return k; }
   addTrust(id, n, quiet) {
     const r = this.r(id), lv = this.trustLevel(id);
-    r.trust = clamp(r.trust + n, 0, 100);
+    r.trust = clamp(r.trust + (n > 0 ? n * this.game.modMul('trust') : n), 0, 100);
     const nl = this.trustLevel(id);
     if (nl > lv && !quiet) { this.game.toast('trustUp', { x: t('n_' + id), y: t('tl' + nl) }, 'good'); this.game.audio.play('tame'); this.game.emit('trust', id, nl); }
   }
@@ -174,6 +174,7 @@ export class People {
     const h = this.game.world.sky.hour;
     if (n.kind === 'keeper') return n.def.lot === 'inn' || (h >= OPEN && h < CLOSE);
     if (n.kind === 'walker' || n.kind === 'recruit') return h >= 7 && h < 21;
+    if (n.kind === 'settler') return !this.game.settlement || this.game.settlement.awake(n);
     return true;
   }
 
@@ -253,7 +254,7 @@ export class People {
     if (n.id === 'townsfolk') line = t('ch_townsfolk_' + (n.line % 4));
     else if (!r.met) {
       r.met = true;
-      line = t(n.def.recruit ? 'hi_recruit' : 'hi_' + n.id);
+      line = t(n.kind === 'settler' ? 'hi_settler' : n.def.recruit ? 'hi_recruit' : 'hi_' + n.id);
       this.addTrust(n.id, 2, true);
       g.emit('meet', n.id);
     } else line = this.greeting(n);
@@ -271,7 +272,7 @@ export class People {
       const r = this.r(id);
       opts.push({ label: t('optChat'), run: () => {
         const k = Math.floor(Math.random() * 3);
-        const pool = def.recruit ? 'ch_recruit_' : 'ch_' + id + '_';
+        const pool = n.kind === 'settler' ? 'ch_settler_' : def.recruit ? 'ch_recruit_' : 'ch_' + id + '_';
         if (r.chat !== day) { r.chat = day; this.addTrust(id, 3); }
         g.audio.play('talk');
         this.openDialog(n, t(pool + k));

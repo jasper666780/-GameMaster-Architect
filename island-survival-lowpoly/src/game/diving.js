@@ -244,6 +244,9 @@ export class Diving {
       if (id === 'coins') g.addCoins(n);
       else if (g.sailing) g.sailing.stow(id, n); else g.give(id, n);
     }
+    // a skilled diver sometimes finds a little more
+    const first = s.give.find(([id]) => id !== 'coins');
+    if (first && Math.random() < g.modAdd('diveLoot')) { if (g.sailing) g.sailing.stow(first[0], 1); else g.give(first[0], 1); g.toast('extraFind', { x: t(first[0]) }, 'good'); }
     this.taken[s.id] = s.regrow ? g.world.sky.day : 1;
     g.audio.play(s.kind === 'chest' ? 'chestOpen' : 'pickup');
     g.fx.burst('sparkle', { x: s.x, y: (s.y || 0) + 0.6, z: s.z }, 10);

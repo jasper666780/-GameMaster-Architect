@@ -1,0 +1,169 @@
+{
+  "suite": "expansion",
+  "date": "2026-12-14T11:05:22.814Z",
+  "seconds": 95,
+  "passed": 32,
+  "failed": 0,
+  "results": [
+    {
+      "label": "structures placed on the home island",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "a farm plot offers planting when you carry seeds",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "with two kinds of seed a picker opens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "planting and watering a bed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "a watered crop ripens over the days",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "harvesting gives the crop",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "an animal crate lets a chicken into the pen and the trough fills",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "a fed chicken lays eggs the next day",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "collecting produce from the pen",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "the oven opens the kitchen",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "baking bread with fuel",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "experimenting with egg + tomato discovers the omelette",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "sailing to Port Haven",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "the backpack travels with you",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "Port Haven has its people",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "an invite first says what is missing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "Bram joins the settlement and leaves the city",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "the harbourmaster offers shipping and a trade route",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "shipping stone to the island stockpile costs a fee",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "opening a trade route (needs ♥2 and 100¢)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "sailing home",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "Bram appears on the island as a settler",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "the woodcutter adds wood to the stockpile",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "settlers eat from the stockpile",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "the trade boat sells surplus above 25",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "a hut offers the stockpile",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "taking from the stockpile fills the backpack",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "a mask lets you dive",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "diving takes you underwater",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "save/load keeps settlers, the trade route, the pen, buildings, recipes and coins",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "settlers are back on the island after loading",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "no console errors",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

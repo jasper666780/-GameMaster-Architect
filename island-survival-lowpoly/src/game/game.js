@@ -21,6 +21,9 @@ import { Cooking } from './cooking.js';
 import { Settlement } from './settlement.js';
 import { Skills } from './skills.js';
 import { Research } from './research.js';
+import { Bosses } from './bosses.js';
+import { Ancients } from './ancients.js';
+import { Discoveries } from './discoveries.js';
 import { Inventory, ITEMS, RECIPES, COOKING, POT_COST, WEAPON_ORDER, BIG_SLOTS, SLOT_COUNT, ARMOR_BLOCK } from './inventory.js';
 import { CACHE_REWARDS } from '../world/landmarks.js';
 import { FORAGE } from '../world/resources.js';
@@ -209,6 +212,9 @@ export class Game {
     this.addSystem(new Diving(this));
     this.addSystem(new Skills(this));
     this.addSystem(new Research(this));
+    this.addSystem(new Ancients(this));
+    this.addSystem(new Bosses(this));
+    this.addSystem(new Discoveries(this));
     // the first world was built before the systems existed
     for (const sy of this.systems) if (sy.onWorld) sy.onWorld(this.world);
     this.defaultRes = JSON.parse(JSON.stringify(w.resources.serialize()));
@@ -1317,6 +1323,7 @@ export class Game {
       case 'pick': this.finishPickUp(p.tg); break;
       case 'chop': this.finishChop(p); break;
       case 'dig': this.finishDig(p); break;
+      case 'call': if (p.fn) p.fn(p); break; // systems: run when the animation hits
       case 'attack': this.finishAttack(p); break;
       case 'tame': this.finishTame(p.animal); break;
       case 'feed': this.finishFeed(p.animal); break;
@@ -1449,7 +1456,7 @@ export class Game {
     const a = p.animal;
     if (a.dead || a.hidden) return;
     if (this.dist(a.pos.x, a.pos.z) > a.def.radius + (p.tool === 'spear' ? 2.8 : 2.2)) return; // missed
-    let dmg = damageFor(p.tool, a.species);
+    let dmg = a.weaponDamage ? a.weaponDamage(p.tool) : damageFor(p.tool, a.species);
     for (const sy of this.systems) if (sy.attackMul) dmg *= sy.attackMul(a);
     a.takeDamage(dmg, this.player.pos);
     if (a.dead) { this.record.kills++; this.ui.dirty = true; this.emit('kill', a.species); }

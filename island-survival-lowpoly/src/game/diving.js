@@ -126,6 +126,8 @@ export class Diving {
       this.group.add(m);
       this.spots.push({ id: 'cavedome', kind: 'deco', x: cp.x, z: cp.z, r: 6, mesh: m });
       this.addSpot({ id: 'cave', kind: 'chest', x: cp.x, z: cp.z, y: cp.y + 0.1, r: 1, give: Object.entries(CAVE_LOOT), regrow: 0, inside: 'cave' });
+      // the Tide-keepers' drowned shrine: the Tide Key rests here
+      if (loc === 'ancient') this.addSpot({ id: 'tidekey', kind: 'chest', x: cp.x - 1.5, z: cp.z + 1.1, y: cp.y + 0.1, r: 1, give: [['tide_key', 1]], regrow: 0, inside: 'cave' });
       this.addSpot({ id: 'caveore', kind: 'ore', x: cp.x + 1.6, z: cp.z - 1.2, y: cp.y + 0.1, r: 0.8, give: [['crystal', 1]], regrow: 6, tool: 'pickaxe' });
     }
     this.refresh();
@@ -251,7 +253,7 @@ export class Diving {
     g.audio.play(s.kind === 'chest' ? 'chestOpen' : 'pickup');
     g.fx.burst('sparkle', { x: s.x, y: (s.y || 0) + 0.6, z: s.z }, 10);
     if (s.kind === 'chest') {
-      g.toast(s.inside === 'wreck' ? 'wreckLooted' : s.inside === 'cave' ? 'caveLooted' : 'sunkenChest', null, 'good');
+      g.toast(s.id === 'tidekey' ? 'tideKeyFound' : s.inside === 'wreck' ? 'wreckLooted' : s.inside === 'cave' ? 'caveLooted' : 'sunkenChest', null, 'good');
       g.emit('treasure', s.inside || 'sunken');
       if (s.journal && g.story && !g.story.read[s.journal]) setTimeout(() => g.story.readJournal(s.journal), 1200);
     } else g.emit('dcollect', s.kind);
@@ -311,4 +313,5 @@ addStrings({
   openSunken: ['Open sunken chest', '打开沉箱'], mineSeabed: ['Mine the seabed rock', '开采海底矿石'],
   sunkenChest: ['A sunken chest full of treasure!', '一个装满财宝的沉箱！'], wreckLooted: ['You search the wreck\'s hold.', '你搜查了沉船的货舱。'],
   caveLooted: ['Treasure in the crystal grotto!', '水晶洞穴里的宝藏！'],
+  tideKeyFound: ['The drowned shrine! The Tide Key lies among the crystals.', '淹没的神殿！潮汐钥匙就躺在水晶之间。'],
 });

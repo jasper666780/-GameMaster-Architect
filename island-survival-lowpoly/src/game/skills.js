@@ -211,6 +211,7 @@ export class Skills {
       case 'chop': this.gain('gathering', 6); break;
       case 'mine': this.gain('gathering', 6); break;
       case 'dig': this.gain('gathering', 3); if (a && ITEMS[a] && Math.random() < g.modAdd('digLuck')) g.give(a, 1); break;
+      case 'bossDefeated': this.gain('combat', 120); break;
       case 'kill': {
         const hostile = !!(SPECIES[a] && SPECIES[a].hostile);
         this.gain('combat', hostile ? 20 : 10);

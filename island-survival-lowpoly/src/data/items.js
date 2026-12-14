@@ -153,6 +153,8 @@ export const NEW_ITEMS = {
   venom_core: { stack: 5, cat: 'quest', value: 120, ic: ['core', 0x7ad83a] },
   sand_core: { stack: 5, cat: 'quest', value: 120, ic: ['core', 0xf0c060] },
   heart_core: { stack: 1, cat: 'quest', value: 0, ic: ['core', 0xff60e0] },
+  panther_fang: { stack: 5, cat: 'quest', value: 0, ic: ['bone', 0xfff4d8] },
+  treasure_map: { stack: 5, cat: 'quest', value: 0, ic: ['cloth', 0xe8d0a0], read: 'tmap' },
 };
 
 // trade values and icons for the original items

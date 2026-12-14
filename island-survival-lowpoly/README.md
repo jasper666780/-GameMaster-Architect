@@ -152,9 +152,44 @@ Each stage is playable and tested before the next one starts.
   - The loom weaves wool into cloth, makes sailcloth more cheaply and makes the wool coat.
   - The watchtower (needs research) keeps predators away from a wide area.
 
+- **The story, in five chapters (Quests and Adventure journal tabs):**
+  1. Castaway: build a shelter, read the bottle, repair the pier.
+  2. Contact: reach Port Haven and another island.
+  3. The Meridian's trail: find the expedition's journals across the islands.
+  4. The three keys.
+  5. The Gate: open it, defeat the Guardian and restore the Heart of the Isles.
+  - The ending shows an epilogue and your statistics, then play carries on. Afterwards hurricanes no
+    longer form, storms are rarer and the sea is gentler on boats.
+  - Two side stories: defeat the five wardens of the isles, and solve the four Tide-keeper puzzles.
+  - The Adventure tab of the journal shows the current chapter, where each key and core is, the puzzles and
+    the bosses.
+- **The Tide-keepers' puzzles and the three keys:**
+  - Verdant Isle shrine: four rune stones around a basin with a riddle. Turn them (at each stone, or all
+    from the basin) until they match it. Reward: ancient treasure.
+  - Sunscorch temple: the sundial door opens at noon and gives the Sun Key. You can wait there until noon.
+  - Frostfang moon shrine: pour water into the dry basin and come back at night (or wait) for the Moon Key.
+  - Isle of Echoes observatory: set three star dials from the riddle. This marks the drowned shrine
+    (an underwater grotto) on the minimap; the Tide Key lies inside, so you need air to reach it.
+  - The Gate has seven sockets: the three keys open it; each of the four boss cores you set first takes
+    15% off the Guardian's health.
+- **Bosses:** one in an arena on each wild island, plus the Guardian behind the Gate.
+  - The Alpha Panther (Verdant Isle), the Swamp Matriarch, the Scorpion King, the Frost Bear, the Magma
+    Golem and the Guardian, each with its own attacks: swipes and bites, pounces, charges, tail sweeps,
+    ground slams, a sting, burrowing, eruptions and beams.
+  - A boss sleeps until you step into its arena. Every attack is first marked in red on the ground, so you
+    can step out of it, and the boss pauses after each attack (the time to hit back). It grows angry and
+    quicker at half health. A health bar shows during the fight.
+  - Leave the arena and it gives up, goes back to its lair and slowly heals. Defeated bosses stay defeated
+    and drop their core (the panther drops its fang), treasure and a treasure map.
+- **Discoveries:**
+  - Treasure maps come from bosses, solved puzzles, sunken treasure and the beach. Read one from the
+    backpack to see a sketch of the island with an X near a landmark (also marked on the minimap when you
+    are there). Dig at the X with a shovel for coins, gold, pearls, crystals and sometimes ancient alloy.
+  - Most mornings the sea leaves something on the beach of the island you are on: driftwood, rope, cloth,
+    coconuts, coral, now and then a pearl, an old coin or a map in a bottle.
+
 **Next stages:**
-- The story chapters and their ending, puzzles and discoveries.
-- Regional enemies, bosses and endgame projects.
+- Regional enemies and endgame projects.
 - Achievements, collections, challenge modes and custom world settings.
 
 ## Full game upgrade (version 2)
@@ -334,6 +369,10 @@ island-survival-lowpoly/
     game/settlement.js       settlers, huts, jobs, stockpile, shipping and the trade route
     game/skills.js           ten skill branches, XP, levels and perks
     game/research.js         research desk, projects, workbench, forge, loom, watchtower, repairs
+    game/bosses.js           the six bosses: arenas, telegraphed attacks, health bar, loot
+    game/ancients.js         the Tide-keeper puzzles, the keys, the Gate, the ending, the Adventure tab
+    game/discoveries.js      treasure maps and beach finds
+    models/bosses.js         the boss models
     world/                   terrain (+ caustics), ocean shader, sky / day-night, resources, vegetation,
                              landmarks (discoveries, treasure caches), life (birds, fish, crabs, insects)
     models/                  procedural low-poly models (character, animals, nature, props, items)

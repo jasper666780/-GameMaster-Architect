@@ -352,3 +352,31 @@ ul.objs { margin: 4px 0 8px; padding-left: 20px; color: var(--ink2); }
 .perk.locked { opacity: .55; }
 button.perk:disabled { cursor: default; }
 @media (max-width: 820px) { .skills { grid-template-columns: 1fr; } }
+
+/* boss health bar */
+#bossbar { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 74px); left: 50%; transform: translateX(-50%); width: min(460px, 64vw); text-align: center; pointer-events: none; display: none; z-index: 6; }
+#bossbar b { display: block; color: #ffe6cc; font-size: 16px; letter-spacing: .5px; text-shadow: 0 1px 3px #000, 0 0 6px rgba(0,0,0,.6); margin-bottom: 4px; }
+#bossbar .bb { height: 13px; border-radius: 8px; background: rgba(20,10,8,.6); border: 2px solid rgba(255,235,210,.45); overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.4); }
+#bossbar .bb i { display: block; height: 100%; width: 100%; background: linear-gradient(#ff7a5a, #c8281a); transition: width .25s; }
+#bossbar.enraged .bb i { background: linear-gradient(#ffb040, #e84a10); }
+#bossbar.enraged b { color: #ffc27a; }
+
+/* Tide-keeper puzzles, the Gate and the ending */
+.pz .riddle { font-style: italic; background: rgba(255, 240, 200, .08); border-left: 3px solid #e8c070; padding: 8px 12px; border-radius: 6px; line-height: 1.5; }
+.pz .dials { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 12px 0; }
+.pz .dials.three { grid-template-columns: 1fr; }
+.pz .dial { background: rgba(0, 0, 0, .22); border-radius: 10px; padding: 8px; text-align: center; }
+.pz .dial small { display: block; opacity: .75; margin-bottom: 4px; }
+.pz .dv { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.pz .dv b { flex: 1; font-size: 17px; }
+.pz .dv .btn { min-width: 44px; min-height: 44px; }
+.pz .btnrow { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.pz .btnrow .btn { flex: 1; min-height: 44px; }
+.pz .plist { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.pz .row-card img.big, #journal .row-card img.big { width: 40px; height: 40px; }
+.endstats { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; margin: 12px 0; }
+.endstats div { background: rgba(0, 0, 0, .25); border-radius: 8px; padding: 8px 10px; }
+.endstats small { display: block; opacity: .75; }
+.endstats b { font-size: 20px; }
+.tmap { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
+.tmap canvas { width: 100%; max-width: 520px; height: auto; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,.4); }

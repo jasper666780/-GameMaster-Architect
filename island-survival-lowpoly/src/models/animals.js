@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { LP, G, flatMaterial } from '../core/lowpoly.js';
 
-function mesh(build, seed = 5) {
+export function mesh(build, seed = 5) {
   const lp = new LP(seed);
   build(lp);
   const m = new THREE.Mesh(lp.build(), flatMaterial());
@@ -11,14 +11,14 @@ function mesh(build, seed = 5) {
   m.receiveShadow = false;
   return m;
 }
-function pivot(parent, x, y, z) {
+export function pivot(parent, x, y, z) {
   const g = new THREE.Group();
   g.position.set(x, y, z);
   parent.add(g);
   return g;
 }
 
-function quadruped(o) {
+export function quadruped(o) {
   const root = new THREE.Group();
   const body = pivot(root, 0, o.legLen + o.bodyH * 0.5, 0);
   body.add(mesh(o.bodyFn, o.seed || 5));
@@ -44,7 +44,7 @@ function quadruped(o) {
 const eyeGeo = new THREE.BoxGeometry(0.056, 0.04, 0.02);
 eyeGeo.userData.shared = true;
 const eyeMats = {};
-function addEyes(m, color, x, y, z) {
+export function addEyes(m, color, x, y, z) {
   const mat = eyeMats[color] || (eyeMats[color] = new THREE.MeshBasicMaterial({ color, toneMapped: false }));
   for (const sx of [1, -1]) { const e = new THREE.Mesh(eyeGeo, mat); e.position.set(sx * x, y, z + 0.008); m.head.add(e); }
   return m;

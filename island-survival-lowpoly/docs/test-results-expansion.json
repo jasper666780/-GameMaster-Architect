@@ -1,8 +1,8 @@
 {
   "suite": "expansion",
-  "date": "2026-12-14T11:30:32.571Z",
-  "seconds": 113,
-  "passed": 42,
+  "date": "2026-12-14T12:14:17.179Z",
+  "seconds": 178,
+  "passed": 64,
   "failed": 0,
   "results": [
     {
@@ -201,7 +201,117 @@
       "detail": ""
     },
     {
-      "label": "save/load keeps settlers, the trade route, the pen, buildings, recipes, coins, skills and research",
+      "label": "sailing to Verdant Isle",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "the Alpha Panther sleeps in its den",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "stepping into the arena wakes it and shows its health bar",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "a boss attack is marked on the ground first, then lands",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "stepping out of the red avoids the attack",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "defeating the Alpha Panther drops its fang and a treasure map",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "the rune stones solved from the riddle give ancient treasure",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "digging at the X of a treasure map finds buried treasure",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "things wash up on the beach",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "sailing to Sunscorch Isle",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "the sundial door opens at noon and gives the Sun Key",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "sailing to Frostfang Isle",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "water in the moon basin at night gives the Moon Key",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "sailing to the Isle of Echoes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "the star dials mark the drowned shrine",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "the Tide Key lies in the drowned shrine",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "the keys and a core go into the Gate",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "opening the Gate wakes the Guardian, weakened by the core",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "restoring the Heart ends the story with an epilogue and calms the storms",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "play continues after the ending",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "the story chapters and side quests follow the progress",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "sailing home",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "save/load keeps settlers, the trade route, the pen, buildings, recipes, coins, skills, research, puzzles, bosses and maps",
       "pass": true,
       "detail": ""
     },

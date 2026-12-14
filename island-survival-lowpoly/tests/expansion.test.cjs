@@ -1,6 +1,7 @@
 // End-to-end test of the expansion systems: the trip to Port Haven, the
 // harbour services, farming, ranching, cooking, the settlement (recruiting,
-// settler work, the stockpile) and diving — all in one save that is then
+// settler work, the stockpile), diving, skills, research, bosses, the
+// Tide-keeper puzzles, the Gate and the ending — all in one save that is then
 // reloaded. Run: node tests/expansion.test.cjs (after building dist/).
 const { launch, frames, sleep } = require('./harness.cjs');
 const { Checker } = require('./checker.cjs');
@@ -156,15 +157,92 @@ const { Checker } = require('./checker.cjs');
   await G(() => __game.craft('iron_sword')); await ff(0.2);
   C.ok('the forge makes an iron sword', await G(() => __game.inv.count('iron_sword') === 1));
 
+  // ---- bosses, the Tide-keepers' puzzles, the Gate and the ending
+  const tpSite = (site, dx, dz) => G(([site, dx, dz]) => { const g = __game, L = g.world.landmarks.list.find(l => l.id === site); const x = L.x + dx, z = L.z + dz;
+    g.player.pos.set(x, g.world.getHeight(x, z), z); g.player.swimming = false; g.player.state = 'play'; g.player.anim.setFull(null); g.cam.snapBehind(Math.PI); g.updateActions(); return g.actionList.map(a => a.id); }, [site, dx, dz]);
+  await G(() => { const g = __game; g.inv.slots.fill(null); g.inv.changed(); g.sailing.boat.tier = 3; g.sailing.boat.hp = g.sailing.maxHp; g.known.jungle = g.known.desert = g.known.frozen = g.known.ancient = true; g.world.sky.hour = 9; });
+  C.eq('sailing to Verdant Isle', await sail('jungle'), 'jungle');
+  C.ok('the Alpha Panther sleeps in its den', await G(() => __game.bosses.list.length === 1 && __game.bosses.list[0].state === 'sleep'));
+  await tpSite('jg_den', 5, 0); await ff(0.3);
+  C.ok('stepping into the arena wakes it and shows its health bar', await G(() => __game.bosses.list[0].awake() && document.getElementById('bossbar').style.display === 'block'));
+  await ff(1.5);
+  const hpB = await G(() => { const g = __game; g.stats.hp = g.stats.maxHp; g.invuln = 0; const b = g.bosses.list[0], P = g.player.pos; b.pos.set(P.x - 2.2, b.pos.y, P.z); b.yaw = Math.PI / 2; b.state = 'fight'; b.cd = 99; b.begin('swipe', P); return [g.stats.hp, b.tel.length]; });
+  await ff(1.0);
+  C.ok('a boss attack is marked on the ground first, then lands', hpB[1] > 0 && await G(h => __game.stats.hp < h, hpB[0]));
+  await G(() => { const g = __game; g.stats.hp = g.stats.maxHp; g.invuln = 0; const b = g.bosses.list[0], P = g.player.pos; b.state = 'fight'; b.cd = 99; b.begin('swipe', P); });
+  await ff(0.25);
+  await G(() => { const P = __game.player.pos; P.x += 5; });
+  await ff(0.8);
+  C.ok('stepping out of the red avoids the attack', await G(() => __game.stats.hp === __game.stats.maxHp));
+  await G(() => __game.inv.add('steel_sword', 1));
+  for (let i = 0; i < 20 && await G(() => __game.bosses.list.some(b => !b.dead)); i++) {
+    await G(() => { const g = __game, b = g.bosses.list[0]; g.stats.hp = g.stats.maxHp; b.state = 'rec'; b.timer = 99; b.clearTel(); const P = g.player.pos; b.pos.set(P.x - 2.2, b.pos.y, P.z); g.doAction('attackBoss'); });
+    await ff(0.9);
+  }
+  C.ok('defeating the Alpha Panther drops its fang and a treasure map', await G(() => __game.bosses.isDefeated('alpha_panther') && __game.inv.count('panther_fang') === 1 && __game.inv.count('treasure_map') >= 1));
+  await tpSite('jg_shrine', 0, 0);
+  await G(() => __game.doAction('readRunes')); await ff(0.1);
+  for (let i = 0; i < 4; i++) for (let k = 0; k < 4; k++) {
+    if (await G(i => ['sun', 'moon', 'star', 'wave'][__game.ancients.runes[i]] === ['star', 'sun', 'wave', 'moon'][i], i)) break;
+    await G(i => document.querySelector(`#runes [data-r="${i}"][data-d="1"]`).click(), i);
+  }
+  C.ok('the rune stones solved from the riddle give ancient treasure', await G(() => !!__game.ancients.solved.jg_obelisks && __game.inv.count('relic') === 1));
+  await G(() => __game.ui.closeModal()); await ff(1.2);
+  await G(() => { const g = __game, d = g.discoveries, m = d.open()[0], L = g.world.landmarks.list.find(l => l.id === 'jg_camp'); Object.assign(m, { loc: 'jungle', site: 'jg_camp', sx: L.x, sz: L.z, x: L.x + 9, z: L.z, ok: 0 }); d.settle(g.world); g.inv.add('shovel', 1); g.player.pos.set(m.x + 0.5, g.world.getHeight(m.x + 0.5, m.z), m.z); g.updateActions(); });
+  const coinsT = await G(() => __game.coins);
+  await G(() => __game.doAction('digTreasure')); await ff(1.5);
+  C.ok('digging at the X of a treasure map finds buried treasure', await G(c => __game.discoveries.dug === 1 && __game.coins > c, coinsT));
+  C.ok('things wash up on the beach', await G(() => { const n = __game.drops.list.length; return __game.discoveries.washUp(2) > 0 && __game.drops.list.length > n; }));
+  C.eq('sailing to Sunscorch Isle', await sail('desert'), 'desert');
+  await G(() => { __game.world.sky.hour = 9; }); await tpSite('ds_temple', 0, 2.6);
+  await G(() => __game.doAction('sundial')); await ff(0.1);
+  await G(() => document.querySelector('#sundial [data-wait]').click()); await sleep(900); await ff(0.2);
+  C.ok('the sundial door opens at noon and gives the Sun Key', await G(() => __game.inv.count('sun_key') === 1 && Math.abs(__game.world.sky.hour - 12) < 0.5));
+  await G(() => __game.ui.closeModal());
+  C.eq('sailing to Frostfang Isle', await sail('frozen'), 'frozen');
+  const tidy = () => G(() => { const g = __game; g.inv.slots = g.inv.slots.map(s => s && ['sun_key', 'moon_key', 'tide_key', 'steel_sword'].includes(s.id) ? s : null); g.inv.changed(); });
+  await tidy();
+  await G(() => { __game.world.sky.hour = 14; __game.inv.add('water', 1); }); await tpSite('fr_shrine', 0, 1.2);
+  await G(() => __game.doAction('moonBasin')); await ff(0.1);
+  await G(() => document.querySelector('#moon [data-pour]').click()); await ff(0.1);
+  await G(() => document.querySelector('#moon [data-wait]').click()); await sleep(900); await ff(0.2);
+  C.ok('water in the moon basin at night gives the Moon Key', await G(() => __game.inv.count('moon_key') === 1));
+  await G(() => __game.ui.closeModal());
+  C.eq('sailing to the Isle of Echoes', await sail('ancient'), 'ancient');
+  await G(() => { __game.world.sky.hour = 10; }); await tpSite('an_observatory', 0, 2.8);
+  await G(() => { __game.ancients.stars = [0, 1, 2]; __game.doAction('starDials'); }); await ff(0.1);
+  await G(() => document.querySelector('#stars [data-align]').click()); await ff(0.1);
+  C.ok('the star dials mark the drowned shrine', await G(() => !!__game.ancients.solved.an_stars && __game.diving.spots.some(s => s.id === 'tidekey')));
+  await G(() => { const g = __game, s = g.diving.spots.find(s => s.id === 'tidekey'); g.ui.closeModal(); g.diving.diving = true; g.player.pos.set(s.x, s.y + 0.5, s.z); g.diving.collect(s); g.diving.diving = false; });
+  C.ok('the Tide Key lies in the drowned shrine', await G(() => __game.inv.count('tide_key') === 1));
+  await tidy();
+  await G(() => __game.inv.add('magma_core', 1)); await tpSite('an_gate', 0, 1);
+  await G(() => __game.doAction('gate')); await ff(0.1);
+  await G(() => document.querySelector('#gate [data-all]').click()); await ff(0.1);
+  C.ok('the keys and a core go into the Gate', await G(() => __game.ancients.keysPlaced() === 3 && __game.ancients.coresPlaced() === 1));
+  await G(() => document.querySelector('#gate [data-open]').click()); await sleep(1500); await ff(0.3);
+  C.ok('opening the Gate wakes the Guardian, weakened by the core', await G(() => __game.ancients.gateOpen && __game.bosses.list.some(b => b.id === 'guardian' && b.maxHp === 25.5)));
+  for (let i = 0; i < 40 && await G(() => __game.bosses.list.some(b => !b.dead)); i++) {
+    await G(() => { const g = __game, b = g.bosses.list[0]; g.stats.hp = g.stats.maxHp; b.state = 'rec'; b.timer = 99; b.clearTel(); const P = g.player.pos; b.pos.set(P.x, b.pos.y, P.z - 2.6); g.doAction('attackBoss'); });
+    await ff(0.9);
+  }
+  await ff(3); await tpSite('an_gate', 0, 1);
+  await G(() => __game.doAction('restoreHeart')); await sleep(1300); await ff(0.2);
+  C.ok('restoring the Heart ends the story with an epilogue and calms the storms', await G(() => __game.ui.modal === 'ending' && __game.flags.storyDone && __game.modMul('hull') < 1 && Array.from({ length: 300 }, () => __game.weather.pick(Math.random)).every(k => k !== 'hurricane')));
+  await G(() => document.querySelector('#ending [data-go]').click()); await ff(0.2);
+  C.ok('play continues after the ending', await G(() => __game.state === 'playing' && !__game.ui.modal));
+  C.ok('the story chapters and side quests follow the progress', await G(() => __game.quests.flagValue('keys') === 3 && __game.quests.flagValue('puzzles') === 4 && !!__game.quests.done.s_riddles));
+  C.eq('sailing home', await sail('home'), 'home');
+
   // ---- save and reload
   await G(() => { const g = __game, P = g.spawnPoint; g.player.spawnAt(P.x, P.z, 0); }); await ff(0.5);
-  const snap = await G(() => ({ settlers: __game.settlement.list.map(s => s.id + ':' + s.job), route: __game.settlement.route, pen: __game.structures.list.find(s => s.kind === 'pen').data.animals.length, kinds: __game.structures.list.map(s => s.kind), known: __game.cooking.isKnown('omelette'), coins: __game.coins, skills: __game.skills.serialize(), research: __game.research.serialize() }));
+  const snap = await G(() => ({ settlers: __game.settlement.list.map(s => s.id + ':' + s.job), route: __game.settlement.route, pen: __game.structures.list.find(s => s.kind === 'pen').data.animals.length, kinds: __game.structures.list.map(s => s.kind), known: __game.cooking.isKnown('omelette'), coins: __game.coins, skills: __game.skills.serialize(), research: __game.research.serialize(), anc: __game.ancients.serialize(), boss: __game.bosses.defeated, disc: __game.discoveries.serialize() }));
   await G(() => __game.saveGame(false, true));
   await page.reload();
   await page.waitForFunction(() => window.__game && window.__game.state === 'title', null, { timeout: 90000 });
   await page.click('#t-cont'); await sleep(1500); await ff(0.5);
-  const snap2 = await G(() => ({ settlers: __game.settlement.list.map(s => s.id + ':' + s.job), route: __game.settlement.route, pen: __game.structures.list.find(s => s.kind === 'pen').data.animals.length, kinds: __game.structures.list.map(s => s.kind), known: __game.cooking.isKnown('omelette'), coins: __game.coins, skills: __game.skills.serialize(), research: __game.research.serialize() }));
-  C.eq('save/load keeps settlers, the trade route, the pen, buildings, recipes, coins, skills and research', snap2, snap);
+  const snap2 = await G(() => ({ settlers: __game.settlement.list.map(s => s.id + ':' + s.job), route: __game.settlement.route, pen: __game.structures.list.find(s => s.kind === 'pen').data.animals.length, kinds: __game.structures.list.map(s => s.kind), known: __game.cooking.isKnown('omelette'), coins: __game.coins, skills: __game.skills.serialize(), research: __game.research.serialize(), anc: __game.ancients.serialize(), boss: __game.bosses.defeated, disc: __game.discoveries.serialize() }));
+  C.eq('save/load keeps settlers, the trade route, the pen, buildings, recipes, coins, skills, research, puzzles, bosses and maps', snap2, snap);
   C.ok('settlers are back on the island after loading', await G(() => __game.people.npcs.some(n => n.id === 'bram' && n.kind === 'settler')));
 
   C.eq('no console errors', errors, []);

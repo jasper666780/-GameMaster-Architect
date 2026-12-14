@@ -47,6 +47,15 @@ export const QUESTS = {
   c_lamp: { giver: 'sela', project: true, objs: [{ t: 'have', item: 'glass', n: 6 }, { t: 'have', item: 'copper', n: 6 }, { t: 'have', item: 'gears', n: 2 }], reward: { coins: 80, rep: 15, flag: 'lighthouse' }, next: 'c_harbour' },
   c_harbour: { giver: 'odile', project: true, objs: [{ t: 'have', item: 'plank', n: 30 }, { t: 'have', item: 'rope', n: 10 }, { t: 'have', item: 'iron', n: 10 }], reward: { coins: 120, rep: 15, flag: 'harbourCrane', items: { sailcloth: 4 } }, next: 'c_hero' },
   c_hero: { giver: 'sela', objs: [{ t: 'flag', f: 'rep', n: 100 }], reward: { coins: 200, items: { relic_armor: 1 }, flag: 'havenHero' } },
+  // the main story, chapter by chapter (each one starts when the last is done)
+  ch1: { giver: null, auto: () => true, objs: [{ t: 'flag', f: 'house', n: 1 }, { t: 'flag', f: 'bottleRead', n: 1 }, { t: 'flag', f: 'pier', n: 1 }], reward: { coins: 15 }, next: 'ch2' },
+  ch2: { giver: null, objs: [{ t: 'flag', f: 'visitedCity', n: 1 }, { t: 'flag', f: 'islands', n: 1 }], reward: { coins: 30 }, next: 'ch3' },
+  ch3: { giver: null, objs: [{ t: 'flag', f: 'journals', n: 5 }, { t: 'flag', f: 'islands', n: 4 }], reward: { coins: 60, items: { rope: 4, ancient_coin: 3 } }, next: 'ch4' },
+  ch4: { giver: null, objs: [{ t: 'flag', f: 'keys', n: 3 }], reward: { coins: 80, items: { relic: 1 } }, next: 'ch5' },
+  ch5: { giver: null, objs: [{ t: 'flag', f: 'gateOpen', n: 1 }, { t: 'flag', f: 'guardian', n: 1 }, { t: 'flag', f: 'heart', n: 1 }], reward: { coins: 250 } },
+  // side stories
+  s_wardens: { giver: null, auto: g => g.bosses && g.bosses.count >= 1, objs: [{ t: 'flag', f: 'wardens', n: 5 }], reward: { coins: 200, items: { relic: 2 } } },
+  s_riddles: { giver: null, auto: g => g.ancients && Object.keys(g.ancients.solved).length >= 1, objs: [{ t: 'flag', f: 'puzzles', n: 4 }], reward: { coins: 100, items: { crystal: 3 } } },
 };
 
 export class Quests {
@@ -176,6 +185,9 @@ export class Quests {
     const g = this.game;
     if (f === 'friends3') return g.people ? Object.keys(g.people.rel).filter(id => g.people.trust(id) >= 10).length : 0;
     if (f === 'rep') return g.economy ? g.economy.rep : 0;
+    if (f === 'house') return g.house ? 1 : 0;
+    if (f === 'pier') return g.dockRepaired ? 1 : 0;
+    if (g.ancients) { const v = g.ancients.flagValue(f); if (v != null) return v; }
     return g.flags[f] ? 1 : 0;
   }
   ready(q) { return q.objs.every(o => this.objDone(q, o)); }
@@ -351,6 +363,17 @@ addStrings({
   rqd_ines: ['The clinic needs supplies. People are counting on us.', '诊所需要补给。大家都指望着我们。'], rqd_rafi: ['I\'m building something big. Need parts!', '我在造一个大家伙。需要零件！'],
   rqd_okafor: ['For science! These samples could change everything.', '为了科学！这些样本可能改变一切。'], rqd_bruno: ['The guild has a job on. Materials, please.', '工会接了个活儿。请提供材料。'],
   rqd_sela: ['Port Haven would be grateful for your help.', '港湾城会感激你的帮助。'], rqd_rhea: ['Hmph. If you\'re here anyway, make yourself useful.', '哼。既然来了，就帮点忙吧。'],
+  q_ch1: ['Chapter 1 — Castaway', '第一章 —— 漂流者'], qd_ch1: ['Survive the first days: build a shelter, read the message in the bottle that washes ashore and repair the old pier.', '熬过最初的日子：建一个住所，读一读冲上岸的漂流瓶，修好旧码头。'],
+  q_ch2: ['Chapter 2 — Contact', '第二章 —— 接触'], qd_ch2: ['You are not alone out here. Sail to Port Haven and land on another island.', '你在这里并不孤单。航行到港湾城，并登上另一座岛。'],
+  q_ch3: ['Chapter 3 — The Meridian\'s trail', '第三章 —— 子午线号的足迹'], qd_ch3: ['The lost expedition left journals on every island. Follow them across the archipelago.', '失踪的探险队在每座岛上都留下了日志。跟随它们穿越群岛。'],
+  q_ch4: ['Chapter 4 — The three keys', '第四章 —— 三把钥匙'], qd_ch4: ['Find the Sun Key (desert temple, at noon), the Moon Key (frozen shrine, at night) and the Tide Key (a drowned shrine off the Isle of Echoes).', '找到太阳钥匙（沙漠神庙，正午）、月亮钥匙（冰冻神殿，夜晚）和潮汐钥匙（回声岛外海的淹没神殿）。'],
+  q_ch5: ['Chapter 5 — The Gate', '第五章 —— 大门'], qd_ch5: ['Open the Gate on the Isle of Echoes, defeat its Guardian and restore the Heart of the Isles. Boss cores set in the Gate weaken the Guardian.', '打开回声岛上的大门，击败守卫者，让群岛之心归位。放入大门的首领核心会削弱守卫者。'],
+  q_s_wardens: ['The wardens of the isles', '群岛的守护兽'], qd_s_wardens: ['A great beast guards an arena on each wild island. Defeat all five.', '每座荒岛的竞技场都有一只巨兽守护。击败全部五只。'],
+  q_s_riddles: ['Riddles of the Tide-keepers', '潮汐守护者之谜'], qd_s_riddles: ['Solve the four puzzles of the Tide-keepers: the rune stones, the sundial, the moon basin and the star dials.', '解开潮汐守护者的四个谜题：符文石柱、日晷、月亮石盆和星盘。'],
+  qf_house: ['Build a shelter', '建造住所'], qf_bottleRead: ['Read the message in the bottle', '阅读漂流瓶里的信'], qf_pier: ['Repair the pier', '修好码头'],
+  qf_visitedCity: ['Visit Port Haven', '到访港湾城'], qf_islands: ['Wild islands visited', '到访的荒岛'], qf_journals: ['Journals found', '找到的日志'],
+  qf_keys: ['Keys found', '找到的钥匙'], qf_gateOpen: ['Open the Gate', '打开大门'], qf_guardian: ['Defeat the Guardian', '击败守卫者'], qf_heart: ['Restore the Heart', '让核心归位'],
+  qf_wardens: ['Wardens defeated', '击败的守护兽'], qf_puzzles: ['Puzzles solved', '解开的谜题'],
   q_c_contact: ['First contact', '初次接触'], qd_c_contact: ['Someone out there answered the bottle. Sail east to Port Haven.', '有人回应了漂流瓶。向东航行到港湾城。'],
   q_c_trade: ['Settling in', '安顿下来'], qd_c_trade: ['Mara says every castaway should learn the market: sell something and buy something.', '玛拉说每个漂流者都该了解市场：卖点东西，买点东西。'],
   q_c_friends: ['Making friends', '结交朋友'], qd_c_friends: ['Get to know at least three people in Port Haven.', '至少结识港湾城的三个人。'],

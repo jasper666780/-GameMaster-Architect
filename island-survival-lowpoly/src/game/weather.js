@@ -86,6 +86,8 @@ export class Weather {
     if (this.drought) { base.rain = (base.rain || 0) * 0.2; base.storm = (base.storm || 0) * 0.3; }
     // the very first days are gentle
     if (g.world.sky.day <= 2) { delete base.storm; delete base.hurricane; delete base.rough; }
+    // once the Heart of the Isles is restored, hurricanes no longer form and storms are rarer
+    if (g.flags && g.flags.storyDone) { delete base.hurricane; if (base.storm) base.storm *= 0.5; }
     let tot = 0; for (const v of Object.values(base)) tot += v;
     let r = rng() * tot;
     for (const [k, v] of Object.entries(base)) { r -= v; if (r <= 0) return k; }

@@ -416,6 +416,7 @@ export class UI {
     const dot = (x, z, col, r = 3) => { const [mx, my] = toMap(x, z); c.beginPath(); c.arc(mx, my, r / zoom * 2, 0, Math.PI * 2); c.fillStyle = col; c.fill(); c.lineWidth = 1 / zoom * 2; c.strokeStyle = 'rgba(0,0,0,.6)'; c.stroke(); };
     for (const L of g.world.landmarks.list) if (L.discovered) dot(L.x, L.z, '#c99cff', 4);
     if (g.house) dot(g.house.x, g.house.z, '#ffe08a', 5);
+    for (const sy of g.systems) if (sy.mapDots) sy.mapDots(dot);
     for (const f of g.fires) dot(f.x, f.z, f.burning ? '#ff8a1c' : '#777', 3.5);
     for (const k of g.tikis) dot(k.x, k.z, '#ffb03a', 2.2);
     for (const c of g.chests) dot(c.x, c.z, '#b07a3a', 2.8);

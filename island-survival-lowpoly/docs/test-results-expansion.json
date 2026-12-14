@@ -1,8 +1,8 @@
 {
   "suite": "expansion",
-  "date": "2026-12-14T17:45:46.356Z",
-  "seconds": 203,
-  "passed": 77,
+  "date": "2026-12-14T18:28:27.387Z",
+  "seconds": 223,
+  "passed": 84,
   "failed": 0,
   "results": [
     {
@@ -376,12 +376,47 @@
       "detail": ""
     },
     {
-      "label": "save/load keeps settlers, the trade route, the pen, buildings, recipes, coins, skills, research, puzzles, bosses, maps and the company",
+      "label": "normal mode: no challenge rules changed anything",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "achievements were earned along the way",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "collections filled from play: scorpions, places",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "the Achievements tab lists achievements and collections",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "save/load keeps settlers, the trade route, the pen, buildings, recipes, coins, skills, research, puzzles, bosses, maps, the company, achievements and the mode",
       "pass": true,
       "detail": ""
     },
     {
       "label": "settlers are back on the island after loading",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "the Challenges menu offers seven challenges",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "One Island: sailing away is refused, the goal is on the HUD",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "…and the first game is still a normal game with its achievements",
       "pass": true,
       "detail": ""
     },

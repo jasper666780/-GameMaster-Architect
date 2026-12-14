@@ -7,8 +7,9 @@ same simulation step as a normal frame.
 
 | Suite | Device | Passed | Failed | Duration | Date |
 |---|---|---|---|---|---|
-| desktop | Desktop 1280×800, keyboard + mouse | 78 | 0 | 5 min | 2026-12-12 |
-| ipad | iPad Pro 11" landscape emulation, multi-touch (CDP touch events) | 28 | 0 | 2 min | 2026-12-12 |
+| desktop | Desktop 1280×800, keyboard + mouse | 78 | 0 | 7 min | 2026-12-14 |
+| ipad | iPad Pro 11" landscape emulation, multi-touch (CDP touch events) | 28 | 0 | 3 min | 2026-12-14 |
+| expansion | Desktop 1280×800, the expansion systems end to end | 84 | 0 | 4 min | 2026-12-14 |
 
 ## Desktop — 78/78
 
@@ -24,14 +25,14 @@ same simulation step as a normal frame.
 - ✅ mouse drag orbits the camera
 - ✅ mouse wheel zooms
 - ✅ chop action offered next to a palm
-- ✅ felled palm drops 3 wood + 1 coconut
+- ✅ felled palm drops 3 wood + 1 coconut + 1 fiber
 - ✅ axe lost 4 durability
 - ✅ clicking a drop walks to it
 - ✅ drops picked up (click / E)
 - ✅ drops must be picked up manually (none auto-collected)
 - ✅ beach stones picked up
 - ✅ C opens the craft panel
-- ✅ craft panel has Tools / Weapons / Survival / Build tabs
+- ✅ craft panel has Tools / Weapons / Survival / Gear / Materials / Build tabs
 - ✅ shovel = 2 stone + 1 wood
 - ✅ closing the panel resumes the game
 - ✅ dig action offered at a stone pile
@@ -88,7 +89,7 @@ same simulation step as a normal frame.
 - ✅ B opens the backpack
 - ✅ saving through the slot picker returns to the pause menu
 - ✅ title offers Continue after saving
-- ✅ save/load restores backpack, day, house, fires and pets
+- ✅ save/load restores backpack (with food freshness), day, house, fires and pets
 - ✅ no console errors
 
 ## iPad (touch) — 28/28
@@ -120,6 +121,93 @@ same simulation step as a normal frame.
 - ✅ abandon asks for confirmation (centered dialog, dimmed background)
 - ✅ cancel keeps the rabbit
 - ✅ jump button jumps
+- ✅ no console errors
+
+## Expansion — 84/84
+
+- ✅ structures placed on the home island
+- ✅ a farm plot offers planting when you carry seeds
+- ✅ with two kinds of seed a picker opens
+- ✅ planting and watering a bed
+- ✅ a watered crop ripens over the days
+- ✅ harvesting gives the crop
+- ✅ an animal crate lets a chicken into the pen and the trough fills
+- ✅ a fed chicken lays eggs the next day
+- ✅ collecting produce from the pen
+- ✅ the oven opens the kitchen
+- ✅ baking bread with fuel
+- ✅ experimenting with egg + tomato discovers the omelette
+- ✅ sailing to Port Haven
+- ✅ the backpack travels with you
+- ✅ Port Haven has its people
+- ✅ an invite first says what is missing
+- ✅ Bram joins the settlement and leaves the city
+- ✅ the harbourmaster offers shipping and a trade route
+- ✅ shipping stone to the island stockpile costs a fee
+- ✅ opening a trade route (needs ♥2 and 100¢)
+- ✅ sailing home
+- ✅ Bram appears on the island as a settler
+- ✅ the woodcutter adds wood to the stockpile
+- ✅ settlers eat from the stockpile
+- ✅ the trade boat sells surplus above 25
+- ✅ a hut offers the stockpile
+- ✅ taking from the stockpile fills the backpack
+- ✅ a mask lets you dive
+- ✅ diving takes you underwater
+- ✅ actions earn skill XP (gathering, farming, ranching, cooking, seafaring, trade)
+- ✅ levelling a branch gives skill points
+- ✅ learning a perk from the Skills page makes chopping stronger
+- ✅ studying at the research desk gives research points and takes time
+- ✅ analysing a relic gives research points
+- ✅ the Forge is hidden until researched
+- ✅ researching the Forge unlocks it
+- ✅ the workbench repairs a worn copper axe
+- ✅ the iron sword needs a forge
+- ✅ the forge makes an iron sword
+- ✅ sailing to Verdant Isle
+- ✅ the Alpha Panther sleeps in its den
+- ✅ stepping into the arena wakes it and shows its health bar
+- ✅ a boss attack is marked on the ground first, then lands
+- ✅ stepping out of the red avoids the attack
+- ✅ defeating the Alpha Panther drops its fang and a treasure map
+- ✅ the rune stones solved from the riddle give ancient treasure
+- ✅ digging at the X of a treasure map finds buried treasure
+- ✅ things wash up on the beach
+- ✅ sailing to Sunscorch Isle
+- ✅ the sundial door opens at noon and gives the Sun Key
+- ✅ sailing to Frostfang Isle
+- ✅ water in the moon basin at night gives the Moon Key
+- ✅ sailing to the Isle of Echoes
+- ✅ the star dials mark the drowned shrine
+- ✅ the Tide Key lies in the drowned shrine
+- ✅ the keys and a core go into the Gate
+- ✅ opening the Gate wakes the Guardian, weakened by the core
+- ✅ restoring the Heart ends the story with an epilogue and calms the storms
+- ✅ play continues after the ending
+- ✅ the story chapters and side quests follow the progress
+- ✅ sailing home
+- ✅ the headquarters can be built at home once a settler has joined
+- ✅ the company is founded and outposts unlock (wild islands only)
+- ✅ a cargo ship is commissioned from the headquarters panel
+- ✅ sailing to the desert
+- ✅ the desert sends giant scorpions out at night
+- ✅ a scorpion sting hurts and poisons
+- ✅ the scorpion falls to a steel sword and drops its loot, with combat practice
+- ✅ an outpost can be built on a wild island
+- ✅ the outpost stores desert goods every day
+- ✅ sailing home again
+- ✅ the cargo ship sails for the outpost
+- ✅ …and unloads its cargo into the settlement stockpile
+- ✅ the Botanical Garden is finished: crops grow 20% faster
+- ✅ normal mode: no challenge rules changed anything
+- ✅ achievements were earned along the way
+- ✅ collections filled from play: scorpions, places
+- ✅ the Achievements tab lists achievements and collections
+- ✅ save/load keeps settlers, the trade route, the pen, buildings, recipes, coins, skills, research, puzzles, bosses, maps, the company, achievements and the mode
+- ✅ settlers are back on the island after loading
+- ✅ the Challenges menu offers seven challenges
+- ✅ One Island: sailing away is refused, the goal is on the HUD
+- ✅ …and the first game is still a normal game with its achievements
 - ✅ no console errors
 
 ## Screenshots (taken by the tests)
@@ -273,6 +361,6 @@ same simulation step as a normal frame.
 ```bash
 npm install
 npm run build
-npm test            # both suites
+npm test            # all three suites
 node tests/make-report.mjs
 ```

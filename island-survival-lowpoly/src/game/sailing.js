@@ -491,6 +491,7 @@ export class Sailing {
   }
   canSailTo(dest) {
     const g = this.game, L = LOCATIONS[dest];
+    for (const sy of g.systems) if (sy.blockSail) { const why = sy.blockSail(dest); if (why) return why; }
     if (!this.boat) return 'needBoat';
     if (this.boat.tier < L.boat) return L.boat === 2 ? 'needSailboat' : 'needClipper';
     if (g.weather && g.weather.blocksSailing(this.boat.tier)) return 'stormBlocks';

@@ -25,6 +25,8 @@ import { Bosses } from './bosses.js';
 import { Ancients } from './ancients.js';
 import { Discoveries } from './discoveries.js';
 import { Empire } from './empire.js';
+import { Modes } from './modes.js';
+import { Achievements } from './achievements.js';
 import { Inventory, ITEMS, RECIPES, COOKING, POT_COST, WEAPON_ORDER, BIG_SLOTS, SLOT_COUNT, ARMOR_BLOCK } from './inventory.js';
 import { CACHE_REWARDS } from '../world/landmarks.js';
 import { FORAGE } from '../world/resources.js';
@@ -217,6 +219,8 @@ export class Game {
     this.addSystem(new Bosses(this));
     this.addSystem(new Discoveries(this));
     this.addSystem(new Empire(this));
+    this.addSystem(new Modes(this));
+    this.addSystem(new Achievements(this));
     // the first world was built before the systems existed
     for (const sy of this.systems) if (sy.onWorld) sy.onWorld(this.world);
     this.defaultRes = JSON.parse(JSON.stringify(w.resources.serialize()));
@@ -472,9 +476,10 @@ export class Game {
     for (const sy of this.systems) if (sy.catchUp) sy.catchUp(seconds);
   }
 
-  async newGame(slot) {
+  async newGame(slot, setup = null) {
     this.audio.unlock();
     if (slot) Save.setSlot(slot);
+    this.pendingSetup = setup; // a challenge mode or custom world (null: normal)
     this.ui.closeModal();
     this.ui.hideTitle();
     this.state = 'starting';
@@ -505,6 +510,7 @@ export class Game {
     this.wakeHint = 0;
     this.cam.yaw = 0.85; this.cam.pitch = 0.5; this.cam.dist = this.cam.targetDist = 4.2;
     this.cam.smoothTarget.set(0, 0, 0);
+    for (const sy of this.systems) if (sy.afterNewGame) sy.afterNewGame();
     this.ui.showHUD(true);
     this.ui.hud.classList.add('cine');
     this.ui.setGoal('');
@@ -529,7 +535,7 @@ export class Game {
     this.ui.hud.classList.remove('cine');
     this.state = 'playing';
     this.paused = false;
-    this.ui.setGoal(t(GOALS[this.goal]));
+    this.ui.setGoal(this.goalText());
     this.ui.fade(false, 900);
     this.toast('loaded', null, 'good');
   }
@@ -542,7 +548,7 @@ export class Game {
     await this.applySave(d);
     this.ui.hud.classList.remove('cine');
     this.state = 'playing';
-    this.ui.setGoal(t(GOALS[this.goal]));
+    this.ui.setGoal(this.goalText());
     this.ui.fade(false, 700);
     this.toast('loaded', null, 'good');
   }
@@ -577,6 +583,7 @@ export class Game {
       known: this.known,
       dock: this.dockRepaired ? 1 : 0,
       coins: this.coins | 0,
+      mode: this.modes ? this.modes.id : 'normal',
       rumours: this.rumours,
       locs: this.locStates,
     };
@@ -679,7 +686,7 @@ export class Game {
     try { localStorage.setItem('isl-settings', JSON.stringify(s)); } catch (_) { /* ignore */ }
   }
   onLanguage() {
-    if (this.state === 'playing' && !this.ui.hud.classList.contains('cine')) this.ui.setGoal(t(GOALS[this.goal]));
+    if (this.state === 'playing' && !this.ui.hud.classList.contains('cine')) this.ui.setGoal(this.goalText());
     this.ui.refreshHotbar();
     this.ui.dirty = true;
     this.ui.actionSig = '';
@@ -755,6 +762,7 @@ export class Game {
     return best;
   }
   // a burning campfire or tiki torch that scares predators away from (x, z)
+  dangerMul() { return this.modMul('danger'); } // night predator numbers (challenge modes, custom worlds)
   fearAt(x, z) {
     for (const f of this.fires) if (f.burning && (f.x - x) ** 2 + (f.z - z) ** 2 < (FIRE_FEAR_RADIUS + 1.5) ** 2) return f;
     for (const k of this.tikis) if ((k.x - x) ** 2 + (k.z - z) ** 2 < (TIKI_FEAR_RADIUS + 1) ** 2) return k;
@@ -937,6 +945,7 @@ export class Game {
     if (id === 'house' && this.house) return { ok: false, reason: t('oneHouse') };
     if (r.kind === 'perk' && this.perks[id]) return { ok: false, reason: t('haveIt') };
     if (r.where) { const why = r.where(this); if (why) return { ok: false, reason: why }; } // where it may be built
+    for (const sy of this.systems) if (sy.blockBuild) { const why = sy.blockBuild(id); if (why) return { ok: false, reason: why }; }
     if (id === 'houseUp') {
       if (!this.house) return { ok: false, reason: t('needHouse') };
       if (this.house.level >= 5) return { ok: false, reason: t('maxLevel') };
@@ -1860,6 +1869,13 @@ export class Game {
     this.ui.setActions([]);
     this.audio.play('death');
     const info = { day: this.world.sky.day, kills: this.record.kills, crafted: this.record.crafted, found: this.world.landmarks.discoveredCount, total: this.world.landmarks.list.length };
+    for (const sy of this.systems) if (sy.onPlayerDeath) sy.onPlayerDeath(info);
+    if (this.modes && this.modes.permadeath) {
+      // permadeath: the save is gone at once, so the run cannot be reloaded
+      Save.clear(Save.slot);
+      setTimeout(() => this.ui.showRunOver(() => { this.ui.closeModal(); this.quitToTitle(); }, info), 1700);
+      return;
+    }
     setTimeout(() => this.ui.showDeath(() => this.respawn(), info), 1700);
   }
 
@@ -2080,7 +2096,7 @@ export class Game {
       case 'hit': this.resolvePending(); break;
       case 'wakeDone':
         this.ui.hud.classList.remove('cine');
-        this.ui.setGoal(t(GOALS[this.goal]), true);
+        this.ui.setGoal(this.goalText(), true);
         this.ui.dirty = true;
         setTimeout(() => { if (this.player.state === 'play') this.ui.setHint(''); }, 1400);
         this.saveGame(false, true);
@@ -2261,6 +2277,8 @@ export class Game {
     a.run();
   }
 
+  // the island tutorial line; without an axe (minimal start) the first step is to make one
+  goalText() { const id = GOALS[this.goal]; return t(id === 'g_chop' && !this.flags.chopped && this.inv.toolSlot('axe') < 0 ? 'g_axe' : id); }
   updateGoal() {
     if (this.player.state === 'wake' || this.state !== 'playing') return;
     const inv = this.inv, f = this.flags;
@@ -2280,13 +2298,14 @@ export class Game {
     };
     let changed = false;
     while (this.goal < GOALS.length - 1 && done[GOALS[this.goal]]()) { this.goal++; changed = true; }
-    if (changed) { this.ui.setGoal(t(GOALS[this.goal]), true); this.audio.play('chime'); }
+    if (changed) { this.ui.setGoal(this.goalText(), true); this.audio.play('chime'); }
+    else if (GOALS[this.goal] === 'g_chop') { const ax = inv.toolSlot('axe') >= 0; if (ax !== this._hadAxe) { if (this._hadAxe !== undefined && !this._goalTxt) this.ui.setGoal(this.goalText(), true); this._hadAxe = ax; } }
     // once the island tutorial is done (or you have sailed away) the goal line follows your tracked quest
     const tq = this.quests && this.quests.trackedQuest();
     if (tq && (this.goal >= GOALS.length - 1 || this.loc !== 'home')) {
       const txt = this.quests.summary(tq);
       if (txt !== this._goalTxt) { this._goalTxt = txt; this.ui.setGoal(txt); }
-    } else if (this._goalTxt) { this._goalTxt = null; this.ui.setGoal(t(GOALS[this.goal])); }
+    } else if (this._goalTxt) { this._goalTxt = null; this.ui.setGoal(this.goalText()); }
   }
 
   // pointer cursor when hovering something interactive (desktop)

@@ -215,8 +215,34 @@ Each stage is playable and tested before the next one starts.
   - Two side stories follow it (The archipelago company; A legacy in stone), and the Company tab of the
     journal shows the outposts, the fleet and the projects from anywhere.
 
+- **Challenge modes** (title screen → ⚑ Challenges; normal mode is unchanged):
+  - **100 Days:** survive 100 days; the nights get 20% more dangerous every 20 days; dying fails it.
+  - **No Death:** finish the story without dying once.
+  - **One Island:** you can never sail away; live 60 days and raise a level-3 house.
+  - **Nomad:** no house ever. You start with tools, the full sea chart, a boat at a mended dock and
+    40 coins; at night you sleep by a burning campfire (or at an inn, hut or outpost). Visit all eight places.
+  - **Minimal Resources:** you wake with nothing (driftwood and stones for a first axe lie by the camp,
+    and the goal line tells you to make one); hunger +20%, shop prices +50%, selling −25%. Survive 30 days.
+  - **Hardcore:** damage +40%, night predators +50%, hunger +25%, permadeath (the save slot is deleted
+    and a "journey ends here" screen leads back to the title). Finish the story.
+  - **Explorer:** a gentle voyage (hunger −40%, predators −50%, damage −30%) with tools, a boat and the
+    full chart. Visit all eight places and discover 25 landmarks.
+  - The HUD shows the challenge and its progress; winning shows a banner and is remembered across games.
+    A failed No Death / 100 Days run can be played on.
+- **Custom world:** set hunger and thirst, night predators, damage taken, shop prices, the starting kit
+  (nothing / axe / tools), the sea chart (home only / all islands) and permadeath yourself.
+- The challenge is saved with the game and shown on its save-slot card; each slot can hold a different one.
+- **Achievements:** 33 of them (first night, fire, house, taming, predators, voyages, settlers, harvests,
+  dishes, fishing, diving, treasure, wardens, puzzles, the story, research, skills, coins, the company,
+  day 100, winning a challenge, collections). Unlocking one shows a toast; they are also kept in a small
+  profile across all your games.
+- **Collections:** predators defeated, wardens defeated, curiosities found, harvests, dishes cooked, sea
+  finds and places visited. Each fills as you play, and finishing one pays a coin reward.
+- The **Achievements** tab of the journal shows the challenge, every achievement and every collection.
+
 **Next stage:**
-- Achievements, collections, challenge modes and custom world settings.
+- Wildlife ecosystem (animals that feed, drink, rest, defend territory and react to each other, rare
+  encounters) and deep-water predators.
 
 ## Full game upgrade (version 2)
 
@@ -399,6 +425,8 @@ island-survival-lowpoly/
     game/ancients.js         the Tide-keeper puzzles, the keys, the Gate, the ending, the Adventure tab
     game/discoveries.js      treasure maps and beach finds
     game/empire.js           headquarters, outposts, cargo fleet, grand projects, the Company tab
+    game/modes.js            challenge modes, custom world settings, goals, permadeath
+    game/achievements.js     achievements, collections, the cross-game profile, the Achievements tab
     models/bosses.js         the boss models and the regional predators (panther, crocodile, scorpion,
                              ice bear, fire lizard, stone sentinel)
     world/                   terrain (+ caustics), ocean shader, sky / day-night, resources, vegetation,

@@ -389,3 +389,22 @@ button.perk:disabled { cursor: default; }
 .gpm { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .gpm .cost { min-width: 150px; }
 .btn.tiny { min-height: 44px; font-size: 13px; padding: 6px 10px; border-radius: 10px; }
+
+/* challenge modes */
+.modecards { display: flex; flex-direction: column; gap: 10px; margin: 10px 0 6px; }
+.modecard { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 14px; background: rgba(255,255,255,.07); border: 1px solid var(--line); }
+.modecard .mc-main { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.modecard small { color: var(--ink2); }
+.mrules { display: flex; flex-wrap: wrap; gap: 5px; }
+.mrules span { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: rgba(0,0,0,.25); }
+#modes .set { flex-wrap: wrap; gap: 8px; }
+
+/* achievements and collections */
+.achgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; margin-bottom: 8px; }
+.ach { padding: 8px 10px; border-radius: 12px; background: rgba(255,255,255,.05); border: 1px solid var(--line); opacity: .6; display: flex; flex-direction: column; gap: 2px; }
+.ach.on { opacity: 1; box-shadow: inset 0 0 0 2px var(--sun); }
+.ach b { font-size: 14px; } .ach small { font-size: 12px; color: var(--ink2); }
+.centries { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.cent { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 99px; background: rgba(0,0,0,.3); opacity: .5; }
+.cent.on { opacity: 1; background: rgba(120,200,90,.25); }
+.cent img { width: 18px; height: 18px; }

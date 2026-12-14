@@ -6,6 +6,8 @@ import { ICONS, GLYPH, heartSVG, foodSVG } from './icons.js';
 import { ITEMS, RECIPES, RECIPE_CATS, SLOT_COUNT } from '../game/inventory.js';
 import { WORLD, LANDMARKS } from '../world/terrain.js';
 import { Save } from '../save/save.js';
+import { MODES, MODE_IDS, CUSTOM_CHOICES, DEFAULT_OPTS } from '../game/modes.js';
+import { readProfile } from '../game/achievements.js';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const $ = (root, sel) => root.querySelector(sel);
@@ -106,6 +108,7 @@ export class UI {
       <div class="menu">
         ${any ? `<button class="btn" id="t-cont">${esc(t('continue'))}<span class="sub">${esc(t('slot', { n: latest.slot }))} · ${esc(t('slotDay', { d: latest.day, h: latest.hp }))}</span></button>` : ''}
         <button class="btn ${any ? 'alt' : ''}" id="t-new">${esc(t('newGame'))}</button>
+        <button class="btn alt" id="t-mode">⚑ ${esc(t('challenges'))}</button>
         ${any ? `<button class="btn alt" id="t-load">${esc(t('load'))}</button>` : ''}
         <div class="row2"><button class="btn alt" id="t-set">${GLYPH.gear}${esc(t('settings'))}</button>
         <button class="btn alt" id="t-how">${esc(t('howTo'))}</button></div>
@@ -123,11 +126,50 @@ export class UI {
       if (!any) this.game.newGame(1);
       else this.openSlots('new');
     });
+    $(el, '#t-mode').addEventListener('click', () => { this.click(); this.openModes(); });
     $(el, '#t-set').addEventListener('click', () => { this.click(); this.openSettings(); });
     $(el, '#t-how').addEventListener('click', () => { this.click(); this.openHow(); });
   }
+  // challenge modes and the custom world (normal mode is the plain New game button)
+  startWith(setup) {
+    if (Save.latest()) this.openSlots('new', false, setup);
+    else { this.closeModal(); this.game.newGame(1, setup); }
+  }
+  openModes() {
+    const g = this.game, P = readProfile();
+    const cards = MODE_IDS.filter(id => id !== 'normal' && id !== 'custom').map(id => `<div class="modecard">
+        <div class="mc-main"><b>⚑ ${esc(t('mode_' + id))}${P.wins[id] ? ' <span class="good">✓</span>' : ''}</b><small>${esc(t('modeGoal_' + id))}</small>
+        <div class="mrules">${g.modes.rulesText(id).map(r => `<span>${esc(r)}</span>`).join('')}</div></div>
+        <button class="btn small" data-mode="${id}">${esc(t('startMode'))}</button></div>`).join('');
+    const opts = { ...DEFAULT_OPTS };
+    const seg = k => `<div class="seg" data-c="${k}">${CUSTOM_CHOICES[k].map(([v, l]) => `<button data-v="${v}" class="${String(opts[k]) === String(v) ? 'on' : ''}">${esc(t(l))}</button>`).join('')}</div>`;
+    const rows = [['hunger', 'cHunger'], ['danger', 'cDanger'], ['hurt', 'cHurt'], ['prices', 'cPrices'], ['kit', 'cKit'], ['chart', 'cChart'], ['permadeath', 'cPerma']]
+      .map(([k, l]) => `<div class="set"><label>${esc(t(l))}</label>${seg(k)}</div>`).join('');
+    const m = this.openModal('modes', this.head(t('challenges')) + `<div class="scroll">
+      <p class="muted">${esc(t('modesIntro'))}</p><p class="muted">${esc(t('achProfile', { n: Object.keys(P.ach).length, w: Object.keys(P.wins).length }))}</p>
+      <div class="modecards">${cards}</div>
+      <h3>⚑ ${esc(t('mode_custom'))}</h3><p class="muted">${esc(t('modeGoal_custom'))}</p>${rows}
+      <div style="margin-top:12px"><button class="btn" id="m-custom" style="width:100%">${esc(t('customStart'))}</button></div></div>`);
+    m.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => { this.click(); this.startWith({ mode: b.dataset.mode }); }));
+    m.querySelectorAll('.seg[data-c] button').forEach(b => b.addEventListener('click', () => {
+      const k = b.parentElement.dataset.c, raw = b.dataset.v;
+      opts[k] = raw === 'true' ? true : raw === 'false' ? false : isNaN(+raw) ? raw : +raw;
+      this.click();
+      b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    }));
+    $(m, '#m-custom').addEventListener('click', () => { this.click(); this.startWith({ mode: 'custom', opts: { ...opts } }); });
+  }
+  // permadeath: the run is over and the save is gone
+  showRunOver(onDone, info) {
+    const st = info ? `<div class="stats4">
+      <div><b>${info.day}</b><span>${esc(t('statDays'))}</span></div><div><b>${info.kills}</b><span>${esc(t('statKills'))}</span></div>
+      <div><b>${info.crafted}</b><span>${esc(t('statCrafted'))}</span></div><div><b>${info.found}/${info.total}</b><span>${esc(t('statFound'))}</span></div></div>` : '';
+    const m = this.openModal('runover', `<h2>${esc(t('runOver'))}</h2>${st}<p>${esc(t('runOverSub'))}</p>
+      <div style="margin-top:16px"><button class="btn" id="ro-ok" style="width:100%">${esc(t('backToTitle'))}</button></div>`, true);
+    $(m, '#ro-ok').addEventListener('click', () => { this.click(); onDone(); });
+  }
   // save slot picker: mode 'new' (start a game in a slot), 'load', or 'save'
-  openSlots(mode, fromPause = false) {
+  openSlots(mode, fromPause = false, setup = null) {
     const infos = Save.all();
     const cards = infos.map((inf, i) => {
       const n = i + 1;
@@ -135,7 +177,7 @@ export class UI {
       const cur = fromPause && n === Save.slot;
       return `<button class="slotcard ${inf ? '' : 'empty'} ${cur ? 'cur' : ''}" data-n="${n}" ${dis ? 'disabled' : ''}>
         <b>${esc(t('slot', { n }))}</b>
-        ${inf ? `<span>${esc(t('slotDay', { d: inf.day, h: inf.hp }))}${inf.level ? ' · ' + esc(t('house')) + ' ' + inf.level : ''}</span><small>${esc(inf.when)}</small>` : `<span>${esc(t('emptySlot'))}</span>`}
+        ${inf ? `<span>${esc(t('slotDay', { d: inf.day, h: inf.hp }))}${inf.level ? ' · ' + esc(t('house')) + ' ' + inf.level : ''}</span>${inf.mode && inf.mode !== 'normal' && MODES[inf.mode] ? `<small>⚑ ${esc(t('mode_' + inf.mode))}</small>` : ''}<small>${esc(inf.when)}</small>` : `<span>${esc(t('emptySlot'))}</span>`}
       </button>`;
     }).join('');
     const m = this.openModal('slots', this.head(mode === 'save' ? t('save') : mode === 'load' ? t('load') : t('newGame')) +
@@ -150,8 +192,8 @@ export class UI {
         const go = () => { Save.setSlot(n); this.game.saveGame(true); this.openPause(); };
         if (inf && n !== Save.slot) this.confirm(t('overwriteSlot', { n }), go, () => this.openSlots('save', true)); else go();
       } else {
-        const go = () => this.game.newGame(n);
-        if (inf) this.confirm(t('overwriteSlot', { n }), go, () => this.openSlots('new')); else { this.closeModal(); go(); }
+        const go = () => this.game.newGame(n, setup);
+        if (inf) this.confirm(t('overwriteSlot', { n }), go, () => this.openSlots('new', false, setup)); else { this.closeModal(); go(); }
       }
     }));
   }

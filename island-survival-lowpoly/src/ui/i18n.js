@@ -163,6 +163,15 @@ try {
   lang = (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en';
 }
 
+// Modules register their own strings as { key: [english, chinese] }.
+export function addStrings(map) {
+  for (const [k, v] of Object.entries(map)) {
+    if (!Array.isArray(v)) continue;
+    S.en[k] = v[0];
+    S.zh[k] = v[1] ?? v[0];
+  }
+}
+
 export function getLang() { return lang; }
 export function setLang(l) {
   lang = l === 'en' ? 'en' : 'zh';

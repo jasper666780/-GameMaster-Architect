@@ -2,6 +2,8 @@
 // Convention: tools have their grip at the origin and extend along +Y.
 import * as THREE from 'three';
 import { LP, G } from '../core/lowpoly.js';
+import { NEW_ITEMS } from '../data/items.js';
+import { shapeGeometry } from './itemshapes.js';
 
 const cache = {};
 
@@ -202,7 +204,7 @@ function bowlGeo(soup, topping) {
 }
 
 export function itemGeometry(id) {
-  if (!cache[id]) cache[id] = builders[id] ? builders[id]() : builders.stone();
+  if (!cache[id]) cache[id] = builders[id] ? builders[id]() : NEW_ITEMS[id] && NEW_ITEMS[id].ic ? shapeGeometry(NEW_ITEMS[id].ic) : builders.stone();
   return cache[id];
 }
 export const ITEM_MODEL_IDS = Object.keys(builders);

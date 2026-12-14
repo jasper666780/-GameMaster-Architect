@@ -26,7 +26,13 @@ function part(build) {
 const flameA = new THREE.MeshBasicMaterial({ color: 0xff7a1a, toneMapped: false });
 const flameB = new THREE.MeshBasicMaterial({ color: 0xffd860, toneMapped: false });
 
-export function buildCharacter() {
+// NPCs reuse the explorer rig with their own colours (shirt, vest, hat, hair…)
+export function buildCharacter(colors = null) {
+  const saved = colors ? { ...C } : null;
+  if (colors) Object.assign(C, colors);
+  try { return buildCharacterInner(); } finally { if (saved) Object.assign(C, saved); }
+}
+function buildCharacterInner() {
   const root = new THREE.Group();
   root.name = 'explorer';
   const J = {};
@@ -148,6 +154,16 @@ export function buildCharacter() {
     // ears
     lp.add(G.ico(0.032, 0), C.skinD, { p: [0.16, 0.15, 0], s: [0.6, 1, 1] });
     lp.add(G.ico(0.032, 0), C.skinD, { p: [-0.16, 0.15, 0], s: [0.6, 1, 1] });
+    if (C.hatStyle === 'none') return;
+    if (C.hatStyle === 'cap') {
+      lp.add(G.sphere(0.17, 8, 4), C.hat, { p: [0, 0.22, -0.01], s: [1.02, 0.7, 1.02] });
+      lp.add(G.box(0.2, 0.02, 0.12), C.hatD, { p: [0, 0.25, 0.17] });
+      return;
+    }
+    if (C.hatStyle === 'bun') {
+      lp.add(G.sphere(0.08, 6, 5), C.hair, { p: [0, 0.34, -0.06] });
+      return;
+    }
     // explorer hat with a feather
     lp.add(G.cyl(0.29, 0.28, 0.025, 12), C.hat, { p: [0, 0.27, 0] });
     lp.add(G.cyl(0.22, 0.29, 0.02, 12), C.hatD, { p: [0, 0.255, 0] });
@@ -241,6 +257,17 @@ export function buildCharacter() {
 }
 
 export function setHeldTool(char, id) {
+  // expansion tools are built the first time they are held
+  if (id && !char.tools[id]) {
+    const m = new THREE.Mesh(itemGeometry(id), flatMaterial());
+    m.castShadow = true;
+    char.J.socket.add(m);
+    char.tools[id] = m;
+    if (id === 'lantern') {
+      const glow = new THREE.Mesh(new THREE.OctahedronGeometry(0.06, 0), flameB);
+      glow.position.y = 0.18; m.add(glow);
+    }
+  }
   for (const [k, m] of Object.entries(char.tools)) m.visible = k === id;
 }
 export function setGear(char, { armor = false, bigpack = false } = {}) {

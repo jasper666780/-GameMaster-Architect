@@ -11,7 +11,7 @@ const { Checker } = require('./checker.cjs');
   const ff = s => G(s => __game.fastForward(s), s);
   // software GL renders a frame every few hundred ms; let slow taps count
   await G(() => { __game.input.tapMaxMs = 20000; });
-  const inv = () => G(() => Object.fromEntries(__game.inv.slots.filter(Boolean).map(s => [s.id, s.count])));
+  const inv = () => G(() => Object.fromEntries(__game.inv.slots.filter(Boolean).map(s => [s.id, s.count]).sort((a, b) => (a[0] === 'axe' ? -1 : b[0] === 'axe' ? 1 : a[0] < b[0] ? -1 : 1))));
   const near = (kind) => G(kind => {
     const g = __game, P = g.player.pos, r = g.world.resources;
     const list = kind === 'palm' ? r.palms.filter(p => p.state === 'alive' && p.kind === 'palm') : kind === 'pebble' ? r.pebbles.filter(p => p.active) : kind === 'pile' ? r.piles : r.carrots.filter(c => c.active);
@@ -81,7 +81,7 @@ const { Checker } = require('./checker.cjs');
   for (let i = 0; i < 4; i++) { await page.keyboard.press('KeyE'); await ff(0.8); if (i === 1) { await frames(page, 2); await shot(page, '04_chopping'); } }
   await ff(2.6);
   const drops = await G(() => __game.drops.list.map(d => d.id).sort());
-  C.eq('felled palm drops 3 wood + 1 coconut', drops, ['coconut', 'wood', 'wood', 'wood']);
+  C.eq('felled palm drops 3 wood + 1 coconut + 1 fiber', drops, ['coconut', 'fiber', 'wood', 'wood', 'wood']);
   C.ok('axe lost 4 durability', await G(() => __game.inv.slots[0].dur === 96));
   await G(() => { __game.cam.targetDist = 11; __game.cam.pitch = 0.62; }); await ff(0.6); await frames(page, 2);
   await shot(page, '05_drops');
@@ -96,8 +96,10 @@ const { Checker } = require('./checker.cjs');
     if (!left) break;
     await ff(0.2); await page.keyboard.press('KeyE'); await ff(0.8);
   }
-  C.eq('drops picked up (click / E)', await inv(), { axe: 1, wood: 3, coconut: 1 });
-  C.ok('drops must be picked up manually (none auto-collected)', drops.length === 4);
+  C.eq('drops picked up (click / E)', await inv(), { axe: 1, coconut: 1, fiber: 1, wood: 3 });
+  C.ok('drops must be picked up manually (none auto-collected)', drops.length === 5);
+  // the expansion's palm fiber is checked above; drop it so the rest of the run keeps the original 10-slot budget
+  await G(() => { __game.inv.remove('fiber', 1); });
 
   // ---- stones on the beach
   for (let k = 0; k < 3; k++) { const p = await near('pebble'); await tp(p.x + 0.9, p.z, -Math.PI / 2); await ff(0.2); await page.keyboard.press('KeyE'); await ff(0.8); }
@@ -106,7 +108,7 @@ const { Checker } = require('./checker.cjs');
   // ---- crafting
   await page.keyboard.press('KeyC'); await frames(page, 2);
   C.ok('C opens the craft panel', await G(() => __game.ui.modal === 'craft' && __game.paused));
-  C.ok('craft panel has Tools / Weapons / Survival / Build tabs', (await page.locator('#craft [data-tab]').count()) === 4);
+  C.ok('craft panel has Tools / Weapons / Survival / Gear / Materials / Build tabs', (await G(() => [...document.querySelectorAll('#craft [data-tab]')].map(b => b.dataset.tab).join(','))) === 'tools,weapons,survival,gear,materials,build');
   await shot(page, '06_craft');
   await page.click('#craft [data-tab="tools"]');
   await page.click('[data-r="shovel"]');
@@ -299,7 +301,7 @@ const { Checker } = require('./checker.cjs');
   C.ok('deep water: the player swims and tool actions are hidden', await G(() => __game.player.swimming && __game.actionList.length === 0));
   await frames(page, 2); await shot(page, '16e_swimming');
   // torch keeps a wolf at bay at night
-  await G(() => { const g = __game, s = g.spawnPoint; g.player.spawnAt(s.x, s.z, Math.PI); g.world.sky.hour = 21; g.checkNight(); g.animals.list.filter(a => a.def.hostile).forEach(a => { a.hidden = true; a.leaving = true; }); for (const f of g.fires) f.fuel = 0; g.stats.hp = g.stats.maxHp; g.invuln = 0; g.equip(g.inv.findSlot('torch')); });
+  await G(() => { const g = __game, s = g.spawnPoint; g.player.spawnAt(s.x, s.z, Math.PI); g.world.sky.hour = 21; g.checkNight(); g.animals.list.filter(a => a.def.hostile).forEach(a => { a.hidden = true; a.leaving = true; }); for (const f of g.fires) f.fuel = 0; g.stats.hp = g.stats.maxHp; if (g.needs) { g.needs.thirst = 10; g.needs.wet = 0; g.needs.ail = {}; } g.invuln = 0; g.equip(g.inv.findSlot('torch')); });
   await ff(0.5);
   await G(() => { const g = __game, P = g.player.pos; if (g.animals.tamedDog) g.animals.tamedDog.hidden = true; window.__tw = g.animals.add('wolf', P.x + 6, P.z - 3); });
   await ff(5);
@@ -354,7 +356,7 @@ const { Checker } = require('./checker.cjs');
   await page.keyboard.press('Escape');
 
   // ---- save & load (real reload)
-  const snap = await G(() => ({ inv: __game.inv.serialize(), day: __game.world.sky.day, house: __game.house && __game.house.level, fires: __game.fires.length, dog: !!__game.animals.tamedDog, rabbit: !!__game.animals.tamedRabbit }));
+  const snap = await G(() => ({ inv: __game.inv.serialize().map(s => s && Object.fromEntries(Object.entries(s).filter(([k]) => k !== 'age'))), aged: __game.inv.serialize().filter(s => s && s.age != null).length, day: __game.world.sky.day, house: __game.house && __game.house.level, fires: __game.fires.length, dog: !!__game.animals.tamedDog, rabbit: !!__game.animals.tamedRabbit }));
   await page.keyboard.press('Escape'); await page.click('#p-save'); await page.click('.slotcard[data-n="1"]'); await frames(page, 1);
   C.ok('saving through the slot picker returns to the pause menu', await G(() => __game.ui.modal === 'pause' && !!__game.saveInfo(1)));
   await page.keyboard.press('Escape');
@@ -363,8 +365,8 @@ const { Checker } = require('./checker.cjs');
   await G(() => { __game.input.tapMaxMs = 20000; });
   C.ok('title offers Continue after saving', await page.locator('#t-cont').count() === 1);
   await page.click('#t-cont'); await sleep(1500); await ff(0.3);
-  const snap2 = await G(() => ({ inv: __game.inv.serialize(), day: __game.world.sky.day, house: __game.house && __game.house.level, fires: __game.fires.length, dog: !!__game.animals.tamedDog, rabbit: !!__game.animals.tamedRabbit }));
-  C.eq('save/load restores backpack, day, house, fires and pets', snap2, snap);
+  const snap2 = await G(() => ({ inv: __game.inv.serialize().map(s => s && Object.fromEntries(Object.entries(s).filter(([k]) => k !== 'age'))), aged: __game.inv.serialize().filter(s => s && s.age != null).length, day: __game.world.sky.day, house: __game.house && __game.house.level, fires: __game.fires.length, dog: !!__game.animals.tamedDog, rabbit: !!__game.animals.tamedRabbit }));
+  C.eq('save/load restores backpack (with food freshness), day, house, fires and pets', snap2, snap);
   await frames(page, 2); await shot(page, '22_after_load');
 
   C.eq('no console errors', errors, []);

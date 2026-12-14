@@ -61,6 +61,8 @@ export const ACTIONS = {
   gather: { dur: 0.6, hit: 0.4, lock: true },
   open: { dur: 0.9, hit: 0.55, lock: true },
   cheer: { dur: 1.1, hit: 0.5, lock: false },
+  cast: { dur: 0.9, hit: 0.5, lock: true },
+  talk: { dur: 1.2, hit: 0.3, lock: false },
 };
 
 function actionPose(p, name, k) {
@@ -147,6 +149,21 @@ function actionPose(p, name, k) {
       p.handR[0] = 0.6 * down;
       p.thighL[0] = -0.45 * down; p.kneeL[0] = 0.55 * down; p.kneeR[0] = 0.3 * down;
       p.head[0] = -0.3 * up + 0.25 * down; p.y = -0.08 * down;
+      break;
+    }
+    case 'cast': {
+      const back = ss(0.0, 0.4) * (1 - ss(0.4, 0.55));
+      const fw = ss(0.45, 0.6) * (1 - ss(0.85, 1.0));
+      p.shoulderR[0] = -2.3 * back - 1.0 * fw; p.elbowR[0] = -0.7 * back - 0.2 * fw;
+      p.spine[0] = -0.15 * back + 0.25 * fw; p.spine[1] = 0.2 * back;
+      p.shoulderL[0] = -0.4; p.elbowL[0] = -0.8;
+      break;
+    }
+    case 'talk': {
+      const on = ss(0, 0.15) * (1 - ss(0.85, 1));
+      const w = Math.sin(k * Math.PI * 5) * on;
+      p.shoulderR[0] = -0.55 * on - 0.25 * w; p.elbowR[0] = -1.1 * on; p.handR[2] = 0.35 * w;
+      p.head[1] = 0.1 * w; p.head[0] = -0.05 * on;
       break;
     }
     case 'thrust': {
@@ -339,7 +356,8 @@ export class Animator {
       else if (F.name === 'lie') fill(fp, LIE);
       else if (F.name === 'sleep') { fill(fp, SLEEP); fp.spine[0] += 0.03 * Math.sin(t * 1.2); }
       else if (F.name === 'dead') fill(fp, DEAD);
-      const w = F.name === 'wake' || F.name === 'lie' ? 1 : smoothstep(0, 0.6, F.t);
+      else if (F.name === 'sit') { fill(fp, SIT); fp.y = -0.5; fp.spine[0] += 0.02 * Math.sin(t * 1.5); }
+      const w = F.name === 'wake' || F.name === 'lie' ? 1 : smoothstep(0, F.name === 'sit' ? 0.3 : 0.6, F.t);
       copyPose(this.pose, p);
       blendInto(this.pose, fp, w);
       if (F.name === 'wake' && F.t >= WAKE_DURATION) this.full = null;

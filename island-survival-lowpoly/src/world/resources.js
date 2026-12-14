@@ -7,6 +7,7 @@ import { flatMaterial, windMaterial } from '../core/lowpoly.js';
 import { RNG, clamp, easeOutCubic } from '../core/math.js';
 import { instanced } from './vegetation.js';
 import { LANDMARKS, trailDist } from './terrain.js';
+import * as B from '../models/biome.js';
 
 export const PALM_HITS = 4;          // axe hits to fell a palm (design doc)
 export const JUNGLE_HITS = 6;        // jungle trees are tougher
@@ -21,6 +22,41 @@ export const FORAGE = {
   berry: { give: 'berries', n: 3, regrow: 60 },
   banana: { give: 'banana', n: 2, regrow: 120 },
   herb: { give: 'herb', n: 1, regrow: 90 },
+  mushroom: { give: 'mushroom', n: 2, regrow: 90 },
+  reeds: { give: 'fiber', n: 3, regrow: 70 },
+  cocoa: { give: 'cocoa', n: 2, regrow: 150 },
+  cactusfruit: { give: 'cactus_fruit', n: 2, regrow: 120 },
+  pepper: { give: 'fire_pepper', n: 2, regrow: 120 },
+  snowberry: { give: 'snowberry', n: 3, regrow: 90 },
+  moonflower: { give: 'moonflower', n: 1, regrow: 240 },
+};
+// tree kinds: axe hits, wood dropped, an extra drop, reach for the axe
+export const TREES = {
+  palm: { hits: 4, wood: 3, extra: 'coconut', reach: 1.75 },
+  jungle: { hits: 6, wood: 4, reach: 2.1 },
+  pine: { hits: 5, wood: 4, extra: 'resin', reach: 2.0 },
+  cactus: { hits: 2, wood: 1, extra: 'cactus_fruit', reach: 1.9 },
+  dead: { hits: 3, wood: 2, extra: 'charcoal', reach: 1.8 },
+  mangrove: { hits: 5, wood: 3, extra: 'fiber', reach: 2.1 },
+};
+// boulder ores: what a pickaxe strike can give, the chance per strike and the
+// pickaxe tier needed (1 stone, 2 copper, 3 iron, 4 steel)
+export const ORES = {
+  stone: { give: null, chance: 0, tier: 1 },
+  iron: { give: 'iron', chance: 0.35, tier: 1 },
+  copper: { give: 'copper', chance: 0.45, tier: 1, rock: 0x8a7f70, ore: 0xe0884a },
+  gold: { give: 'gold', chance: 0.3, tier: 2, rock: 0x8a7a60, ore: 0xffd34a },
+  sulfur: { give: 'sulfur', chance: 0.5, tier: 1, rock: 0x6a6450, ore: 0xe8d84a },
+  obsidian: { give: 'obsidian', chance: 0.4, tier: 3, rock: 0x3a3530, ore: 0x2a1c3a },
+  crystal: { give: 'crystal', chance: 0.35, tier: 4, rock: 0x8a9098, ore: 0x9fe8ff, glow: true },
+  relic: { give: 'relic', chance: 0.3, tier: 4, rock: 0xb8b098, ore: 0x5fd8c0, glow: true },
+};
+// digging spots (shovel)
+export const DIGS = {
+  stone: { give: 'stone', n: 2, rare: 'iron', chance: 0.18 },
+  clay: { give: 'clay', n: 2, rare: 'bone', chance: 0.15, color: 0xb4704a },
+  sand: { give: 'sand', n: 2, rare: 'ancient_coin', chance: 0.1, color: 0xf0d8a0 },
+  sulfur: { give: 'sulfur', n: 1, rare: 'obsidian', chance: 0.15, color: 0xd8c84a },
 };
 
 const _m = new THREE.Matrix4();
@@ -37,6 +73,8 @@ export class Resources {
     const T = world.terrain;
     this.group = new THREE.Group();
     this.group.name = 'resources';
+    this.fallers = [];
+    if (T.profile) { this.buildGeneric(world); return; }
     const rng = new RNG(9001);
     const occ = world.occupied;
     const free = (x, z, r) => occ.every(o => (x - o.x) ** 2 + (z - o.z) ** 2 >= (r + o.r) ** 2);
@@ -129,7 +167,7 @@ export class Resources {
       if (h < 2.5 || h > 14 || T.getSlope(x, z) > 0.45) continue;
       if (!this.piles.every(p => Math.hypot(p.x - x, p.z - z) > 22)) continue;
       if (trailDist(x, z) < 2.5 || !free(x, z, 2)) continue;
-      const pile = { id: i, x, z, y: h, digs: 0, sinceIron: 0, shake: 0 };
+      const pile = { id: i, x, z, y: h, digs: 0, sinceIron: 0, shake: 0, dig: 'stone' };
       pile.collider = world.colliders.addCircle(x, z, 1.05, { type: 'pile', pile });
       occ.push({ x, z, r: 2.5 });
       pileItems.push({ x, y: h - 0.05, z, ry: rng.range(0, 6.28), s: 1 });
@@ -145,7 +183,7 @@ export class Resources {
     const bItems = [[], []];
     const addBoulder = (x, z, iron) => {
       const y = T.getHeight(x, z) - 0.12;
-      const b = { id: this.boulders.length, x, z, y, iron, v: iron ? 1 : 0, index: bItems[iron ? 1 : 0].length, ry: brng.range(0, 6.28), s: brng.range(0.85, 1.15), hp: BOULDER_HITS, state: 'whole', timer: 0, shake: 0 };
+      const b = { id: this.boulders.length, x, z, y, iron, ore: iron ? 'iron' : 'stone', v: iron ? 1 : 0, index: bItems[iron ? 1 : 0].length, ry: brng.range(0, 6.28), s: brng.range(0.85, 1.15), hp: BOULDER_HITS, state: 'whole', timer: 0, shake: 0 };
       bItems[b.v].push({ x, y, z, ry: b.ry, s: b.s });
       b.collider = world.colliders.addCircle(x, z, 1.1 * b.s, { type: 'boulder', boulder: b });
       occ.push({ x, z, r: 2.0 });
@@ -226,7 +264,7 @@ export class Resources {
     // ---------- Forage: berry bushes, banana plants, herbs ----------
     const frng = new RNG(6161);
     this.forage = [];
-    const fItems = { berry: [], banana: [], herb: [] };
+    const fItems = { berry: [], banana: [], herb: [], reeds: [], mushroom: [] };
     const addForage = (kind, x, z) => {
       const y = T.getHeight(x, z);
       const f = { id: this.forage.length, kind, x, z, y, ry: frng.range(0, 6.28), s: frng.range(0.9, 1.15), index: fItems[kind].length, active: true, timer: 0 };
@@ -257,7 +295,13 @@ export class Resources {
     scatterF('herb', 4, () => true, ruins.x, ruins.z, 13, 2.5);
     scatterF('herb', 3, () => true, stones.x, stones.z, 11, 2.5);
     scatterF('herb', 12, (x, z) => T.getInland(x, z) > 0.95 && T.getHeight(x, z) < 12, 0, 0, 88, 9);
+    // the expansion: reeds give plant fibre (rope), mushrooms grow in the shade
+    scatterF('reeds', 4, (x, z) => Math.hypot(x - sp.x, z - sp.z) > 8, sp.x, sp.z - 10, 16, 5);
+    scatterF('reeds', 10, (x, z) => T.getInland(x, z) < 0.8 && T.getHeight(x, z) < 3, 0, 0, 95, 9);
+    scatterF('mushroom', 10, (x, z) => T.getInland(x, z) > 0.95 && T.getHeight(x, z) < 12, 0, 0, 85, 9);
     this.forageMeshes = {
+      reeds: instanced(B.reeds(5), windMaterial(0.4, 0.05), fItems.reeds, { cast: false }),
+      mushroom: instanced(B.mushroomPatch(6), flatMaterial(), fItems.mushroom, { cast: false }),
       berry: instanced(N.berryBush(2), windMaterial(0.04, 0.2, { fade: true, fadeR: 1.4 }), fItems.berry),
       banana: instanced(N.bananaPlant(3), windMaterial(0.02, 1.4, { fade: true, fadeR: 2.0, side: THREE.DoubleSide }), fItems.banana),
       herb: instanced(N.herbPlant(4), windMaterial(0.45, 0.05), fItems.herb, { cast: false }),
@@ -267,8 +311,208 @@ export class Resources {
       banana: instanced(N.bananaBunch(), flatMaterial(), fItems.banana),
     };
     for (const m of [...Object.values(this.forageMeshes), ...Object.values(this.fruitMeshes)]) { m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); this.group.add(m); }
+  }
 
-    this.fallers = [];
+  // ---------- generated islands ----------
+  buildGeneric(world) {
+    const T = world.terrain, P = T.profile, R = P.R;
+    const rng = new RNG(P.seed + 11);
+    const occ = world.occupied;
+    const free = (x, z, r) => occ.every(o => (x - o.x) ** 2 + (z - o.z) ** 2 >= (r + o.r) ** 2);
+    const nearSite = (x, z, pad = 0) => T.lms.some(l => Math.hypot(x - l.x, z - l.z) < (l.flat || l.r * 0.6) + pad);
+    const sp = T.spawn;
+    for (const l of T.lms) if (l.flat) occ.push({ x: l.x, z: l.z, r: l.flat * 0.75 });
+    const rndPt = (scale = 0.96) => { const a = rng.range(0, Math.PI * 2), rad = Math.sqrt(rng.next()) * R * scale; return [Math.cos(a) * rad, Math.sin(a) * rad]; };
+    const snowy = P.biome === 'frozen';
+
+    // trees
+    const geoFor = {
+      palm: () => [N.palmTree(11, 7.2), N.palmTree(12, 8.2)],
+      jungle: () => [N.jungleTree(1), N.jungleTree(2), N.jungleTree(3)],
+      pine: () => [B.pineTree(1, snowy), B.pineTree(2, snowy), B.pineTree(3, snowy)],
+      cactus: () => [B.cactus(1), B.cactus(2)],
+      dead: () => [B.deadTree(1), B.deadTree(2)],
+      mangrove: () => [B.mangrove(1), B.mangrove(2)],
+    };
+    this.palmGeos = [];
+    const variants = {}, mats = [];
+    const treeMat = windMaterial(0.0035, 3.5, { fade: true, fadeR: 4.6 });
+    this.palmMat = windMaterial(0.0028, 1.5, { fade: true, fadeR: 3.4 });
+    for (const [kind] of P.trees) {
+      variants[kind] = [];
+      for (const g of geoFor[kind]()) { variants[kind].push(this.palmGeos.length); this.palmGeos.push(g); mats.push(kind === 'palm' ? this.palmMat : treeMat); }
+    }
+    this.palms = [];
+    const items = this.palmGeos.map(() => []);
+    for (const [kind, count] of P.trees) {
+      let n = 0;
+      for (let i = 0; i < count * 80 && n < count; i++) {
+        const [x, z] = rndPt();
+        const h = T.getHeight(x, z), inl = T.getInland(x, z);
+        if (h < 0.5 || h > 18 || T.getSlope(x, z) > 0.55) continue;
+        if (kind === 'palm' && (inl > 0.95 && rng.chance(0.7))) continue;
+        if (kind === 'mangrove' && h > 2.6) continue;
+        if ((kind === 'jungle' || kind === 'pine') && inl < 0.7) continue;
+        if (Math.hypot(x - sp.x, z - sp.z) < 9 || T.trailDist(x, z) < 2.2 || nearSite(x, z, 2)) continue;
+        if (!free(x, z, kind === 'cactus' ? 1.2 : 1.8)) continue;
+        const vs = variants[kind], v = vs[n % vs.length];
+        const def = TREES[kind];
+        const p = { id: this.palms.length, kind, variant: v, index: items[v].length, x, z, y: h - 0.1, ry: rng.range(0, Math.PI * 2), s: rng.range(0.85, 1.15), hp: def.hits, maxHp: def.hits, state: 'alive', timer: 0, shake: 0, shakeDir: 0 };
+        items[v].push({ x, y: p.y, z, ry: p.ry, s: p.s });
+        p.collider = world.colliders.addCircle(x, z, kind === 'cactus' ? 0.4 : 0.42, { type: 'palm', palm: p });
+        occ.push({ x, z, r: kind === 'cactus' ? 1.2 : 1.6 });
+        this.palms.push(p);
+        n++;
+      }
+    }
+    this.palmMeshes = this.palmGeos.map((g, k) => {
+      const m = instanced(g, mats[k], items[k]);
+      m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      this.group.add(m);
+      return m;
+    });
+    this.stumpMeshes = {};
+    const sIdx = {};
+    for (const [kind] of P.trees) {
+      const list = this.palms.filter(p => p.kind === kind);
+      this.stumpMeshes[kind] = instanced(kind === 'palm' || kind === 'cactus' ? N.palmStump() : N.treeStump(kind === 'dead' ? 0.8 : 1), flatMaterial(), list.map(p => ({ x: p.x, y: p.y, z: p.z, s: 0 })));
+      this.stumpMeshes[kind].instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      this.group.add(this.stumpMeshes[kind]);
+      sIdx[kind] = 0;
+    }
+    for (const p of this.palms) p.stumpIndex = sIdx[p.kind]++;
+
+    // digging spots
+    this.piles = [];
+    const pileItems = [];
+    if (P.digs) {
+      const [dig, count] = P.digs, dd = DIGS[dig];
+      for (let i = 0; i < 4000 && this.piles.length < count; i++) {
+        const [x, z] = rndPt(0.9);
+        const h = T.getHeight(x, z);
+        if (h < 0.8 || h > 14 || T.getSlope(x, z) > 0.45) continue;
+        if (!this.piles.every(p => Math.hypot(p.x - x, p.z - z) > 16)) continue;
+        if (T.trailDist(x, z) < 2.5 || !free(x, z, 2) || Math.hypot(x - sp.x, z - sp.z) < 10) continue;
+        const pile = { id: i, x, z, y: h, digs: 0, sinceIron: 0, shake: 0, dig };
+        pile.collider = world.colliders.addCircle(x, z, 1.05, { type: 'pile', pile });
+        occ.push({ x, z, r: 2.5 });
+        pileItems.push({ x, y: h - 0.05, z, ry: rng.range(0, 6.28), s: 1 });
+        this.piles.push(pile);
+      }
+      this.pileMesh = instanced(dd.color ? B.clayPit(5, dd.color) : N.stonePile(5), flatMaterial(), pileItems);
+    } else this.pileMesh = instanced(N.stonePile(5), flatMaterial(), []);
+    this.pileMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    this.group.add(this.pileMesh);
+
+    // boulders with ore
+    this.boulders = [];
+    const ores = P.ores.map(o => o[0]);
+    const bItems = ores.map(() => []);
+    for (let k = 0; k < P.ores.length; k++) {
+      const [ore, count] = P.ores[k];
+      let n = 0;
+      for (let i = 0; i < count * 120 && n < count; i++) {
+        const [x, z] = rndPt(0.92);
+        const zone = T.zone(x, z), h = T.getHeight(x, z);
+        if ((zone !== 'grass' && zone !== 'rock') || h > 22 || T.getSlope(x, z) > 0.8) continue;
+        if (Math.hypot(x - sp.x, z - sp.z) < 12 || T.trailDist(x, z) < 3 || nearSite(x, z, 3)) continue;
+        if (!this.boulders.every(b => Math.hypot(b.x - x, b.z - z) > 9)) continue;
+        if (!free(x, z, 1.8)) continue;
+        const y = h - 0.12;
+        const b = { id: this.boulders.length, x, z, y, ore, iron: ore === 'iron', v: k, index: bItems[k].length, ry: rng.range(0, 6.28), s: rng.range(0.85, 1.15), hp: BOULDER_HITS, state: 'whole', timer: 0, shake: 0 };
+        bItems[k].push({ x, y, z, ry: b.ry, s: b.s });
+        b.collider = world.colliders.addCircle(x, z, 1.1 * b.s, { type: 'boulder', boulder: b });
+        occ.push({ x, z, r: 2.0 });
+        this.boulders.push(b);
+        n++;
+      }
+    }
+    this.boulderGeos = ores.map((o, k) => {
+      const d = ORES[o];
+      if (o === 'stone') return N.boulder(7 + k, false);
+      if (o === 'iron') return N.boulder(8 + k, true);
+      return B.oreBoulder(20 + k, d.rock, d.ore, d.glow);
+    });
+    const bMat = windMaterial(0, 0, { fade: true, fadeR: 2.0 });
+    this.boulderMeshes = this.boulderGeos.map((g, k) => {
+      const m = instanced(g, bMat, bItems[k]);
+      m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      this.group.add(m);
+      return m;
+    });
+    this.rubbleMesh = instanced(N.rubble(3), flatMaterial(), this.boulders.map(b => ({ x: b.x, y: b.y + 0.1, z: b.z, s: 0 })), { cast: false });
+    this.rubbleMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    this.group.add(this.rubbleMesh);
+
+    // beach pebbles
+    this.pebbles = [];
+    const pebItems = [];
+    for (let i = 0; i < 3000 && this.pebbles.length < 14; i++) {
+      const [x, z] = rndPt(1.05);
+      if (T.zone(x, z) !== 'beach' || !free(x, z, 0.6)) continue;
+      const p = { id: this.pebbles.length, x, z, y: T.getHeight(x, z), ry: rng.range(0, 6.28), active: true, timer: 0 };
+      occ.push({ x, z, r: 0.6 });
+      pebItems.push({ x, y: p.y, z, ry: p.ry, s: 1.2 });
+      this.pebbles.push(p);
+    }
+    this.pebbleMesh = instanced(N.pebbles(3), flatMaterial(), pebItems, { cast: false });
+    this.pebbleMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    this.group.add(this.pebbleMesh);
+    // no wild carrots away from home
+    this.carrots = [];
+    this.carrotMesh = instanced(N.carrotPlant(4), flatMaterial(), [], { cast: false });
+    this.group.add(this.carrotMesh);
+
+    // forage
+    this.forage = [];
+    const fItems = {};
+    for (const [kind] of P.forage) fItems[kind] = [];
+    const tall = { banana: 1.4, cocoa: 1.6 };
+    for (const [kind, count] of P.forage) {
+      let n = 0;
+      for (let i = 0; i < count * 80 && n < count; i++) {
+        const [x, z] = rndPt(0.95);
+        const h = T.getHeight(x, z);
+        if (T.zone(x, z) !== 'grass' && !(kind === 'reeds' && T.zone(x, z) === 'beach')) continue;
+        if (kind === 'reeds' && h > 2.2) continue;
+        if (T.trailDist(x, z) < 1.6 || Math.hypot(x - sp.x, z - sp.z) < 6) continue;
+        if (!this.forage.every(f => f.kind !== kind || Math.hypot(f.x - x, f.z - z) > 6)) continue;
+        if (!free(x, z, tall[kind] ? 1.2 : 0.7)) continue;
+        const f = { id: this.forage.length, kind, x, z, y: h, ry: rng.range(0, 6.28), s: rng.range(0.9, 1.15), index: fItems[kind].length, active: true, timer: 0 };
+        fItems[kind].push({ x, y: h - 0.05, z, ry: f.ry, s: f.s });
+        if (tall[kind]) world.colliders.addCircle(x, z, 0.28, { type: 'plant' });
+        occ.push({ x, z, r: tall[kind] || 0.8 });
+        this.forage.push(f);
+        n++;
+      }
+    }
+    const plant = {
+      banana: () => instanced(N.bananaPlant(3), windMaterial(0.02, 1.4, { fade: true, fadeR: 2.0, side: THREE.DoubleSide }), fItems.banana),
+      berry: () => instanced(N.berryBush(2), windMaterial(0.04, 0.2, { fade: true, fadeR: 1.4 }), fItems.berry),
+      herb: () => instanced(N.herbPlant(4), windMaterial(0.45, 0.05), fItems.herb, { cast: false }),
+      mushroom: () => instanced(B.mushroomPatch(6), flatMaterial(), fItems.mushroom, { cast: false }),
+      reeds: () => instanced(B.reeds(5), windMaterial(0.4, 0.05), fItems.reeds, { cast: false }),
+      cocoa: () => instanced(B.cocoaTree(2), windMaterial(0.02, 1.6, { fade: true, fadeR: 2.0 }), fItems.cocoa),
+      cactusfruit: () => instanced(B.cactusPlant(3), flatMaterial(), fItems.cactusfruit),
+      pepper: () => instanced(B.smallBush(7, [0x3e8a3a, 0x4a9a40]), windMaterial(0.04, 0.2), fItems.pepper),
+      snowberry: () => instanced(B.tintGeo(N.berryBush(5), 0xdfe8f2, 0.4), windMaterial(0.04, 0.2), fItems.snowberry),
+      moonflower: () => instanced(B.moonflower(8), windMaterial(0.5, 0.05), fItems.moonflower, { cast: false }),
+    };
+    const fruit = {
+      banana: () => instanced(N.bananaBunch(), flatMaterial(), fItems.banana),
+      berry: () => instanced(N.berryCluster(2), flatMaterial(), fItems.berry, { cast: false }),
+      cocoa: () => instanced(B.cocoaPods(2), flatMaterial(), fItems.cocoa, { cast: false }),
+      cactusfruit: () => instanced(B.fruitDots(3, [0xd8306a, 0xe84a7a], 4, 0.32, 0.35, 0.07), flatMaterial(), fItems.cactusfruit, { cast: false }),
+      pepper: () => instanced(B.fruitDots(7, [0xe8301a, 0xd82a10], 10, 0.4, 0.35, 0.06, 'cone'), flatMaterial(), fItems.pepper, { cast: false }),
+      snowberry: () => instanced(B.fruitDots(5, [0xcfe6ff, 0xa8d0ff, 0xffffff], 14, 0.6, 0.5, 0.07), flatMaterial(), fItems.snowberry, { cast: false }),
+    };
+    this.forageMeshes = {};
+    this.fruitMeshes = {};
+    for (const [kind] of P.forage) {
+      this.forageMeshes[kind] = plant[kind]();
+      if (fruit[kind]) this.fruitMeshes[kind] = fruit[kind]();
+    }
+    for (const m of [...Object.values(this.forageMeshes), ...Object.values(this.fruitMeshes)]) { m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); this.group.add(m); }
   }
 
   // ---- tree helpers ----

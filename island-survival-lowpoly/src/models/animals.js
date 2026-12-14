@@ -230,3 +230,74 @@ export function rabbitModel(color = RABBIT_COLORS[0]) {
   });
   return m;
 }
+
+// ---------------------------------------------------------------- livestock
+export function sheepModel() {
+  const wool = 0xf4f0e6, woolD = 0xe0dacb, face = 0x3a3330;
+  return quadruped({
+    seed: 61, legLen: 0.36, bodyH: 0.5, bodyL: 0.86, legX: 0.15, headY: 0.18,
+    bodyFn: lp => {
+      lp.add(G.ico(0.42, 1), wool, { s: [0.95, 0.85, 1.25], jitter: 0.05 });
+      for (let i = 0; i < 6; i++) lp.add(G.ico(0.16, 0), i % 2 ? woolD : wool, { p: [Math.cos(i) * 0.3, 0.22 + (i % 3) * 0.04, Math.sin(i * 1.3) * 0.36], jitter: 0.03 });
+    },
+    headFn: lp => {
+      lp.add(G.taper(0.17, 0.2, 0.12, 0.12, 0.3), face, { p: [0, 0.0, 0.06], r: [Math.PI / 2 + 0.6, 0, 0] });
+      lp.add(G.ico(0.15, 0), wool, { p: [0, 0.13, -0.02], jitter: 0.03 });
+      for (const s of [-1, 1]) lp.add(G.box(0.03, 0.03, 0.02), 0xf0f0e8, { p: [s * 0.07, 0.07, 0.16] });
+    },
+    earX: 0.12, earY: 0.06, earZ: 0.0,
+    earFn: (lp, s) => lp.add(G.box(0.14, 0.04, 0.07), face, { p: [s * 0.05, 0, 0], r: [0, 0, s * 0.4] }),
+    legFn: lp => { lp.add(G.cyl(0.045, 0.04, 0.36, 5), face, { p: [0, -0.18, 0] }); },
+    tailY: 0.05,
+    tailFn: lp => lp.add(G.ico(0.08, 0), wool, { p: [0, 0, -0.03] }),
+  });
+}
+export function cowModel() {
+  const c = 0xf6f2ea, spot = 0x3a3330, nose = 0xe8a8a0, horn = 0xe8dcc0;
+  return quadruped({
+    seed: 71, legLen: 0.6, bodyH: 0.62, bodyL: 1.4, legX: 0.22, headY: 0.22,
+    bodyFn: lp => {
+      lp.add(G.box(0.62, 0.62, 1.4), c, { jitter: 0.04 });
+      lp.add(G.box(0.64, 0.4, 0.42), spot, { p: [0, 0.08, 0.2] });
+      lp.add(G.box(0.4, 0.3, 0.36), spot, { p: [0.12, -0.05, -0.42] });
+      lp.add(G.ico(0.14, 0), nose, { p: [0, -0.36, -0.3], s: [1.2, 0.6, 1] }); // udder
+    },
+    headFn: lp => {
+      lp.add(G.box(0.36, 0.36, 0.42), c, { p: [0, 0.04, 0.16] });
+      lp.add(G.box(0.38, 0.22, 0.16), nose, { p: [0, -0.06, 0.42] });
+      lp.add(G.box(0.2, 0.14, 0.04), spot, { p: [0.06, 0.16, 0.38] });
+      for (const s of [-1, 1]) {
+        lp.add(G.box(0.04, 0.04, 0.02), 0x1a1a1a, { p: [s * 0.13, 0.12, 0.37] });
+        lp.add(G.cone(0.04, 0.16, 4), horn, { p: [s * 0.16, 0.28, 0.08], r: [0, 0, s * -0.6] });
+      }
+    },
+    earX: 0.22, earY: 0.1, earZ: 0.06,
+    earFn: (lp, s) => lp.add(G.box(0.16, 0.05, 0.1), c, { p: [s * 0.06, 0, 0], r: [0, 0, s * -0.2] }),
+    legFn: lp => { lp.add(G.cyl(0.07, 0.06, 0.58, 5), c, { p: [0, -0.29, 0] }); lp.add(G.box(0.11, 0.07, 0.12), 0x3a322a, { p: [0, -0.58, 0.01] }); },
+    tailY: 0.2,
+    tailFn: lp => { lp.add(G.cyl(0.02, 0.02, 0.5, 4), c, { p: [0, -0.25, -0.03], r: [0.15, 0, 0] }); lp.add(G.ico(0.05, 0), spot, { p: [0, -0.52, -0.06] }); },
+  });
+}
+// chickens are birds: two legs, same interface (legs[0..1] are real, [2..3] dummies)
+export function chickenModel() {
+  const c = 0xfdfbf4, comb = 0xe03a2a, beak = 0xf0b030, leg = 0xe8a030;
+  const root = new THREE.Group();
+  const body = pivot(root, 0, 0.3, 0);
+  body.add(mesh(lp => {
+    lp.add(G.ico(0.17, 1), c, { s: [0.9, 0.9, 1.15], jitter: 0.02 });
+    for (const s of [-1, 1]) lp.add(G.box(0.04, 0.14, 0.22), 0xeae4d6, { p: [s * 0.15, 0.0, -0.02] }); // wings
+    lp.add(G.cone(0.1, 0.2, 4), c, { p: [0, 0.1, -0.18], r: [-0.9, 0, 0] }); // tail
+  }, 81));
+  const head = pivot(body, 0, 0.14, 0.13);
+  head.add(mesh(lp => {
+    lp.add(G.ico(0.09, 0), c);
+    lp.add(G.cone(0.03, 0.08, 4), beak, { p: [0, -0.01, 0.1], r: [Math.PI / 2, 0, 0] });
+    lp.add(G.box(0.03, 0.07, 0.1), comb, { p: [0, 0.09, 0.0] });
+    lp.add(G.box(0.025, 0.05, 0.03), comb, { p: [0, -0.07, 0.06] });
+    for (const s of [-1, 1]) lp.add(G.box(0.02, 0.02, 0.02), 0x1a1a1a, { p: [s * 0.07, 0.02, 0.04] });
+  }, 82));
+  const legs = [];
+  for (const s of [-1, 1]) { const p = pivot(body, s * 0.06, -0.12, 0.02); p.add(mesh(lp => { lp.add(G.cyl(0.015, 0.015, 0.18, 4), leg, { p: [0, -0.09, 0] }); lp.add(G.box(0.07, 0.015, 0.08), leg, { p: [0, -0.18, 0.02] }); })); legs.push(p); }
+  legs.push(new THREE.Group(), new THREE.Group());
+  return { root, body, head, jaw: null, ears: [], legs, tail: null, baseY: 0.3, legLen: 0.18 };
+}

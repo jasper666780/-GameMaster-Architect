@@ -53,6 +53,7 @@ export class OrbitCam {
       const t = (i / 14) * this.dist;
       const x = T.x + dir.x * t, y = T.y + dir.y * t, z = T.z + dir.z * t;
       const g = this.world.getHeight(x, z) + 0.45;
+      if (opts.underwater && y > -0.4) { d = Math.max(1.2, t - 0.3); break; }
       if (y < g || (opts.blocker && opts.blocker(x, y, z))) { d = Math.max(1.2, t - 0.3); break; }
     }
     const pos = this.camera.position;
@@ -64,7 +65,8 @@ export class OrbitCam {
       gh = Math.max(gh, this.world.getHeight(pos.x + Math.cos(a) * 0.7, pos.z + Math.sin(a) * 0.7) + 0.25);
     }
     if (pos.y < gh) pos.y = gh;
-    if (pos.y < 0.35) pos.y = 0.35; // stay above the water surface
+    if (opts.underwater) { if (pos.y > -0.4) pos.y = -0.4; } // diving: stay under the surface
+    else if (pos.y < 0.35) pos.y = 0.35; // stay above the water surface
     if (this.shake > 0) {
       this.shake = Math.max(0, this.shake - dt);
       const s = this.shake * 0.25;

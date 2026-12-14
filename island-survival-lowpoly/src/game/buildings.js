@@ -651,6 +651,11 @@ const PLACE = {
   tiki: { dist: 1.6, hw: 0.25, hd: 0.25, slope: 1.0, probeR: 0.35 },
 };
 
+// systems register extra placeable kinds: footprint + ghost geometry
+const CUSTOM = {};
+export function registerPlaceable(kind, place, geoFn) { PLACE[kind] = { slope: 1.0, probeR: 0.6, dist: 3, ...place }; CUSTOM[kind] = geoFn; }
+export function isCustomPlaceable(kind) { return !!CUSTOM[kind]; }
+
 export class Placer {
   constructor(scene) {
     this.scene = scene;
@@ -680,6 +685,7 @@ export class Placer {
     else if (kind === 'chest') { const c = chestGeos(); geo = [c.base, c.lid]; }
     else if (kind === 'fence') geo = [fenceGeo()];
     else if (kind === 'tiki') geo = [tikiGeo()];
+    else if (CUSTOM[kind]) { geo = CUSTOM[kind](); this.ownGeo = geo; }
     else { fireGeos(); geo = [_baseGeo]; }
     this.meshes = geo.map(g => { const mm = new THREE.Mesh(g, this.okMat); this.group.add(mm); return mm; });
     if (kind === 'chest') this.meshes[1].position.set(0, 0.52, -0.34);
@@ -702,6 +708,7 @@ export class Placer {
       // fence runs across the player's view, snapped to 15° steps
       ry = Math.round(player.yaw / (Math.PI / 12)) * (Math.PI / 12);
     } else if (this.kind === 'chest') ry = Math.atan2(player.pos.x - x, player.pos.z - z);
+    else if (CUSTOM[this.kind]) { const yaw = Math.atan2(player.pos.x - x, player.pos.z - z); ry = Math.round(yaw / (Math.PI / 2)) * (Math.PI / 2); }
     this.rot = rot; this.ry = ry;
     const c = Math.cos(ry), s = Math.sin(ry);
     let minH = Infinity, maxH = -Infinity;
@@ -710,7 +717,7 @@ export class Placer {
       const h = world.getHeight(x + lx * c + lz * s, z - lx * s + lz * c);
       minH = Math.min(minH, h); maxH = Math.max(maxH, h);
     }
-    const floorY = this.kind === 'house' ? maxH + 0.05 : this.kind === 'fence' ? minH + 0.02 : world.getHeight(x, z);
+    const floorY = this.kind === 'house' || (CUSTOM[this.kind] && P.floor === 'max') ? maxH + 0.05 : this.kind === 'fence' || CUSTOM[this.kind] ? minH + 0.02 : world.getHeight(x, z);
     let ok = minH > 0.35 && (maxH - minH) < P.slope;
     if (ok) {
       const probe = [[0, 0]];
@@ -725,6 +732,11 @@ export class Placer {
       if (ok && game.house && this.kind !== 'house' && game.house.onFootprint(x, z) && this.kind !== 'chest') ok = false;
       if (ok && this.kind === 'house' && Math.hypot(player.pos.x - x, player.pos.z - z) < 3.5) ok = false;
       if (ok) for (const cf of game.fires) if (Math.hypot(cf.x - x, cf.z - z) < r + 0.8) { ok = false; break; }
+      if (ok && CUSTOM[this.kind]) for (const [px, pz] of [[-P.hw, -P.hd], [P.hw, -P.hd], [-P.hw, P.hd], [P.hw, P.hd], [0, P.hd], [0, -P.hd], [P.hw, 0], [-P.hw, 0]]) {
+        if (!world.colliders.free(x + px * c + pz * s, z - px * s + pz * c, 0.3)) { ok = false; break; }
+      }
+      if (ok && game.structures && game.structures.overlaps(x, z, r)) ok = false;
+      if (ok && game.house && CUSTOM[this.kind] && Math.hypot(game.house.x - x, game.house.z - z) < r + 4.2) ok = false;
     }
     this.valid = ok;
     this.pos = { x, z, y: floorY };

@@ -19,9 +19,9 @@ export const RABBIT_RESPAWN = 30;
 export const TAME_COUNT = 3;
 
 // Player damage against each species (hearts), by weapon.
-const PREDATOR_DMG = { sword: 1, iron_axe: 0.75, spear: 0.75, axe: 0.5 };
+const PREDATOR_DMG = { sword: 1, iron_axe: 0.75, spear: 0.75, axe: 0.5, copper_axe: 0.6, steel_axe: 1, steel_sword: 1.5, relic_blade: 2.25 };
 export function damageFor(weapon, species) {
-  if (species === 'wolf' || species === 'boar') return PREDATOR_DMG[weapon] ?? 0.25;
+  if (SPECIES[species] && SPECIES[species].hostile) return PREDATOR_DMG[weapon] ?? 0.25;
   return weapon && PREDATOR_DMG[weapon] ? 0.5 : 0.25;
 }
 
@@ -639,7 +639,7 @@ export class Animals {
   spawnPoint(minFromPlayer = 25, zones = ['grass', 'beach']) {
     const T = this.world.terrain, p = this.game.player.pos;
     for (let i = 0; i < 60; i++) {
-      const a = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random()) * 88;
+      const a = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random()) * this.world.terrain.radius;
       const x = Math.cos(a) * r, z = Math.sin(a) * r;
       if (!zones.includes(T.zone(x, z))) continue;
       if (Math.hypot(x - p.x, z - p.z) < minFromPlayer) continue;
@@ -647,12 +647,29 @@ export class Animals {
       if (!this.world.colliders.free(x, z, 0.6)) continue;
       return { x, z };
     }
-    return { x: 20, z: 20 };
+    // nothing suitable (tiny or rocky island): any dry free spot will do
+    for (let i = 0; i < 80; i++) {
+      const a = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random()) * this.world.terrain.radius;
+      const x = Math.cos(a) * r, z = Math.sin(a) * r;
+      if (T.getHeight(x, z) > 0.4 && Math.hypot(x - p.x, z - p.z) > minFromPlayer * 0.5 && this.world.colliders.free(x, z, 0.6)) return { x, z };
+    }
+    return { x: this.world.spawn.x, z: this.world.spawn.z };
   }
+  // the loaded location's day animals and night predators
+  get fauna() { const P = this.world.terrain.profile; return P ? P.fauna || {} : null; }
+  get nightFauna() { const P = this.world.terrain.profile; return P ? P.night || {} : null; }
 
   add(species, x, z, opts) { const a = new Animal(this, species, x, z, opts); this.list.push(a); return a; }
 
   populate() {
+    const F = this.fauna;
+    if (F) {
+      for (const [sp, n] of Object.entries(F)) {
+        if (!SPECIES[sp]) continue;
+        for (let i = 0; i < n; i++) { const p = this.spawnPoint(sp === 'rabbit' ? 12 : 20, ['grass', 'beach', 'rock', 'snow', 'sand']); this.add(sp, p.x, p.z); }
+      }
+      return;
+    }
     // initial island population (design doc: 10 rabbits at start)
     for (let i = 0; i < 10; i++) { const p = this.spawnPoint(12, ['grass']); this.add('rabbit', p.x, p.z); }
     for (let i = 0; i < 5; i++) { const p = this.spawnPoint(25, ['grass']); this.add('goat', p.x, p.z); }
@@ -705,10 +722,21 @@ export class Animals {
     }
     if (night && !this.nightSpawned) {
       this.nightSpawned = true;
-      const wolves = Math.min(3 + Math.floor((day - 1) / 2), 6);
-      const boars = Math.min(1 + Math.floor((day - 1) / 3), 3);
-      for (let i = 0; i < wolves; i++) { const p = this.spawnPoint(35); this.add('wolf', p.x, p.z); }
-      for (let i = 0; i < boars; i++) { const p = this.spawnPoint(35); this.add('boar', p.x, p.z); }
+      const NF = this.nightFauna;
+      if (NF) {
+        const mul = this.game.dangerMul ? this.game.dangerMul() : 1;
+        for (const [sp, n] of Object.entries(NF)) {
+          if (!SPECIES[sp]) continue;
+          const k = Math.round(Math.min(n + Math.floor((day - 1) / 4), n * 2) * mul);
+          for (let i = 0; i < k; i++) { const p = this.spawnPoint(35, ['grass', 'beach', 'rock', 'snow', 'sand']); this.add(sp, p.x, p.z); }
+        }
+      } else {
+        const mul = this.game.dangerMul ? this.game.dangerMul() : 1;
+        const wolves = Math.round(Math.min(3 + Math.floor((day - 1) / 2), 6) * mul);
+        const boars = Math.round(Math.min(1 + Math.floor((day - 1) / 3), 3) * mul);
+        for (let i = 0; i < wolves; i++) { const p = this.spawnPoint(35); this.add('wolf', p.x, p.z); }
+        for (let i = 0; i < boars; i++) { const p = this.spawnPoint(35); this.add('boar', p.x, p.z); }
+      }
     }
     if (!night) this.nightSpawned = false;
   }

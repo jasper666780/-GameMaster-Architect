@@ -81,11 +81,12 @@ export class Life {
     for (let i = 0; i < 11; i++) this.birds.push(mkBird(gull, 'gull', i));
     for (let i = 0; i < 6; i++) this.birds.push(mkBird(bat, 'bat', i));
     // flock centres wander over the coast / jungle
+    const fk = T.profile ? T.profile.R / 85 : 1;
     this.flocks = [
-      { x: 20, z: 70, a: 0.0, R: 70, h: 18, speed: 0.012 },
-      { x: -60, z: 10, a: 2.0, R: 75, h: 22, speed: -0.01 },
-      { x: 60, z: -30, a: 4.0, R: 80, h: 16, speed: 0.009 },
-      { x: -14, z: -24, a: 1.0, R: 30, h: 26, speed: 0.03 },
+      { x: 20 * fk, z: 70 * fk, a: 0.0, R: 70 * fk, h: 18, speed: 0.012 },
+      { x: -60 * fk, z: 10 * fk, a: 2.0, R: 75 * fk, h: 22, speed: -0.01 },
+      { x: 60 * fk, z: -30 * fk, a: 4.0, R: 80 * fk, h: 16, speed: 0.009 },
+      { x: -14 * fk, z: -24 * fk, a: 1.0, R: 30 * fk, h: 26, speed: 0.03 },
     ];
 
     // ---- fish schools in the shallows ----
@@ -93,7 +94,7 @@ export class Life {
     const fishMat = new THREE.MeshStandardMaterial({ vertexColors: false, flatShading: true, roughness: 0.6 });
     const schools = [];
     for (let i = 0; i < 3000 && schools.length < 12; i++) {
-      const a = rng.range(0, Math.PI * 2), rad = rng.range(70, 112);
+      const a = rng.range(0, Math.PI * 2), rad = T.profile ? rng.range(T.profile.R * 0.8, T.profile.R * 1.4) : rng.range(70, 112);
       const x = Math.cos(a) * rad, z = Math.sin(a) * rad, h = T.getHeight(x, z);
       if (h > -0.9 || h < -3.2) continue;
       if (!schools.every(s => Math.hypot(s.x - x, s.z - z) > 18)) continue;
@@ -127,7 +128,7 @@ export class Life {
     // ---- crabs on the beaches ----
     this.crabs = [];
     for (let i = 0; i < 4000 && this.crabs.length < 14; i++) {
-      const a = rng.range(0, Math.PI * 2), rad = rng.range(60, 100);
+      const a = rng.range(0, Math.PI * 2), rad = T.profile ? rng.range(T.profile.R * 0.7, T.profile.R * 1.2) : rng.range(60, 100);
       const x = Math.cos(a) * rad, z = Math.sin(a) * rad;
       if (T.zone(x, z) !== 'beach' || T.getHeight(x, z) > 1.4) continue;
       this.crabs.push({ x, z, hx: x, hz: z, yaw: rng.range(0, 6.28), t: rng.range(0, 5), hide: 0, s: rng.range(0.8, 1.2) });

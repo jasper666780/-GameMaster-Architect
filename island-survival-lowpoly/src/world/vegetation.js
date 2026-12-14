@@ -6,6 +6,18 @@ import * as P from '../models/props.js';
 import { flatMaterial, windMaterial } from '../core/lowpoly.js';
 import { RNG } from '../core/math.js';
 import { trailDist } from './terrain.js';
+import { tintGeo } from '../models/biome.js';
+
+// how other islands look: density of each scatter type and colour tints
+const BIOME_VEG = {
+  jungle: { rocks: 1, bush: 1.4, fern: 1.6, grass: 1, flowers: 0.6, shells: 1, coral: 1 },
+  swamp: { rocks: 0.6, bush: 1, fern: 1.2, grass: 1.2, flowers: 0.2, shells: 0.2, coral: 0.3, tint: [0x5a6a30, 0.35], grassPal: [0x6a8a3a, 0x5a7a34, 0x7a9040] },
+  desert: { rocks: 1.4, bush: 0.25, fern: 0, grass: 0.25, flowers: 0, shells: 1, coral: 1, tint: [0xb8a060, 0.5], grassPal: [0xd8c07a, 0xc8b06a, 0xe0c888] },
+  frozen: { rocks: 1.2, bush: 0.4, fern: 0, grass: 0.2, flowers: 0, shells: 0.3, coral: 0, tint: [0xe8f0f8, 0.55], grassPal: [0xc8d4d8, 0xb8c4c8, 0xd8e0e4] },
+  volcanic: { rocks: 1.6, bush: 0.3, fern: 0.3, grass: 0.3, flowers: 0, shells: 0.2, coral: 0.4, tint: [0x5a5a40, 0.4], grassPal: [0x7a7a4a, 0x6a6a40, 0x8a8a58] },
+  ancient: { rocks: 0.8, bush: 1, fern: 1, grass: 1, flowers: 1.4, shells: 1, coral: 1 },
+  city: { rocks: 0.2, bush: 0.5, fern: 0.2, grass: 0.5, flowers: 1.2, shells: 0.6, coral: 0.6 },
+};
 
 const _m = new THREE.Matrix4();
 const _q = new THREE.Quaternion();
@@ -38,7 +50,13 @@ export class Vegetation {
     const T = world.terrain;
     this.group = new THREE.Group();
     this.group.name = 'vegetation';
-    const rng = new RNG(777);
+    const P = T.profile;
+    const V = P ? BIOME_VEG[P.biome] : null;
+    const RAD = P ? P.R + 8 : 100;
+    const area = P ? (RAD / 100) ** 2 : 1;
+    const cnt = (n, k) => Math.round(n * (V ? (V[k] ?? 1) * area : 1));
+    const tint = g => (V && V.tint ? tintGeo(g, V.tint[0], V.tint[1]) : g);
+    const rng = new RNG(P ? P.seed + 777 : 777);
     const occupied = world.occupied; // simple list of {x,z,r} kept clear
     const isFree = (x, z, r) => {
       for (const o of occupied) { const dx = x - o.x, dz = z - o.z; if (dx * dx + dz * dz < (r + o.r) * (r + o.r)) return false; }
@@ -47,7 +65,7 @@ export class Vegetation {
     const scatter = (count, zones, minDist, test, tries = 12) => {
       const out = [];
       for (let i = 0; i < count * tries && out.length < count; i++) {
-        const a = rng.range(0, Math.PI * 2), rad = Math.sqrt(rng.next()) * 100;
+        const a = rng.range(0, Math.PI * 2), rad = Math.sqrt(rng.next()) * RAD;
         const x = Math.cos(a) * rad, z = Math.sin(a) * rad;
         const zone = T.zone(x, z);
         if (!zones.includes(zone)) continue;
@@ -59,12 +77,12 @@ export class Vegetation {
     };
     const spawnClear = (x, z) => Math.hypot(x - T.spawn.x, z - T.spawn.z) > 7 && trailDist(x, z) > 1.8;
     const offTrail = (x, z) => trailDist(x, z) > 1.3;
-    this.addProps(world, rng);
+    if (!P) this.addProps(world, rng);
 
     // Rocks (solid)
-    const rockGeos = [N.rock(1, 1.0, true), N.rock(2, 1.3, false), N.rock(3, 0.8, true), N.rock(4, 1.6, false)];
+    const rockGeos = [N.rock(1, 1.0, true), N.rock(2, 1.3, false), N.rock(3, 0.8, true), N.rock(4, 1.6, false)].map(tint);
     const rockItems = rockGeos.map(() => []);
-    for (const p of scatter(46, ['grass', 'rock', 'beach'], 2.6, spawnClear)) {
+    for (const p of scatter(cnt(46, 'rocks'), ['grass', 'rock', 'beach'], 2.6, spawnClear)) {
       const k = rng.int(0, 3);
       const s = rng.range(0.6, 1.3);
       rockItems[k].push({ ...p, y: p.y - 0.15, ry: rng.range(0, 6.28), s });
@@ -76,10 +94,10 @@ export class Vegetation {
     rockGeos.forEach((g, k) => this.group.add(instanced(g, rockMat, rockItems[k])));
 
     // Bushes
-    const bushGeos = [N.bush(1), N.bush(2, true), N.bush(3), N.bush(4, true)];
+    const bushGeos = [N.bush(1), N.bush(2, true), N.bush(3), N.bush(4, true)].map(tint);
     const bushMat = windMaterial(0.05, 0.2, { fade: true, fadeR: 1.4 });
     const bushItems = bushGeos.map(() => []);
-    for (const p of scatter(170, ['grass'], 1.2, spawnClear)) {
+    for (const p of scatter(cnt(170, 'bush'), ['grass'], 1.2, spawnClear)) {
       const k = rng.int(0, 3);
       bushItems[k].push({ ...p, ry: rng.range(0, 6.28), s: rng.range(0.7, 1.3) });
     }
@@ -87,15 +105,15 @@ export class Vegetation {
 
     // Ferns
     const fernGeo = N.fern(5);
-    const fernItems = scatter(240, ['grass'], 0.6, (x, z) => T.getInland(x, z) > 0.8 && offTrail(x, z)).map(p => ({ ...p, ry: rng.range(0, 6.28), s: rng.range(0.8, 1.4) }));
+    const fernItems = scatter(cnt(240, 'fern'), ['grass'], 0.6, (x, z) => T.getInland(x, z) > 0.8 && offTrail(x, z)).map(p => ({ ...p, ry: rng.range(0, 6.28), s: rng.range(0.8, 1.4) }));
     this.group.add(instanced(fernGeo, windMaterial(0.12, 0.0), fernItems, { cast: false, layer: 1 }));
 
     // Grass tufts (lots, no shadows, not reflected)
-    const grassGeo = N.grassTuft(3);
+    const grassGeo = V && V.grassPal ? N.grassTuft(3, V.grassPal) : N.grassTuft(3);
     const grassItems = [], tallItems = [], dryItems = [];
-    const gc = world.quality === 'low' ? 3000 : 9000;
+    const gc = cnt(world.quality === 'low' ? 3000 : 9000, 'grass');
     for (let i = 0; i < gc * 3 && grassItems.length + tallItems.length + dryItems.length < gc; i++) {
-      const a = rng.range(0, Math.PI * 2), rad = Math.sqrt(rng.next()) * 98;
+      const a = rng.range(0, Math.PI * 2), rad = Math.sqrt(rng.next()) * (RAD - 2);
       const x = Math.cos(a) * rad, z = Math.sin(a) * rad;
       const zone = T.zone(x, z);
       const inl = T.getInland(x, z);
@@ -110,30 +128,31 @@ export class Vegetation {
     const grassMat = windMaterial(0.9, 0.0, { side: THREE.DoubleSide });
     this.grass = instanced(grassGeo, grassMat, grassItems, { cast: false, layer: 1 });
     this.group.add(this.grass);
-    this.grassTall = instanced(N.tallGrass(5), windMaterial(0.55, 0.0, { side: THREE.DoubleSide }), tallItems, { cast: false, layer: 1 });
+    this.grassTall = instanced(tint(N.tallGrass(5)), windMaterial(0.55, 0.0, { side: THREE.DoubleSide }), tallItems, { cast: false, layer: 1 });
     this.grassDry = instanced(N.grassTuft(9, [0xc9cf6a, 0xb8c25a, 0xd6d47c]), grassMat, dryItems, { cast: false, layer: 1 });
     this.grass.add(this.grassTall, this.grassDry);
 
     // Flowers
     const flowerGeos = [N.flower(1), N.flower(2), N.flower(3), N.flower(4)];
     const flowerItems = flowerGeos.map(() => []);
-    for (const p of scatter(420, ['grass'], 0, offTrail)) flowerItems[rng.int(0, 3)].push({ ...p, ry: rng.range(0, 6.28), s: rng.range(0.9, 1.4) });
+    for (const p of scatter(cnt(420, 'flowers'), ['grass'], 0, offTrail)) flowerItems[rng.int(0, 3)].push({ ...p, ry: rng.range(0, 6.28), s: rng.range(0.9, 1.4) });
     flowerGeos.forEach((g, k) => this.group.add(instanced(g, windMaterial(0.6, 0.0), flowerItems[k], { cast: false, layer: 1 })));
 
     // Beach details: shells / starfish, driftwood
     const shellGeos = [N.shell(1), N.shell(2), N.shell(3), N.shell(4)];
     const shellItems = shellGeos.map(() => []);
-    for (const p of scatter(90, ['beach'], 0)) shellItems[rng.int(0, 3)].push({ ...p, ry: rng.range(0, 6.28), s: rng.range(0.9, 1.5) });
+    for (const p of scatter(cnt(90, 'shells'), ['beach'], 0)) shellItems[rng.int(0, 3)].push({ ...p, ry: rng.range(0, 6.28), s: rng.range(0.9, 1.5) });
     shellGeos.forEach((g, k) => this.group.add(instanced(g, flatMaterial(), shellItems[k], { cast: false, layer: 1 })));
     const dwGeo = N.driftwood(7);
-    const dwItems = scatter(14, ['beach'], 3, spawnClear).map(p => ({ ...p, ry: rng.range(0, 6.28) }));
+    const dwItems = scatter(cnt(14, 'shells'), ['beach'], 3, spawnClear).map(p => ({ ...p, ry: rng.range(0, 6.28) }));
     this.group.add(instanced(dwGeo, flatMaterial(), dwItems));
 
     // Coral & rocks under shallow water (seen through the water)
     const coralGeos = [N.coral(1), N.coral(2), N.coral(3)];
     const coralItems = coralGeos.map(() => []);
-    for (let i = 0; i < 600 && coralItems.flat().length < 70; i++) {
-      const a = rng.range(0, Math.PI * 2), rad = rng.range(70, 110);
+    const coralN = cnt(70, 'coral');
+    for (let i = 0; i < 600 && coralItems.flat().length < coralN; i++) {
+      const a = rng.range(0, Math.PI * 2), rad = P ? rng.range(P.R * 0.85, P.R * 1.35) : rng.range(70, 110);
       const x = Math.cos(a) * rad, z = Math.sin(a) * rad;
       const h = T.getHeight(x, z);
       if (h < -0.8 && h > -3.5) coralItems[rng.int(0, 2)].push({ x, z, y: h, ry: rng.range(0, 6.28), s: rng.range(0.8, 1.6) });

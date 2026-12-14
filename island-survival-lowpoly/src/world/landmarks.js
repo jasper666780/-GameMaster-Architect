@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import { LP, G, flatMaterial } from '../core/lowpoly.js';
 import { RNG } from '../core/math.js';
-import { LANDMARKS } from './terrain.js';
+import { SiteBuilders, addLava } from './sites.js';
 
 export const CACHE_REWARDS = {
   wreck: { wood: 3, carrot: 2, coconut: 1 },
@@ -40,6 +40,7 @@ function chestParts() {
   lid.add(G.box(0.07, 0.36, 0.66), 0xc9a24a, { p: [-0.36, 0.12, 0.31] });
   lid.add(G.box(0.14, 0.16, 0.06), 0xe8c050, { p: [0, -0.02, 0.64] });
   const bg = base.build(), lg = lid.build();
+  bg.userData.shared = lg.userData.shared = true; // reused by every location
   // cut the lid cylinder in half visually: squash its lower part into the base
   return { bg, lg };
 }
@@ -51,19 +52,30 @@ export class Landmarks {
     this.group = new THREE.Group();
     this.group.name = 'landmarks';
     scene.add(this.group);
-    this.list = LANDMARKS.map(l => ({ ...l, discovered: false }));
+    const T = world.terrain;
+    this.list = T.lms.map(l => ({ ...l, discovered: false }));
     this.caches = [];
     this.glow = [];
-    const T = world.terrain;
+    this.notes = [];
     const sp = T.spawn;
     for (const L of this.list) {
       const y = T.getHeight(L.x, L.z);
       L.y = y;
-      const fn = this['build_' + L.id];
+      const fn = this['build_' + L.id] || (T.profile ? this['build_' + L.type] : null);
       if (fn) fn.call(this, L, y);
     }
     // the shipwreck's chest stands where the old prop was
-    this.addCache('wreck', sp.x - 15.5, sp.z - 1.5, 2.6);
+    if (!T.profile) this.addCache('wreck', sp.x - 15.5, sp.z - 1.5, 2.6);
+    else addLava(this, T.profile);
+  }
+
+  nearestNote(x, z, maxD) {
+    let best = null, bd = maxD * maxD;
+    for (const n of this.notes) {
+      const d = (n.x - x) ** 2 + (n.z - z) ** 2;
+      if (d < bd) { bd = d; best = n; }
+    }
+    return best;
   }
 
   place(geoOrLp, x, z, { ry = 0, s = 1, sink = 0.05, solid = 0, cast = true, y } = {}) {
@@ -310,15 +322,30 @@ export class Landmarks {
     }
     const k = 0.35 + 0.65 * night;
     runeMat.color.setRGB(0.22 + 0.15 * k, 0.55 + 0.4 * k, 0.6 + 0.4 * k);
-    for (const g of this.glow) if (g.spin) { g.mesh.rotation.y += dt * g.spin; g.mesh.position.y += Math.sin(elapsed * 1.6) * 0.002; }
+    for (const g of this.glow) {
+      if (g.spin) { g.mesh.rotation.y += dt * g.spin; g.mesh.position.y += Math.sin(elapsed * 1.6) * 0.002; }
+      if (g.steam != null) {
+        g.steam += dt * 0.5;
+        const k = g.steam % 1;
+        g.mesh.position.y = g.y0 + k * 2.2;
+        g.mesh.scale.setScalar(0.5 + k * 1.2);
+        g.mesh.material.opacity = 0.35 * (1 - k);
+      }
+    }
+    for (const n of this.notes) {
+      n.glint.visible = !n.read;
+      n.glint.rotation.y += dt * 1.5;
+      n.glint.position.y = n.y + 1.45 + Math.sin(elapsed * 2.4) * 0.08;
+    }
   }
 
   serialize() {
-    return { d: this.list.filter(l => l.discovered).map(l => l.id), o: this.caches.filter(c => c.opened).map(c => c.id) };
+    return { d: this.list.filter(l => l.discovered).map(l => l.id), o: this.caches.filter(c => c.opened).map(c => c.id), n: this.notes.filter(n => n.read).map(n => n.id) };
   }
   restore(s) {
-    const d = new Set((s && s.d) || []), o = new Set((s && s.o) || []);
+    const d = new Set((s && s.d) || []), o = new Set((s && s.o) || []), nr = new Set((s && s.n) || []);
     for (const l of this.list) l.discovered = d.has(l.id);
+    for (const n of this.notes) n.read = nr.has(n.id);
     for (const c of this.caches) {
       c.opened = o.has(c.id);
       c.openT = c.opened ? 1 : 0;
@@ -327,3 +354,4 @@ export class Landmarks {
     }
   }
 }
+Object.assign(Landmarks.prototype, SiteBuilders);

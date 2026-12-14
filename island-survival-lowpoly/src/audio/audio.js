@@ -148,6 +148,12 @@ export class AudioSys {
       case 'goat': this.tone({ type: 'sawtooth', f0: 420, f1: 380, dur: 0.5, vol: 0.06 * v, attack: 0.05, filter: { type: 'bandpass', f: 900, q: 3 } }); break;
       case 'poof': this.noiseBurst({ dur: 0.3, vol: 0.15 * v, type: 'lowpass', f: 1200, f1: 300 }); break;
       case 'click': this.tone({ type: 'triangle', f0: 900, dur: 0.035, vol: 0.12 * v }); break;
+      case 'coin': this.tone({ type: 'triangle', f0: 1568, dur: 0.12, vol: 0.1 * v }); this.tone({ type: 'triangle', f0: 2093, dur: 0.25, vol: 0.09 * v, at: 0.07 }); break;
+      case 'talk': [0, 1, 2].forEach(i => this.tone({ type: 'triangle', f0: 300 + R() * 220, dur: 0.07, vol: 0.06 * v, at: i * 0.08 })); break;
+      case 'quest': [659, 784, 988].forEach((f, i) => this.tone({ type: 'triangle', f0: f, dur: 0.28, vol: 0.12 * v, at: i * 0.09 })); break;
+      case 'thunder': this.noiseBurst({ dur: 2.2, vol: 0.35 * v, type: 'lowpass', f: 300 }); break;
+      case 'bubble': this.tone({ type: 'sine', f0: 500 + R() * 400, f1: 1200, dur: 0.12, vol: 0.06 * v }); break;
+      case 'roar': this.noiseBurst({ dur: 1.0, vol: 0.3 * v, type: 'bandpass', f: 220, f1: 120, q: 1.2 }); this.tone({ type: 'sawtooth', f0: 110, f1: 70, dur: 0.9, vol: 0.08 * v, filter: { type: 'lowpass', f: 600 } }); break;
       case 'error': this.tone({ type: 'square', f0: 220, f1: 180, dur: 0.12, vol: 0.06 * v, filter: { type: 'lowpass', f: 1200 } }); break;
       case 'chime': this.tone({ f0: 1046, dur: 0.6, vol: 0.12 * v }); this.tone({ f0: 1318, dur: 0.6, vol: 0.08 * v, at: 0.08 }); break;
       case 'tame': [523, 659, 784, 1046].forEach((f, i) => this.tone({ type: 'triangle', f0: f, dur: 0.3, vol: 0.14 * v, at: i * 0.1 })); break;
@@ -249,10 +255,17 @@ export class AudioSys {
     this.under = c.createBiquadFilter(); this.under.type = 'lowpass'; this.under.frequency.value = 20000;
     this.amb.disconnect(); this.sfx.disconnect();
     this.amb.connect(this.under); this.sfx.connect(this.under); this.under.connect(this.master);
+    // rain: bright hiss whose level follows the weather
+    const rain = c.createBufferSource(); rain.buffer = this.noise; rain.loop = true; rain.playbackRate.value = 1.3;
+    const rhp = c.createBiquadFilter(); rhp.type = 'highpass'; rhp.frequency.value = 1800;
+    const rg = c.createGain(); rg.gain.value = 0;
+    rain.connect(rhp); rhp.connect(rg); rg.connect(this.amb); rain.start();
+    this.rainGain = rg; this.rainLevel = 0; this.windBoost = 1;
     this.gullT = 3; this.frogT = 2; this.owlT = 20; this.leafT = 4;
     this.ambT = 0; this.musicT = 0; this.beat = 0; this.chordT = 0;
   }
 
+  setRain(v, wind = 1) { this.rainLevel = v; this.windBoost = wind; }
   update(dt, { listener, night, nearFire, seaDist, height = 2, swimming = false, inside = false }) {
     if (!this.ctx || this.ctx.state !== 'running') return;
     this.listener = listener;
@@ -265,7 +278,8 @@ export class AudioSys {
     this.surfLP.frequency.setTargetAtTime(420 + coast * 380, now, 0.6);
     // wind picks up on high ground and at night, drops indoors
     const windVol = (0.018 + Math.min(1, Math.max(0, (height - 4) / 18)) * 0.05 + night * 0.008) * (inside ? 0.3 : 1);
-    this.windGain.gain.setTargetAtTime(windVol, now, 0.8);
+    this.windGain.gain.setTargetAtTime(windVol * (this.windBoost || 1), now, 0.8);
+    if (this.rainGain) this.rainGain.gain.setTargetAtTime((this.rainLevel || 0) * 0.06 * (inside ? 0.5 : 1), now, 0.6);
     this.under.frequency.setTargetAtTime(swimming ? 650 : 20000, now, 0.12);
     this.ambT -= dt;
     if (this.ambT <= 0) {

@@ -6,7 +6,23 @@ import { flatMaterial } from '../core/lowpoly.js';
 import { dogModel, rabbitModel } from '../models/animals.js';
 import { Campfire } from '../game/buildings.js';
 
-export const ICONS = {};
+import { NEW_ITEMS } from '../data/items.js';
+
+// Icons are data URLs. Expansion items are rendered the first time an icon
+// is asked for (dozens of items, most never seen in one session).
+const store = {};
+let lazyShoot = null;
+const extra = new Map(); // id -> () => Object3D for non-item icons (buildings, NPCs…)
+export const ICONS = new Proxy(store, {
+  get(tg, k) {
+    if (k in tg) return tg[k];
+    if (typeof k !== 'string' || !lazyShoot) return undefined;
+    if (NEW_ITEMS[k] || extra.has(k)) { lazyShoot(k); return tg[k]; }
+    return undefined;
+  },
+});
+// register a builder for an icon that is rendered on first use
+export function iconSource(key, build, view, spin) { extra.set(key, { build, view, spin }); }
 
 export function renderIcons(renderer) {
   const size = 128;
@@ -77,7 +93,26 @@ export function renderIcons(renderer) {
   renderer.setRenderTarget(null);
   renderer.toneMapping = prevTone;
   renderer.setClearColor(prevClear, prevAlpha);
-  ICONS._finish = () => { rt.dispose(); };
+  lazyShoot = (id) => {
+    const tone = renderer.toneMapping, cc = renderer.getClearColor(new THREE.Color()), ca = renderer.getClearAlpha(), target = renderer.getRenderTarget();
+    renderer.toneMapping = THREE.NoToneMapping;
+    try {
+      const ex = extra.get(id);
+      if (ex) shoot(ex.build(), id, ex.view || [1, 0.85, 1.25], ex.spin ?? 0.55);
+      else {
+        const m = new THREE.Mesh(itemGeometry(id), flatMaterial());
+        const ic = NEW_ITEMS[id].ic || [];
+        if (ic[0] === 'tool') {
+          m.rotation.z = -0.75;
+          const g = new THREE.Group(); g.add(m);
+          shoot(g, id, [0.1, 0.25, 1.4], 0.2);
+        } else shoot(m, id, [0.6, 1.0, 1.3], 0.5);
+      }
+    } catch (e) { store[id] = ''; console.warn('icon', id, e); }
+    renderer.setRenderTarget(target);
+    renderer.toneMapping = tone;
+    renderer.setClearColor(cc, ca);
+  };
   return ICONS;
 }
 
@@ -110,6 +145,18 @@ export function foodSVG(fill) {
 }
 const S = (d, extra = '') => `<svg viewBox="0 0 24 24" fill="none" stroke="#fff8ec" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" ${extra}>${d}</svg>`;
 export const GLYPH = {
+  book: S('<path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5"/><path d="M9 7h6"/>'),
+  people: S('<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0112 0"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.5A5 5 0 0121 20"/>'),
+  coin: S('<circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10h4a1.5 1.5 0 010 3h-3a1.5 1.5 0 000 3h4"/>'),
+  drop: S('<path d="M12 3s6 7 6 11a6 6 0 01-12 0c0-4 6-11 6-11z"/>'),
+  thermo: S('<path d="M10 14V5a2 2 0 014 0v9a4 4 0 11-4 0z"/>'),
+  bolt: S('<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'),
+  leaf: S('<path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15"/><path d="M5 19l8-8"/>'),
+  star: S('<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'),
+  flask: S('<path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/>'),
+  sword: S('<path d="M14 4h6v6L9 21l-6-6z"/><path d="M5 13l6 6"/>'),
+  dive: S('<path d="M4 9h16v4a3 3 0 01-3 3h-2l-3-3-3 3H7a3 3 0 01-3-3z"/><path d="M12 16v5"/>'),
+  seed: S('<path d="M12 21v-8"/><path d="M12 13c0-4 3-7 7-7 0 4-3 7-7 7z"/><path d="M12 15c0-3-2-5-6-5 0 3 2 5 6 5z"/>'),
   craft: S('<path d="M14 6l4 4-9 9-4-4z"/><path d="M13 3l8 8"/><path d="M4 20l2-2"/>'),
   bag: S('<path d="M6 8h12l1 12H5z"/><path d="M9 8V6a3 3 0 016 0v2"/><path d="M9 13h6"/>'),
   menu: S('<path d="M4 7h16M4 12h16M4 17h16"/>'),

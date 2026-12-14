@@ -66,6 +66,13 @@ export class Player {
     const out = [];
     const a = this.anim;
     this.t += dt;
+    if (this.state === 'boat') {
+      // seated in a boat: the game moves us with the hull
+      a.update(dt, { speed: 0, grounded: true, wading: false, swimming: false });
+      this.object.position.copy(this.pos);
+      this.object.rotation.y = this.yaw;
+      return out;
+    }
     let move = { x: 0, y: 0, run: false };
     if (this.state === 'play' && input && this.moveLock <= 0) move = input.getMove();
     if (this.moveLock > 0) this.moveLock -= dt;
@@ -103,6 +110,7 @@ export class Player {
         if (ahead > 0.25) spd *= clamp(1 - (ahead - 0.25) * 1.4, 0.3, 1);
       }
       if (ctx.hungerSlow) spd *= 0.85;
+      if (ctx.speedMul) spd *= ctx.speedMul;
       wish.multiplyScalar(spd);
       if (!busy) this.yaw = dampAngle(this.yaw, Math.atan2(wish.x, wish.z), this.swimming ? 6 : 12, dt);
     } else if (this.faceTarget && this.state === 'play') {
@@ -133,7 +141,10 @@ export class Player {
       this.vel.x *= -0.3; this.vel.z *= -0.3;
       if (this.blockedMsgCooldown <= 0) { out.push('tooFar'); this.blockedMsgCooldown = 4; }
     }
-    const ground = this.world.getHeight(this.pos.x, this.pos.z);
+    const terr = this.world.getHeight(this.pos.x, this.pos.z);
+    // piers count as ground (you can walk out over the water)
+    const deck = ctx.deckAt ? ctx.deckAt(this.pos.x, this.pos.z) : null;
+    const ground = deck != null ? Math.max(terr, deck) : terr;
     const wasSwim = this.swimming;
     this.swimming = ground < SWIM_DEPTH && this.state === 'play';
     this.wading = ground < -0.15 && !this.swimming;
@@ -147,7 +158,9 @@ export class Player {
       const moving = Math.hypot(this.vel.x, this.vel.z) > 0.6;
       this.swimY = damp(this.swimY, moving ? -1.0 : -1.42, 3, dt);
       const bob = Math.sin(this.t * 2.2) * 0.04;
-      this.pos.y = Math.max(ground, this.swimY + bob);
+      // diving: the game sets how deep below the surface we are
+      this.depth = damp(this.depth || 0, Math.max(0, ctx.dive || 0), 2.5, dt);
+      this.pos.y = Math.max(ground + (this.depth > 0.3 ? 0.45 : 0), this.swimY + bob - this.depth);
       this.vel.y = 0;
       this.grounded = false;
     } else {

@@ -4,7 +4,7 @@
 // When the game runs as a published Claude artifact it can also mirror every
 // slot to the artifact's per-person cloud storage, if that is available.
 const KEYS = ['island-survival-lowpoly-save-v1', 'island-survival-lowpoly-save-s2', 'island-survival-lowpoly-save-s3'];
-export const SAVE_VERSION = 2;
+export const SAVE_VERSION = 3; // 3: several locations (islands, the city) in one save
 export const SLOTS = 3;
 
 const memory = [null, null, null]; // fallback when localStorage is unavailable
@@ -17,7 +17,7 @@ function storage() {
     return s;
   } catch (_) { return null; }
 }
-const valid = d => d && (d.v === 1 || d.v === SAVE_VERSION) && !d.cleared;
+const valid = d => d && (d.v === 1 || d.v === 2 || d.v === SAVE_VERSION) && !d.cleared;
 const idx = slot => Math.max(0, Math.min(SLOTS - 1, (slot | 0) - 1));
 
 export const Save = {
@@ -69,7 +69,7 @@ export const Save = {
     const pad = n => String(n).padStart(2, '0');
     return {
       slot, when: `${dt.getMonth() + 1}/${dt.getDate()} ${pad(dt.getHours())}:${pad(dt.getMinutes())}`,
-      at: d.savedAt || 0, day: d.sky?.day || 1, hp: d.stats?.hp ?? 3, level: d.house?.level || 0,
+      at: d.savedAt || 0, day: d.sky?.day || 1, hp: d.stats?.hp ?? 3, level: d.house?.level || 0, loc: d.loc || 'home', coins: d.coins | 0, mode: d.mode || 'normal',
     };
   },
   all() { return [1, 2, 3].map(n => this.info(n)); },

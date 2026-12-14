@@ -9,6 +9,9 @@ import { Save } from '../save/save.js';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const $ = (root, sel) => root.querySelector(sel);
+// panels that must be answered (no tap-outside-to-close)
+const STICKY = new Set(['death', 'confirm', 'voyage', 'dialog']);
+export { esc };
 
 export class UI {
   constructor(root, game) {
@@ -27,7 +30,7 @@ export class UI {
     root.innerHTML = `
       <div id="hud" class="hidden">
         <div id="stats"><div class="row" id="hearts"></div><div class="row" id="hunger"></div>
-          <div class="chip" id="timechip"></div><div id="pets"></div></div>
+          <div class="chip" id="timechip"></div><div id="extrastats"></div><div id="pets"></div></div>
         <div id="goal" class="hidden"></div>
         <div id="topright">
           <div id="minimap" class="hit"><canvas width="264" height="264"></canvas></div>
@@ -220,7 +223,8 @@ export class UI {
     const hh = Math.floor(sky.hour), mm = Math.floor((sky.hour % 1) * 6) * 10;
     const dog = g.animals ? g.animals.tamedDog : null;
     const rab = g.animals ? g.animals.tamedRabbit : null;
-    const sig = [s.hp, s.maxHp, s.hunger, sky.day, hh, mm, sky.isNight, dog && dog.hp, rab && rab.hp, rab && rab.mode, g.inside, getLang()].join('|');
+    const extra = g.extraStatsHTML ? g.extraStatsHTML() : '';
+    const sig = [s.hp, s.maxHp, s.hunger, sky.day, hh, mm, sky.isNight, dog && dog.hp, rab && rab.hp, rab && rab.mode, g.inside, getLang(), extra].join('|');
     if (sig === this.lastStats && !this.dirty) return;
     this.lastStats = sig;
     let hearts = '';
@@ -236,6 +240,7 @@ export class UI {
     $(this.root, '#hunger').innerHTML = food;
     $(this.root, '#timechip').innerHTML = `${sky.isNight ? GLYPH.moon : GLYPH.sun}<span>${esc(t('day', { n: sky.day }))} · ${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}</span>${g.inside ? ` · <span>${esc(t('inside'))}</span>` : ''}`;
     $(this.root, '#timechip').querySelector('svg').style.cssText = 'width:20px;height:20px';
+    $(this.root, '#extrastats').innerHTML = extra;
     let pets = '';
     if (dog) pets += `<div class="pet"><img src="${ICONS.dog}" alt="">${esc(t('dog'))} ${[0, 1].map(i => `<div class="heart">${heartSVG(Math.max(0, Math.min(1, dog.hp - i)))}</div>`).join('')}</div>`;
     if (rab) pets += `<div class="pet"><img src="${ICONS.rabbit}" alt="">${esc(t('rabbit'))} <div class="heart">${heartSVG(rab.hp >= 0.5 ? 0.5 : 0)}</div>${rab.mode === 'search' || rab.mode === 'found' ? `<span class="srch">${GLYPH.search}</span>` : ''}</div>`;
@@ -283,7 +288,7 @@ export class UI {
       box.appendChild(el);
       while (box.children.length > 5) box.firstElementChild.remove();
     }
-    el.innerHTML = `<img src="${ICONS[id] || ''}" alt=""><b>+${el._n}</b><span>${esc(t(id))}</span><i>${this.game.inv.count(id)}</i>`;
+    el.innerHTML = `<img src="${ICONS[id] || ''}" alt=""><b>+${el._n}</b><span>${esc(t(id))}</span><i>${id === 'coins' ? this.game.coins : this.game.inv.count(id)}</i>`;
     el._t = setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 400); }, 2400);
   }
   // big centred banner when a landmark is discovered
@@ -450,7 +455,7 @@ export class UI {
     m.innerHTML = `<div class="panel ${narrow ? 'narrow' : ''}">${html}</div>`;
     // menus opened from the title screen must sit above it
     if (!this.titleEl.classList.contains('hidden')) m.style.zIndex = 45;
-    m.addEventListener('pointerdown', e => { if (e.target === m && name !== 'death' && name !== 'confirm') { this.closeModal(); } });
+    m.addEventListener('pointerdown', e => { if (e.target === m && !STICKY.has(name)) { this.closeModal(); } });
     this.modals.appendChild(m);
     m.querySelectorAll('.x').forEach(b => b.addEventListener('click', () => { this.click(); this.closeModal(); }));
     this.game.onModal(true);
@@ -481,20 +486,23 @@ export class UI {
     const g = this.game, inv = g.inv;
     m.querySelectorAll('[data-tab]').forEach(b => {
       const n = RECIPES.filter(r => r.cat === b.dataset.tab && g.craftStatus(r.id).ok).length;
+      b.style.display = RECIPES.some(r => r.cat === b.dataset.tab && g.recipeVisible(r)) ? '' : 'none';
       b.classList.toggle('on', b.dataset.tab === this.craftTab);
       b.innerHTML = `${esc(t('cat_' + b.dataset.tab))}${n ? `<i class="badge">${n}</i>` : ''}`;
     });
     const box = $(m, '.recipes');
-    box.innerHTML = RECIPES.filter(r => r.cat === this.craftTab).map(r => {
+    box.innerHTML = RECIPES.filter(r => r.cat === this.craftTab && g.recipeVisible(r)).map(r => {
+      const oid = r.out || r.id;
       const status = g.craftStatus(r.id);
       const costs = Object.entries(r.cost).map(([id, n]) => {
         const have = inv.count(id);
         return `<span class="cost ${have >= n ? 'ok' : 'no'}"><img src="${ICONS[id]}" alt="">${esc(t(id))} ${have}/${n}</span>`;
       }).join('');
-      const icon = ICONS[r.id] || ICONS[r.id === 'houseUp' ? 'house' : r.id] || '';
-      const owned = ITEMS[r.id] ? inv.count(r.id) : 0;
-      return `<div class="recipe ${status.ok ? 'can' : ''}"><img src="${icon}" alt=""><div class="nm">${esc(t(r.id))}${r.id === 'houseUp' && g.house ? ' · ' + esc(t('level', { n: g.house.level })) : ''}${owned ? `<span class="own">${esc(t('have'))} ${owned}</span>` : ''}</div>
-        <div class="ds">${esc(t('d_' + r.id))}</div><div class="costs">${costs}</div>
+      const icon = ICONS[oid] || ICONS[r.id === 'houseUp' ? 'house' : r.id] || '';
+      const owned = ITEMS[oid] ? inv.count(oid) : 0;
+      const tags = (r.n > 1 ? ` ×${r.n}` : '') + (r.near === 'fire' ? ` · 🔥 ${t('atFire')}` : '');
+      return `<div class="recipe ${status.ok ? 'can' : ''}"><img src="${icon}" alt=""><div class="nm">${esc(t(oid) + tags)}${r.id === 'houseUp' && g.house ? ' · ' + esc(t('level', { n: g.house.level })) : ''}${owned ? `<span class="own">${esc(t('have'))} ${owned}</span>` : ''}</div>
+        <div class="ds">${esc(t('d_' + oid))}</div><div class="costs">${costs}</div>
         <button class="btn small" data-r="${r.id}" ${status.ok ? '' : 'disabled'}>${esc(status.ok ? (r.kind === 'item' || r.kind === 'perk' ? t('craftBtn') : t('build')) : status.reason)}</button></div>`;
     }).join('');
     box.querySelectorAll('[data-r]').forEach(b => b.addEventListener('click', () => { this.game.craft(b.dataset.r); }));
@@ -526,6 +534,7 @@ export class UI {
     const btns = [];
     if (def.food) btns.push(`<button class="btn small" data-a="use">${esc(def.med ? t('use') : t('eat'))}</button>`);
     if (def.tool) btns.push(`<button class="btn small" data-a="use">${esc(this.selSlot === eq ? t('unequip') : t('equip'))}</button>`);
+    else if (!def.food) { const ul = g.useLabel(s.id); if (ul) btns.push(`<button class="btn small" data-a="use">${esc(ul)}</button>`); }
     btns.push(`<button class="btn small alt" data-a="drop1">${esc(t('drop'))}${def.stack > 1 ? ' ×1' : ''}</button>`);
     if (def.stack > 1 && s.count > 1) btns.push(`<button class="btn small alt" data-a="dropAll">${esc(t('drop'))} ×${s.count}</button>`);
     d.innerHTML = `<img src="${ICONS[s.id]}" alt=""><div><div style="font-weight:900;font-size:18px">${esc(t(s.id))} ${def.stack > 1 ? '×' + s.count : ''}</div>
@@ -540,8 +549,8 @@ export class UI {
 
   openChest(c) {
     this.chestRef = c;
-    this.openModal('chest', this.head(t('chestTitle')) + `<p class="muted">${esc(t('tapToMove'))}</p>
-      <h3>${esc(t('chestTitle'))} <small class="cnt"></small></h3><div class="bag chestgrid"></div>
+    this.openModal('chest', this.head(c.title || t('chestTitle')) + `<p class="muted">${esc(t('tapToMove'))}</p>
+      <h3>${esc(c.title || t('chestTitle'))} <small class="cnt"></small></h3><div class="bag chestgrid"></div>
       <h3>${esc(t('yourPack'))}</h3><div class="bag packgrid"></div>`);
     this.renderChest();
   }

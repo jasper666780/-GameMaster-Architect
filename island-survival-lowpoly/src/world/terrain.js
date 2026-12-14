@@ -4,6 +4,7 @@
 // player, animals and props always sit precisely on the visible ground.
 import * as THREE from 'three';
 import { Simplex, smoothstep, clamp, lerp, hash2 } from '../core/math.js';
+import { setupProfile, finishProfile, trailDistIn, findDock, LOCATIONS } from './biomes.js';
 
 export const WORLD = {
   half: 150,      // grid covers [-half, half]
@@ -44,7 +45,13 @@ function segDist(px, pz, ax, az, bx, bz) {
   const t = Math.max(0, Math.min(1, ((px - ax) * dx + (pz - az) * dz) / (dx * dx + dz * dz || 1)));
   return Math.hypot(px - ax - dx * t, pz - az - dz * t);
 }
+// the terrain that is currently loaded (one location at a time)
+let current = null;
 export function trailDist(x, z) {
+  if (current && current.profile) return trailDistIn(current.trails, x, z);
+  return homeTrailDist(x, z);
+}
+function homeTrailDist(x, z) {
   let d = 1e9;
   for (const tr of TRAILS) for (let i = 0; i < tr.length - 1; i++) {
     const a = tr[i], b = tr[i + 1];
@@ -57,9 +64,16 @@ export function trailDist(x, z) {
 export const terrainUniforms = { uTime: { value: 0 }, uCaustic: { value: 1 } };
 
 export class Terrain {
-  constructor(seed = 1337) {
-    this.noise = new Simplex(seed);
-    this.noise2 = new Simplex(seed + 99);
+  // profile: a generated location from biomes.js (null = the home island)
+  constructor(seed = 1337, profile = null) {
+    current = this;
+    this.noise = new Simplex(profile ? profile.seed : seed);
+    this.noise2 = new Simplex((profile ? profile.seed : seed) + 99);
+    this.profile = null;
+    this.lms = LANDMARKS;
+    this.trails = TRAILS;
+    this.trailW = 2.2;
+    if (profile) setupProfile(this, profile);
     const n = WORLD.cells + 1;
     this.n = n;
     this.size = (WORLD.half * 2) / WORLD.cells;
@@ -68,13 +82,18 @@ export class Terrain {
     for (let j = 0; j < n; j++) {
       for (let i = 0; i < n; i++) {
         const x = -WORLD.half + i * this.size, z = -WORLD.half + j * this.size;
-        const r = this.rawHeight(x, z);
+        const r = this.profile ? this.genRaw(x, z) : this.rawHeight(x, z);
         this.h[j * n + i] = r.h;
         this.inland[j * n + i] = r.t;
       }
     }
-    this.spawn = this.findSpawn();
+    if (this.profile) finishProfile(this);
+    else {
+      this.spawn = this.findSpawn();
+      this.dock = findDock(this, LOCATIONS.home.dockA);
+    }
   }
+  trailDist(x, z) { return this.profile ? trailDistIn(this.trails, x, z) : homeTrailDist(x, z); }
 
   coastRadius(theta) {
     const cx = Math.cos(theta), sz = Math.sin(theta);
@@ -114,7 +133,7 @@ export class Terrain {
       inland -= 1.2 * Math.max(0, 1 - vd / 30);
       h = lerp(beach, Math.max(beach, inland), t);
       // flat clearings for landmarks
-      for (const L of LANDMARKS) {
+      for (const L of this.lms) {
         if (!L.flat) continue;
         const ld = Math.hypot(x - L.x, z - L.z);
         if (ld < L.flat * 1.8) {
@@ -132,10 +151,11 @@ export class Terrain {
 
   // land height at a point ignoring clearings (used to level them)
   baseHeightAt(x, z) {
-    const saved = LANDMARKS.map(L => L.flat);
-    LANDMARKS.forEach(L => { L.flat = 0; });
-    const h = this.rawHeight(x, z).h;
-    LANDMARKS.forEach((L, i) => { L.flat = saved[i]; });
+    const lms = this.lms;
+    const saved = lms.map(L => L.flat);
+    lms.forEach(L => { L.flat = 0; });
+    const h = (this.profile ? this.genRaw(x, z) : this.rawHeight(x, z)).h;
+    lms.forEach((L, i) => { L.flat = saved[i]; });
     return h;
   }
 
@@ -188,7 +208,8 @@ export class Terrain {
     if (t < 0.45 && h < 2.2) return 'beach';
     return 'grass';
   }
-  isMainIsland(x, z) { return Math.hypot(x, z) < 105; }
+  isMainIsland(x, z) { return Math.hypot(x, z) < (this.profile ? this.profile.R * 1.25 : 105); }
+  get radius() { return this.profile ? this.profile.R : 88; }
 
   findSpawn() {
     // Walk from inland toward the south coast and stop on dry sand.
@@ -282,6 +303,7 @@ export class Terrain {
   }
 
   faceColor(c, x, z, h, t, ny, forMap = false) {
+    if (this.profile) { this.genColor(c, x, z, h, t, ny, forMap, _tc); return; }
     const n1 = this.noise2.noise(x * 0.04, z * 0.04);
     const n2 = this.noise.noise(x * 0.11 + 7, z * 0.11);
     const n3 = this.noise2.noise(x * 0.19 - 3, z * 0.19 + 5);
@@ -323,7 +345,7 @@ export class Terrain {
         L(n2 > 0.2 ? COL.dirt2 : COL.dirt, 0.85 * k);
       }
       // bare earth in clearings
-      for (const LM of LANDMARKS) {
+      for (const LM of this.lms) {
         if (!LM.flat) continue;
         const ld = Math.hypot(x - LM.x, z - LM.z);
         if (ld < LM.flat) L(LM.id === 'quarry' ? COL.rock2 : COL.dirt, (1 - ld / LM.flat) * (LM.id === 'quarry' ? 0.75 : 0.55) * (0.8 + n3 * 0.3));

@@ -21,6 +21,88 @@ The original project is kept untouched in `../original_project/` (SHA-256 checks
 | ![Mining a boulder](docs/screenshots/16a_mining.png) | ![Discovering a landmark](docs/screenshots/16b_discovery.png) |
 | ![Cooking pot](docs/screenshots/16d_pot.png) | ![Torch keeps a wolf back](docs/screenshots/16f_torch_wolf.png) |
 
+## Version 3 — City contact and archipelago expansion (in progress)
+
+This is a gameplay expansion of the same game, built in stages. Graphics, the character and movement
+are unchanged. Normal mode is kept, and saves from versions 1 and 2 load (save format v3).
+Each stage is playable and tested before the next one starts.
+
+**Done and tested so far:**
+
+- **Archipelago and travel:**
+  - Seven islands besides Port Haven: Castaway Isle (home), Verdant Isle (jungle), Mire Isle (swamp),
+    Sunscorch Isle (desert), Frostfang Isle (frozen), Emberpeak (volcanic) and the Isle of Echoes (ancient).
+    Each has its own terrain colours, climate, resources, ores, forage, sites and loot.
+  - Each island keeps its own state while you are away (trees, drops, buildings, animals).
+  - You repair the dock and build a boat: a log raft, then a sailboat, then a clipper.
+    Each boat has its own speed, hold size and hull points.
+  - The sea chart shows the islands you have heard about. Voyages take game time and can meet events
+    (fog, squalls, floating crates, wreckage, fish schools, castaways, messages in bottles).
+  - Your backpack always travels with you. You can always sail home, so you can never be stranded.
+- **Port Haven (the city):**
+  - A walkable harbour town with streets, houses, shops, an inn, a clinic, a workshop, an institute,
+    a builders' guild, a town hall and a harbour.
+  - Named NPCs with jobs, schedules, personalities and their own dialogue. Each has a friendship
+    (trust) level and likes certain gifts. The town also gives you an overall reputation.
+  - Shops have daily stock, specials, wanted items, and goods only sold to friends.
+    Prices depend on friendship and reputation.
+  - Requests, story quests and parcels. A journal shows Quests and Journals.
+- **Diving:**
+  - Needs a diving mask. Fins, an air tank and a deep suit improve it.
+  - An oxygen bar limits each dive. On the seabed: seaweed, coral, clams with pearls, ore and sunken chests.
+  - Sunken wrecks and underwater caves hold treasure.
+- **Gear:**
+  - Fishing rod: cast from shore or pier and reel in when a fish bites. Each island has its own catches.
+  - Spyglass: reveals the map ahead. Compass: shows your heading and makes voyages safer and shorter.
+  - Copper, iron and steel tools. New materials: rope, planks, cloth, sailcloth, charcoal, brick, glass,
+    steel, gears and salt.
+- **Survival needs (tuned to stay gentle):**
+  - Thirst (~3 game days from full).
+  - Temperature, from climate, night, weather, wetness, clothing, fire and shelter.
+  - Wetness, stamina for sprinting, and tiredness.
+  - Poison, bleeding and infection, cured with an antidote, a bandage or medicine.
+  - Food spoils over time. Salt, smoking and drying preserve it.
+  - Food buffs.
+- **Seasons and weather:**
+  - Four seasons of six days each.
+  - Weather: clear, cloudy, rain, storm, hurricane, fog, heat, snow and rough seas. Rain sounds and visuals.
+  - Storms damage boats and buildings; damaged buildings must be repaired.
+  - Rough weather blocks small boats. There are droughts and floods.
+- **Buildings with jobs:**
+  - Each has an upgrade level, a condition (repair) and a management panel. You can dismantle it for half its cost back.
+  - Well, rain barrel, farm plot, greenhouse, sprinkler, compost bin, animal pen, oven, smoker and drying rack.
+- **Farming:**
+  - 13 crops, each with seasons. Out-of-season crops grow at half speed, and winter frost kills tender
+    crops outdoors.
+  - Crops need daily watering (rain, a can, a bottle, a sprinkler, or level-3 drip irrigation).
+    While you are away, crops wait instead of wilting.
+  - Soil fertility, improved with compost. Growing the same crop family twice in a row costs extra fertility, so rotate.
+  - The greenhouse grows any crop in any season.
+  - Rare crops: moonflower (winter), cocoa (warm islands or greenhouse), and the golden pumpkin.
+    A golden seed can come from cross-pollination between neighbouring ripe crops.
+  - Orchard trees grow from apple, orange and mango saplings.
+- **Ranching:**
+  - Buy chickens, goats, sheep and cows in crates from Tomás and let them into a pen (4/6/8 animals by level).
+  - Fill the trough with hay, grain or vegetables, and pet the animals.
+  - Happy animals give eggs, milk and wool, sometimes extra. Pairs breed when there is room.
+  - Hungry or unhappy animals can fall ill. Treat them with herbs, salve or medicine.
+  - Animals can be crated again, to move them or to sell them in the city.
+  - The management panel shows each animal's happiness, health and status.
+- **Cooking:**
+  - Stations: the campfire pot, the oven (uses fuel), the smoker (slow, never spoils) and the drying rack
+    (pauses in the rain unless upgraded). Some simple dishes need no heat.
+  - 17 dishes with buffs.
+  - Recipes are learnt by experimenting with ingredients (wrong tries give hints), by tasting a dish,
+    or by paying Lena at the inn.
+  - The Cookbook journal tab lists every recipe.
+
+**Next stages:**
+- A settlement with 10 recruitable survivor roles and jobs.
+- A skill tree, research and equipment tiers.
+- The story chapters and their ending, puzzles and discoveries.
+- Regional enemies, bosses and endgame projects.
+- Achievements, collections, challenge modes and custom world settings.
+
 ## Full game upgrade (version 2)
 
 This version is an upgrade of the remake above, not a new game. Everything from version 1 still works,

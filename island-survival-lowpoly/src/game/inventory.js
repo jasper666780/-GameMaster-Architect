@@ -1,8 +1,12 @@
 // Items, the backpack and crafting recipes. The design document's rules are
 // kept: 10 slots, one item type per slot, max 20 per slot. The upgrade adds
 // more items, tools and recipes, and a crafted Big Backpack (15 slots).
+import { NEW_ITEMS, BASE_VALUES, BASE_SPOIL, BASE_FOOD_EXTRA } from '../data/items.js';
+import { MATERIAL_RECIPES, TOOL_RECIPES, WEAPON_RECIPES, GEAR_RECIPES } from '../data/recipes.js';
+
 export const SLOT_COUNT = 10;
 export const BIG_SLOTS = 15;
+export const MAX_SLOTS = 25;      // big backpack 15, explorer pack 20, expedition pack 25
 export const STACK_MAX = 20;
 
 // tool: behaviour category (several items can share one), tier: better wins
@@ -30,9 +34,17 @@ export const ITEMS = {
   spear: { stack: 1, tool: 'spear', dur: 120, tier: 1, cat: 'tool' },
   sword: { stack: 1, tool: 'sword', dur: 200, tier: 2, cat: 'tool' },
   torch: { stack: 1, tool: 'torch', dur: 240, tier: 1, cat: 'tool' },
-  armor: { stack: 1, dur: 40, wear: true, cat: 'gear' },
+  armor: { stack: 1, dur: 40, wear: true, cat: 'gear', gear: 'armor' },
 };
-export const WEAPON_ORDER = ['sword', 'iron_axe', 'spear', 'axe'];
+// the expansion's items (materials, crops, dishes, tiered tools, gear, keys…)
+Object.assign(ITEMS, NEW_ITEMS);
+for (const [id, v] of Object.entries(BASE_VALUES)) if (ITEMS[id]) ITEMS[id].value = v;
+for (const [id, d] of Object.entries(BASE_SPOIL)) if (ITEMS[id]) ITEMS[id].spoil = d;
+for (const [id, f] of Object.entries(BASE_FOOD_EXTRA)) if (ITEMS[id]) ITEMS[id].food = { ...ITEMS[id].food, ...f };
+// damage reduction of worn armour (the original hide armour blocks a quarter heart)
+export const ARMOR_BLOCK = { chain_armor: 0.4, steel_armor: 0.55, relic_armor: 0.7 };
+// strongest weapon first; everything here can be swung at animals and enemies
+export const WEAPON_ORDER = ['relic_blade', 'steel_sword', 'sword', 'steel_axe', 'iron_axe', 'copper_axe', 'spear', 'axe'];
 
 export const RECIPES = [
   { id: 'axe', cat: 'tools', cost: { stone: 3, wood: 2 }, kind: 'item' },
@@ -52,7 +64,10 @@ export const RECIPES = [
   { id: 'house', cat: 'build', cost: { stone: 10, iron: 3, wood: 10 }, kind: 'place' },
   { id: 'houseUp', cat: 'build', cost: { stone: 5, wood: 5, iron: 1 }, kind: 'upgrade' },
 ];
-export const RECIPE_CATS = ['tools', 'weapons', 'survival', 'build'];
+RECIPES.push(...TOOL_RECIPES, ...WEAPON_RECIPES, ...GEAR_RECIPES, ...MATERIAL_RECIPES);
+// the house and buildings stay last
+RECIPES.sort((a, b) => (a.cat === 'build') - (b.cat === 'build'));
+export const RECIPE_CATS = ['tools', 'weapons', 'survival', 'gear', 'materials', 'build'];
 
 // Cooking at a burning campfire. Raw meat and fish cook instantly in batches
 // (design doc); stews need a cooking pot hung over the fire.
@@ -93,8 +108,9 @@ export class Inventory {
     return r;
   }
 
-  // Add items; returns how many could NOT be added.
-  add(id, n = 1, dur = null) {
+  // Add items; returns how many could NOT be added. Perishable stacks keep an
+  // average age (in days) so fresh food mixed into an old stack lasts longer.
+  add(id, n = 1, dur = null, age = 0) {
     const def = ITEMS[id];
     if (!def) return n;
     let left = n;
@@ -103,6 +119,7 @@ export class Inventory {
         if (left <= 0) break;
         if (s && s.id === id && s.count < def.stack) {
           const k = Math.min(left, def.stack - s.count);
+          if (def.spoil) s.age = ((s.age || 0) * s.count + (age || 0) * k) / (s.count + k);
           s.count += k; left -= k;
         }
       }
@@ -112,6 +129,7 @@ export class Inventory {
         const k = Math.min(left, def.stack);
         this.slots[i] = { id, count: k };
         if (def.dur) this.slots[i].dur = dur ?? def.dur;
+        if (def.spoil) this.slots[i].age = age || 0;
         left -= k;
       }
     }
@@ -164,11 +182,11 @@ export class Inventory {
 
   serialize() { return this.slots.map(s => (s ? { ...s } : null)); }
   restore(arr, size) {
-    const n = Math.max(SLOT_COUNT, Math.min(BIG_SLOTS, size || (arr ? arr.length : 0) || SLOT_COUNT));
+    const n = Math.max(SLOT_COUNT, Math.min(MAX_SLOTS, size || (arr ? arr.length : 0) || SLOT_COUNT));
     this.size = n;
     this.slots = new Array(n).fill(null);
     (arr || []).slice(0, n).forEach((s, i) => {
-      if (s && ITEMS[s.id]) this.slots[i] = { id: s.id, count: Math.max(1, Math.min(s.count | 0 || 1, ITEMS[s.id].stack)), ...(s.dur != null ? { dur: s.dur } : {}) };
+      if (s && ITEMS[s.id]) this.slots[i] = { id: s.id, count: Math.max(1, Math.min(s.count | 0 || 1, ITEMS[s.id].stack)), ...(s.dur != null ? { dur: s.dur } : {}), ...(ITEMS[s.id].spoil ? { age: +s.age || 0 } : {}) };
     });
     this.changed();
   }

@@ -408,7 +408,7 @@ VIEWS = [
     ("step1_living_to_balcony.png", (1750, 1000), (300, 950)),
     ("step1_living_to_arches.png", (1000, 1150), (1450, 640)),
     ("step1_master_bedroom.png", (720, 580), (120, 200)),
-    ("step1_kitchen_entry.png", (2250, 1200), (2050, 760)),
+    ("step1_kitchen_entry.png", (1500, 1100), (2366, 760)),
 ]
 for name, (px, py), (tx, ty) in VIEWS:
     if only and name not in only:

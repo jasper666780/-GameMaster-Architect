@@ -727,5 +727,6 @@ for name, (px, py), (tx, ty), lens in VIEWS:
     render(name)
 
 scene.camera = top
-bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(os.path.join(OUT, f"home_step{STEP}.blend")))
+bpy.ops.wm.save_as_mainfile(filepath=os.environ.get(
+    "BLEND_OUT", os.path.abspath(os.path.join(OUT, f"home_step{STEP}.blend"))))
 print("done")

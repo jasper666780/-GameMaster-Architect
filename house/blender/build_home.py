@@ -1,8 +1,13 @@
-"""Step 1: walls, rooms, doors, windows and arches for 博望园 3-1101.
+"""3D model of 博望园 3-1101.
+
+Step 1: walls, rooms, doors, windows and arches.
+Step 2: surfaces (floor, paint, tiles, wood, mosaic, skirting, cornice).
 
 All sizes come from blueprint page P-03 (wall plan). Positions are measured
 on a 400 dpi render of that page, then scaled to real size (1 Blender unit =
-1 meter). Run with:  python house/blender/build_step1.py
+1 meter). Textures come from make_textures.py.
+
+Run:  python house/blender/build_home.py [picture names...]
 """
 import math
 import os
@@ -11,6 +16,11 @@ import sys
 import bpy
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from make_textures import SIZES as TEX_SIZES  # noqa: E402
+
+TEX = os.path.abspath(os.path.join(HERE, "..", "textures"))
+STEP = os.environ.get("STEP", "2")
 OUT = os.path.join(HERE, "..", "output")
 PREV = os.path.join(OUT, "previews")
 os.makedirs(PREV, exist_ok=True)
@@ -68,15 +78,40 @@ def material(name, color, rough=0.6, metal=0.0, alpha=1.0, transmission=0.0, emi
     return m
 
 
-M_WALL = material("Wall_Cream", (0.80, 0.74, 0.64), 0.85)
-M_FLOOR = material("Floor_Oak", (0.55, 0.38, 0.22), 0.5)
-M_CEIL = material("Ceiling", (0.82, 0.78, 0.70), 0.9)
+def tex_material(name, tex, rough=0.6, bump=0.0, emit=0.0, transmission=0.0):
+    """Material that uses one of our texture pictures."""
+    m = material(name, (1, 1, 1), rough, transmission=transmission)
+    nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]
+    img = nt.nodes.new("ShaderNodeTexImage")
+    img.image = bpy.data.images.load(os.path.join(TEX, tex + ".png"), check_existing=True)
+    nt.links.new(img.outputs["Color"], b.inputs["Base Color"])
+    if bump:
+        bn = nt.nodes.new("ShaderNodeBump")
+        bn.inputs["Strength"].default_value = bump
+        bn.inputs["Distance"].default_value = 0.002
+        nt.links.new(img.outputs["Color"], bn.inputs["Height"])
+        nt.links.new(bn.outputs["Normal"], b.inputs["Normal"])
+    if emit:
+        nt.links.new(img.outputs["Color"], b.inputs["Emission Color"])
+        b.inputs["Emission Strength"].default_value = emit
+    m["tex_size"] = TEX_SIZES[tex]          # meters covered by the picture
+    return m
+
+
+M_WALL = tex_material("Wall_Cream", "wall_paint", 0.85, bump=0.05)
+M_FLOOR = tex_material("Floor_Oak_Chevron", "floor_chevron_oak", 0.30, bump=0.25)
+M_CEIL = tex_material("Ceiling", "wall_paint", 0.9)
+M_TILE_GREEN = tex_material("Tile_Green", "tile_green", 0.12, bump=0.15)
+M_TILE_BLUE = tex_material("Tile_Blue", "tile_blue", 0.12, bump=0.15)
+M_BATH_FLOOR = tex_material("Tile_Bath_Floor", "tile_floor_bath", 0.25, bump=0.2)
+M_BATH_CEIL = tex_material("Bath_Ceiling_Strips", "ceiling_strips", 0.35, bump=0.1)
+M_CORNICE = material("Plaster_Cornice", (0.85, 0.80, 0.71), 0.8)
 M_GLASS = material("Glass", (0.9, 0.95, 1.0), 0.02, transmission=1.0)
 M_FROST = material("Glass_Frosted", (0.9, 0.92, 0.9), 0.35, transmission=0.9)
-M_MOSAIC = material("Glass_Mosaic", (0.45, 0.75, 0.70), 0.2, transmission=0.6,
-                    emit=((0.9, 0.85, 0.6), 1.5))
+M_MOSAIC = tex_material("Glass_Mosaic", "mosaic", 0.15, emit=1.2, transmission=0.3)
 M_WFRAME = material("Window_Frame", (0.85, 0.85, 0.83), 0.4)
-M_WOOD_DOOR = material("Door_Walnut", (0.30, 0.17, 0.09), 0.5)
+M_WOOD_DOOR = tex_material("Walnut", "walnut", 0.45, bump=0.05)
 M_BLACK = material("Door_Black_Metal", (0.02, 0.02, 0.02), 0.35, metal=0.6)
 M_BLUE = material("Door_Light_Blue", (0.55, 0.72, 0.80), 0.5)
 M_ENTRY = material("Entry_Door", (0.12, 0.11, 0.10), 0.4)
@@ -300,6 +335,113 @@ ceiling = box("Ceiling", 318, 47, 2408, 1280, H, H + 0.05, M_CEIL, C_FLOOR)
 ceiling_b = box("Ceiling_balcony", 65, 125, 318, 1280, H, H + 0.05, M_CEIL, C_FLOOR)
 
 # =========================================================================
+# STEP 2: SURFACES
+# =========================================================================
+import bmesh  # noqa: E402
+from mathutils import Vector  # noqa: E402
+
+C_TRIM = collection("Skirting_Cornice")
+# bathrooms (pixels): green tiles in bathroom 1, blue tiles in bathroom 2
+BATHS = [((1172, 88, 1412, 342), M_TILE_GREEN), ((1435, 88, 1760, 448), M_TILE_BLUE)]
+
+
+def in_rect(p, r, pad=0.0):
+    x1, y1, x2, y2 = r
+    return X(x1) - pad <= p.x <= X(x2) + pad and Y(y2) - pad <= p.y <= Y(y1) + pad
+
+
+def bath_of(p):
+    for r, m in BATHS:
+        if in_rect(p, r):
+            return m
+    return None
+
+
+# 1) wall faces that face into a bathroom get that bathroom's tiles
+for o in list(C_WALL.objects):
+    mats = {}
+    for f in o.data.polygons:
+        n = o.matrix_world.to_3x3() @ f.normal
+        if abs(n.z) > 0.5:
+            continue
+        m = bath_of(o.matrix_world @ f.center + n * 0.03)
+        if m:
+            if m.name not in mats:
+                o.data.materials.append(m)
+                mats[m.name] = len(o.data.materials) - 1
+            f.material_index = mats[m.name]
+
+
+def trim(o, name, z1, z2, grow, mat):
+    """Thin band wrapped around a wall piece (skirting or cornice)."""
+    bb = [o.matrix_world @ Vector(c) for c in o.bound_box]
+    xs, ys = [v.x for v in bb], [v.y for v in bb]
+    t = box(name, min(xs) - grow, min(ys) - grow, max(xs) + grow, max(ys) + grow,
+            z1, z2, mat, C_TRIM, px=False)
+    # no skirting/cornice inside bathrooms (they are tiled): cut those parts off
+    for r, _ in BATHS:
+        x1, y1, x2, y2 = r
+        if max(xs) + grow < X(x1) or min(xs) - grow > X(x2) or \
+           max(ys) + grow < Y(y2) or min(ys) - grow > Y(y1):
+            continue
+        e = 0.003   # cut a hair into the wall so no edge shows
+        cut = box("cut", X(x1) - e, Y(y2) - e, X(x2) + e, Y(y1) + e, -1, H + 1,
+                  M_WALL, C_TRIM, px=False)
+        mod = t.modifiers.new("cut", "BOOLEAN")
+        mod.operation = "DIFFERENCE"
+        mod.object = cut
+        bpy.context.view_layer.objects.active = t
+        bpy.ops.object.modifier_apply(modifier="cut")
+        bpy.data.objects.remove(cut)
+
+
+# 2) walnut skirting (8 cm) and plaster cornice (5 cm) along walls.
+#    Each piece sticks out a tiny bit differently, so touching pieces never
+#    share the same surface (that shows up as black spots).
+for i, o in enumerate(list(C_WALL.objects)):
+    zs = [(o.matrix_world @ Vector(c)).z for c in o.bound_box]
+    j = (i % 7) * 0.0004
+    if min(zs) < 0.01:
+        trim(o, o.name + "_skirting", 0.0, 0.08 + j / 4, 0.012 + j, M_WOOD_DOOR)
+    if max(zs) > H - 0.01:
+        trim(o, o.name + "_cornice", H - 0.05 - j / 4, H, 0.02 + j, M_CORNICE)
+
+# 3) bathroom floor tiles and metal strip ceilings
+ceilings = [ceiling, ceiling_b]
+for i, (r, _) in enumerate(BATHS):
+    box(f"Bath{i + 1}_floor", *r, 0.0, 0.004, M_BATH_FLOOR, C_FLOOR)
+    ceilings.append(box(f"Bath{i + 1}_ceiling", *r, H - 0.02, H, M_BATH_CEIL, C_FLOOR))
+
+
+# 4) UV maps: every surface gets its texture at real size
+def uv_by_size(o):
+    if o.type != "MESH" or not o.data.materials:
+        return
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    uv = bm.loops.layers.uv.verify()
+    mw, rot = o.matrix_world, o.matrix_world.to_3x3()
+    for f in bm.faces:
+        m = o.data.materials[f.material_index]
+        sx, sy = m.get("tex_size", (1.0, 1.0)) if m else (1.0, 1.0)
+        n = rot @ f.normal
+        ax = max(range(3), key=lambda i: abs(n[i]))
+        for lp in f.loops:
+            w = mw @ lp.vert.co
+            if ax == 2:
+                lp[uv].uv = (w.x / sx, w.y / sy)
+            elif ax == 0:
+                lp[uv].uv = (w.y / sx, w.z / sy)
+            else:
+                lp[uv].uv = (w.x / sx, w.z / sy)
+    bm.to_mesh(o.data)
+    bm.free()
+
+
+for o in scene.objects:
+    uv_by_size(o)
+
+# =========================================================================
 # ROOM LABELS (for the top view only)
 # =========================================================================
 LABELS = [
@@ -482,32 +624,38 @@ C_CAM.objects.link(top)
 top.location = (X((65 + 2408) / 2), Y((47 + 1280) / 2), 20)
 cam_data.clip_start = 20 - 1.3   # cut the model at 1.3 m, like a floor plan
 scene.camera = top
-ceiling.hide_render = ceiling_b.hide_render = True
+for c in ceilings:
+    c.hide_render = True
 for L in room_lights:
     L.hide_render = True
 sun.rotation_euler = (math.radians(8), 0, math.radians(-30))
-if not only or "top" in only:
-    render("step1_top_view.png", (2000, 1100))
+if not only or "top_view.png" in only:
+    render(f"step{STEP}_top_view.png", (2000, 1100))
 
 # --- inside views (ceiling on, labels off) ---
-ceiling.hide_render = ceiling_b.hide_render = False
+for c in ceilings:
+    c.hide_render = False
 for t in labels:
     t.hide_render = True
 for L in room_lights:
     L.hide_render = False
 sun.rotation_euler = (math.radians(62), 0, math.radians(-70))
 
-VIEWS = [
-    ("step1_living_to_balcony.png", (1750, 1000), (300, 950)),
-    ("step1_living_to_arches.png", (1000, 1150), (1450, 640)),
-    ("step1_master_bedroom.png", (720, 580), (120, 200)),
-    ("step1_kitchen_entry.png", (1500, 1100), (2366, 760)),
+VIEWS = [  # name, camera spot, looks at, lens (mm)
+    ("living_to_balcony.png", (1750, 1000), (300, 950), 16),
+    ("living_to_arches.png", (1000, 1150), (1450, 640), 16),
+    ("master_bedroom.png", (720, 580), (120, 200), 16),
+    ("kitchen_entry.png", (1500, 1100), (2366, 760), 16),
+    ("bathroom1_green.png", (1370, 330), (1220, 110), 14),
+    ("bathroom2_blue.png", (1740, 435), (1470, 140), 14),
+    ("entry_mosaic.png", (2290, 1215), (2140, 1014), 18),
 ]
-for name, (px, py), (tx, ty) in VIEWS:
+for name, (px, py), (tx, ty), lens in VIEWS:
     if only and name not in only:
         continue
+    name = f"step{STEP}_{name}"
     cd = bpy.data.cameras.new(name)
-    cd.lens = 16
+    cd.lens = lens
     cam = bpy.data.objects.new(name, cd)
     C_CAM.objects.link(cam)
     cam.location = (X(px), Y(py), 1.5)
@@ -516,5 +664,5 @@ for name, (px, py), (tx, ty) in VIEWS:
     render(name)
 
 scene.camera = top
-bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(os.path.join(OUT, "home_step1.blend")))
+bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(os.path.join(OUT, f"home_step{STEP}.blend")))
 print("done")

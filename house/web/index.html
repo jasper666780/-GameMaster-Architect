@@ -45,7 +45,7 @@ button{font:inherit;font-size:15px;min-height:40px;padding:6px 14px;border-radiu
 <div id="load"><div><b>Walk through my new home</b><span id="lt">Loading the home…</span><div id="prog"><i></i></div></div></div>
 <div id="bar">
   <div class="pill"><h1>博望园 3-1101</h1></div>
-  <div class="pill"><label for="hcm">My height</label><input id="hcm" type="number" inputmode="numeric" min="90" max="220" value="170"><span>cm</span><span id="eye"></span></div>
+  <div class="pill"><label for="hcm">My height</label><input id="hcm" type="number" inputmode="numeric" min="90" max="220" value="165"><span>cm</span><span id="eye"></span></div>
   <div class="pill"><label for="room">Go to</label><select id="room"></select></div>
 </div>
 <div id="stick" aria-label="Walk joystick"><div id="knob"></div></div>
@@ -130,7 +130,7 @@ let eyeH = 1.59, yaw = 0, pitch = 0;
 const pos = new THREE.Vector3();
 const hcm = document.getElementById("hcm"), eyeTxt = document.getElementById("eye");
 function setHeight(cm) {
-  cm = Math.min(220, Math.max(90, +cm || 170));
+  cm = Math.min(220, Math.max(90, +cm || 165));
   eyeH = cm / 100 - 0.11;            // eyes are about 11 cm below the top of the head
   eyeTxt.textContent = "eyes at " + eyeH.toFixed(2) + " m";
   try { localStorage.setItem("home_height_cm", String(cm)); } catch (e) {}

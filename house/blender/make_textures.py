@@ -25,6 +25,8 @@ SIZES = {
     "walnut": (1.0, 2.2),
     "mosaic": (0.4, 0.4),
     "ceiling_strips": (1.2, 1.2),
+    "stone_counter": (1.0, 1.0),
+    "rattan": (0.3, 0.3),
 }
 
 
@@ -211,6 +213,34 @@ def ceiling_strips(px=512):
     save("ceiling_strips", img)
 
 
+# ---------------------------------------------------------------------------
+# 7. Light stone for kitchen counters (warm white with fine specks)
+# ---------------------------------------------------------------------------
+def stone_counter(px=1024):
+    n = fbm(px, px, 6, 5, 61) - 0.5
+    img = srgb((228, 222, 210)) * (1 + 0.05 * n)[..., None]
+    specks = rng.random((px, px)) > 0.985
+    img[specks] *= rng.uniform(0.75, 0.92, specks.sum())[:, None]
+    save("stone_counter", img)
+
+
+# ---------------------------------------------------------------------------
+# 8. Rattan weave for the storage baskets
+# ---------------------------------------------------------------------------
+def rattan(px=512):
+    W = SIZES["rattan"][0]
+    y, x = np.mgrid[0:px, 0:px].astype(np.float32) * (W / px)
+    s = 0.012                                    # strand width
+    i, j = np.floor(x / s).astype(int), np.floor(y / s).astype(int)
+    over = (i + j) % 2 == 0
+    lu, lv = (x % s) / s, (y % s) / s
+    bulge = np.where(over, np.sin(lv * np.pi), np.sin(lu * np.pi))
+    base, dark = srgb((196, 160, 112)), srgb((120, 88, 52))
+    t = (1 - bulge * 0.8)[..., None]
+    fine = fbm(px, px, 32, 3, 71)[..., None]
+    save("rattan", (base * (1 - t) + dark * t) * (0.9 + 0.2 * fine))
+
+
 if __name__ == "__main__":
     floor_chevron()
     wall_paint()
@@ -220,3 +250,5 @@ if __name__ == "__main__":
     walnut()
     mosaic()
     ceiling_strips()
+    stone_counter()
+    rattan()

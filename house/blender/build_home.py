@@ -2,6 +2,7 @@
 
 Step 1: walls, rooms, doors, windows and arches.
 Step 2: surfaces (floor, paint, tiles, wood, mosaic, skirting, cornice).
+Step 3: built-in furniture (step3_builtins.py).
 
 All sizes come from blueprint page P-03 (wall plan). Positions are measured
 on a 400 dpi render of that page, then scaled to real size (1 Blender unit =
@@ -431,6 +432,14 @@ for i, (r, _) in enumerate(BATHS):
     ceilings.append(box(f"Bath{i + 1}_ceiling", *r, H - 0.02, H, M_BATH_CEIL, C_FLOOR))
 
 
+# =========================================================================
+# STEP 3: BUILT-IN FURNITURE (kitchen, closets, bookcase, bathrooms, entry)
+# =========================================================================
+if int(STEP) >= 3:
+    with open(os.path.join(HERE, "step3_builtins.py")) as fh:
+        exec(compile(fh.read(), "step3_builtins.py", "exec"))
+
+
 # 4) UV maps: every surface gets its texture at real size
 def uv_by_size(o):
     if o.type != "MESH" or not o.data.materials:
@@ -647,7 +656,7 @@ for c in ceilings:
 for L in room_lights:
     L.hide_render = True
 sun.rotation_euler = (math.radians(8), 0, math.radians(-30))
-if not only or "top_view.png" in only:
+if (not only and int(STEP) < 3) or (only and "top_view.png" in only):
     render(f"step{STEP}_top_view.png", (2000, 1100))
 
 # --- inside views (ceiling on, labels off) ---
@@ -668,6 +677,19 @@ VIEWS = [  # name, camera spot, looks at, lens (mm)
     ("bathroom2_blue.png", (1740, 435), (1470, 140), 14),
     ("entry_mosaic.png", (2290, 1215), (2140, 1014), 18),
 ]
+if int(STEP) >= 3:
+    VIEWS = [
+        ("living_bookcase.png", (800, 720), (800, 1238), 16),
+        ("dining_kitchen.png", (1150, 1000), (1850, 760), 16),
+        ("kitchen_front.png", (2150, 895), (2150, 655), 14),
+        ("kitchen_entry.png", (1500, 1100), (2366, 760), 16),
+        ("master_wardrobe.png", (420, 160), (650, 600), 16),
+        ("bedroom2_wardrobe.png", (1830, 420), (2367, 300), 16),
+        ("hall_vanity.png", (1195, 625), (1414, 400), 14),
+        ("laundry.png", (1690, 560), (1437, 560), 14),
+        ("bathroom2_vanity.png", (1460, 420), (1762, 330), 14),
+        ("entry_cabinet.png", (1900, 1160), (2300, 1110), 16),
+    ]
 for name, (px, py), (tx, ty), lens in VIEWS:
     if only and name not in only:
         continue

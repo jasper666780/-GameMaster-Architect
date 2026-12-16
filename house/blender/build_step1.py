@@ -329,18 +329,107 @@ for text, px, py in LABELS:
 # =========================================================================
 # LIGHTS
 # =========================================================================
+FLOOR_LEVEL = 11
+GROUND_Z = -(FLOOR_LEVEL - 1) * 3.0     # street level, ~3 m per floor
+
+# --- sky: real daylight sky instead of a flat color ---
 world = bpy.data.worlds.new("Sky")
 scene.world = world
 world.use_nodes = True
-bg = world.node_tree.nodes["Background"]
-bg.inputs["Color"].default_value = (0.75, 0.85, 1.0, 1)
-bg.inputs["Strength"].default_value = 1.0
+wn = world.node_tree.nodes
+bg = wn["Background"]
+sky = wn.new("ShaderNodeTexSky")
+for t in ("MULTIPLE_SCATTERING", "NISHITA", "HOSEK_WILKIE"):
+    try:
+        sky.sky_type = t
+        break
+    except TypeError:
+        pass
+if hasattr(sky, "sun_disc"):
+    sky.sun_disc = False             # the sun lamp below makes the sun
+if hasattr(sky, "sun_elevation"):
+    sky.sun_elevation = math.radians(28)
+if hasattr(sky, "altitude"):
+    sky.altitude = 30.0
+world.node_tree.links.new(sky.outputs["Color"], bg.inputs["Color"])
+bg.inputs["Strength"].default_value = 0.35
 
-bpy.ops.object.light_add(type="SUN", rotation=(math.radians(50), 0, math.radians(-120)))
+# --- sun: low afternoon sun from the south-west ---
+bpy.ops.object.light_add(type="SUN", rotation=(math.radians(62), 0, math.radians(-70)))
 sun = bpy.context.active_object
-sun.data.energy = 3.0
-sun.data.color = (1.0, 0.92, 0.8)
+sun.data.energy = 4.0
+sun.data.angle = math.radians(1.5)   # soft shadow edges, like the real sun
+sun.data.color = (1.0, 0.90, 0.76)
 
+# --- glass lets light through (without this the room gets no sun) ---
+for o in list(C_OPEN.objects):
+    if o.active_material in (M_GLASS, M_FROST, M_MOSAIC):
+        o.visible_shadow = False
+
+# --- light portals in the windows: cleaner daylight inside ---
+def portal(name, x1, y1, x2, y2, z1, z2, facing):
+    """Area light filling a window opening. facing = direction into the room."""
+    cx, cy = (X(x1) + X(x2)) / 2, (Y(y1) + Y(y2)) / 2
+    bpy.ops.object.light_add(type="AREA", location=(cx, cy, (z1 + z2) / 2))
+    L = bpy.context.active_object
+    L.name = name
+    L.data.shape = "RECTANGLE"
+    w = max(abs(X(x2) - X(x1)), abs(Y(y2) - Y(y1)))
+    L.data.size, L.data.size_y = w, z2 - z1
+    rot = {"E": (0, math.radians(90), 0), "W": (0, math.radians(-90), 0),
+           "N": (math.radians(-90), 0, 0), "S": (math.radians(90), 0, 0)}[facing]
+    L.rotation_euler = rot
+    try:
+        L.data.cycles.is_portal = True
+    except AttributeError:
+        L.data.is_portal = True
+
+portal("Portal_balcony_W1", 82, 160, 82, 630, 0.45, 2.30, "E")
+portal("Portal_balcony_W2", 82, 660, 82, 1238, 0.45, 2.30, "E")
+portal("Portal_balcony_N", 100, 142, 318, 142, 0.45, 2.30, "S")
+portal("Portal_bed2", 1885, 67, 2120, 67, 0.60, 2.30, "S")
+portal("Portal_kitchen", 2387, 735, 2387, 893, 1.00, 2.20, "W")
+
+# --- outside: street, grass and other apartment towers ---
+M_GROUND = material("Ground", (0.16, 0.20, 0.12), 0.95)
+M_TOWER = bpy.data.materials.new("Tower")
+M_TOWER.use_nodes = True
+tn = M_TOWER.node_tree.nodes
+tb = tn["Principled BSDF"]
+tex = tn.new("ShaderNodeTexCoord")
+sep = tn.new("ShaderNodeSeparateXYZ")
+add = tn.new("ShaderNodeMath")
+comb = tn.new("ShaderNodeCombineXYZ")
+brick = tn.new("ShaderNodeTexBrick")
+brick.offset = 0.0
+brick.inputs["Color1"].default_value = (0.10, 0.12, 0.14, 1)   # windows
+brick.inputs["Color2"].default_value = (0.12, 0.14, 0.16, 1)
+brick.inputs["Mortar"].default_value = (0.78, 0.72, 0.62, 1)   # wall
+brick.inputs["Scale"].default_value = 1.0
+brick.inputs["Mortar Size"].default_value = 0.6
+brick.inputs["Brick Width"].default_value = 3.6
+brick.inputs["Row Height"].default_value = 3.0
+L_ = M_TOWER.node_tree.links
+L_.new(tex.outputs["Object"], sep.inputs[0])
+L_.new(sep.outputs["X"], add.inputs[0])
+L_.new(sep.outputs["Y"], add.inputs[1])
+L_.new(add.outputs[0], comb.inputs["X"])
+L_.new(sep.outputs["Z"], comb.inputs["Y"])
+L_.new(comb.outputs[0], brick.inputs["Vector"])
+L_.new(brick.outputs["Color"], tb.inputs["Base Color"])
+tb.inputs["Roughness"].default_value = 0.6
+
+C_OUT = collection("Outside")
+box("Ground", -5000, -5000, 5000, 5000, GROUND_Z - 1, GROUND_Z, M_GROUND, C_OUT, px=False)
+TOWERS = [  # x1, y1, x2, y2 (meters), floors
+    (-75, -10, -58, 6, 26), (-80, 20, -62, 34, 22), (-70, 45, -54, 58, 30),
+    (-20, 55, -2, 68, 24), (20, 60, 38, 73, 28), (60, 15, 76, 30, 26),
+    (65, -25, 80, -10, 22), (10, -70, 28, -56, 30), (-40, -65, -22, -52, 18),
+]
+for i, (a, b, c, d, floors) in enumerate(TOWERS):
+    box(f"Tower_{i}", a, b, c, d, GROUND_Z, GROUND_Z + floors * 3.0, M_TOWER, C_OUT, px=False)
+
+# --- room lights: kept soft, and hidden from glass reflections ---
 ROOM_LIGHTS = [(560, 330), (965, 330), (1290, 250), (1610, 330), (2070, 360),
                (1290, 500), (1565, 560), (700, 950), (1400, 950), (2100, 820),
                (2200, 1150), (200, 420), (200, 950)]
@@ -349,9 +438,10 @@ for i, (px, py) in enumerate(ROOM_LIGHTS):
     bpy.ops.object.light_add(type="POINT", location=(X(px), Y(py), H - 0.25))
     L = bpy.context.active_object
     L.name = f"Room_light_{i}"
-    L.data.energy = 120
+    L.data.energy = 25
     L.data.color = (1.0, 0.85, 0.65)
     L.data.shadow_soft_size = 0.3
+    L.visible_glossy = False
     room_lights.append(L)
 
 # =========================================================================
@@ -362,6 +452,8 @@ scene.cycles.device = "CPU"
 scene.cycles.samples = int(os.environ.get("SAMPLES", 48))
 scene.cycles.use_denoising = True
 scene.view_settings.view_transform = "AgX"
+scene.view_settings.exposure = float(os.environ.get("EXPOSURE", 0.0))
+scene.cycles.max_bounces = 8
 scene.render.image_settings.file_format = "PNG"
 
 
@@ -402,7 +494,7 @@ for t in labels:
     t.hide_render = True
 for L in room_lights:
     L.hide_render = False
-sun.rotation_euler = (math.radians(55), 0, math.radians(-110))
+sun.rotation_euler = (math.radians(62), 0, math.radians(-70))
 
 VIEWS = [
     ("step1_living_to_balcony.png", (1750, 1000), (300, 950)),

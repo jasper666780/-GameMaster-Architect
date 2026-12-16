@@ -187,7 +187,7 @@ point_light("Floor_lamp_light", (fx, fy, 1.40), 35, 0.1)
 mbox("Rug", X(505), Y(1150), X(1045), Y(830), 0.001, 0.013, M_RUG, C_FURN)
 
 # paper lantern over the living room
-lx, ly = P(771, 900)
+lx, ly = P(770, 946)          # P-09 living room pendant
 lan = sphere("Lantern", (lx, ly, 1.78), 0.27, M_PAPER, C_LAMP, scale=(1, 1, 0.92))
 no_shadow(lan)
 ccyl("Lantern_cord", lx, ly, 2.0, 0.004, H - 2.0, M_METAL_BLACK, C_LAMP)
@@ -199,32 +199,42 @@ acp = [ccyl("ac", ax, ay, 0, 0.19, 1.75, M_LAQ, verts=48),
        cbox("grill", ax, ay + 0.17, 0.55, 0.16, 0.06, 0.95, M_STEEL)]
 join("Column_AC", acp)
 
-# projector screen box under the cove, in front of the bookcase
-mbox("Screen_box", X(560), Y(1160), X(1040), Y(1150), H - 0.19, H - 0.10, M_WHITE, C_FURN)
-mbox("Screen", X(570), Y(1156), X(1030), Y(1155), H - 0.48, H - 0.19, M_SCREEN, C_FURN)
-mbox("Screen_bar", X(568), Y(1157), X(1032), Y(1154), H - 0.50, H - 0.48, M_METAL_BLACK, C_FURN)
+# projector screen: hidden in the lowered ceiling (P-10 投影幕布, H 2450), rolled up.
+# Only its slot and the pull bar show.
+mbox("Screen_slot", X(560), Y(1190), X(1040), Y(1180), H - 0.101, H - 0.099, M_METAL_BLACK, C_FURN)
+mbox("Screen_bar", X(566), Y(1187), X(1034), Y(1183), H - 0.125, H - 0.101, M_WHITE, C_FURN)
 
 # =============================================================================
-# CEILING COVE (lowered edge with warm LED, living + dining)
+# LOWERED CEILING, exactly as the hatched areas on P-08 (顶面装饰图)
 # =============================================================================
+DROP = 0.10                    # plasterboard drop (石膏板吊顶)
+Z_DROP = H - DROP
+DROPS = [(365, 656, 2366, 714), (365, 1174, 2366, 1238),     # living/dining frame,
+         (365, 714, 424, 1174), (1716, 714, 2366, 1174),     # runs on over kitchen + entry
+         (365, 531, 759, 637),                               # over master wardrobes
+         (1168, 361, 1414, 637), (1435, 467, 1695, 637),     # hall 1, hall 2
+         (2266, 88, 2366, 637)]                              # over bedroom 2 wardrobe
 cove = []
-OX1, OY1, OX2, OY2 = 365, 655, 1718, 1168
-B = 71                        # band width in pixels (~0.42 m)
-bands = [(OX1, OY1, OX2, OY1 + B), (OX1, OY2 - B, OX2, OY2),
-         (OX1, OY1 + B, OX1 + B, OY2 - B), (OX2 - B, OY1 + B, OX2, OY2 - B)]
-for i, r in enumerate(bands):
-    cove.append(box(f"Cove_{i}", *r, H - 0.10, H - 0.001, M_CEIL, C_FLOOR))
-IX1, IY1, IX2, IY2 = X(OX1 + B), Y(OY2 - B), X(OX2 - B), Y(OY1 + B)
+for i, r in enumerate(DROPS):
+    cove.append(box(f"Cove_{i}", *r, Z_DROP, H - 0.001, M_CEIL, C_FLOOR))
+# warm LED hidden along the edge of the raised middle (living + dining)
+IX1, IY1, IX2, IY2 = X(424), Y(1174), X(1716), Y(714)
 e, z1, z2 = 0.008, H - 0.03, H - 0.012
 cove += [mbox("Cove_led_n", IX1, IY2 - e, IX2, IY2, z1, z2, M_COVE, C_LAMP),
          mbox("Cove_led_s", IX1, IY1, IX2, IY1 + e, z1, z2, M_COVE, C_LAMP),
          mbox("Cove_led_w", IX1, IY1, IX1 + e, IY2, z1, z2, M_COVE, C_LAMP),
          mbox("Cove_led_e", IX2 - e, IY1, IX2, IY2, z1, z2, M_COVE, C_LAMP)]
-# thin line lights in the hall ceiling (renders b2-05, b2-09)
-cove.append(mbox("Line_light_entry", X(1860), Y(1135), X(2200), Y(1130), H - 0.006, H - 0.001,
-                 M_LINE_LED, C_LAMP))
-cove.append(mbox("Line_light_hall", X(1450), Y(563), X(1685), Y(558), H - 0.006, H - 0.001,
-                 M_LINE_LED, C_LAMP))
+
+
+def ceiling_z(px, py):
+    """Height of the ceiling surface above a plan point."""
+    if any(a <= px <= c and b <= py <= d for a, b, c, d in DROPS):
+        return Z_DROP
+    if any(a <= px <= c and b <= py <= d for (a, b, c, d), _ in BATHS):
+        return H - 0.02
+    return H
+
+
 ceilings += cove
 
 # =============================================================================
@@ -364,8 +374,10 @@ def ceiling_lamp(name, px, py, r=0.28):
     point_light(name + "_light", (cx, cy, H - 0.20), 30, 0.2)
 
 
-ceiling_lamp("Lamp_master", 580, 300)
-ceiling_lamp("Lamp_bed2", 2020, 330)
+ceiling_lamp("Lamp_master", 571, 309)      # P-09 吸顶灯 positions
+ceiling_lamp("Lamp_bed2", 2023, 384)
+ceiling_lamp("Lamp_balcony_n", 220, 409, 0.18)
+ceiling_lamp("Lamp_balcony_s", 220, 951, 0.18)
 
 
 def sconce(name, x, y, z, nx, ny):
@@ -393,7 +405,7 @@ wall_ac("AC_master", X(372), Y(125), X(562), Y(89), 2.02)
 wall_ac("AC_bed2", X(1786), Y(283), X(1822), Y(133), 2.05)
 
 # kids room: ceiling fan with a light (render b2-01)
-fx, fy = P(965, 330)
+fx, fy = P(974, 362)
 fan = [ccyl("rod", fx, fy, H - 0.30, 0.012, 0.30, M_DARK_WALNUT),
        ccyl("hub", fx, fy, H - 0.40, 0.11, 0.12, M_DARK_WALNUT)]
 for k in range(5):

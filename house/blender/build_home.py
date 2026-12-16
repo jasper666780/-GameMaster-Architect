@@ -28,19 +28,31 @@ PREV = os.path.join(OUT, "previews")
 os.makedirs(PREV, exist_ok=True)
 
 # ---- blueprint pixel -> meters -------------------------------------------
-S = 0.00592          # meters per pixel on the measured plan image
-X0, Y0 = 65, 1280    # pixel of the south-west outside corner
+# Scale from the blueprint's own dimension chain (1310 | 9778 | 1912 mm between
+# its tick marks): 169.46 px per meter on the 400 dpi plan image.
+S = 0.005901         # meters per pixel on the measured plan image
+X0, Y0 = 64, 1279    # pixel of the south-west outside corner
 H = 2.48             # clear ceiling height (P-03: 室内净高2480mm)
 DOOR_H = 2.10        # room doors (门高2100mm)
 ARCH_H = 2.30        # arches from living room (门高2300mm)
 
 
+# Wall faces read from the PDF's own vector lines (P-03, line width 0.85).
+# Hand-measured values are moved onto those exact lines.
+SNAP_X = {65: 64, 100: 95, 318: 317, 760: 759, 785: 783, 1172: 1168, 1170: 1168,
+          1258: 1259, 1355: 1354, 1412: 1414, 1522: 1523, 1615: 1614, 1760: 1761,
+          1785: 1782, 1855: 1852, 1885: 1883, 2020: 2022, 2300: 2299, 2408: 2407}
+SNAP_Y = {125: 124, 160: 156, 190: 189, 342: 341, 362: 361, 448: 447, 466: 467,
+          530: 531, 636: 637, 652: 654, 655: 656, 697: 696, 735: 737, 755: 756, 893: 891,
+          855: 853, 1025: 1024, 1280: 1279}
+
+
 def X(px):
-    return (px - X0) * S
+    return (SNAP_X.get(px, px) - X0) * S
 
 
 def Y(py):
-    return (Y0 - py) * S
+    return (Y0 - SNAP_Y.get(py, py)) * S
 
 
 # ---- scene setup ----------------------------------------------------------
@@ -292,8 +304,8 @@ box("N_balcony_cap", 318, 47, 365, 88, 0, H)
 
 # --- bedrooms / living room wall, with two arches ---
 wall_run("Mid", 365, 636, 2366, 655, axis="x", openings=[
-    (1172, 1325, 0, ARCH_H, "arch"),
-    (1542, 1690, 0, ARCH_H, "arch"),
+    (1174, 1323, 0, ARCH_H, "arch"),     # arch edges from the dimension ticks
+    (1542, 1691, 0, ARCH_H, "arch"),
 ])
 
 # --- master bedroom / kids room: glass partition + short wall ---
@@ -415,6 +427,28 @@ def trim(o, name, z1, z2, grow, mat):
         bpy.data.objects.remove(cut)
 
 
+# outside the home there is no skirting or cornice: cut those parts away.
+# (the cut goes 3 mm into the wall, so no edge shows)
+EXT_CUT = bpy.data.collections.new("_exterior_cut")
+for i, (x1, y1, x2, y2) in enumerate([(-5000, -5000, X(64) + 0.003, 5000),
+                                       (X(2407) - 0.003, -5000, 5000, 5000),
+                                       (-5000, Y(47) - 0.003, 5000, 5000),
+                                       (-5000, -5000, 5000, Y(1279) + 0.003),
+                                       (-5000, Y(124) - 0.003, X(317) + 0.003, 5000)]):
+    c = box(f"ext_cut{i}", x1, y1, x2, y2, -1, H + 1, M_WALL, C_TRIM, px=False)
+    C_TRIM.objects.unlink(c)
+    EXT_CUT.objects.link(c)
+
+
+def cut_outside(t):
+    mod = t.modifiers.new("outside", "BOOLEAN")
+    mod.operation = "DIFFERENCE"
+    mod.operand_type = "COLLECTION"
+    mod.collection = EXT_CUT
+    bpy.context.view_layer.objects.active = t
+    bpy.ops.object.modifier_apply(modifier="outside")
+
+
 # 2) walnut skirting (8 cm) and plaster cornice (5 cm) along walls.
 #    Each piece sticks out a tiny bit differently, so touching pieces never
 #    share the same surface (that shows up as black spots).
@@ -425,6 +459,10 @@ for i, o in enumerate(list(C_WALL.objects)):
         trim(o, o.name + "_skirting", 0.0, 0.08 + j / 4, 0.012 + j, M_WOOD_DOOR)
     if max(zs) > H - 0.01:
         trim(o, o.name + "_cornice", H - 0.05 - j / 4, H, 0.02 + j, M_CORNICE)
+for t in list(C_TRIM.objects):
+    cut_outside(t)
+for c in list(EXT_CUT.objects):
+    bpy.data.objects.remove(c)
 
 # 3) bathroom floor tiles and metal strip ceilings
 ceilings = [ceiling, ceiling_b]
@@ -446,6 +484,8 @@ if int(STEP) >= 3:
 if int(STEP) >= 4:
     with open(os.path.join(HERE, "step4_furniture.py")) as fh:
         exec(compile(fh.read(), "step4_furniture.py", "exec"))
+    with open(os.path.join(HERE, "blueprint_details.py")) as fh:
+        exec(compile(fh.read(), "blueprint_details.py", "exec"))
 
 
 # 4) UV maps: every surface gets its texture at real size
@@ -711,7 +751,8 @@ if int(STEP) >= 4:
         ("kids_room.png", (800, 560), (1150, 200), 16),
         ("bedroom2.png", (2230, 460), (1785, 250), 16),
         ("kitchen_entry.png", (1500, 1100), (2366, 760), 16),
-        ("entry.png", (2290, 1215), (2140, 1014), 18),
+        ("entry.png", (1940, 1215), (2190, 1014), 16),
+        ("hall_lights.png", (1290, 900), (1290, 380), 16),
     ]
 for name, (px, py), (tx, ty), lens in VIEWS:
     if only and name not in only:

@@ -7,9 +7,9 @@ same simulation step as a normal frame.
 
 | Suite | Device | Passed | Failed | Duration | Date |
 |---|---|---|---|---|---|
-| desktop | Desktop 1280×800, keyboard + mouse | 78 | 0 | 7 min | 2026-12-14 |
-| ipad | iPad Pro 11" landscape emulation, multi-touch (CDP touch events) | 28 | 0 | 3 min | 2026-12-14 |
-| expansion | Desktop 1280×800, the expansion systems end to end | 89 | 0 | 4 min | 2026-12-14 |
+| desktop | Desktop 1280×800, keyboard + mouse | 78 | 0 | 6 min | 2026-12-16 |
+| ipad | iPad Pro 11" landscape emulation, multi-touch (CDP touch events) | 28 | 0 | 2 min | 2026-12-16 |
+| expansion | Desktop 1280×800, the expansion systems end to end | 91 | 0 | 4 min | 2026-12-16 |
 
 ## Desktop — 78/78
 
@@ -123,7 +123,7 @@ same simulation step as a normal frame.
 - ✅ jump button jumps
 - ✅ no console errors
 
-## Expansion — 89/89
+## Expansion — 91/91
 
 - ✅ structures placed on the home island
 - ✅ a farm plot offers planting when you carry seeds
@@ -210,8 +210,10 @@ same simulation step as a normal frame.
 - ✅ the Achievements tab lists achievements and collections
 - ✅ save/load keeps settlers, the trade route, the pen, buildings, recipes, coins, skills, research, puzzles, bosses, maps, the company, achievements, the mode and field notes
 - ✅ settlers are back on the island after loading
-- ✅ the Challenges menu offers seven challenges
+- ✅ the Challenges menu offers Head Start and seven challenges
 - ✅ One Island: sailing away is refused, the goal is on the HUD
+- ✅ Head Start: big backpack with the best gear, a full chest, an upgraded clipper, 3 huts and all 10 survivors
+- ✅ the settlers walk round the huts to their work (the fisher reaches the pier)
 - ✅ …and the first game is still a normal game with its achievements
 - ✅ no console errors
 

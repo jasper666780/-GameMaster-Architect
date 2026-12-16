@@ -105,6 +105,37 @@ export class Settlement {
     return true;
   }
 
+  // Head start: every storm survivor from Port Haven already lives here, in
+  // finished huts (4 beds each) set around the camp, with a stocked store
+  // and seeds for the first fields. Nobody is left to invite in town.
+  seedAll() {
+    const g = this.game, sp = this.home0();
+    const ids = Object.keys(PEOPLE).filter(id => PEOPLE[id].recruit && !PEOPLE[id].castaway);
+    // keep the beach where you wake (and the path to the pier) clear
+    const clear = [{ x: sp.x, z: sp.z, r: 6 }];
+    const d = g.world.dock;
+    if (d && d.land) clear.push({ x: d.land.x, z: d.land.z, r: 7 });
+    let beds = 0;
+    while (beds < ids.length + 2) {
+      const spot = g.findBuildSpot('hut', sp.x, sp.z, 9, 34, clear);
+      if (!spot) break;
+      g.structures.place('hut', spot.x, spot.z, spot.ry, spot.y, true, 3);
+      clear.push({ x: spot.x, z: spot.z, r: 1.5 });
+      beds += BEDS[3];
+    }
+    this.countBeds();
+    const day = g.world.sky.day;
+    for (const id of ids) {
+      if (this.free() < 1) break;
+      const r = g.people.r(id);
+      r.joined = true; r.trust = Math.max(r.trust || 0, 30);
+      this.list.push({ id, role: PEOPLE[id].recruit, job: PEOPLE[id].recruit, mor: 85, day });
+    }
+    for (const [id, n] of Object.entries({ smoked_fish: 60, jerky: 50, dried_fruit: 30, carrot_seed: 6, potato_seed: 6, wheat_seed: 6, herb: 6, cloth: 4 })) this.put(id, n);
+    this.spawnPeople('home');
+    return this.list.length;
+  }
+
   // ---------------------------------------------------------------- housing
   homeHuts() {
     const g = this.game;

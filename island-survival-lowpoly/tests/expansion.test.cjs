@@ -326,11 +326,19 @@ const { Checker } = require('./checker.cjs');
   // ---- a challenge in another slot leaves this game alone
   await G(() => { __game.saveGame(false, true); __game.quitToTitle(); }); await sleep(300);
   await page.click('#t-mode'); await sleep(200);
-  C.eq('the Challenges menu offers seven challenges', await G(() => document.querySelectorAll('#modes [data-mode]').length), 7);
+  C.eq('the Challenges menu offers Head Start and seven challenges', await G(() => [...document.querySelectorAll('#modes [data-mode]')].map(b => b.dataset.mode).join()), 'headstart,days100,nodeath,oneisland,nomad,minimal,hardcore,explorer');
   await page.click('#modes [data-mode="oneisland"]'); await sleep(200);
   await page.click('.slotcard[data-n="2"]'); await page.waitForFunction(() => __game.state === 'playing', null, { timeout: 20000 }); await ff(9);
   C.ok('One Island: sailing away is refused, the goal is on the HUD', await G(() => { const g = __game; g.known.jungle = true; g.dockRepaired = true; g.sailing.boat = { tier: 2, hp: 99, up: {}, hold: [] }; return g.modes.id === 'oneisland' && g.sailing.canSailTo('jungle') === 'modeNoSail' && /One Island/.test(g.extraStatsHTML()); }));
   await G(() => __game.saveGame(false, true));
+
+  // ---- Head Start in slot 3: the best gear and every survivor from day one
+  await G(() => __game.newGame(3, { mode: 'headstart' })); await page.waitForFunction(() => __game.state === 'playing', null, { timeout: 20000 }); await ff(9);
+  await G(() => { __game.player.state = 'play'; __game.player.anim.setFull(null); });
+  const hs = await G(() => { const g = __game; return { size: g.inv.size, best: ['relic_blade', 'relic_axe', 'relic_pickaxe', 'relic_armor', 'lantern', 'fine_rod'].every(id => g.inv.count(id) === 1), chest: g.chests.length && g.chests[0].slots.filter(Boolean).length, boat: g.sailing.boat.tier + ':' + Object.keys(g.sailing.boat.up).length, huts: g.structures.list.filter(s => s.kind === 'hut' && s.level === 3).length, settlers: g.settlement.list.length, city: !!g.known.city }; });
+  C.eq('Head Start: big backpack with the best gear, a full chest, an upgraded clipper, 3 huts and all 10 survivors', hs, { size: 15, best: true, chest: 10, boat: '3:4', huts: 3, settlers: 10, city: true });
+  await ff(30);
+  C.ok('the settlers walk round the huts to their work (the fisher reaches the pier)', await G(() => { const g = __game, v = g.settlement.views.find(v => v.s.id === 'kai'), L = g.world.dock.land; return Math.hypot(v.n.pos.x - L.x, v.n.pos.z - L.z) < 2.5; }));
   await G(() => __game.loadGame(1)); await sleep(1200); await ff(0.5);
   C.ok('…and the first game is still a normal game with its achievements', await G(() => __game.modes.id === 'normal' && !!__game.achievements.got.heart && !/⚑/.test(__game.extraStatsHTML())));
 

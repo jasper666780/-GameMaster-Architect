@@ -8,6 +8,7 @@ import { t, addStrings } from '../ui/i18n.js';
 import { ICONS } from '../ui/icons.js';
 import { esc } from '../ui/ui.js';
 import { RNG } from '../core/math.js';
+import { PEOPLE } from '../data/people.js';
 
 const MAX_ACTIVE = 8;
 // what each townsperson tends to ask for: [kind, pool]
@@ -92,6 +93,9 @@ export class Quests {
   start(id, quiet) {
     if (this.done[id] || this.active.some(q => q.id === id)) return null;
     const q = this.instance(id);
+    // nobody is left in town to invite (a head start): the neighbours are already here
+    const g = this.game;
+    if (id === 'c_neighbour' && g.settlement && g.settlement.list.length && Object.keys(PEOPLE).every(p => !PEOPLE[p].recruit || PEOPLE[p].castaway || g.people.r(p).joined)) for (const o of q.objs) o.got = o.n;
     this.active.push(q);
     if (!this.tracked) this.tracked = q.uid;
     if (!quiet) { this.game.toast('questNew', { x: this.title(q) }, 'good'); this.game.audio.play('quest'); }

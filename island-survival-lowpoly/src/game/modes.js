@@ -9,11 +9,17 @@ import { t, addStrings } from '../ui/i18n.js';
 import { LOCATIONS } from '../world/biomes.js';
 import { esc } from '../ui/ui.js';
 import { GLYPH } from '../ui/icons.js';
+import { ITEMS, BIG_SLOTS } from './inventory.js';
+import { Chest } from './buildings.js';
+import { BOAT_UPGRADES } from './sailing.js';
+import { BOAT_SPECS } from '../models/boats.js';
+import { PEOPLE } from '../data/people.js';
 
-export const DEFAULT_OPTS = { hunger: 1, danger: 1, hurt: 1, prices: 1, kit: 'axe', chart: 'home', permadeath: false };
+export const DEFAULT_OPTS = { hunger: 1, danger: 1, hurt: 1, prices: 1, kit: 'axe', chart: 'home', permadeath: false, crew: 'none' };
 // fixed rules of each mode (custom takes the player's own options)
 export const MODES = {
   normal: { opts: {} },
+  headstart: { opts: { kit: 'best', crew: 'all' } },
   days100: { opts: {}, ramp: true, failOnDeath: true, goal: { t: 'days', n: 100 } },
   nodeath: { opts: {}, failOnDeath: true, goal: { t: 'story' } },
   oneisland: { opts: {}, noSail: true, goal: { t: 'island', n: 60, house: 3 } },
@@ -28,14 +34,22 @@ const KITS = {
   axe: [['axe', 1]],
   tools: [['axe', 1], ['pickaxe', 1], ['shovel', 1], ['torch', 1], ['rope', 4], ['water', 2]],
   none: [],
+  // the best of everything: top-tier blade, axe, pick and armour, the lantern,
+  // the fine rod, spyglass and compass (the Big Backpack comes with it)
+  best: [['relic_blade', 1], ['relic_axe', 1], ['relic_pickaxe', 1], ['shovel', 1], ['lantern', 1], ['fine_rod', 1], ['spyglass', 1], ['compass', 1],
+    ['relic_armor', 1], ['smoked_fish', 10], ['water', 5], ['medicine', 3]],
 };
+// …and the rest of the best gear waits in a chest by the camp
+const BEST_CHEST = [['wool_coat', 1], ['sun_hat', 1], ['rain_cloak', 1], ['diving_mask', 1], ['air_tank', 1], ['fins', 1], ['deep_suit', 1], ['watering_can', 1], ['feast', 3], ['energy_tonic', 5]];
+const SURVIVORS = () => Object.keys(PEOPLE).filter(id => PEOPLE[id].recruit && !PEOPLE[id].castaway).length;
 // the custom-world choices: [value, label key]
 export const CUSTOM_CHOICES = {
   hunger: [[0.6, 'optLow'], [1, 'optNormal'], [1.4, 'optHigh']],
   danger: [[0.5, 'optFew'], [1, 'optNormal'], [1.6, 'optMany']],
   hurt: [[0.6, 'optLow'], [1, 'optNormal'], [1.4, 'optHigh']],
   prices: [[0.85, 'optLow'], [1, 'optNormal'], [1.3, 'optHigh']],
-  kit: [['none', 'kitNone'], ['axe', 'kitAxe'], ['tools', 'kitTools']],
+  kit: [['none', 'kitNone'], ['axe', 'kitAxe'], ['tools', 'kitTools'], ['best', 'kitBest']],
+  crew: [['none', 'crewNone'], ['all', 'crewAll']],
   chart: [['home', 'chartHome'], ['all', 'chartAll']],
   permadeath: [[false, 'off'], [true, 'on']],
 };
@@ -50,6 +64,7 @@ export class Modes {
   reset(id, opts) {
     this.id = MODES[id] ? id : 'normal';
     this.opts = { ...DEFAULT_OPTS, ...MODES[this.id].opts, ...(this.id === 'custom' ? opts || {} : {}) };
+    this.hint = null;
     this.won = false; this.failed = false; this.deaths = 0; this.visited = { home: 1 }; this.sites = {}; this.left = false;
   }
   get def() { return MODES[this.id]; }
@@ -59,6 +74,7 @@ export class Modes {
   afterNewGame() {
     const g = this.game, o = this.opts;
     if (o.kit !== 'axe') {
+      if (o.kit === 'best') { g.perks.bigpack = true; g.inv.setSize(BIG_SLOTS); }
       g.inv.slots.fill(null);
       for (const [id, n] of KITS[o.kit] || []) g.inv.add(id, n);
       g.inv.changed();
@@ -69,13 +85,29 @@ export class Modes {
         for (const [id, n, dx] of [['wood', 2, 2.2], ['stone', 3, -2.2]]) { const x = sp.x + dx, z = sp.z + 2.5; g.drops.spawn(id, x, g.world.getHeight(x, z) + 0.5, z, { count: n, vx: 0, vz: 0, vy: 1 }); }
       }
     }
+    if (o.kit === 'best') this.bestChest();
     if (o.chart === 'all') for (const k of Object.keys(LOCATIONS)) g.known[k] = true;
-    if (o.boat && g.sailing) {
+    // the best kit comes with the finest ship, every upgrade fitted
+    const tier = o.kit === 'best' ? BOAT_SPECS.length - 1 : o.boat;
+    if (tier && g.sailing) {
       g.dockRepaired = true; g.applyDockState();
-      g.sailing.boat = { tier: o.boat, hp: 1, up: {}, hold: [] }; g.sailing.resizeHold([]); g.sailing.boat.hp = g.sailing.maxHp; g.sailing.placeAtMooring();
+      const up = o.kit === 'best' ? Object.fromEntries(Object.keys(BOAT_UPGRADES).map(k => [k, 1])) : {};
+      g.sailing.boat = { tier, hp: 1, up, hold: [] }; g.sailing.resizeHold([]); g.sailing.boat.hp = g.sailing.maxHp; g.sailing.placeAtMooring();
     }
+    // every survivor already lives here, and they know the way back to Port Haven
+    if (o.crew === 'all' && g.settlement) { g.settlement.seedAll(); g.known.city = true; }
+    // once you are up: where to find it all
+    this.hint = o.crew === 'all' ? (o.kit === 'best' ? 'headStartHint' : 'crewHint') : o.kit === 'best' ? 'bestChestHint' : null;
     if (o.coins) g.coins = o.coins;
     g.pendingSetup = null;
+  }
+  // a chest by the camp with the gear that does not fit in the backpack
+  bestChest() {
+    const g = this.game, sp = g.spawnPoint;
+    const spot = g.findBuildSpot('chest', sp.x, sp.z, 2.5, 8, [{ x: sp.x, z: sp.z, r: 2.2 }]);
+    if (!spot) { for (const [id, n] of BEST_CHEST) g.inv.add(id, n); return; }
+    const slots = BEST_CHEST.map(([id, n]) => ({ id, count: n, ...(ITEMS[id].dur ? { dur: ITEMS[id].dur } : {}), ...(ITEMS[id].spoil ? { age: 0 } : {}) }));
+    g.chests.push(new Chest(g.scene, g.world.colliders, spot.x, spot.y, spot.z, spot.ry, slots));
   }
   serialize() { return { id: this.id, o: this.opts, w: this.won ? 1 : 0, f: this.failed ? 1 : 0, d: this.deaths, v: this.visited, s: this.sites, l: this.left ? 1 : 0 }; }
   restore(d) {
@@ -130,6 +162,8 @@ export class Modes {
     return null;
   }
   update(dt) {
+    const g0 = this.game;
+    if (this.hint && g0.state === 'playing' && g0.player.state === 'play') { g0.toast(this.hint, null, 'good'); this.hint = null; }
     this.checkT = (this.checkT || 0) - dt;
     if (this.checkT > 0 || this.won || this.failed || this.isNormal || this.id === 'custom') return;
     this.checkT = 1;
@@ -162,9 +196,10 @@ export class Modes {
     if (o.hurt !== 1) out.push(t('ruleHurt', { x: pct(o.hurt) }));
     if (o.prices !== 1) out.push(t('rulePrices', { x: pct(o.prices) }));
     if (o.sell) out.push(t('ruleSell', { x: pct(o.sell) }));
-    if (o.kit !== 'axe') out.push(t(o.kit === 'none' ? 'ruleKitNone' : 'ruleKitTools'));
+    if (o.kit !== 'axe') out.push(t({ none: 'ruleKitNone', tools: 'ruleKitTools', best: 'ruleKitBest' }[o.kit] || 'ruleKitTools'));
+    if (o.crew === 'all') out.push(t('ruleCrew', { n: SURVIVORS() }));
     if (o.chart === 'all') out.push(t('ruleChart'));
-    if (o.boat) out.push(t('ruleBoat'));
+    if (o.boat && o.kit !== 'best') out.push(t('ruleBoat'));
     if (MODES[id].noSail) out.push(t('ruleNoSail'));
     if (MODES[id].noHouse) out.push(t('ruleNoHouse'));
     if (MODES[id].failOnDeath) out.push(t('ruleNoDeath'));
@@ -174,14 +209,23 @@ export class Modes {
   journalSection() {
     if (this.isNormal) return '';
     const p = this.progress();
-    const status = this.won ? t('challengeWonShort') : this.failed ? t('challengeFailedShort') : p ? p.text : t('customWorld');
+    const status = this.won ? t('challengeWonShort') : this.failed ? t('challengeFailedShort') : p ? p.text : this.id === 'custom' ? t('customWorld') : t('playFree');
     return `<div class="row-card ${this.won ? 'done' : 'hl'}"><div class="rc-main"><b>⚑ ${esc(t('mode_' + this.id))}</b><small>${esc(t('modeGoal_' + this.id))}</small><small class="${this.failed ? 'bad' : 'good'}">${esc(status)}</small><small>${this.rulesText().map(esc).join(' · ')}</small></div></div>`;
   }
 }
 
 addStrings({
   challenges: ['Challenges', '挑战'],
-  modesIntro: ['Normal mode is the full game. A challenge changes the rules and gives you a goal; a custom world lets you set the rules yourself.', '普通模式就是完整的游戏。挑战会改变规则并给你一个目标；自定义世界让你自己设定规则。'],
+  modesIntro: ['Normal mode is the full game. Head Start gives you the best of everything from day one. A challenge changes the rules and gives you a goal; a custom world lets you set the rules yourself.', '普通模式就是完整的游戏。豪华开局让你从第一天起就拥有最好的一切。挑战会改变规则并给你一个目标；自定义世界让你自己设定规则。'],
+  mode_headstart: ['Head Start', '豪华开局'],
+  modeGoal_headstart: ['Wake up with the best gear in the game, the finest ship at a mended pier and every storm survivor already living on your island. No goal: play as you like.', '醒来就拥有游戏中最好的装备、停在修好码头的最好的船，所有风暴幸存者都已住在你的岛上。没有目标：随心游玩。'],
+  ruleKitBest: ['the best gear, a stocked chest and a fully upgraded clipper', '顶级装备、一箱补给和满级快帆船'],
+  ruleCrew: ['all {n} survivors live on your island', '{n}位幸存者全都住在你的岛上'],
+  headStartHint: ['Your settlers live in the huts around the camp. More gear waits in the chest by your camp.', '你的居民住在营地周围的小屋里。营地旁的箱子里还有更多装备。'],
+  crewHint: ['Your settlers live in the huts around the camp.', '你的居民住在营地周围的小屋里。'],
+  bestChestHint: ['More gear waits in the chest by your camp.', '营地旁的箱子里还有更多装备。'],
+  playFree: ['No goal: play as you like.', '没有目标：随心游玩。'],
+  kitBest: ['Best gear', '顶级装备'], cCrew: ['Survivors', '幸存者'], crewNone: ['Invite them', '自己邀请'], crewAll: ['All with you', '全部同行'],
   mode_normal: ['Normal', '普通'], mode_days100: ['100 Days', '百日求生'], mode_nodeath: ['No Death', '不死之身'],
   mode_oneisland: ['One Island', '孤岛一生'], mode_nomad: ['Nomad', '流浪者'], mode_minimal: ['Minimal Resources', '极简资源'],
   mode_hardcore: ['Hardcore', '硬核'], mode_explorer: ['Explorer', '探险家'], mode_custom: ['Custom world', '自定义世界'],

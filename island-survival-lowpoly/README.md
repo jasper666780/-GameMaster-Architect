@@ -215,6 +215,21 @@ Each stage is playable and tested before the next one starts.
   - Two side stories follow it (The archipelago company; A legacy in stone), and the Company tab of the
     journal shows the outposts, the fleet and the projects from anywhere.
 
+- **Head Start** (title screen → ⚑ Challenges, the first card): the full game with the best of everything
+  from day one and no goal of its own.
+  - The Big Backpack (15 slots) holding the relic blade, relic axe, relic pickaxe, relic armour, shovel,
+    lantern, fine fishing rod, spyglass and compass, with food, water and medicine; three slots stay free.
+  - A chest by the camp with the rest of the best gear: wool coat, sun hat, rain cloak, the full diving set
+    (mask, air tank, fins, deep suit), a watering can, three island feasts and five energy tonics.
+  - The pier is mended and the finest ship (the clipper) is moored there with every upgrade fitted.
+  - All ten storm survivors from Port Haven already live on your island, each in their own trade, in three
+    finished level-3 huts around the camp (12 beds, so two castaways rescued at sea still fit). The store
+    holds preserved food for about 19 days (tested) and seeds for the first fields, and Port Haven is on the chart.
+    The other islands are still to be found, and the story, quests and bosses are as in a normal game.
+  - With nobody left in town to invite, the "New neighbours" quest counts as done when it is given.
+  - The custom world can mix the two: starting kit "Best gear" and Survivors "All with you".
+- **Settlers find their way:** a settler or townsperson whose path is blocked by a hut, tree or rock now
+  steps round it (up to six tries) instead of giving up after a second and a half.
 - **Challenge modes** (title screen → ⚑ Challenges; normal mode is unchanged):
   - **100 Days:** survive 100 days; the nights get 20% more dangerous every 20 days; dying fails it.
   - **No Death:** finish the story without dying once.
@@ -230,7 +245,8 @@ Each stage is playable and tested before the next one starts.
   - The HUD shows the challenge and its progress; winning shows a banner and is remembered across games.
     A failed No Death / 100 Days run can be played on.
 - **Custom world:** set hunger and thirst, night predators, damage taken, shop prices, the starting kit
-  (nothing / axe / tools), the sea chart (home only / all islands) and permadeath yourself.
+  (nothing / axe / tools / best gear), the survivors (invite them yourself / all with you), the sea chart
+  (home only / all islands) and permadeath yourself.
 - The challenge is saved with the game and shown on its save-slot card; each slot can hold a different one.
 - **Achievements:** 33 of them (first night, fire, house, taming, predators, voyages, settlers, harvests,
   dishes, fishing, diving, treasure, wardens, puzzles, the story, research, skills, coins, the company,

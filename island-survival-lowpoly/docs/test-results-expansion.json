@@ -1,8 +1,8 @@
 {
   "suite": "expansion",
-  "date": "2026-12-14T19:07:33.826Z",
-  "seconds": 244,
-  "passed": 89,
+  "date": "2026-12-16T16:10:46.923Z",
+  "seconds": 214,
+  "passed": 91,
   "failed": 0,
   "results": [
     {
@@ -431,12 +431,22 @@
       "detail": ""
     },
     {
-      "label": "the Challenges menu offers seven challenges",
+      "label": "the Challenges menu offers Head Start and seven challenges",
       "pass": true,
       "detail": ""
     },
     {
       "label": "One Island: sailing away is refused, the goal is on the HUD",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "Head Start: big backpack with the best gear, a full chest, an upgraded clipper, 3 huts and all 10 survivors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "the settlers walk round the huts to their work (the fisher reaches the pier)",
       "pass": true,
       "detail": ""
     },

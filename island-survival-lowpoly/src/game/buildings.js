@@ -655,6 +655,7 @@ const PLACE = {
 const CUSTOM = {};
 export function registerPlaceable(kind, place, geoFn) { PLACE[kind] = { slope: 1.0, probeR: 0.6, dist: 3, ...place }; CUSTOM[kind] = geoFn; }
 export function isCustomPlaceable(kind) { return !!CUSTOM[kind]; }
+export function placeSpec(kind) { return PLACE[kind] || null; }
 
 export class Placer {
   constructor(scene) {

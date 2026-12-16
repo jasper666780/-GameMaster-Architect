@@ -8,7 +8,7 @@ import { Input } from '../input/input.js';
 import { Effects } from '../fx/effects.js';
 import { Drops } from './drops.js';
 import { Animals, damageFor, TAME_COUNT, RABBIT_BUTTON_RANGE } from './animals.js';
-import { Campfire, House, Placer, Chest, Fence, Tiki, houseModelGroup, chestModelGroup, fenceModelGroup, tikiModelGroup, FIRE_MAX_WOOD, FIRE_FEAR_RADIUS, TIKI_FEAR_RADIUS } from './buildings.js';
+import { Campfire, House, Placer, Chest, Fence, Tiki, houseModelGroup, chestModelGroup, fenceModelGroup, tikiModelGroup, FIRE_MAX_WOOD, FIRE_FEAR_RADIUS, TIKI_FEAR_RADIUS, placeSpec } from './buildings.js';
 import { ITEM_SYS } from '../data/recipes.js';
 import { Gear } from './gear.js';
 import { Structures } from './structures.js';
@@ -1017,6 +1017,29 @@ export class Game {
     }
   }
 
+  // A free building spot for `kind` between rMin and rMax metres from (cx, cz),
+  // judged by the same rules as the build ghost; the building faces the
+  // centre. Used to set up a head start. Returns { x, z, y, ry } or null.
+  findBuildSpot(kind, cx, cz, rMin, rMax, clear = []) {
+    const spec = placeSpec(kind), pl = this.placer;
+    if (!spec || this.placing) return null;
+    pl.start(kind);
+    let out = null;
+    for (let r = rMin; r <= rMax && !out; r += 1.5) {
+      const n = Math.max(12, Math.round(r * 1.6));
+      for (let k = 0; k < n && !out; k++) {
+        const a = (k / n) * Math.PI * 2 + r * 0.37, ux = Math.sin(a), uz = Math.cos(a);
+        const x = cx + ux * r, z = cz + uz * r;
+        if (clear.some(c => Math.hypot(c.x - x, c.z - z) < c.r)) continue;
+        // stand between the centre and the spot, looking out at it
+        const fake = { pos: { x: x - ux * spec.dist, z: z - uz * spec.dist }, forward: { x: ux, z: uz }, yaw: Math.atan2(ux, uz) };
+        pl.update(fake, this.world, this);
+        if (pl.valid) out = { x: pl.pos.x, z: pl.pos.z, y: pl.pos.y, ry: pl.ry };
+      }
+    }
+    pl.stop();
+    return out;
+  }
   startPlacing(kind) {
     this.placing = kind;
     this.placer.start(kind);

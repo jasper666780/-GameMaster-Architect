@@ -59,22 +59,25 @@ export class NPC {
     this.sync();
   }
   setVisible(v) { this.visible = v; this.root.visible = v; }
-  walkTo(x, z) { this.target = { x, z }; }
+  walkTo(x, z) { this.target = { x, z }; this.detour = null; this.tries = 0; this.stuckT = 0; }
   update(dt, P) {
     if (!this.visible) return;
     const w = this.sys.game.world;
     let moving = false;
     if (this.target) {
-      const dx = this.target.x - this.pos.x, dz = this.target.z - this.pos.z, d = Math.hypot(dx, dz);
-      if (d < 0.35 || this.talking) { if (d < 0.35) this.target = null; }
-      else {
+      // a detour leads round whatever blocked the straight way
+      if (this.detour && ((this.detour.t -= dt) <= 0 || Math.hypot(this.detour.x - this.pos.x, this.detour.z - this.pos.z) < 0.4)) this.detour = null;
+      const tg = this.detour || this.target;
+      const dx = tg.x - this.pos.x, dz = tg.z - this.pos.z, d = Math.hypot(dx, dz);
+      if (!this.detour && (d < 0.35 || this.talking)) { if (d < 0.35) { this.target = null; this.tries = 0; } }
+      else if (!this.talking) {
         const sp = (this.run ? 3.2 : WALK) * (this.slow || 1);
         this.pos.x += dx / d * sp * dt; this.pos.z += dz / d * sp * dt;
         this.yaw = dampAngle(this.yaw, Math.atan2(dx, dz), 8, dt);
         const before = this.pos.clone();
         w.colliders.resolve(this.pos, 0.32);
         if (before.distanceToSquared(this.pos) > 1e-6) this.stuckT = (this.stuckT || 0) + dt; else this.stuckT = 0;
-        if (this.stuckT > 1.5) { this.target = null; this.stuckT = 0; }
+        if (this.stuckT > 0.6) this.stepAround(dx / d, dz / d);
         moving = true;
       }
     }
@@ -86,6 +89,25 @@ export class NPC {
     this.anim.update(dt, { speed: this.speed * (this.run ? 2.4 : 1), grounded: true, wading: false, swimming: false });
     this.sync();
     return moving;
+  }
+  // blocked (a hut, a tree, a rock): try a point to one side of the way
+  // ahead, then the other; after a few tries, stop where you are
+  stepAround(ux, uz) {
+    const w = this.sys.game.world;
+    this.stuckT = 0;
+    this.tries = (this.tries || 0) + 1;
+    this.detour = null;
+    if (this.tries <= 6) {
+      const first = this.tries % 2 ? 1 : -1;
+      for (const s of [first, -first]) {
+        for (const r of [2.4, 3.8]) {
+          const x = this.pos.x - uz * s * r + ux * 0.8, z = this.pos.z + ux * s * r + uz * 0.8;
+          if (w.getHeight(x, z) > 0.3 && w.colliders.free(x, z, 0.45)) { this.detour = { x, z, t: 3 }; break; }
+        }
+        if (this.detour) break;
+      }
+    }
+    if (!this.detour) { this.target = null; this.tries = 0; }
   }
   sync() { this.root.position.copy(this.pos); this.root.rotation.y = this.yaw; }
   dispose() { this.sys.group.remove(this.root); this.root.traverse(o => { if (o.geometry && !o.geometry.userData.shared) o.geometry.dispose(); }); }

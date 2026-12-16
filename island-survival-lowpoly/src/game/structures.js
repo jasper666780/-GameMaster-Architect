@@ -38,13 +38,14 @@ export class Structures {
   }
 
   // ---------------------------------------------------------------- instances
-  place(kind, x, z, ry, y) {
-    const s = { uid: this.uid++, kind, x, z, y, ry, level: 1, data: {} };
+  // quiet: set up by the game itself (a head start), not built by the player
+  place(kind, x, z, ry, y, quiet = false, level = 1) {
+    const s = { uid: this.uid++, kind, x, z, y, ry, level, data: {} };
     const def = this.defs[kind];
     if (def.init) def.init(s);
     this.spawn(s);
     this.list.push(s);
-    this.game.emit('structure', kind);
+    if (!quiet) this.game.emit('structure', kind);
     return s;
   }
   spawn(s) {

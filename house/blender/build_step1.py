@@ -426,7 +426,8 @@ TOWERS = [  # x1, y1, x2, y2 (meters), floors
     (-20, 55, -2, 68, 24), (20, 60, 38, 73, 28), (60, 15, 76, 30, 26),
     (65, -25, 80, -10, 22), (10, -70, 28, -56, 30), (-40, -65, -22, -52, 18),
 ]
-for i, (a, b, c, d, floors) in enumerate(TOWERS):
+SHOW_TOWERS = False   # you asked for sky only, no buildings
+for i, (a, b, c, d, floors) in enumerate(TOWERS if SHOW_TOWERS else []):
     box(f"Tower_{i}", a, b, c, d, GROUND_Z, GROUND_Z + floors * 3.0, M_TOWER, C_OUT, px=False)
 
 # --- room lights: kept soft, and hidden from glass reflections ---

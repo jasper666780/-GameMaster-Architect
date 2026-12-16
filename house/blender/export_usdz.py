@@ -43,6 +43,17 @@ for m in bpy.data.materials:
     b = m.node_tree.nodes.get("Principled BSDF")
     if not b:
         continue
+    # lived-in colour marks and tints only work in Blender: keep the plain picture
+    bc = b.inputs["Base Color"]
+    while bc.links and bc.links[0].from_node.type == "VECT_MATH":
+        src = bc.links[0].from_node.inputs[0]
+        if src.links:
+            m.node_tree.links.new(src.links[0].from_socket, bc)
+        else:
+            m.node_tree.links.remove(bc.links[0])
+            bc.default_value = (*src.default_value[:3], 1.0)
+    for nd in [nd for nd in m.node_tree.nodes if nd.label == "lived_var"]:
+        m.node_tree.nodes.remove(nd)
     # the bump trick only works in Blender; on iPad it would be read as a
     # wrong "normal map", so it is left out (colors and patterns stay)
     for link in list(m.node_tree.links):

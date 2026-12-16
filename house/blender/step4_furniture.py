@@ -140,17 +140,9 @@ parts = [cbox("arm_l", sx1 + arm / 2, (sf + sb) / 2, 0, arm, sb - sf, 0.56, M_SO
          cbox("back", (sx1 + sx2) / 2, sb - 0.11, 0, W_ - 2 * arm, 0.20, 0.52, M_SOFA, bevel=0.05),
          cbox("base", (sx1 + sx2) / 2, (sf + sb) / 2, 0.0, W_ - 2 * arm, sb - sf - 0.05, 0.12,
               M_SOFA, bevel=0.02)]
-n = 7
-inner = W_ - 2 * arm
-for i in range(n):
-    cx = sx1 + arm + inner * (i + 0.5) / n
-    parts.append(cbox(f"seat{i}", cx, (sf + sb - 0.2) / 2 - 0.01, 0.12, inner / n - 0.005,
-                      sb - sf - 0.24, 0.30, M_SOFA, bevel=0.07))
-for i in range(2):
-    cx = sx1 + arm + inner * (i + 0.5) / 2
-    parts.append(cbox(f"cush{i}", cx, sb - 0.32, 0.40, inner / 2 - 0.02, 0.22, 0.42,
-                      M_SOFA, bevel=0.09))
+# (the soft seat and back cushions are made in lived_in.py: squashed, not perfect)
 join("Sofa", parts)
+SOFA = (sx1, sx2, sf, sb, arm)
 
 # round side tables (450) at both ends of the sofa
 for i, (px, py) in enumerate(((417, 714), (1087, 732))):
@@ -320,15 +312,12 @@ def bed(name, rect, head, frame=M_DARK_WALNUT, base_h=0.38, mat_h=0.22, board_h=
          cbox("board", 0, L / 2 - 0.04, 0, W, 0.08, board_h, frame, bevel=0.025),
          cbox("mattress", 0, -0.05, base_h, W - 0.06, L - 0.16, mat_h, M_SHEET, bevel=0.05)]
     top = base_h + mat_h
-    pw = min(0.68, W / 2 - 0.06)
-    for i in (-1, 1) if W > 1.3 else (0,):
-        p.append(cbox(f"pillow{i}", i * (pw / 2 + 0.03), L / 2 - 0.30, top - 0.02, pw, 0.36, 0.16,
-                      M_SHEET, bevel=0.07))
-    if throw:
-        p.append(cbox("throw", 0, -L / 2 + 0.45, top - 0.16, W + 0.04, 0.70, 0.215, M_THROW,
-                      bevel=0.02))
-    p.append(cbox("duvet", 0, -0.15, top - 0.04, W - 0.02, L - 0.75, 0.07, M_SHEET, bevel=0.03))
+    # pillows, duvet and throw are made in lived_in.py (soft, real cloth)
+    BEDS.append(dict(name=name, cx=cx, cy=cy, W=W, L=L, rot=rot, top=top, throw=throw))
     return join(name, p, (cx, cy), rot)
+
+
+BEDS = []
 
 
 bed("Bed_master", (422, 90, 737, 435), "N")                     # 1850 x 2050
@@ -445,8 +434,15 @@ def curtain(name, a, b, fixed, axis, mat, z1=0.02, z2=H - 0.03, amp=0.03, wave=0
         row = []
         for i in range(n + 1):
             s = a + (b - a) * i / n
-            off = amp * math.sin(2 * math.pi * (s - a) / wave)
-            co = (s, fixed + off, z) if axis == "x" else (fixed + off, s, z)
+            d = s - a
+            # folds are not all the same: depth and spacing change along the curtain,
+            # and the bottom hangs a little differently from the top
+            ph = 2 * math.pi * d / wave + 0.9 * math.sin(d * 2.3 + len(name))
+            amp_i = amp * (0.6 + 0.4 * math.sin(d * 3.1 + len(name) * 0.7) ** 2
+                           + (0.25 if zi == 0 else 0.0))
+            off = amp_i * math.sin(ph + (0.35 * math.sin(d * 5.0) if zi == 0 else 0.0))
+            z_ = z + (0.012 * math.sin(d * 7.0 + 1.0) if zi == 0 else 0.0)
+            co = (s, fixed + off, z_) if axis == "x" else (fixed + off, s, z_)
             row.append(bm.verts.new(co))
         rows.append(row)
     for i in range(n):

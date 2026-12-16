@@ -486,6 +486,9 @@ if int(STEP) >= 4:
         exec(compile(fh.read(), "step4_furniture.py", "exec"))
     with open(os.path.join(HERE, "blueprint_details.py")) as fh:
         exec(compile(fh.read(), "blueprint_details.py", "exec"))
+    if os.environ.get("LIVED", "1") == "1":
+        with open(os.path.join(HERE, "lived_in.py")) as fh:
+            exec(compile(fh.read(), "lived_in.py", "exec"))
 
 
 # 4) UV maps: every surface gets its texture at real size
@@ -753,6 +756,8 @@ if int(STEP) >= 4:
         ("kitchen_entry.png", (1500, 1100), (2366, 760), 16),
         ("entry.png", (1940, 1215), (2190, 1014), 16),
         ("hall_lights.png", (1290, 900), (1290, 380), 16),
+        ("bathroom2.png", (1465, 425), (1700, 180), 14),
+        ("bathroom1.png", (1240, 335), (1380, 160), 14),
     ]
 for name, (px, py), (tx, ty), lens in VIEWS:
     if only and name not in only:

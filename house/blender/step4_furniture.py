@@ -15,29 +15,29 @@ C_FURN = collection("Furniture")
 C_LAMP = collection("Lamps")
 
 # ---- materials -------------------------------------------------------------
-def fabric(name, color, sheen=0.5, rough=0.95):
-    m = material(name, color, rough)
-    b = m.node_tree.nodes["Principled BSDF"]
-    b.inputs["Sheen Weight"].default_value = sheen
+def tex_fabric(name, tex, sheen=0.5, rough=0.95, bump=0.4):
+    m = tex_material(name, tex, rough, bump=bump)
+    m.node_tree.nodes["Principled BSDF"].inputs["Sheen Weight"].default_value = sheen
     return m
 
 
-M_SOFA = fabric("Sofa_Green_Boucle", (0.045, 0.062, 0.014), 0.8)
-M_CREAM_FAB = fabric("Chair_Cream_Boucle", (0.70, 0.64, 0.55), 0.6)
-M_SHEET = fabric("Bed_Sheet_White", (0.78, 0.77, 0.74), 0.3)
-M_THROW = fabric("Throw_Yellow", (0.62, 0.45, 0.13), 0.4)
-M_RUG = fabric("Rug_Beige", (0.42, 0.37, 0.30), 0.3, 1.0)
-M_LEATHER = material("Seat_Black_Leather", (0.02, 0.018, 0.016), 0.45)
-M_TAN = material("Tan_Leather", (0.35, 0.17, 0.07), 0.5)
+# every fabric, leather and dark wood uses a texture picture (make_textures.py)
+M_SOFA = tex_fabric("Sofa_Green_Boucle", "boucle_green", 0.8, bump=0.8)
+M_CREAM_FAB = tex_fabric("Chair_Cream_Boucle", "boucle_cream", 0.6, bump=0.8)
+M_SHEET = tex_fabric("Bed_Sheet_Cotton", "cotton", 0.3, bump=0.2)
+M_THROW = tex_fabric("Throw_Yellow_Knit", "throw_yellow", 0.4, bump=0.6)
+M_RUG = tex_fabric("Rug_Wool", "rug_weave", 0.3, 1.0, bump=0.6)
+M_LEATHER = tex_fabric("Seat_Black_Leather", "leather_black", 0.0, 0.45, bump=0.15)
+M_TAN = tex_fabric("Tan_Leather", "leather_tan", 0.0, 0.5, bump=0.15)
 M_WHITE = material("White_Paint", (0.80, 0.79, 0.76), 0.4)
-M_DARK_WALNUT = material("Dark_Walnut", (0.11, 0.055, 0.03), 0.45)
+M_DARK_WALNUT = tex_material("Dark_Walnut", "walnut_dark", 0.45, bump=0.05)
 M_METAL_BLACK = material("Black_Metal", (0.02, 0.02, 0.02), 0.35, metal=0.8)
-M_SHEER = material("Curtain_Sheer", (0.85, 0.84, 0.80), 0.9, alpha=0.45)
-M_LINEN = fabric("Curtain_Linen_Beige", (0.38, 0.30, 0.20), 0.3)
+M_SHEER = tex_fabric("Curtain_Sheer", "linen_sheer", 0.2, 0.9, bump=0.1)
+M_SHEER.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.45
+M_LINEN = tex_fabric("Curtain_Linen_Beige", "linen_beige", 0.3, bump=0.3)
 M_CORK = material("Cork", (0.45, 0.28, 0.12), 0.9)
 M_SCREEN = material("Projector_Screen", (0.85, 0.85, 0.85), 0.7)
-M_PAPER = material("Lamp_Paper", (0.8, 0.74, 0.62), 0.8,
-                   emit=((1.0, 0.78, 0.50), 0.5))
+M_PAPER = tex_material("Lamp_Paper", "rice_paper", 0.8, emit=0.5)
 M_SHADE_GLOW = material("Lamp_Glow", (1.0, 0.9, 0.75), 0.5,
                         emit=((1.0, 0.75, 0.45), 8.0))
 M_COVE = material("Cove_LED", (1.0, 0.85, 0.6), 0.5, emit=((1.0, 0.55, 0.25), 4.0))
@@ -315,7 +315,7 @@ def bed(name, rect, head, frame=M_DARK_WALNUT, base_h=0.38, mat_h=0.22, board_h=
         p.append(cbox(f"pillow{i}", i * (pw / 2 + 0.03), L / 2 - 0.30, top - 0.02, pw, 0.36, 0.16,
                       M_SHEET, bevel=0.07))
     if throw:
-        p.append(cbox("throw", 0, -L / 2 + 0.42, top - 0.16, W + 0.02, 0.62, 0.17, M_THROW,
+        p.append(cbox("throw", 0, -L / 2 + 0.45, top - 0.16, W + 0.04, 0.70, 0.215, M_THROW,
                       bevel=0.02))
     p.append(cbox("duvet", 0, -0.15, top - 0.04, W - 0.02, L - 0.75, 0.07, M_SHEET, bevel=0.03))
     return join(name, p, (cx, cy), rot)

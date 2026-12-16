@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Walk through my new home</title>
+<meta name="claude:search" content="A first-person 3D walk-through of an apartment at real size. Move with an on-screen joystick or the keyboard, drag to look around, and jump between rooms with buttons. You can set your own height so the view is at your eye level. It looks like walking through a home in a video game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#1b1410;--ink:#f6efe4;--pill:rgba(28,20,15,.72);--acc:#c98b4f}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);
+  font:16px/1.4 Figtree,system-ui,-apple-system,sans-serif;-webkit-user-select:none;user-select:none;
+  touch-action:none;-webkit-touch-callout:none}
+canvas{display:block;width:100vw;height:100vh;height:100dvh}
+#bar{position:fixed;top:0;left:0;right:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+  padding:10px 12px;pointer-events:none}
+#bar>*{pointer-events:auto}
+.pill{background:var(--pill);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border-radius:22px;padding:6px 14px;min-height:44px;display:flex;align-items:center;gap:8px}
+h1{font-size:17px;font-weight:600;margin:0}
+label{font-size:15px}
+input{font:inherit;font-size:16px;width:4.2em;padding:6px 8px;border-radius:10px;border:1px solid #6d5a4a;
+  background:#2a2019;color:var(--ink)}
+select{font:inherit;font-size:16px;padding:8px 10px;border-radius:12px;border:1px solid #6d5a4a;
+  background:#2a2019;color:var(--ink);min-height:40px}
+button{font:inherit;font-size:15px;min-height:40px;padding:6px 14px;border-radius:12px;border:0;
+  background:var(--acc);color:#1b1410;font-weight:600;cursor:pointer}
+:focus-visible{outline:3px solid #ffd59e;outline-offset:2px}
+#eye{opacity:.8;font-size:14px}
+#stick{position:fixed;left:28px;bottom:28px;width:150px;height:150px;border-radius:50%;
+  background:rgba(28,20,15,.45);border:2px solid rgba(246,239,228,.35);touch-action:none}
+#knob{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;
+  background:rgba(246,239,228,.85)}
+#hint{position:fixed;right:16px;bottom:24px;max-width:300px;font-size:14px;text-align:right}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);z-index:5;text-align:center}
+#load b{display:block;font-size:30px;line-height:1.1;margin-bottom:10px}
+#prog{width:240px;height:8px;border-radius:4px;background:#3a2c22;margin:14px auto 0;overflow:hidden}
+#prog i{display:block;height:100%;width:0;background:var(--acc)}
+@media(max-width:600px){#hint{display:none}#stick{width:120px;height:120px;left:18px;bottom:18px}}
+</style>
+</head>
+<body>
+<div id="load"><div><b>Walk through my new home</b><span id="lt">Loading the home…</span><div id="prog"><i></i></div></div></div>
+<div id="bar">
+  <div class="pill"><h1>博望园 3-1101</h1></div>
+  <div class="pill"><label for="hcm">My height</label><input id="hcm" type="number" inputmode="numeric" min="90" max="220" value="170"><span>cm</span><span id="eye"></span></div>
+  <div class="pill"><label for="room">Go to</label><select id="room"></select></div>
+</div>
+<div id="stick" aria-label="Walk joystick"><div id="knob"></div></div>
+<div id="hint" class="pill">Left: joystick to walk. Right side: drag to look around.<br>Keyboard: W A S D or arrows, drag the mouse to look.</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
+<script>
+{
+// ---- blueprint pixels (page P-03) -> meters, then Blender -> three.js (y up)
+const S = 0.00592, P = (px, py) => [(px - 65) * S, (1280 - py) * S];
+const toThree = (bx, by, z) => new THREE.Vector3(bx, z, -by);
+
+const ROOMS = [   // name, stand here, look toward (blueprint pixels)
+  ["Entry", [2130, 1180], [2160, 1020]],
+  ["Living room", [1180, 1110], [520, 760]],
+  ["Dining", [1100, 945], [1800, 945]],
+  ["Kitchen", [2150, 880], [2150, 655]],
+  ["Master bedroom", [745, 470], [150, 280]],
+  ["Kids room", [800, 560], [1150, 200]],
+  ["Bedroom 2", [2230, 460], [1785, 250]],
+  ["Bathroom 1 (green)", [1370, 330], [1220, 110]],
+  ["Bathroom 2 (blue)", [1600, 420], [1500, 140]],
+  ["Hall (washer)", [1650, 560], [1437, 560]],
+  ["Balcony", [200, 1000], [200, 300]],
+];
+const LAMPS = [
+  {"x": 5.33, "y": 5.62, "z": 1.98, "w": 30}, {"x": 1.95, "y": 3.49, "z": 1.4, "w": 35},
+  {"x": 11.57, "y": 5.62, "z": 2.28, "w": 30}, {"x": 3.05, "y": 5.8, "z": 2.28, "w": 30},
+  {"x": 4.18, "y": 2.25, "z": 1.78, "w": 45}, {"x": 8.11, "y": 1.98, "z": 1.58, "w": 40},
+  {"x": 10.32, "y": 5.03, "z": 1.38, "w": 8}, {"x": 1.97, "y": 6.92, "z": 1.43, "w": 8},
+  {"x": 8.47, "y": 3.49, "z": 1.17, "w": 6},
+  // soft ceiling fill in rooms with no lamp of their own
+  ...[[1290, 250], [1610, 330], [1290, 500], [1565, 560], [2100, 820], [2200, 1150],
+      [1400, 950], [700, 950], [200, 420], [200, 950]].map(([px, py]) => {
+        const [x, y] = P(px, py); return {x, y, z: 2.2, w: 14};
+      }),
+];
+
+// ---- renderer, scene, camera
+const renderer = new THREE.WebGLRenderer({antialias: true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+renderer.setSize(innerWidth, innerHeight);
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.55;
+renderer.physicallyCorrectLights = true;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xbdd3ea);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+
+const camera = new THREE.PerspectiveCamera(68, innerWidth / innerHeight, 0.05, 200);
+camera.rotation.order = "YXZ";
+
+scene.add(new THREE.HemisphereLight(0xfff1df, 0x8a7258, 0.3));
+// afternoon sun from the south-west, through the windows
+const sun = new THREE.DirectionalLight(0xffe2bd, 2.6);
+const sunDir = new THREE.Vector3(0.83, -0.469, -0.302).normalize();
+const mid = new THREE.Vector3(7, 0, -3.7);
+sun.position.copy(mid).addScaledVector(sunDir, -25);
+sun.target.position.copy(mid);
+sun.castShadow = true;
+Object.assign(sun.shadow.camera, {left: -11, right: 11, top: 11, bottom: -11, near: 1, far: 60});
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.bias = -0.0004;
+sun.shadow.normalBias = 0.02;
+scene.add(sun, sun.target);
+for (const L of LAMPS) {
+  const pl = new THREE.PointLight(0xffc98a, L.w * 0.8, 7, 2);
+  pl.position.copy(toThree(L.x, L.y, L.z));
+  scene.add(pl);
+}
+
+// ---- you: where you stand and look
+let eyeH = 1.59, yaw = 0, pitch = 0;
+const pos = new THREE.Vector3();
+const hcm = document.getElementById("hcm"), eyeTxt = document.getElementById("eye");
+function setHeight(cm) {
+  cm = Math.min(220, Math.max(90, +cm || 170));
+  eyeH = cm / 100 - 0.11;            // eyes are about 11 cm below the top of the head
+  eyeTxt.textContent = "eyes at " + eyeH.toFixed(2) + " m";
+  try { localStorage.setItem("home_height_cm", String(cm)); } catch (e) {}
+}
+let saved = null;
+try { saved = localStorage.getItem("home_height_cm"); } catch (e) {}
+if (saved) hcm.value = saved;
+setHeight(hcm.value);
+hcm.addEventListener("change", () => setHeight(hcm.value));
+hcm.addEventListener("keydown", e => { if (e.key === "Enter") hcm.blur(); });
+
+const roomSel = document.getElementById("room");
+roomSel.innerHTML = ROOMS.map((r, i) => `<option value="${i}">${r[0]}</option>`).join("");
+function goRoom(i) {
+  const [, a, b] = ROOMS[i];
+  const [x, y] = P(...a), [tx, ty] = P(...b);
+  pos.set(x, 0, -y);
+  yaw = Math.atan2(-(tx - x), -(-ty + y));
+  pitch = -0.05;
+}
+roomSel.addEventListener("change", () => { goRoom(+roomSel.value); roomSel.blur(); });
+
+// ---- walls stop you (doors can be walked through)
+const solid = [];
+const ray = new THREE.Raycaster();
+const RADIUS = 0.22;
+function blocked(from, dir, dist) {
+  for (const h of [0.35, 1.0, 1.5]) {
+    ray.set(new THREE.Vector3(from.x, h, from.z), dir);
+    ray.far = dist + RADIUS;
+    if (ray.intersectObjects(solid, false).length) return true;
+  }
+  return false;
+}
+function tryMove(dx, dz) {
+  const d = Math.hypot(dx, dz);
+  if (d < 1e-6) return;
+  const dir = new THREE.Vector3(dx / d, 0, dz / d);
+  if (!blocked(pos, dir, d)) { pos.x += dx; pos.z += dz; return; }
+  // slide along the wall
+  if (Math.abs(dx) > 1e-6 && !blocked(pos, new THREE.Vector3(Math.sign(dx), 0, 0), Math.abs(dx))) pos.x += dx;
+  else if (Math.abs(dz) > 1e-6 && !blocked(pos, new THREE.Vector3(0, 0, Math.sign(dz)), Math.abs(dz))) pos.z += dz;
+}
+
+// ---- load the home
+const bar = document.querySelector("#prog i"), lt = document.getElementById("lt");
+const PASS = /leaf|Sheer|Linen|Floor|floor|Rug|Ceiling|ceiling|Cove|Line_light|Lantern|Pendant|cord|Fan|Lamp_|Sconce/;
+const SEE = /Glass|Sheer|Shower|Lamp|LED|Glow|Paper|Cove/;
+function onModel(g) {
+  g.scene.traverse(o => {
+    if (!o.isMesh) return;
+    let n = o.name, p = o.parent;
+    while (p && p !== g.scene) { n = p.name + "/" + n; p = p.parent; }
+    const mats = Array.isArray(o.material) ? o.material : [o.material];
+    const see = mats.some(m => SEE.test(m.name));
+    o.castShadow = !see;
+    o.receiveShadow = true;
+    for (const m of mats) {
+      m.envMapIntensity = 0.22;
+      if (m.transparent) m.depthWrite = false;
+    }
+    if (!PASS.test(n)) solid.push(o);
+  });
+  scene.add(g.scene);
+  goRoom(0);
+  document.getElementById("load").remove();
+}
+const failed = () => { lt.textContent = "Sorry, the home could not load. Please reload the page."; };
+// the model is stored as text (base64) next to this page
+(async () => {
+  try {
+    const r = await fetch("home-model.txt");
+    const total = +r.headers.get("Content-Length") || 0;
+    const rd = r.body.getReader(), parts = [];
+    let got = 0;
+    for (;;) {
+      const {done, value} = await rd.read();
+      if (done) break;
+      parts.push(value); got += value.length;
+      bar.style.width = (total ? 100 * got / total : Math.min(95, got / 55000)).toFixed(0) + "%";
+      lt.textContent = `Loading the home… ${(got / 1e6).toFixed(1)}` + (total ? ` of ${(total / 1e6).toFixed(1)} MB` : " MB");
+    }
+    lt.textContent = "Building the rooms…";
+    const txt = new TextDecoder().decode(await new Blob(parts).arrayBuffer());
+    const raw = atob(txt.trim()), bin = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; i++) bin[i] = raw.charCodeAt(i);
+    new THREE.GLTFLoader().parse(bin.buffer, "", onModel, failed);
+  } catch (e) { failed(); }
+})();
+
+// ---- controls: joystick (walk), drag (look), keyboard
+const stick = document.getElementById("stick"), knob = document.getElementById("knob");
+let mv = {x: 0, y: 0}, stickId = null, lookId = null, lx = 0, ly = 0;
+function stickAt(t) {
+  const r = stick.getBoundingClientRect(), R = r.width / 2;
+  let x = t.clientX - r.left - R, y = t.clientY - r.top - R;
+  const l = Math.hypot(x, y); if (l > R) { x *= R / l; y *= R / l; }
+  knob.style.transform = `translate(${x}px,${y}px)`;
+  mv = {x: x / R, y: y / R};
+}
+stick.addEventListener("pointerdown", e => { stickId = e.pointerId; stick.setPointerCapture(e.pointerId); stickAt(e); e.preventDefault(); });
+stick.addEventListener("pointermove", e => { if (e.pointerId === stickId) stickAt(e); });
+const endStick = e => { if (e.pointerId === stickId) { stickId = null; mv = {x: 0, y: 0}; knob.style.transform = ""; } };
+stick.addEventListener("pointerup", endStick);
+stick.addEventListener("pointercancel", endStick);
+
+const cv = renderer.domElement;
+cv.addEventListener("pointerdown", e => { lookId = e.pointerId; lx = e.clientX; ly = e.clientY; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener("pointermove", e => {
+  if (e.pointerId !== lookId) return;
+  const k = e.pointerType === "touch" ? 0.0055 : 0.004;
+  yaw -= (e.clientX - lx) * k; pitch -= (e.clientY - ly) * k;
+  pitch = Math.max(-1.3, Math.min(1.3, pitch));
+  lx = e.clientX; ly = e.clientY;
+});
+const endLook = e => { if (e.pointerId === lookId) lookId = null; };
+cv.addEventListener("pointerup", endLook);
+cv.addEventListener("pointercancel", endLook);
+
+const keys = new Set();
+addEventListener("keydown", e => { if (e.target.tagName !== "INPUT") keys.add(e.key.toLowerCase()); });
+addEventListener("keyup", e => keys.delete(e.key.toLowerCase()));
+addEventListener("resize", () => {
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+// ---- every frame
+const clock = new THREE.Clock();
+const SPEED = 1.3;                     // meters per second, a calm walk
+function frame() {
+  const dt = Math.min(clock.getDelta(), 0.05);
+  let f = -mv.y, s = mv.x;
+  if (keys.has("w") || keys.has("arrowup")) f += 1;
+  if (keys.has("s") || keys.has("arrowdown")) f -= 1;
+  if (keys.has("a")) s -= 1;
+  if (keys.has("d")) s += 1;
+  if (keys.has("arrowleft")) yaw += 1.6 * dt;
+  if (keys.has("arrowright")) yaw -= 1.6 * dt;
+  const l = Math.hypot(f, s); if (l > 1) { f /= l; s /= l; }
+  const step = SPEED * dt;
+  const sx = Math.sin(yaw), cz = Math.cos(yaw);
+  tryMove((-sx * f + cz * s) * step, (-cz * f - sx * s) * step);
+  camera.position.set(pos.x, eyeH, pos.z);
+  camera.rotation.set(pitch, yaw, 0);
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+frame();
+}
+</script>
+</body>
+</html>

@@ -3,6 +3,7 @@
 Step 1: walls, rooms, doors, windows and arches.
 Step 2: surfaces (floor, paint, tiles, wood, mosaic, skirting, cornice).
 Step 3: built-in furniture (step3_builtins.py).
+Step 4: furniture, lamps, curtains, ceiling cove (step4_furniture.py).
 
 All sizes come from blueprint page P-03 (wall plan). Positions are measured
 on a 400 dpi render of that page, then scaled to real size (1 Blender unit =
@@ -439,6 +440,13 @@ if int(STEP) >= 3:
     with open(os.path.join(HERE, "step3_builtins.py")) as fh:
         exec(compile(fh.read(), "step3_builtins.py", "exec"))
 
+# =========================================================================
+# STEP 4: FURNITURE, LAMPS, CURTAINS, CEILING COVE
+# =========================================================================
+if int(STEP) >= 4:
+    with open(os.path.join(HERE, "step4_furniture.py")) as fh:
+        exec(compile(fh.read(), "step4_furniture.py", "exec"))
+
 
 # 4) UV maps: every surface gets its texture at real size
 def uv_by_size(o):
@@ -613,6 +621,9 @@ for i, (px, py) in enumerate(ROOM_LIGHTS):
     L.data.shadow_soft_size = 0.3
     L.visible_glossy = False
     room_lights.append(L)
+if int(STEP) >= 4:          # lamps now give most of the light; these are soft fill
+    for L in room_lights:
+        L.data.energy = 12
 
 # =========================================================================
 # CAMERAS + RENDER
@@ -656,7 +667,7 @@ for c in ceilings:
 for L in room_lights:
     L.hide_render = True
 sun.rotation_euler = (math.radians(8), 0, math.radians(-30))
-if (not only and int(STEP) < 3) or (only and "top_view.png" in only):
+if (not only and int(STEP) != 3) or (only and "top_view.png" in only):
     render(f"step{STEP}_top_view.png", (2000, 1100))
 
 # --- inside views (ceiling on, labels off) ---
@@ -689,6 +700,18 @@ if int(STEP) >= 3:
         ("laundry.png", (1690, 560), (1437, 560), 14),
         ("bathroom2_vanity.png", (1460, 420), (1762, 330), 14),
         ("entry_cabinet.png", (1900, 1160), (2300, 1110), 16),
+    ]
+if int(STEP) >= 4:
+    VIEWS = [
+        ("living_sofa.png", (780, 1160), (780, 700), 16),
+        ("living_to_balcony.png", (1750, 1000), (300, 950), 16),
+        ("dining.png", (1000, 945), (1800, 945), 18),
+        ("living_bookcase.png", (800, 850), (800, 1238), 16),
+        ("master_bedroom.png", (745, 470), (150, 280), 16),
+        ("kids_room.png", (800, 560), (1150, 200), 16),
+        ("bedroom2.png", (2230, 460), (1785, 250), 16),
+        ("kitchen_entry.png", (1500, 1100), (2366, 760), 16),
+        ("entry.png", (2290, 1215), (2140, 1014), 18),
     ]
 for name, (px, py), (tx, ty), lens in VIEWS:
     if only and name not in only:

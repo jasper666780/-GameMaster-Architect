@@ -1,0 +1,473 @@
+"""Step 4: loose furniture, lamps, curtains, ceiling cove light.
+
+Places come from blueprint page P-05 (furniture plan), moved onto the P-03
+pixel grid (P-03 = P-05 - (3, 7)). Looks come from the designer's renders.
+These are simple copies, not the exact products.
+Run from build_home.py (uses its helpers and the ones in step3_builtins.py).
+"""
+# flake8: noqa
+import math
+
+import bmesh
+from mathutils import Vector
+
+C_FURN = collection("Furniture")
+C_LAMP = collection("Lamps")
+
+# ---- materials -------------------------------------------------------------
+def fabric(name, color, sheen=0.5, rough=0.95):
+    m = material(name, color, rough)
+    b = m.node_tree.nodes["Principled BSDF"]
+    b.inputs["Sheen Weight"].default_value = sheen
+    return m
+
+
+M_SOFA = fabric("Sofa_Green_Boucle", (0.045, 0.062, 0.014), 0.8)
+M_CREAM_FAB = fabric("Chair_Cream_Boucle", (0.70, 0.64, 0.55), 0.6)
+M_SHEET = fabric("Bed_Sheet_White", (0.78, 0.77, 0.74), 0.3)
+M_THROW = fabric("Throw_Yellow", (0.62, 0.45, 0.13), 0.4)
+M_RUG = fabric("Rug_Beige", (0.42, 0.37, 0.30), 0.3, 1.0)
+M_LEATHER = material("Seat_Black_Leather", (0.02, 0.018, 0.016), 0.45)
+M_TAN = material("Tan_Leather", (0.35, 0.17, 0.07), 0.5)
+M_WHITE = material("White_Paint", (0.80, 0.79, 0.76), 0.4)
+M_DARK_WALNUT = material("Dark_Walnut", (0.11, 0.055, 0.03), 0.45)
+M_METAL_BLACK = material("Black_Metal", (0.02, 0.02, 0.02), 0.35, metal=0.8)
+M_SHEER = material("Curtain_Sheer", (0.85, 0.84, 0.80), 0.9, alpha=0.45)
+M_LINEN = fabric("Curtain_Linen_Beige", (0.38, 0.30, 0.20), 0.3)
+M_CORK = material("Cork", (0.45, 0.28, 0.12), 0.9)
+M_SCREEN = material("Projector_Screen", (0.85, 0.85, 0.85), 0.7)
+M_PAPER = material("Lamp_Paper", (0.8, 0.74, 0.62), 0.8,
+                   emit=((1.0, 0.78, 0.50), 0.5))
+M_SHADE_GLOW = material("Lamp_Glow", (1.0, 0.9, 0.75), 0.5,
+                        emit=((1.0, 0.75, 0.45), 8.0))
+M_COVE = material("Cove_LED", (1.0, 0.85, 0.6), 0.5, emit=((1.0, 0.55, 0.25), 4.0))
+M_LINE_LED = material("Line_LED", (1.0, 0.95, 0.9), 0.5, emit=((1.0, 0.88, 0.72), 12.0))
+M_RED = material("Lamp_Red_Glass", (0.45, 0.04, 0.02), 0.15)
+
+
+# ---- small helpers -----------------------------------------------------------
+def own(o, coll):
+    for c in o.users_collection:
+        c.objects.unlink(o)
+    coll.objects.link(o)
+    return o
+
+
+def P(px, py):
+    return X(px), Y(py)
+
+
+def cbox(name, cx, cy, z1, sx, sy, sz, mat, coll=C_FURN, bevel=0.0):
+    """Box by center (meters), size and bottom height."""
+    o = mbox(name, cx - sx / 2, cy - sy / 2, cx + sx / 2, cy + sy / 2, z1, z1 + sz, mat, coll)
+    if bevel:
+        rounded(o, bevel, 3)
+    return o
+
+
+def ccyl(name, cx, cy, z1, r, h, mat, coll=C_FURN, verts=40, r2=None):
+    if r2 is None:
+        bpy.ops.mesh.primitive_cylinder_add(vertices=verts, radius=r, depth=h,
+                                            location=(cx, cy, z1 + h / 2))
+    else:
+        bpy.ops.mesh.primitive_cone_add(vertices=verts, radius1=r, radius2=r2, depth=h,
+                                        location=(cx, cy, z1 + h / 2))
+    o = bpy.context.active_object
+    o.name = name
+    o.data.materials.append(mat)
+    return own(o, coll)
+
+
+def sphere(name, c, r, mat, coll=C_FURN, scale=(1, 1, 1)):
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16, radius=r, location=c)
+    o = bpy.context.active_object
+    o.name = name
+    o.scale = scale
+    bpy.ops.object.transform_apply(scale=True)
+    o.data.materials.append(mat)
+    bpy.ops.object.shade_smooth()
+    return own(o, coll)
+
+
+def join(name, objs, loc=(0, 0, 0), rot_z=0.0):
+    """Join parts built around (0,0) into one object, then move/turn it."""
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in objs:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = objs[0]
+    # bake every part's position into its mesh first, so joining moves nothing
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    bpy.ops.object.join()
+    o = bpy.context.active_object
+    o.name = name
+    o.rotation_euler.z = rot_z
+    o.location = (loc[0], loc[1], 0)
+    bpy.ops.object.transform_apply(location=False, rotation=True)
+    return o
+
+
+def point_light(name, loc, watts, size=0.05, color=(1.0, 0.78, 0.5)):
+    bpy.ops.object.light_add(type="POINT", location=loc)
+    L = bpy.context.active_object
+    L.name = name
+    L.data.energy = watts
+    L.data.color = color
+    L.data.shadow_soft_size = size
+    L.visible_glossy = False
+    return own(L, C_LAMP)
+
+
+def no_shadow(*objs):
+    for o in objs:
+        o.visible_shadow = False
+
+
+def face_to(px, py, tx, ty):
+    """Turn angle so local +Y points from (px,py) toward (tx,ty) (pixels)."""
+    dx, dy = X(tx) - X(px), Y(ty) - Y(py)
+    return math.atan2(dy, dx) - math.pi / 2
+
+
+# =============================================================================
+# LIVING ROOM
+# =============================================================================
+# sofa 2800 x 950, back against the bedroom wall (P-05)
+sx1, sx2, sf, sb = X(534), X(1009), Y(815), Y(655)
+W_ = sx2 - sx1
+arm = 0.20
+parts = [cbox("arm_l", sx1 + arm / 2, (sf + sb) / 2, 0, arm, sb - sf, 0.56, M_SOFA, bevel=0.07),
+         cbox("arm_r", sx2 - arm / 2, (sf + sb) / 2, 0, arm, sb - sf, 0.56, M_SOFA, bevel=0.07),
+         cbox("back", (sx1 + sx2) / 2, sb - 0.11, 0, W_ - 2 * arm, 0.20, 0.52, M_SOFA, bevel=0.05),
+         cbox("base", (sx1 + sx2) / 2, (sf + sb) / 2, 0.0, W_ - 2 * arm, sb - sf - 0.05, 0.12,
+              M_SOFA, bevel=0.02)]
+n = 7
+inner = W_ - 2 * arm
+for i in range(n):
+    cx = sx1 + arm + inner * (i + 0.5) / n
+    parts.append(cbox(f"seat{i}", cx, (sf + sb - 0.2) / 2 - 0.01, 0.12, inner / n - 0.005,
+                      sb - sf - 0.24, 0.30, M_SOFA, bevel=0.07))
+for i in range(2):
+    cx = sx1 + arm + inner * (i + 0.5) / 2
+    parts.append(cbox(f"cush{i}", cx, sb - 0.32, 0.40, inner / 2 - 0.02, 0.22, 0.42,
+                      M_SOFA, bevel=0.09))
+join("Sofa", parts)
+
+# round side tables (450) at both ends of the sofa
+for i, (px, py) in enumerate(((417, 714), (1087, 732))):
+    cx, cy = P(px, py)
+    t = [ccyl("top", cx, cy, 0.52, 0.225, 0.03, M_WOOD_DOOR),
+         ccyl("leg", cx, cy, 0.03, 0.07 if i else 0.05, 0.49, M_WOOD_DOOR),
+         ccyl("foot", cx, cy, 0.0, 0.17, 0.03, M_WOOD_DOOR)]
+    join(f"Side_table_{i}", t)
+
+
+def lounge_chair(name, px, py, tx, ty, body, cushion=None):
+    p = [cbox("seat", 0, 0.02, 0, 0.62, 0.66, 0.42, body, bevel=0.12),
+         cbox("back", 0, -0.30, 0, 0.82, 0.22, 0.74, body, bevel=0.10),
+         cbox("arm_l", -0.34, 0.0, 0, 0.16, 0.78, 0.60, body, bevel=0.07),
+         cbox("arm_r", 0.34, 0.0, 0, 0.16, 0.78, 0.60, body, bevel=0.07)]
+    if cushion:
+        p.append(cbox("pillow", 0, -0.14, 0.42, 0.46, 0.12, 0.30, cushion, bevel=0.05))
+    return join(name, p, P(px, py), face_to(px, py, tx, ty))
+
+
+lounge_chair("Lounge_chair", 437, 918, 780, 980, M_CREAM_FAB, M_SOFA)
+lounge_chair("Balcony_chair", 214, 273, 330, 420, M_TAN)
+
+# floor lamp between the chair and the sofa (render b2-11)
+fx, fy = P(395, 690)
+fl = [ccyl("base", fx, fy, 0, 0.14, 0.03, M_DARK_WALNUT),
+      ccyl("stem", fx, fy, 0.03, 0.09, 1.20, M_DARK_WALNUT, r2=0.02)]
+join("Floor_lamp", fl)
+shade = ccyl("Floor_lamp_shade", fx, fy, 1.25, 0.21, 0.32, M_PAPER, C_LAMP, verts=48)
+no_shadow(shade)
+point_light("Floor_lamp_light", (fx, fy, 1.40), 35, 0.1)
+
+# rug in front of the sofa
+mbox("Rug", X(505), Y(1150), X(1045), Y(830), 0.001, 0.013, M_RUG, C_FURN)
+
+# paper lantern over the living room
+lx, ly = P(771, 900)
+lan = sphere("Lantern", (lx, ly, 1.78), 0.27, M_PAPER, C_LAMP, scale=(1, 1, 0.92))
+no_shadow(lan)
+ccyl("Lantern_cord", lx, ly, 2.0, 0.004, H - 2.0, M_METAL_BLACK, C_LAMP)
+point_light("Lantern_light", (lx, ly, 1.78), 45, 0.15)
+
+# tall column air conditioner beside the bookcase (render b3-01)
+ax, ay = P(418, 1193)
+acp = [ccyl("ac", ax, ay, 0, 0.19, 1.75, M_LAQ, verts=48),
+       cbox("grill", ax, ay + 0.17, 0.55, 0.16, 0.06, 0.95, M_STEEL)]
+join("Column_AC", acp)
+
+# projector screen box under the cove, in front of the bookcase
+mbox("Screen_box", X(560), Y(1160), X(1040), Y(1150), H - 0.19, H - 0.10, M_WHITE, C_FURN)
+mbox("Screen", X(570), Y(1156), X(1030), Y(1155), H - 0.48, H - 0.19, M_SCREEN, C_FURN)
+mbox("Screen_bar", X(568), Y(1157), X(1032), Y(1154), H - 0.50, H - 0.48, M_METAL_BLACK, C_FURN)
+
+# =============================================================================
+# CEILING COVE (lowered edge with warm LED, living + dining)
+# =============================================================================
+cove = []
+OX1, OY1, OX2, OY2 = 365, 655, 1718, 1168
+B = 71                        # band width in pixels (~0.42 m)
+bands = [(OX1, OY1, OX2, OY1 + B), (OX1, OY2 - B, OX2, OY2),
+         (OX1, OY1 + B, OX1 + B, OY2 - B), (OX2 - B, OY1 + B, OX2, OY2 - B)]
+for i, r in enumerate(bands):
+    cove.append(box(f"Cove_{i}", *r, H - 0.10, H - 0.001, M_CEIL, C_FLOOR))
+IX1, IY1, IX2, IY2 = X(OX1 + B), Y(OY2 - B), X(OX2 - B), Y(OY1 + B)
+e, z1, z2 = 0.008, H - 0.03, H - 0.012
+cove += [mbox("Cove_led_n", IX1, IY2 - e, IX2, IY2, z1, z2, M_COVE, C_LAMP),
+         mbox("Cove_led_s", IX1, IY1, IX2, IY1 + e, z1, z2, M_COVE, C_LAMP),
+         mbox("Cove_led_w", IX1, IY1, IX1 + e, IY2, z1, z2, M_COVE, C_LAMP),
+         mbox("Cove_led_e", IX2 - e, IY1, IX2, IY2, z1, z2, M_COVE, C_LAMP)]
+# thin line lights in the hall ceiling (renders b2-05, b2-09)
+cove.append(mbox("Line_light_entry", X(1860), Y(1135), X(2200), Y(1130), H - 0.006, H - 0.001,
+                 M_LINE_LED, C_LAMP))
+cove.append(mbox("Line_light_hall", X(1450), Y(563), X(1685), Y(558), H - 0.006, H - 0.001,
+                 M_LINE_LED, C_LAMP))
+ceilings += cove
+
+# =============================================================================
+# DINING
+# =============================================================================
+tx1, tx2, ty1, ty2 = X(1332), X(1537), Y(1013), Y(878)
+tbl = [mbox("top", tx1, ty1, tx2, ty2, 0.72, 0.75, M_WOOD_DOOR, C_FURN)]
+for i, (lx_, ly_) in enumerate(((tx1 + 0.08, ty1 + 0.08), (tx2 - 0.08, ty1 + 0.08),
+                                (tx1 + 0.08, ty2 - 0.08), (tx2 - 0.08, ty2 - 0.08))):
+    tbl.append(ccyl(f"leg{i}", lx_, ly_, 0, 0.022, 0.72, M_WOOD_DOOR, verts=16, r2=0.03))
+tbl.append(mbox("apron", tx1 + 0.08, ty1 + 0.08, tx2 - 0.08, ty2 - 0.08, 0.64, 0.72,
+                M_WOOD_DOOR, C_FURN))
+join("Dining_table", tbl)
+
+
+def chair(name, px, py, facing_deg):
+    p = []
+    for i, (cx, cy) in enumerate(((-0.19, 0.17), (0.19, 0.17), (-0.19, -0.18), (0.19, -0.18))):
+        h = 0.80 if cy < 0 else 0.44
+        p.append(cbox(f"leg{i}", cx, cy, 0, 0.032, 0.032, h, M_WOOD_DOOR))
+    p.append(cbox("frame", 0, 0, 0.40, 0.42, 0.40, 0.04, M_WOOD_DOOR))
+    p.append(cbox("seat", 0, 0.01, 0.44, 0.42, 0.40, 0.04, M_LEATHER, bevel=0.012))
+    p.append(cbox("backrest", 0, -0.20, 0.56, 0.42, 0.022, 0.22, M_WOOD_DOOR, bevel=0.006))
+    return join(name, p, P(px, py), math.radians(facing_deg))
+
+
+chair("Chair_0", 1382, 843, 180)
+chair("Chair_1", 1485, 843, 180)
+chair("Chair_2", 1382, 1050, 0)
+chair("Chair_3", 1485, 1050, 0)
+
+# layered pendant over the table (render b2-09)
+px_, py_ = P(1435, 946)
+pend = [ccyl("Pendant_top", px_, py_, 1.73, 0.12, 0.07, M_WHITE, C_LAMP, r2=0.06),
+        ccyl("Pendant_mid", px_, py_, 1.64, 0.20, 0.06, M_SHADE_GLOW, C_LAMP, r2=0.11),
+        ccyl("Pendant_low", px_, py_, 1.56, 0.29, 0.05, M_WHITE, C_LAMP, r2=0.18)]
+no_shadow(*pend)
+ccyl("Pendant_cord", px_, py_, 1.80, 0.003, H - 1.80, M_METAL_BLACK, C_LAMP)
+point_light("Pendant_light", (px_, py_, 1.58), 40, 0.08)
+
+# walnut sideboard between the arches (P-05: 1000 x 350)
+cabinet("Sideboard", (1350, 655, 1519, 713), "S", 0, 1.0, 1,
+        [(0.25, "drawer"), (0.50, "drawer"), (0.75, "drawer"), (1.0, "drawer")],
+        body=M_WOOD_DOOR, front=M_WOOD_DOOR, grooves=True)
+own(bpy.data.objects["Sideboard"], C_FURN)
+lx_, ly_ = P(1495, 690)
+ccyl("Table_lamp_base", lx_, ly_, 1.0, 0.05, 0.10, M_RED, C_LAMP)
+tl = ccyl("Table_lamp_shade", lx_, ly_, 1.10, 0.07, 0.14, M_PAPER, C_LAMP, r2=0.06)
+no_shadow(tl)
+point_light("Table_lamp_light", (lx_, ly_, 1.17), 6, 0.03)
+
+# two bar stools at the breakfast bar
+for i, py in enumerate((900, 990)):
+    cx, cy = P(1690, py)
+    st = [ccyl("seat", cx, cy, 0.64, 0.17, 0.04, M_WOOD_DOOR)]
+    for k in range(4):
+        a = math.pi / 4 + k * math.pi / 2
+        st.append(ccyl(f"leg{k}", cx + 0.12 * math.cos(a), cy + 0.12 * math.sin(a), 0,
+                       0.009, 0.64, M_METAL_BLACK, verts=12))
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.14, minor_radius=0.006,
+                                     location=(cx, cy, 0.25))
+    ring = bpy.context.active_object
+    ring.data.materials.append(M_METAL_BLACK)
+    st.append(own(ring, C_FURN))
+    join(f"Bar_stool_{i}", st)
+
+# =============================================================================
+# BEDS
+# =============================================================================
+def bed(name, rect, head, frame=M_DARK_WALNUT, base_h=0.38, mat_h=0.22, board_h=1.05,
+        throw=True):
+    """Bed in pixel rect; head = side of the headboard ('N', 'E', 'W')."""
+    x1, y1, x2, y2 = X(rect[0]), Y(rect[3]), X(rect[2]), Y(rect[1])
+    cx, cy = (x1 + x2) / 2, (y1 + y2) / 2
+    if head == "N":
+        W, L, rot = x2 - x1, y2 - y1, 0.0
+    elif head == "E":
+        W, L, rot = y2 - y1, x2 - x1, -math.pi / 2
+    else:
+        W, L, rot = y2 - y1, x2 - x1, math.pi / 2
+    # built facing +Y = head
+    p = [cbox("base", 0, -0.04, 0, W, L - 0.08, base_h, frame, bevel=0.01),
+         cbox("board", 0, L / 2 - 0.04, 0, W, 0.08, board_h, frame, bevel=0.025),
+         cbox("mattress", 0, -0.05, base_h, W - 0.06, L - 0.16, mat_h, M_SHEET, bevel=0.05)]
+    top = base_h + mat_h
+    pw = min(0.68, W / 2 - 0.06)
+    for i in (-1, 1) if W > 1.3 else (0,):
+        p.append(cbox(f"pillow{i}", i * (pw / 2 + 0.03), L / 2 - 0.30, top - 0.02, pw, 0.36, 0.16,
+                      M_SHEET, bevel=0.07))
+    if throw:
+        p.append(cbox("throw", 0, -L / 2 + 0.42, top - 0.16, W + 0.02, 0.62, 0.17, M_THROW,
+                      bevel=0.02))
+    p.append(cbox("duvet", 0, -0.15, top - 0.04, W - 0.02, L - 0.75, 0.07, M_SHEET, bevel=0.03))
+    return join(name, p, (cx, cy), rot)
+
+
+bed("Bed_master", (422, 90, 737, 435), "N")                     # 1850 x 2050
+bed("Bed_kids", (809, 90, 1147, 275), "E", frame=M_WOOD_DOOR,   # 2000 x 1100
+    base_h=0.30, mat_h=0.20, board_h=0.75, throw=False)
+bed("Bed_2", (1784, 123, 2147, 393), "W", frame=M_WOOD_DOOR)    # 2150 x 1600
+
+# bedroom 2: night table and low white dresser with walnut top
+cabinet("Night_table", (1784, 398, 1870, 466), "N", 0, 0.50, 1, [(0.5, "drawer")],
+        body=M_WOOD_DOOR, front=M_WOOD_DOOR, grooves=True)
+cabinet("Dresser_bed2", (1969, 578, 2122, 635), "N", 0, 0.72, 2,
+        [(0.36, "drawer"), (0.72, "drawer")], grooves=True)
+counter("Dresser_bed2_top", (1969, 578, 2122, 635), 0.72, "N", thick=0.03, mat=M_WOOD_DOOR)
+
+# kids room: desk, chair, walnut chest of drawers, shelves and pegboard
+dx1, dx2, dy1, dy2 = X(1047), X(1146), Y(453), Y(283)
+desk = [mbox("top", dx1, dy1, dx2, dy2, 0.72, 0.75, M_WOOD_DOOR, C_FURN)]
+for i, (lx_, ly_) in enumerate(((dx1 + 0.04, dy1 + 0.04), (dx1 + 0.04, dy2 - 0.04),
+                                (dx2 - 0.04, dy1 + 0.04), (dx2 - 0.04, dy2 - 0.04))):
+    desk.append(cbox(f"leg{i}", lx_, ly_, 0, 0.04, 0.04, 0.72, M_WHITE))
+join("Kids_desk", desk)
+cx, cy = P(1000, 368)
+kc = [ccyl("foot", cx, cy, 0.03, 0.28, 0.03, M_WHITE, verts=5),
+      ccyl("pole", cx, cy, 0.06, 0.03, 0.36, M_WHITE),
+      cbox("seat", cx, cy, 0.42, 0.44, 0.44, 0.07, M_SOFA, bevel=0.03),
+      cbox("back", cx - 0.22, cy, 0.55, 0.05, 0.42, 0.38, M_WHITE, bevel=0.02)]
+join("Kids_chair", kc)
+cabinet("Kids_chest", (787, 570, 955, 635), "N", 0, 1.05, 1,
+        [(0.21, "drawer"), (0.42, "drawer"), (0.63, "drawer"), (0.84, "drawer"),
+         (1.05, "drawer")], body=M_WOOD_DOOR, front=M_WOOD_DOOR, grooves=True)
+for i, z in enumerate((1.30, 1.62)):
+    mbox(f"Kids_shelf{i}", X(1105), Y(450), X(1147), Y(290), z, z + 0.025, M_WOOD_DOOR, C_FURN)
+mbox("Pegboard", X(1144), Y(440), X(1147), Y(300), 0.88, 1.22, M_WHITE, C_FURN)
+
+# =============================================================================
+# LAMPS IN BEDROOMS + AIR CONDITIONERS + CEILING FAN
+# =============================================================================
+def ceiling_lamp(name, px, py, r=0.28):
+    cx, cy = P(px, py)
+    ring = ccyl(name + "_ring", cx, cy, H - 0.07, r, 0.07, M_WOOD_DOOR, C_LAMP, verts=48)
+    glow = ccyl(name + "_glow", cx, cy, H - 0.075, r - 0.06, 0.01, M_SHADE_GLOW, C_LAMP, verts=48)
+    no_shadow(ring, glow)
+    point_light(name + "_light", (cx, cy, H - 0.20), 30, 0.2)
+
+
+ceiling_lamp("Lamp_master", 580, 300)
+ceiling_lamp("Lamp_bed2", 2020, 330)
+
+
+def sconce(name, x, y, z, nx, ny):
+    """Wall lamp; (nx, ny) points away from the wall."""
+    plate = cbox(name + "_plate", x, y, z + 0.08, 0.06 if nx == 0 else 0.02,
+                 0.06 if ny == 0 else 0.02, 0.10, M_WOOD_DOOR, C_LAMP)
+    arm_ = cbox(name + "_arm", x + nx * 0.07, y + ny * 0.07, z + 0.12, 0.015 + abs(nx) * 0.12,
+                0.015 + abs(ny) * 0.12, 0.015, M_BRASS, C_LAMP)
+    glob = sphere(name + "_glass", (x + nx * 0.14, y + ny * 0.14, z), 0.07, M_SHADE_GLOW, C_LAMP,
+                  scale=(1, 1, 0.75))
+    no_shadow(plate, arm_, glob)
+    point_light(name + "_light", (x + nx * 0.14, y + ny * 0.14, z - 0.02), 8, 0.05)
+
+
+sconce("Sconce_master", X(398), Y(88), 1.45, 0, -1)
+sconce("Sconce_bed2", X(1785), Y(430), 1.40, 1, 0)
+
+
+def wall_ac(name, x1, y1, x2, y2, z1):
+    o = mbox(name, x1, y1, x2, y2, z1, z1 + 0.30, M_LAQ, C_FURN)
+    rounded(o, 0.05)
+
+
+wall_ac("AC_master", X(372), Y(125), X(562), Y(89), 2.02)
+wall_ac("AC_bed2", X(1786), Y(283), X(1822), Y(133), 2.05)
+
+# kids room: ceiling fan with a light (render b2-01)
+fx, fy = P(965, 330)
+fan = [ccyl("rod", fx, fy, H - 0.30, 0.012, 0.30, M_DARK_WALNUT),
+       ccyl("hub", fx, fy, H - 0.40, 0.11, 0.12, M_DARK_WALNUT)]
+for k in range(5):
+    a = k * 2 * math.pi / 5
+    b = cbox(f"blade{k}", 0, 0, 0, 0.12, 0.55, 0.012, M_WOOD_DOOR)
+    b.location = (0, 0.37, 0)
+    bpy.ops.object.select_all(action="DESELECT")
+    b.select_set(True)
+    bpy.context.view_layer.objects.active = b
+    bpy.ops.object.transform_apply(location=True)
+    b.rotation_euler.z = a
+    b.location = (fx, fy, H - 0.33)
+    bpy.ops.object.transform_apply(location=True, rotation=True)
+    fan.append(b)
+fan_o = join("Ceiling_fan", fan)
+own(fan_o, C_LAMP)
+dome = sphere("Fan_light", (fx, fy, H - 0.42), 0.11, M_SHADE_GLOW, C_LAMP, scale=(1, 1, 0.6))
+no_shadow(fan_o, dome)
+point_light("Fan_light_point", (fx, fy, H - 0.50), 30, 0.1)
+
+# entry: small bench under the walnut shelf
+bx, by = P(2138, 1049)
+bn = [cbox("seat", bx, by, 0.42, 0.45, 0.25, 0.03, M_WOOD_DOOR, bevel=0.005)]
+for i, (dx, dy) in enumerate(((-0.19, -0.09), (0.19, -0.09), (-0.19, 0.09), (0.19, 0.09))):
+    bn.append(cbox(f"leg{i}", bx + dx, by + dy, 0, 0.03, 0.03, 0.42, M_WHITE))
+join("Entry_bench", bn)
+
+# =============================================================================
+# CURTAINS (sheer white, with beige linen in the bedrooms)
+# =============================================================================
+def curtain(name, a, b, fixed, axis, mat, z1=0.02, z2=H - 0.03, amp=0.03, wave=0.16):
+    """Wavy curtain from a to b (meters) along axis, at `fixed` on the other axis."""
+    bm = bmesh.new()
+    n = max(8, int(abs(b - a) / wave * 8))
+    rows = []
+    for zi, z in enumerate((z1, z2)):
+        row = []
+        for i in range(n + 1):
+            s = a + (b - a) * i / n
+            off = amp * math.sin(2 * math.pi * (s - a) / wave)
+            co = (s, fixed + off, z) if axis == "x" else (fixed + off, s, z)
+            row.append(bm.verts.new(co))
+        rows.append(row)
+    for i in range(n):
+        bm.faces.new((rows[0][i], rows[0][i + 1], rows[1][i + 1], rows[1][i]))
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new(name, me)
+    o.data.materials.append(mat)
+    C_FURN.objects.link(o)
+    for p in o.data.polygons:
+        p.use_smooth = True
+    mod = o.modifiers.new("thick", "SOLIDIFY")
+    mod.thickness = 0.004
+    return o
+
+
+# living room + balcony window (west), master bedroom part, balcony north
+curtain("Sheer_living", Y(1232), Y(662), X(112), "y", M_SHEER)
+curtain("Sheer_master", Y(628), Y(168), X(112), "y", M_SHEER)
+curtain("Linen_master", Y(628), Y(560), X(122), "y", M_LINEN, amp=0.05, wave=0.2)
+curtain("Sheer_balcony_n", X(108), X(316), Y(168), "x", M_SHEER)
+# bedroom 2 window (north)
+curtain("Sheer_bed2", X(1878), X(2128), Y(97), "x", M_SHEER)
+curtain("Linen_bed2_l", X(1860), X(1905), Y(105), "x", M_LINEN, amp=0.05, wave=0.2)
+curtain("Linen_bed2_r", X(2100), X(2150), Y(105), "x", M_LINEN, amp=0.05, wave=0.2)
+
+
+# smooth shading on soft, round things (keeps sharp box edges sharp)
+bpy.ops.object.select_all(action="DESELECT")
+for o in list(C_FURN.objects) + list(C_LAMP.objects):
+    if o.type == "MESH":
+        o.select_set(True)
+        bpy.context.view_layer.objects.active = o
+bpy.ops.object.shade_smooth_by_angle(angle=math.radians(35))
+bpy.ops.object.select_all(action="DESELECT")

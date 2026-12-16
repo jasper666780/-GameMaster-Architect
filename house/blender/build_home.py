@@ -310,6 +310,7 @@ wall_run("Bath1_S", 1172, 342, 1412, 362, axis="x", openings=[
 box("Bath_mid_wall", 1412, 150, 1435, 636, 0, H)
 box("Pipe_box_1", 1355, 88, 1405, 205, 0, H)
 box("Pipe_box_2", 1435, 148, 1505, 268, 0, H)
+box("Bath_gap_fill", 1405, 88, 1435, 150, 0, H)   # closes the gap between the baths
 # --- guest bathroom ---
 wall_run("Bath2_S", 1435, 448, 1785, 466, axis="x", openings=[
     (1542, 1670, 0, DOOR_H, "door_glass"),
@@ -357,8 +358,25 @@ def bath_of(p):
     return None
 
 
-# 1) wall faces that face into a bathroom get that bathroom's tiles
+# 1) wall faces that face into a bathroom get that bathroom's tiles.
+#    First cut long walls where each bathroom starts and ends.
+def split_at_baths(o):
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    loc = o.matrix_world.translation
+    for r, _ in BATHS:
+        x1, y1, x2, y2 = r
+        for co, no in (((X(x1), 0, 0), (1, 0, 0)), ((X(x2), 0, 0), (1, 0, 0)),
+                       ((0, Y(y1), 0), (0, 1, 0)), ((0, Y(y2), 0), (0, 1, 0))):
+            geom = bm.verts[:] + bm.edges[:] + bm.faces[:]
+            bmesh.ops.bisect_plane(bm, geom=geom, plane_co=Vector(co) - loc,
+                                   plane_no=Vector(no), dist=0.0005)
+    bm.to_mesh(o.data)
+    bm.free()
+
+
 for o in list(C_WALL.objects):
+    split_at_baths(o)
     mats = {}
     for f in o.data.polygons:
         n = o.matrix_world.to_3x3() @ f.normal

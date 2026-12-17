@@ -572,7 +572,7 @@ if hasattr(sky, "sun_elevation"):
 if hasattr(sky, "altitude"):
     sky.altitude = 30.0
 world.node_tree.links.new(sky.outputs["Color"], bg.inputs["Color"])
-bg.inputs["Strength"].default_value = 0.35
+bg.inputs["Strength"].default_value = float(os.environ.get("SKY", 0.55))   # more soft daylight
 
 # --- sun: low afternoon sun from the south-west ---
 bpy.ops.object.light_add(type="SUN", rotation=(math.radians(62), 0, math.radians(-70)))
@@ -664,9 +664,21 @@ for i, (px, py) in enumerate(ROOM_LIGHTS):
     L.data.shadow_soft_size = 0.3
     L.visible_glossy = False
     room_lights.append(L)
-if int(STEP) >= 4:          # lamps now give most of the light; these are soft fill
+if int(STEP) >= 4:
+    # soft, even fill: wide square panels just under each ceiling, shining down,
+    # unseen by the camera. Works like light bouncing around a bright room, so
+    # furniture is lit from all sides instead of in spots.
+    FILL = float(os.environ.get("FILL", 30))
     for L in room_lights:
-        L.data.energy = 12
+        L.data.type = "AREA"
+        L.data.shape = "SQUARE"
+        L.data.size = 1.6
+        L.data.energy = FILL
+        L.data.color = (1.0, 0.92, 0.82)
+        L.location.z = H - 0.12
+        L.rotation_euler = (0, 0, 0)          # faces straight down
+        L.visible_camera = False
+        L.visible_glossy = False
 
 # =========================================================================
 # CAMERAS + RENDER

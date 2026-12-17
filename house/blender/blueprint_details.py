@@ -96,10 +96,10 @@ for i, (px, py) in enumerate(DOWNLIGHTS):
     bpy.ops.object.light_add(type="SPOT", location=(cx, cy, zc - 0.01))
     L = bpy.context.active_object
     L.name = f"Downlight_{i}_light"
-    L.data.energy = 9
-    L.data.spot_size = math.radians(70)
-    L.data.spot_blend = 0.6
-    L.data.shadow_soft_size = 0.02
+    L.data.energy = 6                      # softer, so no bright patches on walls
+    L.data.spot_size = math.radians(120)   # wide beam, like a real wash downlight
+    L.data.spot_blend = 1.0                # edge fades out slowly
+    L.data.shadow_soft_size = 0.05
     L.data.color = (1.0, 0.82, 0.6)
     L.visible_glossy = False
     own(L, C_LAMP)

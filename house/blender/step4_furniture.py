@@ -173,7 +173,7 @@ fl = [ccyl("base", fx, fy, 0, 0.14, 0.03, M_DARK_WALNUT),
 join("Floor_lamp", fl)
 shade = ccyl("Floor_lamp_shade", fx, fy, 1.25, 0.21, 0.32, M_PAPER, C_LAMP, verts=48)
 no_shadow(shade)
-point_light("Floor_lamp_light", (fx, fy, 1.40), 35, 0.1)
+point_light("Floor_lamp_light", (fx, fy, 1.40), 14, 0.19)
 
 # rug in front of the sofa
 mbox("Rug", X(505), Y(1150), X(1045), Y(830), 0.001, 0.013, M_RUG, C_FURN)
@@ -183,7 +183,7 @@ lx, ly = P(770, 946)          # P-09 living room pendant
 lan = sphere("Lantern", (lx, ly, 1.78), 0.27, M_PAPER, C_LAMP, scale=(1, 1, 0.92))
 no_shadow(lan)
 ccyl("Lantern_cord", lx, ly, 2.0, 0.004, H - 2.0, M_METAL_BLACK, C_LAMP)
-point_light("Lantern_light", (lx, ly, 1.78), 45, 0.15)
+point_light("Lantern_light", (lx, ly, 1.78), 28, 0.24)
 
 # tall column air conditioner beside the bookcase (render b3-01)
 ax, ay = P(418, 1193)
@@ -265,7 +265,7 @@ pend = [ccyl("Pendant_top", px_, py_, 1.73, 0.12, 0.07, M_WHITE, C_LAMP, r2=0.06
         ccyl("Pendant_low", px_, py_, 1.56, 0.29, 0.05, M_WHITE, C_LAMP, r2=0.18)]
 no_shadow(*pend)
 ccyl("Pendant_cord", px_, py_, 1.80, 0.003, H - 1.80, M_METAL_BLACK, C_LAMP)
-point_light("Pendant_light", (px_, py_, 1.58), 40, 0.08)
+point_light("Pendant_light", (px_, py_, 1.58), 25, 0.15)
 
 # walnut sideboard between the arches (P-05: 1000 x 350)
 cabinet("Sideboard", (1350, 655, 1519, 713), "S", 0, 1.0, 1,
@@ -360,7 +360,7 @@ def ceiling_lamp(name, px, py, r=0.28):
     ring = ccyl(name + "_ring", cx, cy, H - 0.07, r, 0.07, M_WOOD_DOOR, C_LAMP, verts=48)
     glow = ccyl(name + "_glow", cx, cy, H - 0.075, r - 0.06, 0.01, M_SHADE_GLOW, C_LAMP, verts=48)
     no_shadow(ring, glow)
-    point_light(name + "_light", (cx, cy, H - 0.20), 30, 0.2)
+    point_light(name + "_light", (cx, cy, H - 0.20), 20, 0.25)
 
 
 ceiling_lamp("Lamp_master", 571, 309)      # P-09 吸顶灯 positions
@@ -413,7 +413,7 @@ fan_o = join("Ceiling_fan", fan)
 own(fan_o, C_LAMP)
 dome = sphere("Fan_light", (fx, fy, H - 0.42), 0.11, M_SHADE_GLOW, C_LAMP, scale=(1, 1, 0.6))
 no_shadow(fan_o, dome)
-point_light("Fan_light_point", (fx, fy, H - 0.50), 30, 0.1)
+point_light("Fan_light_point", (fx, fy, H - 0.50), 20, 0.2)
 
 # entry: small bench under the walnut shelf
 bx, by = P(2138, 1049)

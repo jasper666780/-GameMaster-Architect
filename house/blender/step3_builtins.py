@@ -347,11 +347,19 @@ mbox("Bath2_glass", X(1505), Y(265), X(1760), Y(263), 0.004, 2.0, M_SHOWER_GLASS
 mbox("Bath2_glass_rail", X(1505), Y(266), X(1760), Y(262), 2.0, 2.02, M_LAQ)
 
 # rain shower heads + pipes
-for i, (px, py, wall_y) in enumerate(((1225, 150, 88), (1690, 150, 88))):
+# bathroom 1: on the solid west wall (the north wall has the window)
+# bathroom 2: on the north wall, east of its window
+SHOWER_SPOTS = [(1215, 165, "W", 1172), (1690, 150, "N", 88)]
+for i, (px, py, side, wall) in enumerate(SHOWER_SPOTS):
     cyl(f"Shower{i}_head", (X(px), Y(py), 2.18), 0.13, 0.02, M_PORCELAIN)
-    mbox(f"Shower{i}_arm", X(px) - 0.01, Y(py), X(px) + 0.01, Y(wall_y), 2.18, 2.2, M_PORCELAIN)
-    mbox(f"Shower{i}_pipe", X(px) - 0.012, Y(wall_y) - 0.03, X(px) + 0.012, Y(wall_y), 0.95,
-         2.2, M_PORCELAIN)
+    if side == "N":
+        mbox(f"Shower{i}_arm", X(px) - 0.01, Y(py), X(px) + 0.01, Y(wall), 2.18, 2.2, M_PORCELAIN)
+        mbox(f"Shower{i}_pipe", X(px) - 0.012, Y(wall) - 0.03, X(px) + 0.012, Y(wall), 0.95,
+             2.2, M_PORCELAIN)
+    else:
+        mbox(f"Shower{i}_arm", X(wall), Y(py) - 0.01, X(px), Y(py) + 0.01, 2.18, 2.2, M_PORCELAIN)
+        mbox(f"Shower{i}_pipe", X(wall), Y(py) - 0.012, X(wall) + 0.03, Y(py) + 0.012, 0.95,
+             2.2, M_PORCELAIN)
 
 # =============================================================================
 # ENTRY: tall shoe cabinet with lit niche, walnut shelf under the mosaic

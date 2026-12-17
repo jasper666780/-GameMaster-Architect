@@ -238,6 +238,9 @@ def arch_lintel(name, a, b, x1, y1, x2, y2, axis, top):
     bpy.data.objects.remove(cut)
 
 
+OPENINGS = []   # every door and window, for handles and trims (fittings.py)
+
+
 def fill_opening(name, a, b, x1, y1, x2, y2, axis, sill, head, kind):
     """Put a door leaf, window or glass into an opening."""
     if kind in ("open", "arch"):
@@ -254,6 +257,12 @@ def fill_opening(name, a, b, x1, y1, x2, y2, axis, sill, head, kind):
         t = abs(X(x2) - X(x1))
         rect = lambda u1, u2, th: (xc - th / 2, ay1 + u1, xc + th / 2, ay1 + u2)
         length = ay2 - ay1
+    if axis == "x":
+        OPENINGS.append(dict(name=name, kind=kind, axis="x", start=ax1, length=length,
+                             mid=yc, t=t, sill=sill, head=head))
+    else:
+        OPENINGS.append(dict(name=name, kind=kind, axis="y", start=ay1, length=length,
+                             mid=xc, t=t, sill=sill, head=head))
 
     def part(nm, u1, u2, z1, z2, th, mat):
         if (u2 - u1) > (z2 - z1):       # flat pieces a little thinner
@@ -517,6 +526,8 @@ if int(STEP) >= 4:
         exec(compile(fh.read(), "step4_furniture.py", "exec"))
     with open(os.path.join(HERE, "blueprint_details.py")) as fh:
         exec(compile(fh.read(), "blueprint_details.py", "exec"))
+    with open(os.path.join(HERE, "fittings.py")) as fh:
+        exec(compile(fh.read(), "fittings.py", "exec"))
     if os.environ.get("LIVED", "1") == "1":
         with open(os.path.join(HERE, "lived_in.py")) as fh:
             exec(compile(fh.read(), "lived_in.py", "exec"))
@@ -801,8 +812,13 @@ if int(STEP) >= 4:
         ("hall_lights.png", (1290, 900), (1290, 380), 16),
         ("bathroom2.png", (1465, 425), (1700, 180), 14),
         ("bathroom1.png", (1240, 335), (1380, 160), 14),
+        # close looks at the small details (fittings.py): camera z, target z
+        ("door_kids.png", (1330, 590), (1160, 550), 18, 1.45, 1.05),
+        ("front_door.png", (2127, 1060), (2127, 1240), 18, 1.45, 1.05),
+        ("shower1.png", (1330, 300), (1172, 165), 18, 1.5, 1.05),
+        ("window_bed2.png", (2000, 330), (2000, 67), 22, 1.45, 1.3),
     ]
-for name, (px, py), (tx, ty), lens in VIEWS:
+for name, (px, py), (tx, ty), lens, *zz in VIEWS:
     if only and name not in only:
         continue
     name = f"step{STEP}_{name}"
@@ -810,8 +826,9 @@ for name, (px, py), (tx, ty), lens in VIEWS:
     cd.lens = lens
     cam = bpy.data.objects.new(name, cd)
     C_CAM.objects.link(cam)
-    cam.location = (X(px), Y(py), 1.5)
-    look_at(cam, (X(tx), Y(ty), 1.3))
+    cz, tz = zz if zz else (1.5, 1.3)
+    cam.location = (X(px), Y(py), cz)
+    look_at(cam, (X(tx), Y(ty), tz))
     scene.camera = cam
     render(name)
 

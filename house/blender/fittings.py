@@ -15,6 +15,7 @@ M_WIN_HANDLE = material("Window_Handle_White", (0.90, 0.90, 0.88), 0.3)
 M_CHROME = material("Chrome", (0.92, 0.92, 0.92), 0.06, metal=1.0)
 M_DRAIN = material("Stainless_Brushed", (0.70, 0.70, 0.69), 0.28, metal=1.0)
 M_DRAIN_SLOT = material("Drain_Slot", (0.02, 0.02, 0.02), 0.8)
+M_GROOVE = material("Wood_Groove_Shadow", (0.10, 0.06, 0.035), 0.7)
 
 FIT = []
 
@@ -81,12 +82,17 @@ def panels(op, tag, u1, u2, s, face, mat):
     """Two raised moulding frames on a door face (designer's walnut doors)."""
     for k, (z1, z2) in enumerate(((0.18, 0.82), (0.98, 1.92))):
         a, b = u1 + 0.11, u2 - 0.11
-        d1, d2 = s * face, s * (face + 0.007)
-        m = 0.022
+        d1, d2 = s * face, s * (face + 0.011)
+        m = 0.028
         lbox(f"{tag}_p{k}_b", op, a, b, d1, d2, z1, z1 + m, mat)
         lbox(f"{tag}_p{k}_t", op, a, b, d1, d2, z2 - m, z2, mat)
-        lbox(f"{tag}_p{k}_l", op, a, a + m, d1, d2, z1, z2, mat)
-        lbox(f"{tag}_p{k}_r", op, b - m, b, d1, d2, z1, z2, mat)
+        lbox(f"{tag}_p{k}_l", op, a, a + m, d1, d2, z1 + m, z2 - m, mat)
+        lbox(f"{tag}_p{k}_r", op, b - m, b, d1, d2, z1 + m, z2 - m, mat)
+        # thin shadow line inside the moulding, like a real routed groove
+        g1, g2 = s * face, s * (face + 0.0008)
+        lbox(f"{tag}_p{k}_gb", op, a + m, b - m, g1, g2, z1 + m, z1 + m + 0.003, M_GROOVE)
+        lbox(f"{tag}_p{k}_gl", op, a + m, a + m + 0.003, g1, g2, z1 + m, z2 - m, M_GROOVE)
+        lbox(f"{tag}_p{k}_gr", op, b - m - 0.003, b - m, g1, g2, z1 + m, z2 - m, M_GROOVE)
 
 
 # -----------------------------------------------------------------------------

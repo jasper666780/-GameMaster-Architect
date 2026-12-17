@@ -240,7 +240,8 @@ const failed = () => { lt.textContent = "Sorry, the home could not load. Please 
     const raw = atob(txt.trim()), bin = new Uint8Array(raw.length);
     for (let i = 0; i < raw.length; i++) bin[i] = raw.charCodeAt(i);
     const draco = new THREE.DRACOLoader();     // the model is compressed (smaller download)
-    draco.setDecoderPath("https://www.gstatic.com/draco/versioned/decoders/1.5.5/");
+    draco.setDecoderPath("./");                // draco_decoder.js ships beside this page
+    draco.setDecoderConfig({ type: "js" });
     new THREE.GLTFLoader().setDRACOLoader(draco).parse(bin.buffer, "", onModel, e => { console.error(e); failed(); });
   } catch (e) { console.error(e); failed(); }
 })();

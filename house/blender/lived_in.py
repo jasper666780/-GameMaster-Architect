@@ -468,6 +468,17 @@ def vase_branches(name, x, y, z):
     leaves_object(name + "_leaves", specs, M_EUCA)
 
 
+if os.environ.get("PLANTS", "0") != "1":     # you asked for no plants
+    def big_plant(*a, **k):
+        return None
+
+    def small_plant(*a, **k):
+        return None
+
+    def vase_branches(*a, **k):
+        return None
+
+
 def photo_frame(name, x, y, z, w, h, face_deg, mat=M_DARK_WALNUT):
     f = cbox(name, 0, 0, 0, w, 0.014, h, mat, C_LIFE, bevel=0.002)
     p = cbox(name + "_pic", 0, -0.0075, 0.02, w - 0.04, 0.001, h - 0.04, M_PHOTO, C_LIFE)

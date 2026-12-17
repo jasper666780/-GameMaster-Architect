@@ -535,7 +535,7 @@ if int(STEP) >= 4:
 
 # 4) UV maps: every surface gets its texture at real size
 def uv_by_size(o):
-    if o.type != "MESH" or not o.data.materials:
+    if o.type != "MESH" or not o.data.materials or o.get("keep_uv"):
         return
     bm = bmesh.new()
     bm.from_mesh(o.data)

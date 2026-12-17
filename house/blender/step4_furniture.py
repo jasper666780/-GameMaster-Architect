@@ -191,10 +191,51 @@ acp = [ccyl("ac", ax, ay, 0, 0.19, 1.75, M_LAQ, verts=48),
        cbox("grill", ax, ay + 0.17, 0.55, 0.16, 0.06, 0.95, M_STEEL)]
 join("Column_AC", acp)
 
-# projector screen: hidden in the lowered ceiling (P-10 投影幕布, H 2450), rolled up.
-# Only its slot and the pull bar show.
-mbox("Screen_slot", X(560), Y(1190), X(1040), Y(1180), H - 0.101, H - 0.099, M_METAL_BLACK, C_FURN)
-mbox("Screen_bar", X(566), Y(1187), X(1034), Y(1183), H - 0.125, H - 0.101, M_WHITE, C_FURN)
+# projector screen (P-10 投影幕布): pulled down in front of the bookcase, showing
+# a picture (CC0 photo "Alps Field" from Poly Haven), with the projector on the ceiling.
+SY1, SY2 = Y(1166), Y(1158)                  # just in front of the bookcase
+SX1, SX2 = X(566), X(1034)                   # 2.76 m wide, like a 120 inch screen
+mbox("Screen_case", SX1 - 0.04, SY1, SX2 + 0.04, SY2, H - 0.09, H, M_WHITE, C_FURN)
+IMG_W = SX2 - SX1 - 0.08
+IMG_H = IMG_W * 9 / 16
+Z_IMG_TOP = H - 0.09 - 0.22                  # black drop above the picture
+SCREEN_BOT = Z_IMG_TOP - IMG_H - 0.05
+mbox("Screen_cloth", SX1, (SY1 + SY2) / 2 - 0.001, SX2, (SY1 + SY2) / 2 + 0.001,
+     SCREEN_BOT, H - 0.09, M_SCREEN, C_FURN)
+mbox("Screen_drop_black", SX1, (SY1 + SY2) / 2 + 0.001, SX2, (SY1 + SY2) / 2 + 0.0015,
+     Z_IMG_TOP, H - 0.09, M_METAL_BLACK, C_FURN)
+mbox("Screen_bottom_bar", SX1 - 0.01, (SY1 + SY2) / 2 - 0.008, SX2 + 0.01, (SY1 + SY2) / 2 + 0.008,
+     SCREEN_BOT - 0.02, SCREEN_BOT, M_METAL_BLACK, C_FURN)
+
+M_PROJ_IMG = bpy.data.materials.new("Projected_Picture")
+M_PROJ_IMG.use_nodes = True
+_nt = M_PROJ_IMG.node_tree
+_b = _nt.nodes["Principled BSDF"]
+_img = _nt.nodes.new("ShaderNodeTexImage")
+_img.image = bpy.data.images.load(os.path.join(TEX, "projector_image.jpg"), check_existing=True)
+_nt.links.new(_img.outputs["Color"], _b.inputs["Base Color"])
+_nt.links.new(_img.outputs["Color"], _b.inputs["Emission Color"])
+_b.inputs["Emission Strength"].default_value = 1.4
+_b.inputs["Roughness"].default_value = 0.8
+bpy.ops.mesh.primitive_plane_add(size=1, location=((SX1 + SX2) / 2, (SY1 + SY2) / 2 + 0.0018,
+                                                   Z_IMG_TOP - IMG_H / 2),
+                                 rotation=(math.pi / 2, 0, math.pi))
+_pic = bpy.context.active_object
+_pic.name = "Screen_picture"
+_pic.scale = (IMG_W, IMG_H, 1)
+bpy.ops.object.transform_apply(scale=True)
+_pic.data.materials.append(M_PROJ_IMG)
+_pic["keep_uv"] = True                       # its picture must not be re-mapped
+own(_pic, C_FURN)
+
+# ceiling projector behind the sofa, lens toward the screen
+PJX, PJY = P(800, 725)
+ccyl("Projector_rod", PJX, PJY, H - 0.25, 0.012, 0.25, M_METAL_BLACK, C_FURN)
+cbox("Projector_mount", PJX, PJY, H - 0.27, 0.12, 0.12, 0.02, M_METAL_BLACK, C_FURN)
+cbox("Projector", PJX, PJY, H - 0.39, 0.32, 0.26, 0.11, M_WHITE, C_FURN, bevel=0.015)
+_lens = cyl("Projector_lens", (PJX + 0.07, PJY - 0.13, H - 0.335), 0.035, 0.02, M_METAL_BLACK,
+            rot=(math.pi / 2, 0, 0))
+own(_lens, C_FURN)
 
 # =============================================================================
 # LOWERED CEILING, exactly as the hatched areas on P-08 (顶面装饰图)

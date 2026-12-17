@@ -562,6 +562,27 @@ export class Resources {
     return 'hit';
   }
 
+  // A planned base clears its ground for good: no stump, no regrowth, no
+  // collider. Saved as its own state (palms 3, boulders 2).
+  // a forage plant gone for good (the dream base plot): the bush too, not only its fruit
+  clearForage(f) {
+    this.setForage(f, false); f.timer = Infinity;
+    const bush = this.fruitMeshes[f.kind] && this.forageMeshes[f.kind];
+    if (bush) { _m.compose(_p.set(f.x, f.y, f.z), _q.setFromEuler(_e.set(0, f.ry, 0)), _s.setScalar(0)); bush.setMatrixAt(f.index, _m); bush.instanceMatrix.needsUpdate = true; }
+  }
+  clearPalm(p) {
+    p.state = 'cleared'; p.timer = 0; p.shake = 0;
+    this.setPalmInstance(p, ZERO); this.setStump(p, false);
+    if (p.collider) p.collider.active = false;
+  }
+  clearBoulder(b) {
+    b.state = 'cleared'; b.timer = 0;
+    this.setBoulder(b, false);
+    _m.compose(_p.set(b.x, b.y, b.z), _q.setFromEuler(_e.set(0, b.ry, 0)), _s.setScalar(0));
+    this.rubbleMesh.setMatrixAt(b.id, _m);
+    this.rubbleMesh.instanceMatrix.needsUpdate = true;
+  }
+
   // ---- boulders ----
   setBoulder(b, whole) {
     const mesh = this.boulderMeshes[b.v];
@@ -677,11 +698,11 @@ export class Resources {
   // ---- persistence ----
   serialize() {
     return {
-      palms: this.palms.map(p => [p.state === 'alive' ? 0 : p.state === 'stump' ? 1 : 2, +p.timer.toFixed(1), p.hp]),
+      palms: this.palms.map(p => [p.state === 'alive' ? 0 : p.state === 'stump' ? 1 : p.state === 'cleared' ? 3 : 2, +p.timer.toFixed(1), p.hp]),
       pebbles: this.pebbles.map(p => (p.active ? 0 : +p.timer.toFixed(1))),
       carrots: this.carrots.map(c => (c.active ? 0 : +c.timer.toFixed(1))),
       piles: this.piles.map(p => [p.digs, p.sinceIron]),
-      boulders: this.boulders.map(b => [b.state === 'whole' ? 0 : 1, +b.timer.toFixed(1), b.hp]),
+      boulders: this.boulders.map(b => [b.state === 'whole' ? 0 : b.state === 'cleared' ? 2 : 1, +b.timer.toFixed(1), b.hp]),
       forage: this.forage.map(f => (f.active ? 0 : +(f.timer === Infinity ? 0 : f.timer).toFixed(1) || 0.1)),
     };
   }
@@ -693,6 +714,7 @@ export class Resources {
       p.hp = Math.min(hp ?? p.maxHp, p.maxHp); p.timer = timer || 0;
       if (st === 0) { p.state = 'alive'; this.setPalmInstance(p, this.palmMatrix(p)); this.setStump(p, false); }
       else if (st === 1) { p.state = 'stump'; this.setPalmInstance(p, ZERO); this.setStump(p, true); }
+      else if (st === 3) this.clearPalm(p);
       else { p.state = 'growing'; this.setStump(p, false); }
     });
     (d.pebbles || []).forEach((t, i) => { const p = this.pebbles[i]; if (!p) return; if (t) { this.setPebble(p, false); p.timer = t; } else this.setPebble(p, true); });
@@ -701,6 +723,7 @@ export class Resources {
     (d.boulders || []).forEach((s, i) => {
       const b = this.boulders[i]; if (!b) return;
       b.hp = s[2] ?? BOULDER_HITS; b.timer = s[1] || 0;
+      if (s[0] === 2) { this.clearBoulder(b); return; }
       b.state = s[0] ? 'rubble' : 'whole'; this.setBoulder(b, !s[0]);
     });
     (d.forage || []).forEach((t, i) => { const f = this.forage[i]; if (!f) return; if (t) { this.setForage(f, false); f.timer = t; } else this.setForage(f, true); });

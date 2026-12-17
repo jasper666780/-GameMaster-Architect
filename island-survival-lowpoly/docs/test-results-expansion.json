@@ -1,8 +1,8 @@
 {
   "suite": "expansion",
-  "date": "2026-12-16T16:10:46.923Z",
-  "seconds": 214,
-  "passed": 91,
+  "date": "2026-12-17T13:22:40.298Z",
+  "seconds": 252,
+  "passed": 93,
   "failed": 0,
   "results": [
     {
@@ -431,7 +431,7 @@
       "detail": ""
     },
     {
-      "label": "the Challenges menu offers Head Start and seven challenges",
+      "label": "the Challenges menu offers Head Start, Dream Base and seven challenges",
       "pass": true,
       "detail": ""
     },
@@ -447,6 +447,16 @@
     },
     {
       "label": "the settlers walk round the huts to their work (the fisher reaches the pier)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "Dream Base: an empty big backpack, a level-5 manor, 6 greenhouses ripe, 19 buildings at top level, the treasure and seed chests, an everlasting fire, 8 tikis, a cleared plot",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "label": "…two stormy days and a reload later the fire still burns full and nothing has grown back",
       "pass": true,
       "detail": ""
     },

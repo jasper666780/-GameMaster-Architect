@@ -221,7 +221,7 @@ export class Weather {
     }
     if (g.audio.setRain) g.audio.setRain(this.raining() ? m.rain : 0, m.wind);
     // fires burn down faster in the rain
-    if (this.raining()) for (const fi of g.fires) if (fi.fuel > 0) fi.fuel = Math.max(0, fi.fuel - dt * m.rain * (this.stormy() ? 1.5 : 0.6));
+    if (this.raining()) for (const fi of g.fires) if (fi.fuel > 0 && !fi.eternal) fi.fuel = Math.max(0, fi.fuel - dt * m.rain * (this.stormy() ? 1.5 : 0.6));
     // floods: the sea creeps up a little
     const wl = w.water && w.water.mesh;
     if (wl) wl.position.y = damp(wl.position.y, this.flood && this.raining() ? 0.3 : 0, 0.3, dt);

@@ -7,9 +7,9 @@ same simulation step as a normal frame.
 
 | Suite | Device | Passed | Failed | Duration | Date |
 |---|---|---|---|---|---|
-| desktop | Desktop 1280×800, keyboard + mouse | 78 | 0 | 6 min | 2026-12-16 |
-| ipad | iPad Pro 11" landscape emulation, multi-touch (CDP touch events) | 28 | 0 | 2 min | 2026-12-16 |
-| expansion | Desktop 1280×800, the expansion systems end to end | 91 | 0 | 4 min | 2026-12-16 |
+| desktop | Desktop 1280×800, keyboard + mouse | 78 | 0 | 6 min | 2026-12-17 |
+| ipad | iPad Pro 11" landscape emulation, multi-touch (CDP touch events) | 28 | 0 | 3 min | 2026-12-17 |
+| expansion | Desktop 1280×800, the expansion systems end to end | 93 | 0 | 4 min | 2026-12-17 |
 
 ## Desktop — 78/78
 
@@ -123,7 +123,7 @@ same simulation step as a normal frame.
 - ✅ jump button jumps
 - ✅ no console errors
 
-## Expansion — 91/91
+## Expansion — 93/93
 
 - ✅ structures placed on the home island
 - ✅ a farm plot offers planting when you carry seeds
@@ -210,10 +210,12 @@ same simulation step as a normal frame.
 - ✅ the Achievements tab lists achievements and collections
 - ✅ save/load keeps settlers, the trade route, the pen, buildings, recipes, coins, skills, research, puzzles, bosses, maps, the company, achievements, the mode and field notes
 - ✅ settlers are back on the island after loading
-- ✅ the Challenges menu offers Head Start and seven challenges
+- ✅ the Challenges menu offers Head Start, Dream Base and seven challenges
 - ✅ One Island: sailing away is refused, the goal is on the HUD
 - ✅ Head Start: big backpack with the best gear, a full chest, an upgraded clipper, 3 huts and all 10 survivors
 - ✅ the settlers walk round the huts to their work (the fisher reaches the pier)
+- ✅ Dream Base: an empty big backpack, a level-5 manor, 6 greenhouses ripe, 19 buildings at top level, the treasure and seed chests, an everlasting fire, 8 tikis, a cleared plot
+- ✅ …two stormy days and a reload later the fire still burns full and nothing has grown back
 - ✅ …and the first game is still a normal game with its achievements
 - ✅ no console errors
 

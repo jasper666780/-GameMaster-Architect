@@ -426,8 +426,8 @@ export class Game {
   serializeLoc() {
     const out = {
       at: +this.gameHours().toFixed(2),
-      fires: this.fires.map(f => [+f.x.toFixed(2), +f.z.toFixed(2), +f.fuel.toFixed(1), f.pot ? 1 : 0]),
-      chests: this.chests.map(c => ({ x: +c.x.toFixed(2), z: +c.z.toFixed(2), y: +c.y.toFixed(2), r: +c.ry.toFixed(3), s: c.slots.map(q => (q ? { ...q } : null)) })),
+      fires: this.fires.map(f => [+f.x.toFixed(2), +f.z.toFixed(2), +f.fuel.toFixed(1), f.pot ? 1 : 0, f.eternal ? 1 : 0]),
+      chests: this.chests.map(c => ({ x: +c.x.toFixed(2), z: +c.z.toFixed(2), y: +c.y.toFixed(2), r: +c.ry.toFixed(3), s: c.slots.map(q => (q ? { ...q } : null)), ...(c.grand ? { g: 1 } : {}) })),
       fences: this.fences.map(f => [+f.x.toFixed(2), +f.z.toFixed(2), +f.y.toFixed(2), +f.ry.toFixed(3)]),
       tikis: this.tikis.map(k => [+k.x.toFixed(2), +k.z.toFixed(2), +k.y.toFixed(2)]),
       marks: this.world.landmarks.serialize(),
@@ -451,8 +451,8 @@ export class Game {
       return;
     }
     if (v >= 2 && st.res) w.resources.restore(st.res);
-    for (const [x, z, fuel, pot] of st.fires || []) this.addFire(x, z, fuel, !!pot);
-    for (const c of st.chests || []) this.chests.push(new Chest(this.scene, w.colliders, c.x, c.y, c.z, c.r || 0, (c.s || []).map(q => (q && ITEMS[q.id] ? q : null))));
+    for (const [x, z, fuel, pot, eternal] of st.fires || []) this.addFire(x, z, fuel, !!pot, !!eternal);
+    for (const c of st.chests || []) this.chests.push(new Chest(this.scene, w.colliders, c.x, c.y, c.z, c.r || 0, (c.s || []).map(q => (q && ITEMS[q.id] ? q : null)), !!c.g));
     for (const [x, z, y, ry] of st.fences || []) this.fences.push(new Fence(this.scene, w.colliders, x, y, z, ry));
     for (const [x, z, y] of st.tikis || []) this.tikis.push(new Tiki(this.scene, w.colliders, x, y, z));
     w.landmarks.restore(st.marks);
@@ -1098,9 +1098,9 @@ export class Game {
     this.saveGame(false, true);
   }
 
-  addFire(x, z, fuel, pot = false) {
+  addFire(x, z, fuel, pot = false, eternal = false) {
     const y = this.world.getHeight(x, z);
-    const f = new Campfire(this.scene, x, y, z, fuel, pot);
+    const f = new Campfire(this.scene, x, y, z, fuel, pot, eternal);
     f.collider = this.world.colliders.addCircle(x, z, 0.55, { type: 'fire', fire: f });
     this.fires.push(f);
     return f;
@@ -2235,7 +2235,7 @@ export class Game {
       if (fire.burning && raw > 0) add('cook', t('cook'), { img: ICONS[inv.count('raw_meat') ? 'raw_meat' : 'raw_fish'], run: () => this.cook(fire) });
       // E keeps its classic meaning at a fire: cook if there is raw food, otherwise add wood
       const fuel = fire.burning ? `${fire.wood}/${FIRE_MAX_WOOD}` : t('unlit');
-      add('addWood', `${t('addWood')} (${fuel})`, { img: ICONS.wood, off: inv.count('wood') < 1, offMsg: 'notEnough', run: () => this.addWood(fire) });
+      if (!fire.eternal) add('addWood', `${t('addWood')} (${fuel})`, { img: ICONS.wood, off: inv.count('wood') < 1, offMsg: 'notEnough', run: () => this.addWood(fire) });
       if (fire.pot && fire.burning) {
         for (const rec of COOKING) if (rec.pot && inv.has(rec.from)) add('stew_' + rec.id, `${t('cookStew')} ${t(rec.id)}`, { img: ICONS[rec.id], run: () => this.cookStew(fire, rec.id) });
       } else if (!fire.pot) add('pot', t('hangPot'), { glyph: GLYPH.pot, off: !inv.has(POT_COST), offMsg: 'needPot', run: () => this.hangPot(fire) });
@@ -2259,10 +2259,10 @@ export class Game {
       if (fish) add('fish', t('spearFish'), { img: ICONS.spear, run: () => this.spearFish(fish) });
     }
     // storage chest, fences, tikis
-    let ch = null, chd = 2.0;
-    for (const c of this.chests) { const d = this.dist(c.x, c.z); if (d < chd) { chd = d; ch = c; } }
+    let ch = null, chd = 2.4;
+    for (const c of this.chests) { const d = this.dist(c.x, c.z) - (c.grand ? 0 : 0.4); if (d < chd) { chd = d; ch = c; } }
     if (ch) {
-      add('chest', t('openChest'), { img: ICONS.chest, run: () => this.openChestPanel(ch) });
+      add('chest', t(ch.grand ? 'openGrandChest' : 'openChest'), { img: ICONS.chest, pri: ch.grand ? 8 : 0, run: () => this.openChestPanel(ch) });
       if (!ch.used) add('dismantle', t('dismantle'), { glyph: GLYPH.leave, run: () => this.dismantle('chest', ch) });
     }
     let dm = null, dmd = 1.9;
@@ -2304,7 +2304,7 @@ export class Game {
   }
 
   // the island tutorial line; without an axe (minimal start) the first step is to make one
-  goalText() { const id = GOALS[this.goal]; return t(id === 'g_chop' && !this.flags.chopped && this.inv.toolSlot('axe') < 0 ? 'g_axe' : id); }
+  goalText() { const id = GOALS[this.goal]; return t(id === 'g_chop' && !this.flags.chopped && this.inv.toolSlot('axe') < 0 ? (this.modes && this.modes.base ? 'g_baseChest' : 'g_axe') : id); }
   updateGoal() {
     if (this.player.state === 'wake' || this.state !== 'playing') return;
     const inv = this.inv, f = this.flags;

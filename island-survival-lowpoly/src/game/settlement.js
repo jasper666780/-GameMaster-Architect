@@ -324,7 +324,7 @@ export class Settlement {
       case 'rancher': o = nearest(S.list.filter(s => s.kind === 'pen')); r = 1.2; break;
       case 'cook': o = nearest(S.list.filter(s => s.kind === 'oven' || s.kind === 'smoker')) || nearest(g.fires); r = 1.6; break;
       case 'builder': o = S.list.filter(s => (s.data.dmg || 0) > 0)[0] || (g.house ? { x: g.house.x, z: g.house.z } : null); r = 4; break;
-      case 'woodcutter': o = nearest((g.world.resources.palms || []).filter(p => p.state !== 'stump' && p.state !== 'felled')); r = 1.3; break;
+      case 'woodcutter': o = nearest((g.world.resources.palms || []).filter(p => p.state === 'alive' || p.state === 'growing')); r = 1.3; break;
       case 'miner': o = nearest((g.world.resources.boulders || []).filter(b => b.state === 'whole')); r = 1.6; break;
       case 'fisher': { const d = g.world.dock; o = d && d.land ? d.land : null; r = 1.2; break; }
       case 'guard': o = h ? { x: h.x + Math.cos(g.world.sky.hour) * 6, z: h.z + Math.sin(g.world.sky.hour) * 6 } : null; r = 0.5; break;

@@ -326,7 +326,7 @@ const { Checker } = require('./checker.cjs');
   // ---- a challenge in another slot leaves this game alone
   await G(() => { __game.saveGame(false, true); __game.quitToTitle(); }); await sleep(300);
   await page.click('#t-mode'); await sleep(200);
-  C.eq('the Challenges menu offers Head Start and seven challenges', await G(() => [...document.querySelectorAll('#modes [data-mode]')].map(b => b.dataset.mode).join()), 'headstart,days100,nodeath,oneisland,nomad,minimal,hardcore,explorer');
+  C.eq('the Challenges menu offers Head Start, Dream Base and seven challenges', await G(() => [...document.querySelectorAll('#modes [data-mode]')].map(b => b.dataset.mode).join()), 'headstart,dreambase,days100,nodeath,oneisland,nomad,minimal,hardcore,explorer');
   await page.click('#modes [data-mode="oneisland"]'); await sleep(200);
   await page.click('.slotcard[data-n="2"]'); await page.waitForFunction(() => __game.state === 'playing', null, { timeout: 20000 }); await ff(9);
   C.ok('One Island: sailing away is refused, the goal is on the HUD', await G(() => { const g = __game; g.known.jungle = true; g.dockRepaired = true; g.sailing.boat = { tier: 2, hp: 99, up: {}, hold: [] }; return g.modes.id === 'oneisland' && g.sailing.canSailTo('jungle') === 'modeNoSail' && /One Island/.test(g.extraStatsHTML()); }));
@@ -339,6 +339,25 @@ const { Checker } = require('./checker.cjs');
   C.eq('Head Start: big backpack with the best gear, a full chest, an upgraded clipper, 3 huts and all 10 survivors', hs, { size: 15, best: true, chest: 10, boat: '3:4', huts: 3, settlers: 10, city: true });
   await ff(30);
   C.ok('the settlers walk round the huts to their work (the fisher reaches the pier)', await G(() => { const g = __game, v = g.settlement.views.find(v => v.s.id === 'kai'), L = g.world.dock.land; return Math.hypot(v.n.pos.x - L.x, v.n.pos.z - L.z) < 2.5; }));
+
+  // ---- Dream Base (slot 3 again): an empty backpack beside a finished, stocked base
+  await G(() => __game.newGame(3, { mode: 'dreambase' })); await page.waitForFunction(() => __game.state === 'playing', null, { timeout: 20000 }); await ff(9);
+  await G(() => { __game.player.state = 'play'; __game.player.anim.setFull(null); });
+  const DB = `const g = __game, B = g.modes.base, c = Math.cos(B.ry), s = Math.sin(B.ry);
+    const IN = (x, z) => { const dx = x - B.x, dz = z - B.z, u = dx * c - dz * s, v = dx * s + dz * c; return u > -16 && u < 16 && v > -12.5 && v < 14.5; };
+    const gh = g.structures.list.filter(st => st.kind === 'greenhouse');
+    return { items: g.inv.slots.filter(Boolean).length, size: g.inv.size, house: g.house && g.house.level, gh: gh.length + ':' + gh.flatMap(h => h.data.beds).filter(b => g.farming.ripe(b)).length,
+      top: g.structures.list.every(st => st.level === g.structures.defs[st.kind].levels.length + 1), pieces: g.structures.list.length,
+      chests: g.chests.map(ch => (ch.grand ? 'G' : 'C') + ch.slots.filter(Boolean).length).join(), fire: g.fires.map(f => f.eternal + ':' + Math.round(f.fuel)).join(), tikis: g.tikis.length,
+      trees: g.world.resources.palms.filter(p => IN(p.x, p.z) && p.state !== 'cleared').length };`;
+  const db = await G(new Function(DB));
+  C.eq('Dream Base: an empty big backpack, a level-5 manor, 6 greenhouses ripe, 19 buildings at top level, the treasure and seed chests, an everlasting fire, 8 tikis, a cleared plot', db,
+    { items: 0, size: 15, house: 5, gh: '6:12', top: true, pieces: 19, chests: 'G30,C10', fire: 'true:200', tikis: 8, trees: 0 });
+  await G(() => { const g = __game; g.weather.cur = 'storm'; g.weather.left = 1e9; g.timeSkip(48); }); await ff(20);
+  await G(() => __game.saveGame(true)); await G(() => __game.loadGame()); await ff(0.5);
+  const db2 = await G(new Function(DB));
+  C.eq('…two stormy days and a reload later the fire still burns full and nothing has grown back', [db2.fire, db2.trees, db2.pieces, db2.chests], ['true:200', 0, 19, 'G30,C10']);
+  await G(() => { const g = __game; g.weather.cur = 'clear'; g.weather.left = 600; });
   await G(() => __game.loadGame(1)); await sleep(1200); await ff(0.5);
   C.ok('…and the first game is still a normal game with its achievements', await G(() => __game.modes.id === 'normal' && !!__game.achievements.got.heart && !/⚑/.test(__game.extraStatsHTML())));
 

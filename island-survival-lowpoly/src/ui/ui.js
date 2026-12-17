@@ -143,7 +143,7 @@ export class UI {
         <button class="btn small" data-mode="${id}">${esc(t('startMode'))}</button></div>`).join('');
     const opts = { ...DEFAULT_OPTS };
     const seg = k => `<div class="seg" data-c="${k}">${CUSTOM_CHOICES[k].map(([v, l]) => `<button data-v="${v}" class="${String(opts[k]) === String(v) ? 'on' : ''}">${esc(t(l))}</button>`).join('')}</div>`;
-    const rows = [['hunger', 'cHunger'], ['danger', 'cDanger'], ['hurt', 'cHurt'], ['prices', 'cPrices'], ['kit', 'cKit'], ['crew', 'cCrew'], ['chart', 'cChart'], ['permadeath', 'cPerma']]
+    const rows = [['hunger', 'cHunger'], ['danger', 'cDanger'], ['hurt', 'cHurt'], ['prices', 'cPrices'], ['kit', 'cKit'], ['crew', 'cCrew'], ['base', 'cBase'], ['chart', 'cChart'], ['permadeath', 'cPerma']]
       .map(([k, l]) => `<div class="set"><label>${esc(t(l))}</label>${seg(k)}</div>`).join('');
     const m = this.openModal('modes', this.head(t('challenges')) + `<div class="scroll">
       <p class="muted">${esc(t('modesIntro'))}</p><p class="muted">${esc(t('achProfile', { n: Object.keys(P.ach).length, w: Object.keys(P.wins).length }))}</p>
@@ -592,8 +592,9 @@ export class UI {
 
   openChest(c) {
     this.chestRef = c;
-    this.openModal('chest', this.head(c.title || t('chestTitle')) + `<p class="muted">${esc(t('tapToMove'))}</p>
-      <h3>${esc(c.title || t('chestTitle'))} <small class="cnt"></small></h3><div class="bag chestgrid"></div>
+    const title = c.title || t(c.grand ? 'grandChest' : 'chestTitle');
+    this.openModal('chest', this.head(title) + `<p class="muted">${esc(t('tapToMove'))}</p>
+      <h3>${esc(title)} <small class="cnt"></small></h3><div class="bag chestgrid"></div>
       <h3>${esc(t('yourPack'))}</h3><div class="bag packgrid"></div>`);
     this.renderChest();
   }

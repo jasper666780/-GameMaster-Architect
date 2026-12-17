@@ -228,6 +228,29 @@ Each stage is playable and tested before the next one starts.
     The other islands are still to be found, and the story, quests and bosses are as in a normal game.
   - With nobody left in town to invite, the "New neighbours" quest counts as done when it is given.
   - The custom world can mix the two: starting kit "Best gear" and Survivors "All with you".
+- **Dream Base** (title screen → ⚑ Challenges, the second card): you wake with an empty backpack (the Big
+  Backpack, 15 slots, nothing in it: not even an axe) beside a finished base laid out for you, with no goal
+  of its own.
+  - The game picks the flattest open ground up from the beach where you wake, facing it, and clears the plot
+    for good (palms, rocks, bushes, grass and pebbles inside it, plus a 2 m margin, never grow back; this
+    holds after saving, loading and sailing away and back).
+  - The layout, seen from the beach: the island manor (house level 5, with its porch, fence and lantern posts) at the back with an orchard behind it
+    (apple, orange and mango trees, bearing fruit); three greenhouses down each side; the workbench, forge
+    and loom on the left and the oven, smoker and research desk on the right; the treasure chest and a seed
+    chest either side of an everlasting campfire in the middle; the watchtower, well, rain collector and
+    compost bin along the front; eight tiki torches at the corners and either side of the way in.
+  - Every building is at its top level. The six greenhouses grow twelve crops (carrot, potato, wheat, corn,
+    tomato, pumpkin, rice, pepper, cotton, melon, cocoa and golden fruit), ripe on day one and self-watering.
+    The oven and smoker are stoked.
+  - The **treasure chest** is a bigger chest with 30 slots: the relic blade, axe, pickaxe and armour, shovel,
+    lantern, fine rod, spyglass, compass, watering can, the wool coat, sun hat, rain cloak and full diving
+    set, 10 feasts, 20 smoked fish, 20 water, 10 each of medicine, energy tonic and bandages, and 20 gold,
+    20 pearls, 10 crystals, 5 relics, 20 steel, 5 golden seeds and 10 cocoa seeds. The seed chest holds ten
+    of each of the ten common seeds.
+  - The **everlasting campfire** never needs wood and rain or storms cannot put it out (you can still cook
+    on it). The goal line first says to walk up and open the treasure chest.
+  - The custom world has a matching option, Base "Dream base", that mixes with any kit and with the
+    survivors (their huts go up around the camp, outside the base).
 - **Settlers find their way:** a settler or townsperson whose path is blocked by a hut, tree or rock now
   steps round it (up to six tries) instead of giving up after a second and a half.
 - **Challenge modes** (title screen → ⚑ Challenges; normal mode is unchanged):
@@ -245,7 +268,8 @@ Each stage is playable and tested before the next one starts.
   - The HUD shows the challenge and its progress; winning shows a banner and is remembered across games.
     A failed No Death / 100 Days run can be played on.
 - **Custom world:** set hunger and thirst, night predators, damage taken, shop prices, the starting kit
-  (nothing / axe / tools / best gear), the survivors (invite them yourself / all with you), the sea chart
+  (nothing / axe / tools / best gear), the survivors (invite them yourself / all with you), the base
+  (none / dream base), the sea chart
   (home only / all islands) and permadeath yourself.
 - The challenge is saved with the game and shown on its save-slot card; each slot can hold a different one.
 - **Achievements:** 33 of them (first night, fire, house, taming, predators, voyages, settlers, harvests,
@@ -444,7 +468,7 @@ island-survival-lowpoly/
     game/inventory.js        items, backpack, recipes
     game/animals.js          animal AI (taming, carrot search, regional predators, the ecosystem: needs,
                              herds, rest, hunting, fleeing)
-    game/buildings.js        campfire (+ cooking pot), house (levels 1–5), chest, fence, tiki torch, placement
+    game/buildings.js        campfire (+ cooking pot, everlasting), house (levels 1–5), chest (+ treasure chest), fence, tiki torch, placement
     game/drops.js            items on the ground
     game/structures.js       placeable buildings: levels, condition, repair, panels, per-island state
     game/sailing.js          dock, boats, sea chart, voyages and sea events
@@ -466,6 +490,7 @@ island-survival-lowpoly/
     game/discoveries.js      treasure maps and beach finds
     game/empire.js           headquarters, outposts, cargo fleet, grand projects, the Company tab
     game/modes.js            challenge modes, custom world settings, goals, permadeath
+    game/dreambase.js        the Dream Base: plot choice, permanent clearing, layout, stocked chests
     game/achievements.js     achievements, collections, the cross-game profile, the Achievements tab
     game/wildlife.js         field notes, rare encounters, sharks, the sea turtle and the whale
     models/bosses.js         the boss models and the regional predators (panther, crocodile, scorpion,

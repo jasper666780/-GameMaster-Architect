@@ -91,10 +91,12 @@ function flicker(parts, t, s) {
 }
 
 export class Campfire {
-  constructor(scene, x, y, z, fuel, pot = false) {
+  // eternal: the everlasting campfire of a planned base never burns down
+  constructor(scene, x, y, z, fuel, pot = false, eternal = false) {
     fireGeos();
     this.x = x; this.y = y; this.z = z;
-    this.fuel = fuel ?? 5 * FIRE_SECONDS_PER_WOOD;
+    this.eternal = !!eternal;
+    this.fuel = this.eternal ? FIRE_MAX_WOOD * FIRE_SECONDS_PER_WOOD : fuel ?? 5 * FIRE_SECONDS_PER_WOOD;
     this.group = new THREE.Group();
     this.group.position.set(x, y, z);
     this.group.rotation.y = (x * 7.3 + z * 3.1) % (Math.PI * 2);
@@ -127,7 +129,8 @@ export class Campfire {
   update(dt, fx) {
     this.t += dt;
     const was = this.fuel > 0;
-    if (this.fuel > 0) this.fuel = Math.max(0, this.fuel - dt);
+    if (this.eternal) this.fuel = FIRE_MAX_WOOD * FIRE_SECONDS_PER_WOOD;
+    else if (this.fuel > 0) this.fuel = Math.max(0, this.fuel - dt);
     const on = this.fuel > 0;
     this.flames.visible = on;
     this.charred.visible = !on;
@@ -525,16 +528,21 @@ function chestGeos() {
   return _chestGeo;
 }
 
+export const GRAND_CHEST_SLOTS = 30;
 export class Chest {
-  constructor(scene, colliders, x, y, z, ry = 0, slots = null) {
+  // grand: the big treasure chest of a planned base (30 slots, a size larger)
+  constructor(scene, colliders, x, y, z, ry = 0, slots = null, grand = false) {
     const g = chestGeos();
     this.scene = scene; this.colliders = colliders;
     this.x = x; this.y = y; this.z = z; this.ry = ry;
-    this.slots = new Array(CHEST_SLOTS).fill(null);
-    if (slots) slots.slice(0, CHEST_SLOTS).forEach((s, i) => { this.slots[i] = s ? { ...s } : null; });
+    this.grand = !!grand;
+    const n = this.grand ? GRAND_CHEST_SLOTS : CHEST_SLOTS;
+    this.slots = new Array(n).fill(null);
+    if (slots) slots.slice(0, n).forEach((s, i) => { this.slots[i] = s ? { ...s } : null; });
     this.group = new THREE.Group();
     this.group.position.set(x, y, z);
     this.group.rotation.y = ry;
+    if (this.grand) this.group.scale.setScalar(1.35);
     const base = new THREE.Mesh(g.base, flatMaterial()); base.castShadow = true; base.receiveShadow = true;
     this.hinge = new THREE.Group(); this.hinge.position.set(0, 0.52, -0.34);
     const lid = new THREE.Mesh(g.lid, flatMaterial()); lid.castShadow = true;
@@ -542,7 +550,7 @@ export class Chest {
     this.group.add(base, this.hinge);
     this.group.traverse(o => { o.userData.chest = this; });
     scene.add(this.group);
-    this.collider = colliders.addCircle(x, z, 0.55, { type: 'chest', chest: this });
+    this.collider = colliders.addCircle(x, z, this.grand ? 0.75 : 0.55, { type: 'chest', chest: this });
     this.open = false; this.openK = 0;
   }
   get used() { return this.slots.filter(Boolean).length; }

@@ -14,12 +14,14 @@ import { Chest } from './buildings.js';
 import { BOAT_UPGRADES } from './sailing.js';
 import { BOAT_SPECS } from '../models/boats.js';
 import { PEOPLE } from '../data/people.js';
+import { buildDreamBase, clearPlot } from './dreambase.js';
 
-export const DEFAULT_OPTS = { hunger: 1, danger: 1, hurt: 1, prices: 1, kit: 'axe', chart: 'home', permadeath: false, crew: 'none' };
+export const DEFAULT_OPTS = { hunger: 1, danger: 1, hurt: 1, prices: 1, kit: 'axe', chart: 'home', permadeath: false, crew: 'none', base: 'none' };
 // fixed rules of each mode (custom takes the player's own options)
 export const MODES = {
   normal: { opts: {} },
   headstart: { opts: { kit: 'best', crew: 'all' } },
+  dreambase: { opts: { kit: 'none', base: 'dream' } },
   days100: { opts: {}, ramp: true, failOnDeath: true, goal: { t: 'days', n: 100 } },
   nodeath: { opts: {}, failOnDeath: true, goal: { t: 'story' } },
   oneisland: { opts: {}, noSail: true, goal: { t: 'island', n: 60, house: 3 } },
@@ -50,6 +52,7 @@ export const CUSTOM_CHOICES = {
   prices: [[0.85, 'optLow'], [1, 'optNormal'], [1.3, 'optHigh']],
   kit: [['none', 'kitNone'], ['axe', 'kitAxe'], ['tools', 'kitTools'], ['best', 'kitBest']],
   crew: [['none', 'crewNone'], ['all', 'crewAll']],
+  base: [['none', 'baseNone'], ['dream', 'baseDream']],
   chart: [['home', 'chartHome'], ['all', 'chartAll']],
   permadeath: [[false, 'off'], [true, 'on']],
 };
@@ -64,7 +67,7 @@ export class Modes {
   reset(id, opts) {
     this.id = MODES[id] ? id : 'normal';
     this.opts = { ...DEFAULT_OPTS, ...MODES[this.id].opts, ...(this.id === 'custom' ? opts || {} : {}) };
-    this.hint = null;
+    this.hint = null; this.base = null;
     this.won = false; this.failed = false; this.deaths = 0; this.visited = { home: 1 }; this.sites = {}; this.left = false;
   }
   get def() { return MODES[this.id]; }
@@ -80,12 +83,18 @@ export class Modes {
       g.inv.changed();
       g.equip(0);
       // with nothing at all, the tide leaves just enough for a first axe by the camp
-      if (o.kit === 'none') {
+      if (o.kit === 'none' && o.base !== 'dream') {
         const sp = g.spawnPoint;
         for (const [id, n, dx] of [['wood', 2, 2.2], ['stone', 3, -2.2]]) { const x = sp.x + dx, z = sp.z + 2.5; g.drops.spawn(id, x, g.world.getHeight(x, z) + 0.5, z, { count: n, vx: 0, vz: 0, vy: 1 }); }
       }
     }
     if (o.kit === 'best') this.bestChest();
+    // a finished base by the beach, laid out and stocked
+    if (o.base === 'dream') {
+      g.perks.bigpack = true; g.inv.setSize(BIG_SLOTS);
+      const b = buildDreamBase(g);
+      if (b) this.base = { x: b.x, z: b.z, ry: b.ry };
+    }
     if (o.chart === 'all') for (const k of Object.keys(LOCATIONS)) g.known[k] = true;
     // the best kit comes with the finest ship, every upgrade fitted
     const tier = o.kit === 'best' ? BOAT_SPECS.length - 1 : o.boat;
@@ -97,7 +106,7 @@ export class Modes {
     // every survivor already lives here, and they know the way back to Port Haven
     if (o.crew === 'all' && g.settlement) { g.settlement.seedAll(); g.known.city = true; }
     // once you are up: where to find it all
-    this.hint = o.crew === 'all' ? (o.kit === 'best' ? 'headStartHint' : 'crewHint') : o.kit === 'best' ? 'bestChestHint' : null;
+    this.hint = this.base ? 'baseHint' : o.crew === 'all' ? (o.kit === 'best' ? 'headStartHint' : 'crewHint') : o.kit === 'best' ? 'bestChestHint' : null;
     if (o.coins) g.coins = o.coins;
     g.pendingSetup = null;
   }
@@ -109,12 +118,13 @@ export class Modes {
     const slots = BEST_CHEST.map(([id, n]) => ({ id, count: n, ...(ITEMS[id].dur ? { dur: ITEMS[id].dur } : {}), ...(ITEMS[id].spoil ? { age: 0 } : {}) }));
     g.chests.push(new Chest(g.scene, g.world.colliders, spot.x, spot.y, spot.z, spot.ry, slots));
   }
-  serialize() { return { id: this.id, o: this.opts, w: this.won ? 1 : 0, f: this.failed ? 1 : 0, d: this.deaths, v: this.visited, s: this.sites, l: this.left ? 1 : 0 }; }
+  serialize() { return { id: this.id, o: this.opts, ...(this.base ? { b: this.base } : {}), w: this.won ? 1 : 0, f: this.failed ? 1 : 0, d: this.deaths, v: this.visited, s: this.sites, l: this.left ? 1 : 0 }; }
   restore(d) {
     this.reset('normal');
     if (!d || !MODES[d.id]) return;
     this.id = d.id;
     this.opts = { ...DEFAULT_OPTS, ...(d.o || {}) };
+    this.base = d.b && isFinite(d.b.x) ? { x: +d.b.x, z: +d.b.z, ry: +d.b.ry || 0 } : null;
     this.won = !!d.w; this.failed = !!d.f; this.deaths = d.d | 0; this.visited = d.v || { home: 1 }; this.sites = d.s || {}; this.left = !!d.l;
   }
 
@@ -129,6 +139,8 @@ export class Modes {
     return 1;
   }
   get permadeath() { return !!this.opts.permadeath; }
+  // back on the home island (a load or a voyage home): keep the base plot clear
+  restoreLoc() { if (this.base && this.game.world.loc === 'home') clearPlot(this.game, this.base); }
   blockSail() { return this.def.noSail ? 'modeNoSail' : null; }
   blockBuild(id) { return this.def.noHouse && (id === 'house' || id === 'houseUp') ? t('modeNoHouse') : null; }
   // a nomad has no house: at night, a burning campfire is a place to sleep till morning
@@ -196,8 +208,9 @@ export class Modes {
     if (o.hurt !== 1) out.push(t('ruleHurt', { x: pct(o.hurt) }));
     if (o.prices !== 1) out.push(t('rulePrices', { x: pct(o.prices) }));
     if (o.sell) out.push(t('ruleSell', { x: pct(o.sell) }));
-    if (o.kit !== 'axe') out.push(t({ none: 'ruleKitNone', tools: 'ruleKitTools', best: 'ruleKitBest' }[o.kit] || 'ruleKitTools'));
+    if (o.kit !== 'axe') out.push(t(o.kit === 'none' && o.base === 'dream' ? 'ruleKitEmpty' : { none: 'ruleKitNone', tools: 'ruleKitTools', best: 'ruleKitBest' }[o.kit] || 'ruleKitTools'));
     if (o.crew === 'all') out.push(t('ruleCrew', { n: SURVIVORS() }));
+    if (o.base === 'dream') out.push(t('ruleBase'));
     if (o.chart === 'all') out.push(t('ruleChart'));
     if (o.boat && o.kit !== 'best') out.push(t('ruleBoat'));
     if (MODES[id].noSail) out.push(t('ruleNoSail'));
@@ -216,7 +229,7 @@ export class Modes {
 
 addStrings({
   challenges: ['Challenges', '挑战'],
-  modesIntro: ['Normal mode is the full game. Head Start gives you the best of everything from day one. A challenge changes the rules and gives you a goal; a custom world lets you set the rules yourself.', '普通模式就是完整的游戏。豪华开局让你从第一天起就拥有最好的一切。挑战会改变规则并给你一个目标；自定义世界让你自己设定规则。'],
+  modesIntro: ['Normal mode is the full game. Head Start gives you the best of everything from day one; Dream Base gives you a finished base and an empty backpack. A challenge changes the rules and gives you a goal; a custom world lets you set the rules yourself.', '普通模式就是完整的游戏。豪华开局让你从第一天起就拥有最好的一切；梦想基地给你一座建好的基地和一个空背包。挑战会改变规则并给你一个目标；自定义世界让你自己设定规则。'],
   mode_headstart: ['Head Start', '豪华开局'],
   modeGoal_headstart: ['Wake up with the best gear in the game, the finest ship at a mended pier and every storm survivor already living on your island. No goal: play as you like.', '醒来就拥有游戏中最好的装备、停在修好码头的最好的船，所有风暴幸存者都已住在你的岛上。没有目标：随心游玩。'],
   ruleKitBest: ['the best gear, a stocked chest and a fully upgraded clipper', '顶级装备、一箱补给和满级快帆船'],
@@ -225,6 +238,14 @@ addStrings({
   crewHint: ['Your settlers live in the huts around the camp.', '你的居民住在营地周围的小屋里。'],
   bestChestHint: ['More gear waits in the chest by your camp.', '营地旁的箱子里还有更多装备。'],
   playFree: ['No goal: play as you like.', '没有目标：随心游玩。'],
+  mode_dreambase: ['Dream Base', '梦想基地'],
+  modeGoal_dreambase: ['Wake up with an empty backpack beside a finished base: an island manor, six greenhouses full of ripe crops, every workshop, tiki torches, a campfire that never goes out and a treasure chest with the best of everything. No goal: play as you like.', '醒来时背包空空，身旁却是一座建好的基地：海岛庄园、六座种满成熟作物的温室、所有工坊、提基火把、永不熄灭的篝火，以及装满最好东西的宝箱。没有目标：随心游玩。'],
+  ruleKitEmpty: ['an empty backpack (the Big Backpack)', '空背包（大背包）'],
+  ruleBase: ['a finished base with six greenhouses, an everlasting campfire and a treasure chest', '建好的基地：六座温室、永不熄灭的篝火和宝箱'],
+  baseHint: ['Your base is just up from the beach. The treasure chest by the everlasting campfire holds the best of everything.', '你的基地就在海滩上方。永不熄灭的篝火旁的宝箱里装着最好的一切。'],
+  g_baseChest: ['Walk up to your base and open the treasure chest by the campfire', '走到你的基地，打开篝火旁的宝箱'],
+  grandChest: ['Treasure chest', '宝箱'], openGrandChest: ['Open the treasure chest', '打开宝箱'],
+  cBase: ['Base', '基地'], baseNone: ['None', '无'], baseDream: ['Dream base', '梦想基地'],
   kitBest: ['Best gear', '顶级装备'], cCrew: ['Survivors', '幸存者'], crewNone: ['Invite them', '自己邀请'], crewAll: ['All with you', '全部同行'],
   mode_normal: ['Normal', '普通'], mode_days100: ['100 Days', '百日求生'], mode_nodeath: ['No Death', '不死之身'],
   mode_oneisland: ['One Island', '孤岛一生'], mode_nomad: ['Nomad', '流浪者'], mode_minimal: ['Minimal Resources', '极简资源'],

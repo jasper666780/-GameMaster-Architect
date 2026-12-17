@@ -45,6 +45,20 @@ for m in bpy.data.materials:
         continue
     # lived-in colour marks and tints only work in Blender: keep the plain picture
     bc = b.inputs["Base Color"]
+    # a colour tint on a texture: turn it into a Mix (multiply) that glTF understands
+    if (bc.links and bc.links[0].from_node.type == "VECT_MATH"
+            and bc.links[0].from_node.operation == "MULTIPLY"
+            and not bc.links[0].from_node.inputs[1].links
+            and bc.links[0].from_node.inputs[0].links):
+        vm = bc.links[0].from_node
+        mix = m.node_tree.nodes.new("ShaderNodeMix")
+        mix.data_type = "RGBA"
+        mix.blend_type = "MULTIPLY"
+        mix.inputs["Factor"].default_value = 1.0
+        mix.inputs[7].default_value = (*vm.inputs[1].default_value[:3], 1.0)
+        m.node_tree.links.new(vm.inputs[0].links[0].from_socket, mix.inputs[6])
+        m.node_tree.links.new(mix.outputs[2], bc)
+        m.node_tree.nodes.remove(vm)
     while bc.links and bc.links[0].from_node.type == "VECT_MATH":
         src = bc.links[0].from_node.inputs[0]
         if src.links:
@@ -64,6 +78,34 @@ for m in bpy.data.materials:
     if b.inputs["Emission Strength"].default_value > 3.0:
         b.inputs["Emission Strength"].default_value = 3.0
 
+# baked light (bake_light.py): the lightmap goes out as the emission picture on
+# uv_light; the page turns it back into a lightmap. Photo roughness and normal
+# maps are not needed on the iPad (the light is already baked in).
+BAKED = any(o.name.startswith("Baked_") for o in scene.objects)
+for m in bpy.data.materials:
+    if not m.node_tree:
+        continue
+    nt = m.node_tree
+    b = nt.nodes.get("Principled BSDF")
+    for nd in [n for n in nt.nodes if n.label in ("combined", "albedo", "real_rough", "real_normal")]:
+        for lk in list(nd.outputs[0].links):
+            if lk.to_node.type == "MATH":
+                nt.nodes.remove(lk.to_node)
+        nt.nodes.remove(nd)
+    lm = next((n for n in nt.nodes if n.label == "lightmap"), None)
+    if lm and b:
+        nt.links.new(lm.outputs["Color"], b.inputs["Emission Color"])
+        b.inputs["Emission Strength"].default_value = 1.0
+# smaller pictures for the iPad (lightmaps stay as they are)
+for img in bpy.data.images:
+    if img.name.startswith(("LM_", "BAKED_")) or not img.size[0]:
+        continue
+    cap = 2048 if "floor_chevron" in img.name else 1024
+    w, h = img.size
+    if max(w, h) > cap:
+        k = cap / max(w, h)
+        img.scale(max(1, int(w * k)), max(1, int(h * k)))
+
 for o in scene.objects:                     # no two surfaces in one spot
     if o.name.endswith("_cornice"):
         o.location.z -= 0.003
@@ -73,6 +115,9 @@ bpy.ops.export_scene.gltf(
     filepath=path, export_format="GLB", export_apply=True, export_yup=True,
     export_image_format="JPEG", export_jpeg_quality=85, export_cameras=False,
     export_lights=False, export_extras=False, export_materials="EXPORT",
+    export_draco_mesh_compression_enable=os.environ.get("DRACO", "1") == "1",
+    export_draco_mesh_compression_level=6, export_draco_position_quantization=14,
+    export_draco_normal_quantization=10, export_draco_texcoord_quantization=12,
 )
 with open(os.path.join(WEB, "lamps.json"), "w") as fh:
     json.dump(lamps, fh, indent=1)

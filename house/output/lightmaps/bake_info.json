@@ -1,0 +1,25 @@
+{
+ "scale": 8.0,
+ "groups": {
+  "shell": {
+   "res": 2048,
+   "faces": 7108
+  },
+  "open": {
+   "res": 512,
+   "faces": 5076
+  },
+  "built": {
+   "res": 1024,
+   "faces": 23129
+  },
+  "furn": {
+   "res": 1024,
+   "faces": 28893
+  },
+  "small": {
+   "res": 512,
+   "faces": 193922
+  }
+ }
+}

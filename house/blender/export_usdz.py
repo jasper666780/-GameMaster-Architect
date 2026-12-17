@@ -64,6 +64,54 @@ for m in bpy.data.materials:
     if b.inputs["Emission Strength"].default_value > 1.0:
         b.inputs["Emission Strength"].default_value = 1.0
 
+# baked light (bake_light.py): each baked group shows its "combined" picture
+# (surface colour x real light, AgX look) as a glow, so AR looks like the
+# Blender pictures and not flat. Only uv_light is kept on those groups.
+import bmesh  # noqa: E402
+BAKED = [o for o in scene.objects if o.name.startswith("Baked_")]
+for o in BAKED:
+    g = o.name[len("Baked_"):]
+    img = bpy.data.images.get(f"BAKED_{g}.jpg")
+    if img is None:
+        continue
+    m = bpy.data.materials.new(f"Baked_look_{g}")
+    m.use_nodes = True
+    b = m.node_tree.nodes["Principled BSDF"]
+    t = m.node_tree.nodes.new("ShaderNodeTexImage")
+    t.image = img
+    m.node_tree.links.new(t.outputs["Color"], b.inputs["Emission Color"])
+    b.inputs["Emission Strength"].default_value = 1.0
+    b.inputs["Base Color"].default_value = (0, 0, 0, 1)
+    b.inputs["Roughness"].default_value = 0.9
+    b.inputs["Specular IOR Level"].default_value = 0.1
+    o.data.materials.clear()
+    o.data.materials.append(m)
+    for nm in [uv.name for uv in o.data.uv_layers if uv.name != "uv_light"]:
+        o.data.uv_layers.remove(o.data.uv_layers[nm])
+    o.data.uv_layers["uv_light"].active = True
+    o.data.uv_layers["uv_light"].active_render = True
+
+
+# fewer triangles for the iPad: the many tiny things lose detail nobody sees in AR
+for o in BAKED:
+    ratio = {"Baked_small": 0.3, "Baked_furn": 0.6}.get(o.name)
+    if ratio:
+        d = o.modifiers.new("ipad_decimate", "DECIMATE")
+        d.ratio = ratio
+        d.use_collapse_triangulate = True
+
+
+def cut_faces_above(o, z_min):
+    """Doll house: take away the faces of a baked group that are all above z_min."""
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    mw = o.matrix_world
+    gone = [f for f in bm.faces if min((mw @ v.co).z for v in f.verts) > z_min]
+    bmesh.ops.delete(bm, geom=gone, context="FACES")
+    bm.to_mesh(o.data)
+    bm.free()
+
+
 # ceiling trim ends exactly where the walls end; two surfaces in one spot
 # flicker on iPad, so the trim goes down 3 mm
 for o in scene.objects:
@@ -90,7 +138,7 @@ def export(name):
         export_materials=True,
         generate_preview_surface=True,
         export_textures_mode="NEW",
-        usdz_downscale_size="1024",
+        usdz_downscale_size="2048",
         export_uvmaps=True,
         export_normals=True,
         export_lights=False,
@@ -123,5 +171,10 @@ gone = [o for o in ceil.objects if "eiling" in o.name or o.name.startswith("Cove
 if lamps:
     gone += [o for o in lamps.objects if low_z(o) > 1.75]
 remove(set(gone))
+for o in scene.objects:
+    if o.name == "Baked_shell":
+        cut_faces_above(o, 2.30)       # ceilings, coves, top trims
+    elif o.name == "Baked_furn":
+        cut_faces_above(o, 1.75)       # lamps, fan and projector up high
 export("home.usdz")
 print("done")

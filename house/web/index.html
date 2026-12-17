@@ -53,6 +53,7 @@ button{font:inherit;font-size:15px;min-height:40px;padding:6px 14px;border-radiu
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/DRACOLoader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
 <script>
 {
@@ -63,8 +64,9 @@ const toThree = (bx, by, z) => new THREE.Vector3(bx, z, -by);
 const ROOMS = [   // name, stand here, look toward (blueprint pixels)
   ["Entry", [2130, 1180], [2160, 1020]],
   ["Living room", [1180, 1110], [520, 760]],
+  ["Sofa: watch the screen (sitting)", [780, 745], [780, 1238], "sit"],
   ["Dining", [1100, 945], [1800, 945]],
-  ["Kitchen", [2150, 880], [2150, 655]],
+  ["Kitchen", [2150, 1010], [2150, 640]],
   ["Master bedroom", [745, 470], [150, 280]],
   ["Kids room", [800, 560], [1150, 200]],
   ["Bedroom 2", [2230, 460], [1785, 250]],
@@ -73,60 +75,47 @@ const ROOMS = [   // name, stand here, look toward (blueprint pixels)
   ["Hall (washer)", [1650, 560], [1437, 560]],
   ["Balcony", [200, 1000], [200, 300]],
 ];
-const LAMPS = [
-  {"x": 5.33, "y": 5.62, "z": 1.98, "w": 30}, {"x": 1.95, "y": 3.49, "z": 1.4, "w": 35},
-  {"x": 11.57, "y": 5.62, "z": 2.28, "w": 30}, {"x": 3.05, "y": 5.8, "z": 2.28, "w": 30},
-  {"x": 4.18, "y": 2.25, "z": 1.78, "w": 45}, {"x": 8.11, "y": 1.98, "z": 1.58, "w": 40},
-  {"x": 10.32, "y": 5.03, "z": 1.38, "w": 8}, {"x": 1.97, "y": 6.92, "z": 1.43, "w": 8},
-  {"x": 8.47, "y": 3.49, "z": 1.17, "w": 6},
-  // soft ceiling fill in rooms with no lamp of their own
-  ...[[1290, 250], [1610, 330], [1290, 500], [1565, 560], [2100, 820], [2200, 1150],
-      [1400, 950], [700, 950], [200, 420], [200, 950]].map(([px, py]) => {
-        const [x, y] = P(px, py); return {x, y, z: 2.2, w: 14};
-      }),
-];
+// light is baked into the model (Blender, bake_light.py): no lamps needed here
+const LM_SCALE = 8.0;            // lightmap pictures store light / LM_SCALE
 
 // ---- renderer, scene, camera
+// AgX: the same "look" Blender uses for its pictures
+THREE.ShaderChunk.tonemapping_pars_fragment = THREE.ShaderChunk.tonemapping_pars_fragment.replace(
+  "vec3 CustomToneMapping( vec3 color ) { return color; }", `
+vec3 agxContrast( vec3 x ) {
+  vec3 x2 = x * x; vec3 x4 = x2 * x2;
+  return 15.5 * x4 * x2 - 40.14 * x4 * x + 31.96 * x4 - 6.868 * x2 * x + 0.4298 * x2 + 0.1191 * x - 0.00232;
+}
+vec3 CustomToneMapping( vec3 color ) {
+  const mat3 inset = mat3( vec3( 0.842479062253094, 0.0423282422610123, 0.0423756549057051 ),
+    vec3( 0.0784335999999992, 0.878468636469772, 0.0784336 ),
+    vec3( 0.0792237451477643, 0.0791661274605434, 0.879142973793104 ) );
+  const mat3 outset = mat3( vec3( 1.19687900512017, -0.0528968517574562, -0.0529716355144438 ),
+    vec3( -0.0980208811401368, 1.15190312990417, -0.0980434501171241 ),
+    vec3( -0.0990297440797205, -0.0989611768448433, 1.15107367264116 ) );
+  color = inset * ( color * toneMappingExposure );
+  color = clamp( ( log2( max( color, 1e-10 ) ) + 12.47393 ) / 16.5, 0.0, 1.0 );
+  color = outset * agxContrast( color );
+  return pow( max( color, vec3( 0.0 ) ), vec3( 2.2 ) );
+}`);
 const renderer = new THREE.WebGLRenderer({antialias: true});
 renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
 renderer.setSize(innerWidth, innerHeight);
 renderer.outputEncoding = THREE.sRGBEncoding;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 0.55;
-renderer.physicallyCorrectLights = true;
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.CustomToneMapping;
+renderer.toneMappingExposure = 1.0;
 document.body.prepend(renderer.domElement);
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xbdd3ea);
 const pmrem = new THREE.PMREMGenerator(renderer);
-scene.environment = pmrem.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+const envTex = pmrem.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
 
-const camera = new THREE.PerspectiveCamera(68, innerWidth / innerHeight, 0.05, 200);
+const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.05, 200);
 camera.rotation.order = "YXZ";
 
-scene.add(new THREE.HemisphereLight(0xfff1df, 0x8a7258, 0.3));
-// afternoon sun from the south-west, through the windows
-const sun = new THREE.DirectionalLight(0xffe2bd, 2.6);
-const sunDir = new THREE.Vector3(0.83, -0.469, -0.302).normalize();
-const mid = new THREE.Vector3(7, 0, -3.7);
-sun.position.copy(mid).addScaledVector(sunDir, -25);
-sun.target.position.copy(mid);
-sun.castShadow = true;
-Object.assign(sun.shadow.camera, {left: -11, right: 11, top: 11, bottom: -11, near: 1, far: 60});
-sun.shadow.mapSize.set(2048, 2048);
-sun.shadow.bias = -0.0004;
-sun.shadow.normalBias = 0.02;
-scene.add(sun, sun.target);
-for (const L of LAMPS) {
-  const pl = new THREE.PointLight(0xffc98a, L.w * 0.8, 7, 2);
-  pl.position.copy(toThree(L.x, L.y, L.z));
-  scene.add(pl);
-}
-
 // ---- you: where you stand and look
-let eyeH = 1.59, yaw = 0, pitch = 0;
+let eyeH = 1.59, yaw = 0, pitch = 0, sitDrop = 0;   // sitDrop: how much lower the eyes are when sitting
 const pos = new THREE.Vector3();
 const hcm = document.getElementById("hcm"), eyeTxt = document.getElementById("eye");
 function setHeight(cm) {
@@ -145,8 +134,9 @@ hcm.addEventListener("keydown", e => { if (e.key === "Enter") hcm.blur(); });
 const roomSel = document.getElementById("room");
 roomSel.innerHTML = ROOMS.map((r, i) => `<option value="${i}">${r[0]}</option>`).join("");
 function goRoom(i) {
-  const [, a, b] = ROOMS[i];
+  const [, a, b, how] = ROOMS[i];
   const [x, y] = P(...a), [tx, ty] = P(...b);
+  sitDrop = how === "sit" ? eyeH * 0.28 : 0;   // sitting on a sofa: eyes about 72% of standing height
   pos.set(x, 0, -y);
   yaw = Math.atan2(-(tx - x), -(-ty + y));
   pitch = -0.05;
@@ -168,6 +158,7 @@ function blocked(from, dir, dist) {
 function tryMove(dx, dz) {
   const d = Math.hypot(dx, dz);
   if (d < 1e-6) return;
+  sitDrop = 0;                        // walking: stand up
   const dir = new THREE.Vector3(dx / d, 0, dz / d);
   if (!blocked(pos, dir, d)) { pos.x += dx; pos.z += dz; return; }
   // slide along the wall
@@ -177,21 +168,52 @@ function tryMove(dx, dz) {
 
 // ---- load the home
 const bar = document.querySelector("#prog i"), lt = document.getElementById("lt");
-const PASS = /leaf|Sheer|Linen|Floor|floor|Rug|Ceiling|ceiling|Cove|Line_light|Lantern|Pendant|cord|Fan|Lamp_|Sconce/;
-const SEE = /Glass|Sheer|Shower|Lamp|LED|Glow|Paper|Cove/;
+const PASS = /Rug|Cove|Lantern|Pendant|cord|Fan|Lamp_|Sconce|Curtain|Baked_small/;
+const GLOSSY = /Floor_Oak|Tile_|Stone_Counter|Lacquer|Porcelain|Walnut/;
 function onModel(g) {
+  const json = g.parser.json;
+  const texCoordOf = m => {               // which UV set the lightmap uses
+    const a = g.parser.associations.get(m);
+    const md = a && json.materials[a.materials];
+    return md && md.emissiveTexture ? (md.emissiveTexture.texCoord || 0) : 0;
+  };
   g.scene.traverse(o => {
     if (!o.isMesh) return;
     let n = o.name, p = o.parent;
     while (p && p !== g.scene) { n = p.name + "/" + n; p = p.parent; }
-    const mats = Array.isArray(o.material) ? o.material : [o.material];
-    const see = mats.some(m => SEE.test(m.name));
-    o.castShadow = !see;
-    o.receiveShadow = true;
-    for (const m of mats) {
-      m.envMapIntensity = 0.22;
-      if (m.transparent) m.depthWrite = false;
-    }
+    const one = !Array.isArray(o.material);
+    const mats = one ? [o.material] : o.material;
+    const out = mats.map(m => {
+      const baked = m.name.includes("|") && m.emissiveMap;
+      if (baked) {
+        if (texCoordOf(m) === 0 && o.geometry.attributes.uv)    // lightmap on the only UV set
+          o.geometry.setAttribute("uv2", o.geometry.attributes.uv);
+        const glossy = GLOSSY.test(m.name);
+        return new THREE.MeshBasicMaterial({
+          name: m.name, map: m.map, color: m.color, side: m.side,
+          lightMap: m.emissiveMap, lightMapIntensity: LM_SCALE * Math.PI,
+          envMap: glossy ? envTex : null, reflectivity: glossy ? 0.06 : 0,
+          combine: THREE.AddOperation,
+        });
+      }
+      // glowing things (lamps, LED strips, the projector picture) and glass
+      const glow = m.emissiveMap || m.emissive.r + m.emissive.g + m.emissive.b > 0.05;
+      const b = new THREE.MeshBasicMaterial({
+        name: m.name, side: m.side, transparent: m.transparent, opacity: m.opacity,
+        depthWrite: !m.transparent,
+      });
+      if (glow) {
+        b.map = m.emissiveMap || null;
+        // lit paper, LED strips, the screen: bright like in the Blender pictures
+        const e = m.emissive, top = Math.max(e.r, e.g, e.b, 1e-3);
+        b.color.copy(e).multiplyScalar((/Projected/.test(m.name) ? 1.6 : 2.6) / top);
+      } else {
+        b.map = m.map; b.color.copy(m.color).multiplyScalar(1.6);
+        if (/Mirror|Glass/.test(m.name)) { b.envMap = envTex; b.reflectivity = 0.5; }
+      }
+      return b;
+    });
+    o.material = one ? out[0] : out;
     if (!PASS.test(n)) solid.push(o);
   });
   scene.add(g.scene);
@@ -217,8 +239,10 @@ const failed = () => { lt.textContent = "Sorry, the home could not load. Please 
     const txt = new TextDecoder().decode(await new Blob(parts).arrayBuffer());
     const raw = atob(txt.trim()), bin = new Uint8Array(raw.length);
     for (let i = 0; i < raw.length; i++) bin[i] = raw.charCodeAt(i);
-    new THREE.GLTFLoader().parse(bin.buffer, "", onModel, failed);
-  } catch (e) { failed(); }
+    const draco = new THREE.DRACOLoader();     // the model is compressed (smaller download)
+    draco.setDecoderPath("https://www.gstatic.com/draco/versioned/decoders/1.5.5/");
+    new THREE.GLTFLoader().setDRACOLoader(draco).parse(bin.buffer, "", onModel, e => { console.error(e); failed(); });
+  } catch (e) { console.error(e); failed(); }
 })();
 
 // ---- controls: joystick (walk), drag (look), keyboard
@@ -274,7 +298,7 @@ function frame() {
   const step = SPEED * dt;
   const sx = Math.sin(yaw), cz = Math.cos(yaw);
   tryMove((-sx * f + cz * s) * step, (-cz * f - sx * s) * step);
-  camera.position.set(pos.x, eyeH, pos.z);
+  camera.position.set(pos.x, eyeH - sitDrop, pos.z);
   camera.rotation.set(pitch, yaw, 0);
   renderer.render(scene, camera);
   requestAnimationFrame(frame);

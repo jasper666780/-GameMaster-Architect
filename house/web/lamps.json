@@ -1,0 +1,247 @@
+[
+ {
+  "name": "Floor_lamp_light",
+  "x": 1.953,
+  "y": 3.476,
+  "z": 1.4,
+  "watts": 14.0
+ },
+ {
+  "name": "Lantern_light",
+  "x": 4.166,
+  "y": 1.965,
+  "z": 1.78,
+  "watts": 28.0
+ },
+ {
+  "name": "Pendant_light",
+  "x": 8.09,
+  "y": 1.965,
+  "z": 1.58,
+  "watts": 25.0
+ },
+ {
+  "name": "Table_lamp_light",
+  "x": 8.444,
+  "y": 3.476,
+  "z": 1.17,
+  "watts": 6.0
+ },
+ {
+  "name": "Lamp_master_light",
+  "x": 2.992,
+  "y": 5.724,
+  "z": 2.28,
+  "watts": 20.0
+ },
+ {
+  "name": "Lamp_bed2_light",
+  "x": 11.56,
+  "y": 5.281,
+  "z": 2.28,
+  "watts": 20.0
+ },
+ {
+  "name": "Lamp_balcony_n_light",
+  "x": 0.921,
+  "y": 5.134,
+  "z": 2.28,
+  "watts": 20.0
+ },
+ {
+  "name": "Lamp_balcony_s_light",
+  "x": 0.921,
+  "y": 1.936,
+  "z": 2.28,
+  "watts": 20.0
+ },
+ {
+  "name": "Sconce_master_light",
+  "x": 1.971,
+  "y": 6.888,
+  "z": 1.43,
+  "watts": 8.0
+ },
+ {
+  "name": "Sconce_bed2_light",
+  "x": 10.278,
+  "y": 5.01,
+  "z": 1.38,
+  "watts": 8.0
+ },
+ {
+  "name": "Fan_light_point",
+  "x": 5.37,
+  "y": 5.417,
+  "z": 1.98,
+  "watts": 20.0
+ },
+ {
+  "name": "Downlight_0_light",
+  "x": 3.08,
+  "y": 3.517,
+  "z": 2.37,
+  "watts": 6.0
+ },
+ {
+  "name": "Downlight_1_light",
+  "x": 4.166,
+  "y": 3.517,
+  "z": 2.37,
+  "watts": 6.0
+ },
+ {
+  "name": "Downlight_2_light",
+  "x": 5.246,
+  "y": 3.517,
+  "z": 2.37,
+  "watts": 6.0
+ },
+ {
+  "name": "Downlight_3_light",
+  "x": 6.993,
+  "y": 3.517,
+  "z": 2.37,
+  "watts": 6.0
+ },
+ {
+  "name": "Downlight_4_light",
+  "x": 8.078,
+  "y": 3.517,
+  "z": 2.37,
+  "watts": 6.0
+ },
+ {
+  "name": "Downlight_5_light",
+  "x": 9.164,
+  "y": 3.517,
+  "z": 2.37,
+  "watts": 6.0
+ },
+ {
+  "name": "Downlight_6_light",
+  "x": 6.993,
+  "y": 5.016,
+  "z": 2.37,
+  "watts": 6.0
+ },
+ {
+  "name": "Downlight_7_light",
+  "x": 7.713,
+  "y": 5.016,
+  "z": 2.37,
+  "watts": 6.0
+ },
+ {
+  "name": "Downlight_8_light",
+  "x": 6.993,
+  "y": 4.19,
+  "z": 2.37,
+  "watts": 6.0
+ },
+ {
+  "name": "Downlight_9_light",
+  "x": 9.158,
+  "y": 4.29,
+  "z": 2.37,
+  "watts": 6.0
+ },
+ {
+  "name": "Downlight_10_light",
+  "x": 11.466,
+  "y": 2.62,
+  "z": 2.37,
+  "watts": 6.0
+ },
+ {
+  "name": "Downlight_11_light",
+  "x": 12.374,
+  "y": 2.62,
+  "z": 2.37,
+  "watts": 6.0
+ },
+ {
+  "name": "Downlight_12_light",
+  "x": 13.283,
+  "y": 2.626,
+  "z": 2.37,
+  "watts": 6.0
+ },
+ {
+  "name": "Downlight_13_light",
+  "x": 11.92,
+  "y": 1.9,
+  "z": 2.37,
+  "watts": 6.0
+ },
+ {
+  "name": "Downlight_14_light",
+  "x": 12.829,
+  "y": 1.9,
+  "z": 2.37,
+  "watts": 6.0
+ },
+ {
+  "name": "Downlight_15_light",
+  "x": 10.138,
+  "y": 1.971,
+  "z": 2.37,
+  "watts": 6.0
+ },
+ {
+  "name": "Downlight_16_light",
+  "x": 10.144,
+  "y": 0.873,
+  "z": 2.37,
+  "watts": 6.0
+ },
+ {
+  "name": "Downlight_17_light",
+  "x": 11.159,
+  "y": 0.873,
+  "z": 2.37,
+  "watts": 6.0
+ },
+ {
+  "name": "Downlight_18_light",
+  "x": 12.18,
+  "y": 0.873,
+  "z": 2.37,
+  "watts": 6.0
+ },
+ {
+  "name": "Downlight_19_light",
+  "x": 12.882,
+  "y": 0.873,
+  "z": 2.37,
+  "watts": 6.0
+ },
+ {
+  "name": "Bath_heater_1_light",
+  "x": 6.733,
+  "y": 6.632,
+  "z": 2.41,
+  "watts": 10.0
+ },
+ {
+  "name": "Bath_heater_2_light",
+  "x": 9.625,
+  "y": 6.602,
+  "z": 2.41,
+  "watts": 10.0
+ },
+ {
+  "name": "Mirror_light_hall_light",
+  "x": 7.787,
+  "y": 5.016,
+  "z": 1.9,
+  "watts": 8.0
+ },
+ {
+  "name": "Mirror_light_bath2_light",
+  "x": 9.84,
+  "y": 5.438,
+  "z": 1.85,
+  "watts": 8.0
+ }
+]

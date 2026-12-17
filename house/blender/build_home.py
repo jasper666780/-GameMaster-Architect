@@ -11,6 +11,7 @@ on a 400 dpi render of that page, then scaled to real size (1 Blender unit =
 
 Run:  python house/blender/build_home.py [picture names...]
 """
+import json
 import math
 import os
 import sys
@@ -22,6 +23,13 @@ sys.path.insert(0, HERE)
 from make_textures import SIZES as TEX_SIZES  # noqa: E402
 
 TEX = os.path.abspath(os.path.join(HERE, "..", "textures"))
+# real-photo textures from real_textures.py (REAL_TEX=0 uses the old hand-made ones)
+REAL_TEX = os.environ.get("REAL_TEX", "1") == "1"
+try:
+    with open(os.path.join(TEX, "real_sizes.json")) as _f:
+        REAL = json.load(_f)
+except OSError:
+    REAL, REAL_TEX = {"sizes": {}, "normal": {}}, False
 STEP = os.environ.get("STEP", "2")
 OUT = os.path.join(HERE, "..", "output")
 PREV = os.path.join(OUT, "previews")
@@ -98,8 +106,31 @@ def tex_material(name, tex, rough=0.6, bump=0.0, emit=0.0, transmission=0.0):
     nt = m.node_tree
     b = nt.nodes["Principled BSDF"]
     img = nt.nodes.new("ShaderNodeTexImage")
-    img.image = bpy.data.images.load(os.path.join(TEX, tex + ".png"), check_existing=True)
+    real = os.path.exists(os.path.join(TEX, tex + ".jpg")) and REAL_TEX
+    img.image = bpy.data.images.load(os.path.join(TEX, tex + (".jpg" if real else ".png")),
+                                     check_existing=True)
     nt.links.new(img.outputs["Color"], b.inputs["Base Color"])
+    if real:
+        # real photo: its own roughness and normal (bumps) maps
+        rimg = nt.nodes.new("ShaderNodeTexImage")
+        rimg.image = bpy.data.images.load(os.path.join(TEX, tex + "_rough.jpg"), check_existing=True)
+        rimg.image.colorspace_settings.name = "Non-Color"
+        rimg.label = "real_rough"
+        mul = nt.nodes.new("ShaderNodeMath")
+        mul.operation = "MULTIPLY"
+        mul.use_clamp = True
+        mul.inputs[1].default_value = rough * 2.0        # map average is 0.5
+        nt.links.new(rimg.outputs["Color"], mul.inputs[0])
+        nt.links.new(mul.outputs[0], b.inputs["Roughness"])
+        nimg = nt.nodes.new("ShaderNodeTexImage")
+        nimg.image = bpy.data.images.load(os.path.join(TEX, tex + "_nor.jpg"), check_existing=True)
+        nimg.image.colorspace_settings.name = "Non-Color"
+        nimg.label = "real_normal"
+        nm = nt.nodes.new("ShaderNodeNormalMap")
+        nm.inputs["Strength"].default_value = REAL["normal"].get(tex, 1.0)
+        nt.links.new(nimg.outputs["Color"], nm.inputs["Color"])
+        nt.links.new(nm.outputs["Normal"], b.inputs["Normal"])
+        bump = 0.0
     if bump:
         bn = nt.nodes.new("ShaderNodeBump")
         bn.inputs["Strength"].default_value = bump
@@ -109,7 +140,7 @@ def tex_material(name, tex, rough=0.6, bump=0.0, emit=0.0, transmission=0.0):
     if emit:
         nt.links.new(img.outputs["Color"], b.inputs["Emission Color"])
         b.inputs["Emission Strength"].default_value = emit
-    m["tex_size"] = TEX_SIZES[tex]          # meters covered by the picture
+    m["tex_size"] = REAL["sizes"][tex] if real else TEX_SIZES[tex]   # meters covered by the picture
     return m
 
 

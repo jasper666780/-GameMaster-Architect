@@ -47,6 +47,7 @@ button{font:inherit;font-size:15px;min-height:40px;padding:6px 14px;border-radiu
   <div class="pill"><h1>博望园 3-1101</h1></div>
   <div class="pill"><label for="hcm">My height</label><input id="hcm" type="number" inputmode="numeric" min="90" max="220" value="165"><span>cm</span><span id="eye"></span></div>
   <div class="pill"><label for="room">Go to</label><select id="room"></select></div>
+  <div class="pill"><label for="lens">View</label><select id="lens"><option value="96">Wide</option><option value="78">Normal</option></select></div>
 </div>
 <div id="stick" aria-label="Walk joystick"><div id="knob"></div></div>
 <div id="hint" class="pill">Left: joystick to walk. Right side: drag to look around.<br>Keyboard: W A S D or arrows, drag the mouse to look.</div>
@@ -64,6 +65,7 @@ const toThree = (bx, by, z) => new THREE.Vector3(bx, z, -by);
 const ROOMS = [   // name, stand here, look toward (blueprint pixels)
   ["Entry", [2130, 1180], [2160, 1020]],
   ["Living room", [1180, 1110], [520, 760]],
+  ["Living room: sofa wall", [780, 1160], [780, 700]],
   ["Sofa: watch the screen (sitting)", [780, 745], [780, 1238], "sit"],
   ["Dining", [1100, 945], [1800, 945]],
   ["Kitchen", [2150, 1010], [2150, 640]],
@@ -278,8 +280,24 @@ cv.addEventListener("pointercancel", endLook);
 const keys = new Set();
 addEventListener("keydown", e => { if (e.target.tagName !== "INPUT") keys.add(e.key.toLowerCase()); });
 addEventListener("keyup", e => keys.delete(e.key.toLowerCase()));
+// ---- how wide you see: "Wide" is a 16 mm lens (96° side to side), like the designer's pictures
+const lensSel = document.getElementById("lens");
+try { const v = localStorage.getItem("home_lens"); if (v) lensSel.value = v; } catch (e) {}
+function fitLens() {
+  const aspect = innerWidth / innerHeight;
+  const half = (+lensSel.value || 96) * Math.PI / 360;
+  const vfov = 2 * Math.atan(Math.tan(half) / aspect) * 180 / Math.PI;
+  camera.aspect = aspect;
+  camera.fov = Math.min(100, Math.max(45, vfov));   // phone held upright: not more than 100° top to bottom
+  camera.updateProjectionMatrix();
+}
+fitLens();
+lensSel.addEventListener("change", () => {
+  fitLens(); lensSel.blur();
+  try { localStorage.setItem("home_lens", lensSel.value); } catch (e) {}
+});
 addEventListener("resize", () => {
-  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  fitLens();
   renderer.setSize(innerWidth, innerHeight);
 });
 

@@ -180,10 +180,11 @@ mbox("Rug", X(505), Y(1150), X(1045), Y(830), 0.001, 0.013, M_RUG, C_FURN)
 
 # paper lantern over the living room
 lx, ly = P(770, 946)          # P-09 living room pendant
-lan = sphere("Lantern", (lx, ly, 1.78), 0.27, M_PAPER, C_LAMP, scale=(1, 1, 0.92))
+LZ = 2.05                     # bottom at 1.80 m: you can walk under it (render b2-11)
+lan = sphere("Lantern", (lx, ly, LZ), 0.27, M_PAPER, C_LAMP, scale=(1, 1, 0.92))
 no_shadow(lan)
-ccyl("Lantern_cord", lx, ly, 2.0, 0.004, H - 2.0, M_METAL_BLACK, C_LAMP)
-point_light("Lantern_light", (lx, ly, 1.78), 28, 0.24)
+ccyl("Lantern_cord", lx, ly, LZ + 0.24, 0.004, H - LZ - 0.24, M_METAL_BLACK, C_LAMP)
+point_light("Lantern_light", (lx, ly, LZ), 28, 0.24)
 
 # tall column air conditioner beside the bookcase (render b3-01)
 ax, ay = P(418, 1193)

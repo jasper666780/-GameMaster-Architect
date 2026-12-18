@@ -123,7 +123,7 @@ for op in OPENINGS:
         for s in (-1, 1):
             for j, du in enumerate((-0.03, 0.03)):
                 lcyl(f"{n}_knob{j}{'ab'[s > 0]}", op, F + lw + du, s * (LEAF + 0.018), 1.0,
-                     0.016, 0.036, "d", M_BRASS, 24)
+                     0.016, 0.036, "d", M_CHROME, 24)
     elif k == "door_entry":
         u = L - F - 0.08
         for s in (-1, 1):

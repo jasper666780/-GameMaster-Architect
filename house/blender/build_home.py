@@ -158,7 +158,8 @@ M_MOSAIC = tex_material("Glass_Mosaic", "mosaic", 0.15, emit=1.2, transmission=0
 M_WFRAME = material("Window_Frame", (0.85, 0.85, 0.83), 0.4)
 M_WOOD_DOOR = tex_material("Walnut", "walnut", 0.45, bump=0.05)
 M_BLACK = material("Door_Black_Metal", (0.02, 0.02, 0.02), 0.35, metal=0.6)
-M_BLUE = material("Door_Light_Blue", (0.55, 0.72, 0.80), 0.5)
+M_BLUE = material("Door_Light_Blue", (0.36, 0.60, 0.70), 0.45)       # light blue paint (renders b2-11, b2-15)
+M_BLUE_PANEL = material("Door_Light_Blue_Panel", (0.42, 0.66, 0.75), 0.5)
 M_ENTRY = material("Entry_Door", (0.12, 0.11, 0.10), 0.4)
 M_LABEL = material("Label", (0.05, 0.05, 0.05), 1.0)
 
@@ -303,8 +304,15 @@ def fill_opening(name, a, b, x1, y1, x2, y2, axis, sill, head, kind):
                 part(name + f"_leaf{k}_r", u1 + lw - 0.05, u1 + lw, 0, head - f, 0.04, m)
                 for z in (0, 0.9, 1.45, head - f - 0.05):
                     part(name + f"_leaf{k}_rail{z}", u1, u1 + lw, z, z + 0.05, 0.04, m)
-                part(name + f"_leaf{k}_glass", u1 + 0.05, u1 + lw - 0.05, 0.05,
-                     head - f - 0.05, 0.01, M_FROST)
+                if kind == "door_blue" and head <= DOOR_H:
+                    # balcony door: painted solid panels, 2 x 3 per leaf (render b2-11)
+                    part(name + f"_leaf{k}_mid", u1 + lw / 2 - 0.022, u1 + lw / 2 + 0.022,
+                         0.05, head - f - 0.05, 0.04, m)
+                    part(name + f"_leaf{k}_panel", u1 + 0.05, u1 + lw - 0.05, 0.05,
+                         head - f - 0.05, 0.022, M_BLUE_PANEL)
+                else:
+                    part(name + f"_leaf{k}_glass", u1 + 0.05, u1 + lw - 0.05, 0.05,
+                         head - f - 0.05, 0.01, M_FROST)
             else:
                 part(name + f"_leaf{k}", u1, u1 + lw, 0.01, head - f, 0.04, m)
 

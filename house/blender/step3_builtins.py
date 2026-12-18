@@ -254,9 +254,11 @@ cabinet("K_over_fridge", (1862, 655, 1989, 773), "S", 1.9, H - 0.03, 2, [(H - 0.
 cabinet("K_tall_coffee", (1718, 655, 1784, 853), "W", 0, H - 0.03, 2,
         [(0.92, "door"), (1.45, "niche_led"), (H - 0.03, "door")], plinth=0.08)
 # breakfast bar (open niches facing the entry, doors toward the kitchen)
-cabinet("K_bar", (1752, 853, 1852, 1043), "S", 0, KB, 2,
+# two cabinets side by side, not inside each other (that made the sides flicker):
+# the entry end (35 cm deep) has the niches, the rest has doors toward the kitchen
+cabinet("K_bar", (1752, 983, 1852, 1043), "S", 0, KB, 2,
         [(0.48, "drawer"), (KB, "open")], plinth=0.1, grooves=True, inner=M_LAQ)
-cabinet("K_bar_side", (1752, 870, 1852, 1043), "E", 0, KB, 2, [(KB, "door")],
+cabinet("K_bar_side", (1752, 870, 1852, 983), "E", 0, KB, 2, [(KB, "door")],
         plinth=0.1, grooves=True)
 counter("K_bar_top", (1718, 853, 1852, 1043), KB, "S")
 

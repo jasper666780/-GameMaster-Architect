@@ -120,8 +120,12 @@ for op in OPENINGS:
             lcyl(f"{n}_hinge{z}", op, F, LEAF + 0.002, z + 0.05, 0.007, 0.10, "z", M_HANDLE_BLK)
     elif k == "door_blue":
         lw = (L - 2 * F) / 2
+        dus = (-0.03, 0.03)
+        if op["head"] <= DOOR_H:                      # balcony door: wide + narrow leaf
+            lw = (L - 2 * F) * BALCONY_DOOR_SPLIT
+            dus = (-0.06, 0.05)
         for s in (-1, 1):
-            for j, du in enumerate((-0.03, 0.03)):
+            for j, du in enumerate(dus):
                 lcyl(f"{n}_knob{j}{'ab'[s > 0]}", op, F + lw + du, s * (LEAF + 0.018), 1.0,
                      0.016, 0.036, "d", M_CHROME, 24)
     elif k == "door_entry":

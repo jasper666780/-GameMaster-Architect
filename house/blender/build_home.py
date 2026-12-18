@@ -159,7 +159,8 @@ M_WFRAME = material("Window_Frame", (0.85, 0.85, 0.83), 0.4)
 M_WOOD_DOOR = tex_material("Walnut", "walnut", 0.45, bump=0.05)
 M_BLACK = material("Door_Black_Metal", (0.02, 0.02, 0.02), 0.35, metal=0.6)
 M_BLUE = material("Door_Light_Blue", (0.36, 0.60, 0.70), 0.45)       # light blue paint (renders b2-11, b2-15)
-M_BLUE_PANEL = material("Door_Light_Blue_Panel", (0.42, 0.66, 0.75), 0.5)
+M_BLUE_PANEL = material("Door_Light_Blue_Panel", (0.34, 0.57, 0.67), 0.5)   # panels a touch deeper
+BALCONY_DOOR_SPLIT = 2 / 3   # wide leaf / narrow leaf (子母门)
 M_ENTRY = material("Entry_Door", (0.12, 0.11, 0.10), 0.4)
 M_LABEL = material("Label", (0.05, 0.05, 0.05), 1.0)
 
@@ -296,6 +297,24 @@ def fill_opening(name, a, b, x1, y1, x2, y2, axis, sill, head, kind):
         part(name + "_jamb_t", 0, length, head - f, head, t + 0.02, m)
         leaves = 2 if kind == "door_blue" else 1
         lw = (length - 2 * f) / leaves
+        if kind == "door_blue" and head <= DOOR_H:
+            # balcony door (render b2-11): one wide leaf (2 columns) + one narrow
+            # leaf (1 column), flat painted panels in 4 rows, thin lines between
+            inner = length - 2 * f
+            split = f + inner * BALCONY_DOOR_SPLIT
+            top = head - f
+            for k, (u1, u2, cols) in enumerate(((f, split, 2), (split, length - f, 1))):
+                part(name + f"_leaf{k}", u1 + 0.002, u2 - 0.002, 0.005, top, 0.036, M_BLUE_PANEL)
+                bars = [(u1, u1 + 0.035), (u2 - 0.035, u2)]
+                bars += [(u1 + (u2 - u1) * c / cols - 0.012, u1 + (u2 - u1) * c / cols + 0.012)
+                         for c in range(1, cols)]
+                for b, (a1, a2) in enumerate(bars):
+                    part(name + f"_leaf{k}_stile{b}", a1, a2, 0.005, top, 0.044, m)
+                for r in range(5):
+                    z = 0.005 + (top - 0.005) * r / 4
+                    z1, z2 = (z, z + 0.05) if r == 0 else (z - 0.035, z) if r == 4 else (z - 0.012, z + 0.012)
+                    part(name + f"_leaf{k}_rail{r}", u1, u2, z1, z2, 0.050, m)
+            return
         for k in range(leaves):
             u1 = f + k * lw
             if kind in ("door_glass", "door_blue"):
@@ -304,15 +323,8 @@ def fill_opening(name, a, b, x1, y1, x2, y2, axis, sill, head, kind):
                 part(name + f"_leaf{k}_r", u1 + lw - 0.05, u1 + lw, 0, head - f, 0.04, m)
                 for z in (0, 0.9, 1.45, head - f - 0.05):
                     part(name + f"_leaf{k}_rail{z}", u1, u1 + lw, z, z + 0.05, 0.04, m)
-                if kind == "door_blue" and head <= DOOR_H:
-                    # balcony door: painted solid panels, 2 x 3 per leaf (render b2-11)
-                    part(name + f"_leaf{k}_mid", u1 + lw / 2 - 0.022, u1 + lw / 2 + 0.022,
-                         0.05, head - f - 0.05, 0.04, m)
-                    part(name + f"_leaf{k}_panel", u1 + 0.05, u1 + lw - 0.05, 0.05,
-                         head - f - 0.05, 0.022, M_BLUE_PANEL)
-                else:
-                    part(name + f"_leaf{k}_glass", u1 + 0.05, u1 + lw - 0.05, 0.05,
-                         head - f - 0.05, 0.01, M_FROST)
+                part(name + f"_leaf{k}_glass", u1 + 0.05, u1 + lw - 0.05, 0.05,
+                     head - f - 0.05, 0.01, M_FROST)
             else:
                 part(name + f"_leaf{k}", u1, u1 + lw, 0.01, head - f, 0.04, m)
 

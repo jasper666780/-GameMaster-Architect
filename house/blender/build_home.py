@@ -305,15 +305,21 @@ def fill_opening(name, a, b, x1, y1, x2, y2, axis, sill, head, kind):
             top = head - f
             for k, (u1, u2, cols) in enumerate(((f, split, 2), (split, length - f, 1))):
                 part(name + f"_leaf{k}", u1 + 0.002, u2 - 0.002, 0.005, top, 0.036, M_BLUE_PANEL)
-                bars = [(u1, u1 + 0.035), (u2 - 0.035, u2)]
+                # lines meet without overlapping (overlaps showed as dark dots)
+                bars = [(u1, u1 + 0.035)]
                 bars += [(u1 + (u2 - u1) * c / cols - 0.012, u1 + (u2 - u1) * c / cols + 0.012)
                          for c in range(1, cols)]
-                for b, (a1, a2) in enumerate(bars):
-                    part(name + f"_leaf{k}_stile{b}", a1, a2, 0.005, top, 0.044, m)
+                bars += [(u2 - 0.035, u2)]
+                rails = []
                 for r in range(5):
                     z = 0.005 + (top - 0.005) * r / 4
-                    z1, z2 = (z, z + 0.05) if r == 0 else (z - 0.035, z) if r == 4 else (z - 0.012, z + 0.012)
-                    part(name + f"_leaf{k}_rail{r}", u1, u2, z1, z2, 0.050, m)
+                    rails.append((z, z + 0.05) if r == 0 else (z - 0.035, z) if r == 4
+                                 else (z - 0.012, z + 0.012))
+                for b, (a1, a2) in enumerate(bars):            # upright lines, full height
+                    part(name + f"_leaf{k}_stile{b}", a1, a2, 0.005, top, 0.044, m)
+                for r, (z1, z2) in enumerate(rails):           # cross lines, between uprights
+                    for c in range(len(bars) - 1):
+                        part(name + f"_leaf{k}_rail{r}_{c}", bars[c][1], bars[c + 1][0], z1, z2, 0.050, m)
             return
         for k in range(leaves):
             u1 = f + k * lw

@@ -35,6 +35,7 @@ SRC, DST = args[-2], args[-1]
 SAMPLES = int(os.environ.get("BAKE_SAMPLES", 96))
 TEXELS_PER_M = float(os.environ.get("TEXELS_PER_M", 40))     # 2.5 cm
 MAX_RES = int(os.environ.get("MAX_RES", 4096))
+MIN_RES = int(os.environ.get("MIN_RES", 1024))
 SCALE = float(os.environ.get("LM_SCALE", 8.0))               # light / SCALE stored
 ONLY = os.environ.get("ONLY_GROUPS", "")                     # for tests
 
@@ -129,14 +130,15 @@ def join_group(g, objs):
     lm = me.uv_layers.new(name="uv_light")
     me.uv_layers.active = lm
     me.uv_layers["UVMap"].active_render = True
-    bpy.ops.object.mode_set(mode="EDIT")
-    bpy.ops.mesh.select_all(action="SELECT")
-    bpy.ops.uv.smart_project(angle_limit=math.radians(66), island_margin=0.004,
-                             area_weight=0.0, correct_aspect=True, scale_to_bounds=False)
-    bpy.ops.object.mode_set(mode="OBJECT")
     area = sum(p.area for p in me.polygons)
     res = 2 ** math.ceil(math.log2(math.sqrt(area / 0.55) * TEXELS_PER_M))
-    res = max(512, min(MAX_RES, res))
+    res = max(MIN_RES, min(MAX_RES, res))
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_all(action="SELECT")
+    # gap between pieces: about 10 pixels, so light from one piece can't run into the next
+    bpy.ops.uv.smart_project(angle_limit=math.radians(66), island_margin=10.0 / res,
+                             area_weight=0.0, correct_aspect=True, scale_to_bounds=False)
+    bpy.ops.object.mode_set(mode="OBJECT")
     log(f"group {g}: {len(objs)} things, {len(me.polygons)} faces, {area:.0f} m2, lightmap {res}px")
     return ob, res
 
@@ -219,18 +221,35 @@ def to_srgb(lin):
 # -----------------------------------------------------------------------------
 scene.render.engine = "CYCLES"
 scene.cycles.device = "CPU"
-scene.render.bake.margin = 6
+scene.render.bake.margin = 4
 scene.cycles.sample_clamp_indirect = 4.0     # no bright speckles
 scene.cycles.max_bounces = 8
 scene.render.bake.use_clear = True
 scene.render.bake.target = "IMAGE_TEXTURES"
 info = {"scale": SCALE, "groups": {}}
 
+def matte_metals(ob, restore=None):
+    """A light bake sees no light on metal (it only reflects), so bake metal as matte."""
+    saved = {}
+    for slot in ob.material_slots:
+        m = slot.material
+        b = m and m.node_tree and m.node_tree.nodes.get("Principled BSDF")
+        if not b or b.inputs["Metallic"].is_linked:
+            continue
+        if restore is None:
+            saved[m.name] = b.inputs["Metallic"].default_value
+            b.inputs["Metallic"].default_value = 0.0
+        elif m.name in restore:
+            b.inputs["Metallic"].default_value = restore[m.name]
+    return saved
+
+
 for g, objs in groups.items():
     ob, res = join_group(g, objs)
     # a) light (no surface colour)
     lm = bpy.data.images.new(f"LM_{g}", res, res, float_buffer=True, alpha=False)
     per_group_materials(ob, g, lm, "lightmap")
+    metals = matte_metals(ob)          # on this group's own copies only
     bpy.ops.object.select_all(action="DESELECT")
     ob.select_set(True)
     bpy.context.view_layer.objects.active = ob
@@ -256,6 +275,7 @@ for g, objs in groups.items():
     bpy.ops.object.bake(type="DIFFUSE")
     A = read_pixels(alb)[..., :3]
     exposure = 2 ** float(os.environ.get("EXPOSURE", 0.0))
+    matte_metals(ob, restore=metals)
     comb = agx(A * L * exposure)
     cb_path = os.path.join(LM_DIR, f"{g}_combined.jpg")
     save_jpg(to_srgb(comb), cb_path, q=90)

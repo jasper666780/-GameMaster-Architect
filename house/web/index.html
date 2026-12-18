@@ -193,7 +193,7 @@ function onModel(g) {
         const glossy = GLOSSY.test(m.name);
         return new THREE.MeshBasicMaterial({
           name: m.name, map: m.map, color: m.color, side: m.side,
-          lightMap: m.emissiveMap, lightMapIntensity: LM_SCALE * Math.PI,
+          lightMap: m.emissiveMap, lightMapIntensity: LM_SCALE,   // three.js adds x pi, the shader / pi
           envMap: glossy ? envTex : null, reflectivity: glossy ? 0.06 : 0,
           combine: THREE.AddOperation,
         });

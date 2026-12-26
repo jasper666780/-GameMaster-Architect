@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Broken Hours: The Whispering Woods</title>
+<meta name="claude:search" content="Broken Hours: The Whispering Woods is a low-poly 3D adventure game. Play as Mallow, a small round creature with a glowing tail, learn moves from the villagers, free animals from the Murk, find three Memory Lights and fight the giant Murk that swallowed the waterfall. Works with touch, keyboard and gamepad.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="view" aria-label="The Whispering Woods, a 3D game world"></canvas>
+<div id="veil"></div><div id="glowveil"></div><div id="hurtveil"></div>
+
+<div id="hud" hidden>
+  <div id="vitals"><div class="bar gold" id="hp" role="meter" aria-label="Mallow's health"><i class="lag"></i><i class="fill"></i></div>
+    <div id="purse"><span class="coin"></span><b id="coins">0</b><span class="snack" id="snackbox"><span class="berry"></span><b id="snacks">0</b></span></div></div>
+  <div id="boss" hidden><b>The Giant Murk</b><div class="bar murk" id="bosshp" role="meter" aria-label="The Giant Murk's health"><i class="lag"></i><i class="fill"></i><i class="mark" style="left:33.33%"></i><i class="mark" style="left:66.66%"></i></div></div>
+  <div id="goal"><p id="goaltext"></p><p id="hint" hidden></p><button id="skipstep" hidden>Skip this part</button></div>
+  <button id="pausebtn" aria-label="Pause"><i></i><i></i></button>
+  <div id="marker" hidden><i></i><span></span></div>
+  <div id="bars"></div><div id="pops" aria-live="polite"></div><div id="place"></div>
+  <div id="prompt" hidden><kbd></kbd><span></span></div>
+</div>
+
+<div id="touch"><div id="stick"><div id="knob"></div></div>
+  <button data-act="jump" class="big">Jump</button><button data-act="attack">Hit</button><button data-act="roll">Roll</button><button data-act="use" hidden>Use</button><button data-act="snack" class="small" hidden>Snack</button></div>
+
+<div id="say" hidden><div class="card"><b id="who"></b><p id="line"></p><div class="choices" id="choices"></div><span id="next">Next</span></div></div>
+<button id="skipscene" hidden>Skip scene</button>
+
+<div id="panel" hidden><div class="panel" id="panelbox" role="dialog" aria-modal="true"></div></div>
+
+<main id="title"><div class="housing"><h1>Broken Hours</h1><p class="sub">The Whispering Woods</p><p id="loadtext">Growing the woods</p><div id="loadbar"><i></i></div><div id="titlebtns" hidden></div></div></main>
+
+<script src="js/three.min.js"></script>
+<script src="js/core.js"></script>
+<script src="js/models.js"></script>
+<script src="js/world.js"></script>
+<script src="js/actors.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/story.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

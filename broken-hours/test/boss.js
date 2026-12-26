@@ -1,0 +1,7 @@
+// Fights the giant Murk many times and reports how often the robot wins. Usage: node boss.js <skill 0-1> <fights> <seed> [snacks]
+const { open } = require('./lib.js'), fs = require('fs'), path = require('path'); const [sk, n, seed, snacks] = process.argv.slice(2).map(Number);
+(async () => { const { p, errors, close } = await open(); await p.addScriptTag({ content: fs.readFileSync(path.join(__dirname, 'bot.js'), 'utf8') });
+  console.log(await p.evaluate(async ([sk, n, seed, snacks]) => {
+    G.manual = true; const P = G.player, B = Bot, L = []; B.rnd = rng(seed); Math.random = rng(seed * 7 + 1); const d = {}; Steps.slice(0, 16).forEach((s) => d[s.id] = true); G.start({ ...newState(), done: d, metBoss: true }); await B.tick(5); let won = 0, time = 0; G.bossWon = () => {}; const lostF = G.faint; G.faint = function () { this.save.losses++; P.dead = true; };
+    for (let i = 0; i < n; i++) { G.boss.stop(); G.clearShots(); P.dead = false; P.hp = 100; P.held = null; G.save.snacks = snacks || 0; G.toArena(); G.boss.begin(); G.boss.k = i; const eat = B.defend; const o = B.tick; B.tick = async function (k) { if (P.hp < 45 && G.save.snacks) G.eat(); return o.call(B, k); }; const w = await B.boss(sk); B.tick = o; won += w ? 1 : 0; time += w ? B.bossT : 0; L.push(w ? 'W' : 'phase' + (G.boss.phase + 1) + ':' + Math.round(G.boss.hp)); }
+    return `skill ${sk} snacks ${snacks || 0}: won ${won} of ${n}, average win ${Math.round(time / (won || 1))}s | ${L.join(' ')}`; }, [sk, n, seed, snacks]), errors.slice(0, 2)); await close(); })();

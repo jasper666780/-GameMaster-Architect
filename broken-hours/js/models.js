@@ -29,10 +29,11 @@ class Builder {
 }
 // Scenery between the camera and Mallow turns into a see-through pattern, so a tree can never hide the action.
 const uCut = { value: 0 }, uFeet = { value: 0 }, uAt = { value: new T.Vector3() };
-function withSway(m) {
+function withSway(m, cut) {
+  m.customProgramCacheKey = () => 'sway' + !!cut;
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, { uCut, uFeet, uAt });
-    s.fragmentShader = 'uniform float uCut, uFeet; uniform vec3 uAt; varying vec4 vCut;\n' + s.fragmentShader.replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
+    if (cut) s.fragmentShader = 'uniform float uCut, uFeet; uniform vec3 uAt; varying vec4 vCut;\n' + s.fragmentShader.replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
       if (vCut.z < uCut && vCut.w > uFeet) { float cd = length((vCut.xy / vCut.z - uAt.xy)); float pat = mod(floor(gl_FragCoord.x) + 2. * floor(gl_FragCoord.y), 4.) / 4. + .1; if (cd < .3 || (vCut.z < 3.4) || (cd < .42 && pat > (cd - .3) / .12)) discard; }`);
     s.uniforms.uT = uTime; s.vertexShader = 'varying vec4 vCut; uniform float uT; attribute float sway;\n' + s.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
       vec3 wp = (modelMatrix * vec4(position, 1.0)).xyz; transformed.x += sin(uT * 1.5 + wp.x * .35 + wp.z * .25) * sway * .16; transformed.z += cos(uT * 1.2 + wp.x * .3) * sway * .1;`).replace('#include <project_vertex>', `#include <project_vertex>
@@ -47,6 +48,7 @@ function wobble(m, amt, freq) {
 }
 const MAT = {
   solid: withSway(new T.MeshLambertMaterial({ vertexColors: true, flatShading: true })),
+  cut: withSway(new T.MeshLambertMaterial({ vertexColors: true, flatShading: true }), true), // only for scenery that can hide Mallow; it costs more to draw
   glow: new T.MeshBasicMaterial({ vertexColors: true }),
   goo: wobble(new T.MeshPhongMaterial({ color: 0x24102f, specular: 0xb77cff, shininess: 60, flatShading: true, emissive: 0x12061c }), 0.05, 5),
   bossGoo: wobble(new T.MeshPhongMaterial({ color: 0x2a1238, specular: 0xb98cff, shininess: 45, flatShading: true, emissive: 0x16081f }), 0.022, 6),

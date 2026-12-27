@@ -6,9 +6,12 @@ class Particles {
   constructor(scene) { this.n = 420; this.a = []; const g = new Builder(1).add('octa', '#ffffff', 0, 0, 0, 1, 1, 1, 0, 0, 0, 0.1).geo(); this.m = new T.InstancedMesh(g, new T.MeshBasicMaterial({ vertexColors: true }), this.n); this.m.frustumCulled = false; this.i = 0; for (let i = 0; i < this.n; i++) { this.a.push({ l: 0 }); this.m.setMatrixAt(i, _m.makeScale(0, 0, 0)); this.m.setColorAt(i, _c.set('#fff')); } scene.add(this.m); }
   burst(x, y, z, o = {}) {
     const n = Math.ceil((o.n || 10) * (Prefs.calm ? 0.5 : 1)), cols = [].concat(o.c || '#ffffff');
-    for (let k = 0; k < n; k++) { const p = this.a[this.i], a = Math.random() * TAU, s = (o.speed || 3) * (0.4 + Math.random() * 0.8); Object.assign(p, { x: x + (Math.random() - 0.5) * (o.area || 0.3), y, z: z + (Math.random() - 0.5) * (o.area || 0.3), vx: Math.cos(a) * s, vy: (o.up ?? 3) * (0.5 + Math.random()), vz: Math.sin(a) * s, l: 1, d: 1 / ((o.life || 0.7) * (0.7 + Math.random() * 0.6)), s: (o.size || 0.13) * (0.6 + Math.random() * 0.8), g: o.g ?? 9 }); this.m.setColorAt(this.i, _c.set(cols[k % cols.length])); this.i = (this.i + 1) % this.n; } this.m.instanceColor.needsUpdate = true;
+    for (let k = 0; k < n; k++) { const p = this.a[this.i], a = Math.random() * TAU, s = (o.speed || 3) * (0.4 + Math.random() * 0.8); Object.assign(p, { x: x + (Math.random() - 0.5) * (o.area || 0.3), y, z: z + (Math.random() - 0.5) * (o.area || 0.3), vx: Math.cos(a) * s, vy: (o.up ?? 3) * (0.5 + Math.random()), vz: Math.sin(a) * s, l: 1, d: 1 / ((o.life || 0.7) * (0.7 + Math.random() * 0.6)), s: (o.size || 0.13) * (0.6 + Math.random() * 0.8), g: o.g ?? 9 }); _c.set(cols[k % cols.length]); p.r = _c.r; p.gr = _c.g; p.b = _c.b; this.i = (this.i + 1) % this.n; }
   }
-  update(dt) { for (let i = 0; i < this.n; i++) { const p = this.a[i]; if (p.l <= 0) continue; p.l -= p.d * dt; p.vy -= p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; const s = Math.max(0, p.l) * p.s; _m.compose(_p.set(p.x, p.y, p.z), _q.setFromEuler(_e.set(p.l * 6, p.l * 5, 0)), _s.set(s, s, s)); this.m.setMatrixAt(i, _m); } this.m.instanceMatrix.needsUpdate = true; }
+  update(dt) { // only sparkles that are alive are drawn
+    let k = 0; for (let i = 0; i < this.n; i++) { const p = this.a[i]; if (p.l <= 0) continue; p.l -= p.d * dt; if (p.l <= 0) continue; p.vy -= p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; const s = p.l * p.s; _m.compose(_p.set(p.x, p.y, p.z), _q.setFromEuler(_e.set(p.l * 6, p.l * 5, 0)), _s.set(s, s, s)); this.m.setMatrixAt(k, _m); this.m.setColorAt(k++, _c.setRGB(p.r, p.gr, p.b)); }
+    this.m.count = k; this.m.visible = k > 0; if (k) { this.m.instanceMatrix.needsUpdate = true; this.m.instanceColor.needsUpdate = true; }
+  }
 }
 
 class Coins {

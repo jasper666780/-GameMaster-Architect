@@ -162,11 +162,11 @@ class Sound {
   env(g, v, t, dur) { g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); }
   tone(f, f2, dur, type, v, delay = 0, out = this.fx, at) {
     const c = this.ctx, t = (at || c.currentTime) + delay, o = c.createOscillator(), g = c.createGain();
-    o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, f2), t + dur); this.env(g, v, t, dur); o.connect(g); g.connect(out); o.start(t); o.stop(t + dur + 0.03);
+    o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, f2), t + dur); this.env(g, v, t, dur); o.connect(g); g.connect(out); o.onended = () => { o.disconnect(); g.disconnect(); }; o.start(t); o.stop(t + dur + 0.03); // let go of finished sounds, or they pile up and slow the game down
   }
   noise(dur, f, v, delay = 0, out = this.fx, at) {
     const c = this.ctx, t = (at || c.currentTime) + delay, s = c.createBufferSource(), b = c.createBiquadFilter(), g = c.createGain();
-    s.buffer = this.nb; s.loop = true; b.type = 'bandpass'; b.frequency.value = f; b.Q.value = 0.8; this.env(g, v, t, dur); s.connect(b); b.connect(g); g.connect(out); s.start(t, Math.random()); s.stop(t + dur + 0.03);
+    s.buffer = this.nb; s.loop = true; b.type = 'bandpass'; b.frequency.value = f; b.Q.value = 0.8; this.env(g, v, t, dur); s.connect(b); b.connect(g); g.connect(out); s.onended = () => { s.disconnect(); b.disconnect(); g.disconnect(); }; s.start(t, Math.random()); s.stop(t + dur + 0.03);
   }
   play(n) { if (this.ctx && this.ctx.state === 'running') SFX[n](this); }
   update() {

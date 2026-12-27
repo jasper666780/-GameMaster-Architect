@@ -1,4 +1,4 @@
-// Plays the whole Whispering Woods from the first scene to "To be continued".
+// Plays the whole Whispering Woods from the first scene to the portal.
 const { open } = require('./lib.js'), fs = require('fs'), path = require('path');
 (async () => {
   const { p, errors, close } = await open(); await p.addScriptTag({ content: fs.readFileSync(path.join(__dirname, 'bot.js'), 'utf8') });
@@ -15,7 +15,7 @@ const { open } = require('./lib.js'), fs = require('fs'), path = require('path')
       await ready('temple'); await B.route([[-24, -92], [-22, -106], [-14, -116], [-5, -128], [3, -140], [8, -148]]); await talk('hoo'); await ready('shell'); const e = Story.step.e; for (let i = 0; i < 5 && e.shell && e.alive; i++) await B.toss(e.p, 6); L.push('shell cracked: ' + !e.shell); await B.fight(e); await ready('bells'); for (let i = 0; i < 8; i++) { const b = W.bells.find((q) => !q.rung); if (!b) break; await B.toss({ x: b.x, z: b.z + 3 }, 3.5); }
       await ready('climb'); for (let i = 0; i < 6; i++) { const r = await B.temple(0.3); mark('temple try ' + (i + 1) + ': ' + r[0]); if (r[1]) break; await B.until(() => P.ground && !G.busy(), 10); await B.walk(TX - 10, TZ + 20, 2, 20); } await B.walk(TX, TZ, 0.5, 8);
       await ready('boss'); await B.until(() => G.boss.active && !G.busy(), 60); mark('boss begins'); for (let i = 0; i < 9; i++) { const w = await B.boss(1); mark(`boss try ${i + 1}: ${w ? 'WON' : 'lost in phase ' + (G.boss.phase + 1) + ' at ' + Math.round(G.boss.hp)} after ${Math.round(B.bossT)}s, gems ${G.boss.gems}, stuns ${G.count.stun}`); if (w) break; await B.until(() => G.boss.active && !G.busy() && !P.dead, 30); }
-      await ready('portal'); L.push('tail spin: ' + G.save.tailSpin); await B.walk(G.portalAt.x, G.portalAt.z, 0.8, 12); const end = await B.until(() => !document.getElementById('panel').hidden, 60); L.push('ending: ' + end + ' ' + document.querySelector('#panelbox h2')?.textContent); document.getElementById('back').click(); await B.until(() => !G.busy() && Story.i === Steps.length, 20); mark('back in ' + G.place);
+      await ready('portal'); L.push('tail spin: ' + G.save.tailSpin); B.wid = null; await B.walk(G.R.exit.x, G.R.exit.z, 0.8, 12); L.push('arrived in the Wilds: ' + await B.until(() => G.world === 'wilds' && id() === 'w_dottie' && !G.busy(), 60)); mark(Story.goalText());
     } catch (x) { L.push('STOPPED: ' + x.message); } L.push(`step ${Story.i}/${Steps.length}, ${Math.round((performance.now() - T0) / 1000)}s of testing`); return L;
   });
   console.log(out.join('\n')); console.log('errors:', errors.slice(0, 4)); await close(); process.exit(out.some((l) => l.startsWith('STOPPED')) || errors.length ? 1 : 0);

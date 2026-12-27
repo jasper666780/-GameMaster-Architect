@@ -23,7 +23,7 @@ function segDist(px, pz, x1, z1, x2, z2) {
 
 // ---------- save ----------
 const SAVE_KEY = 'broken-hours-2';
-const newState = () => ({ v: 1, done: {}, coins: 0, got: [], atk: 0, hp: 0, snacks: 0, looks: [], look: null, losses: 0, tailSpin: false, chests: [], place: 'village', secs: 0 });
+const newState = () => ({ v: 1, done: {}, coins: 0, got: [], atk: 0, hp: 0, snacks: 0, looks: [], look: null, losses: 0, tailSpin: false, chests: [], place: 'village', secs: 0, world: 'woods', dive: false, deepDive: false, eggs: [], seenWilds: false });
 const Save = {
   read() { try { const s = JSON.parse(localStorage.getItem(SAVE_KEY)); return s && s.v === 1 ? { ...newState(), ...s } : null; } catch { return null; } },
   write(s) { try { localStorage.setItem(SAVE_KEY, JSON.stringify(s)); return true; } catch { return false; } },
@@ -141,7 +141,11 @@ const SFX = {
   talk: (a) => a.tone(420 + Math.random() * 260, 420 + Math.random() * 260, 0.045, 'triangle', 0.06), ui: (a) => a.tone(640, 820, 0.06, 'triangle', 0.09), buy: (a) => { SFX.coin(a); a.tone(784, 1568, 0.25, 'triangle', 0.1, 0.1); }, no: (a) => a.tone(220, 170, 0.16, 'square', 0.07),
   fox: (a) => { a.tone(740, 980, 0.28, 'sine', 0.14); a.tone(980, 610, 0.5, 'sine', 0.13, 0.26); }, water: (a) => a.noise(1.8, 1100, 0.3), crumble: (a) => a.noise(0.4, 420, 0.24), eat: (a) => { a.noise(0.06, 1900, 0.15); a.noise(0.06, 1700, 0.15, 0.12); a.tone(500, 900, 0.2, 'sine', 0.12, 0.2); },
 };
+SFX.whirr = (a) => a.noise(0.12, 1500, 0.06); SFX.stroke = (a) => a.noise(0.18, 500, 0.08);
 const SONGS = {
+  wilds: { bpm: 100, chords: [[45, 52, 57], [48, 55, 60], [43, 50, 59], [45, 52, 57]], tune: [69, 0, 72, 74, 0, 76, 0, 74, 72, 0, 69, 0, 67, 0, 69, 0, 71, 0, 74, 76, 0, 79, 0, 76, 74, 0, 72, 0, 69, 0, 0, 0], wave: 'triangle' },
+  lagoon: { bpm: 72, chords: [[50, 57, 66], [47, 54, 62], [43, 50, 59], [45, 52, 61]], tune: [78, 0, 0, 74, 0, 0, 81, 0, 0, 78, 0, 0, 76, 0, 74, 0, 71, 0, 0, 74, 0, 0, 79, 0, 78, 0, 0, 0, 73, 0, 0, 0], wave: 'sine' },
+  grumble: { bpm: 150, chords: [[36, 48, 51], [36, 48, 51], [39, 51, 55], [35, 47, 50]], tune: [60, 0, 60, 63, 0, 67, 66, 0, 60, 0, 60, 63, 0, 70, 67, 0, 63, 0, 63, 67, 0, 70, 72, 0, 59, 62, 0, 65, 0, 67, 65, 62], wave: 'square', drums: true },
   woods: { bpm: 88, chords: [[48, 55, 64], [45, 52, 60], [41, 53, 57], [43, 50, 59]], tune: [76, 0, 79, 0, 84, 83, 79, 0, 76, 0, 72, 74, 76, 0, 0, 0, 77, 0, 81, 0, 84, 0, 81, 77, 79, 0, 74, 0, 71, 0, 0, 0], wave: 'triangle' },
   hollow: { bpm: 76, chords: [[45, 52, 60], [41, 48, 57], [48, 55, 64], [40, 52, 55]], tune: [72, 0, 0, 76, 0, 0, 79, 0, 81, 0, 79, 0, 76, 0, 0, 0, 72, 0, 0, 74, 0, 76, 0, 0, 71, 0, 0, 0, 67, 0, 0, 0], wave: 'sine' },
   temple: { bpm: 82, chords: [[50, 57, 65], [46, 53, 62], [48, 55, 64], [45, 52, 61]], tune: [74, 0, 77, 0, 81, 0, 79, 77, 74, 0, 0, 70, 0, 74, 0, 0, 72, 0, 76, 0, 79, 0, 76, 0, 73, 0, 76, 0, 69, 0, 0, 0], wave: 'triangle' },

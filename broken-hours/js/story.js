@@ -1,7 +1,7 @@
 'use strict';
 // The story, in order. Each step has one goal, a marker, hints that get stronger, and a way past if you are stuck.
 const say = (w, t) => G.ui.say(w === 'M' ? 'Mallow' : CAST[w] ? CAST[w].name : w, t);
-const key = (a) => G.input.label(a);
+const key = (a) => G.input.label(a), dive = () => G.input.device === 'touch' ? 'Dive' : key('roll'), rise = () => G.input.device === 'touch' ? 'Up' : key('jump');
 const TX = TEMPLE.x, TY = TEMPLE.y, TZ = TEMPLE.z;
 const LIGHTS = [{ x: -7, y: 1.7, z: 19 }, { x: GRAND.x, y: -1 + GRAND.top + 1.3, z: GRAND.z }, { x: TX, y: TY + 18.4 + 1.3, z: TZ }];
 const CLIMB = [[-4.5, 5, 11.5, 'Climb the glowing vine'], [6.5, 5, 11, 'Cross the terrace'], [12, 5.8, 8, 'Jump along the broken steps'], [12, 6.6, 3, 'Keep going! Cracked steps crumble'], [12, 7.4, -1.9, 'Keep going! Cracked steps crumble'], [11.6, 8.2, -9.6, 'Jump to the wide ledge'], [3.75, 8.6, -11.4, 'Ride the moving steps'], [-4, 9, -11.4, 'Ride the moving steps'], [-11.6, 9.5, -8, 'Jump to the last ledge'], [-7.5, 15, -5, 'Climb the last vine'], [-3.2, 16, 5.6, 'Hop up the little stairs'], [-0.9, 17, 5.6, 'Hop up the little stairs'], [0, 18.4, 0, 'Reach the Memory Light']];
@@ -42,52 +42,47 @@ const Steps = [
   { id: 'climb', goal() { const P = G.player.p; return P.y > TY + 18 ? 'Touch the Memory Light' : `${CLIMB[Math.min(this.i || 0, 12)][3]}`; }, hints: ['Push towards the vine to grab it. Push up to climb.', 'You don’t need to rush. Wait for the moving steps to come close.'], start() { G.lights[2].open = true; this.i = 0; }, target() { const p = G.player.p; const on = G.player.ground; if (on && p.y < TY + 3) this.i = 0; if (on) CLIMB.forEach((c, k) => { if (k >= this.i && Math.abs(p.y - TY - c[1]) < 0.5 && hyp(p.x - TX - c[0], p.z - TZ - c[2]) < (k === 5 || k === 8 ? 5 : 2.6)) this.i = k + 1; }); if (this.i >= 12) return LIGHTS[2]; const c = CLIMB[this.i]; return { x: TX + c[0], y: TY + c[1] - 1, z: TZ + c[2] }; }, check: () => G.touchLight(2), skip() { G.player.place(TX, TY + 18, TZ + 3, PI); },
     async end() { await G.memory(2, 'The First Hourglass', ['The temple people gave her a tiny hourglass charm on a ribbon.', 'She wore it until the ribbon wore out. Then, one day, she stopped coming back.']); await Story.calling(true); } },
   { id: 'boss', goal: () => G.place === 'arena' ? 'Defeat the Giant Murk' : 'Step into the glowing circle when you’re ready', target() { return G.place === 'arena' ? null : G.nearReady(); }, hints: [], check: () => G.save.done.won, async end() {} },
-  { id: 'portal', goal: () => 'Go through the portal', target: () => G.place === 'arena' ? G.portalAt : G.nearReady(), hints: [], check: () => G.throughPortal, async end() { await Story.peek(); } },
+  { id: 'portal', goal: () => 'Go through the portal', gate: true, target: () => G.place === 'arena' ? G.R.exit : G.nearReady(), hints: [], check: () => false },
 ];
 const this_ = (id) => Steps.find((s) => s.id === id);
 
 const Story = {
   i: 0, time: 0, running: false,
   get step() { return Steps[this.i]; },
-  goalText() { if (!this.step || G.scene_ || G.mode === 'title') return ''; return this.step.goal(); },
-  hintText() { const s = this.step; if (!s || !s.hints.length || this.time < 40) return ''; return s.hints[this.time > 90 ? s.hints.length - 1 : 0]; },
-  canSkip() { return !!(this.step && this.step.skip && this.time > 150 && !G.busy()); },
-  target() { const s = this.step; return !s || this.running ? null : s.target ? s.target() : s.at ? s.at() : null; },
+  get away() { return !!this.step && (this.step.world || 'woods') !== G.world; }, // the next step is in the other world
+  goalText() { if (!this.step || G.scene_ || G.mode === 'title') return ''; if (this.away) return `Go through the portal to ${REALMS[this.step.world || 'woods'].name.replace('The', 'the')}`; return this.step.goal(); },
+  hintText() { const s = this.step; if (!s || this.away || !s.hints.length || this.time < 40) return ''; return s.hints[this.time > 90 ? s.hints.length - 1 : 0]; },
+  canSkip() { return !!(this.step && !this.away && this.step.skip && this.time > 150 && !G.busy()); },
+  target() { const s = this.step; if (s && this.away) { const d = G.doors.filter((q) => q.g.visible && q.to === s.world); return d.length ? d.reduce((a, b) => hyp(a.p.x - G.player.p.x, a.p.z - G.player.p.z) < hyp(b.p.x - G.player.p.x, b.p.z - G.player.p.z) ? a : b).p : null; } return !s || this.running ? null : s.target ? s.target() : s.at ? s.at() : null; },
   async begin() { // carry on from the first unfinished step
     this.i = Steps.findIndex((s) => !G.save.done[s.id]); if (this.i < 0) this.i = Steps.length; await this.enter();
   },
-  async enter() { const s = this.step; this.time = 0; G.base = { ...G.count }; if (s && s.start) { this.running = true; await s.start(); this.running = false; } },
-  update(dt) { const s = this.step; if (!s || this.running || G.busy()) return; this.time += dt; if (s.check && s.check.call(s)) this.finish(); },
+  async enter() { const s = this.step; this.time = 0; G.base = { ...G.count }; if (s && s.start && !this.away) { this.running = true; await s.start(); this.running = false; } },
+  update(dt) { const s = this.step; if (!s || this.running || this.away || G.busy()) return; this.time += dt; if (s.check && s.check.call(s)) this.finish(); },
   async finish() { const s = this.step; if (!s || this.running) return; this.running = true; if (s.end) await s.end(); G.save.done[s.id] = true; this.i++; G.store(); await this.enter(); this.running = false; },
-  skipStep() { const s = this.step; if (!s || this.running) return; if (s.skip) s.skip(); if (!s.talk && s.check && !['light1', 'bounce', 'climb'].includes(s.id)) this.finish(); this.time = 0; },
-  wantsTalk(id) { return this.step && this.step.talk === id && !this.running; },
+  skipStep() { const s = this.step; if (!s || this.running || this.away) return; if (s.skip) s.skip(); if (!s.talk && s.check && !s.stays && !['light1', 'bounce', 'climb'].includes(s.id)) this.finish(); this.time = 0; },
+  wantsTalk(id) { return this.step && !this.away && this.step.talk === id && !this.running; },
 
   async calling(first) {
     const P = G.player.p; let go = 1;
     await G.cut(async () => {
-      if (first) { G.circle(); await G.wait(0.3); G.shot([P.x + 5, P.y + 5, P.z + 8], [P.x - 3, P.y + 4, P.z + 8], [P.x, P.y + 0.8, P.z], 9); await say('wren', 'We all saw the light, so we came! That fox-rabbit in the memories, is she still out there?'); Snd.play('roar'); G.cam.shake = 0.6; await say('burr', 'That sound came from the Crystal Waterfalls. The river has stopped. The Murk has swallowed the whole waterfall!'); }
-      G.skipping = false; go = await G.ui.ask(first ? 'Everyone' : 'The Giant Murk', 'The Murk is calling. Are you ready?', ['I’m ready!', 'Not yet']);
-      if (first) G.homeAll(); if (go === 1) { G.save.done.climb = true; await say('burr', 'Wise. Visit Tansy’s shop first if you like. Step into the glowing circle in the village when you’re ready.'); await G.fade(() => G.travel('village')); }
+      if (first && G.R.call) await G.R.call(); else if (first) { G.circle(); await G.wait(0.3); G.shot([P.x + 5, P.y + 5, P.z + 8], [P.x - 3, P.y + 4, P.z + 8], [P.x, P.y + 0.8, P.z], 9); await say('wren', 'We all saw the light, so we came! That fox-rabbit in the memories, is she still out there?'); Snd.play('roar'); G.cam.shake = 0.6; await say('burr', 'That sound came from the Crystal Waterfalls. The river has stopped. The Murk has swallowed the whole waterfall!'); }
+      G.skipping = false; go = await G.ui.ask(first ? 'Everyone' : G.boss.name, 'The Murk is calling. Are you ready?', ['I’m ready!', 'Not yet']);
+      if (first) G.homeAll(); if (go === 1) { G.save.done[G.R.called] = true; await say(...G.R.notYet); await G.fade(() => G.travel(G.R.hub)); }
     });
-    if (go === 0) { G.save.done.climb = true; G.after(() => G.enterBoss()); }
+    if (go === 0) { G.save.done[G.R.called] = true; G.after(() => G.enterBoss()); }
   },
   async bossIntro() { await G.cut(async () => { const A = ARENA; G.shot([A.x + 9, 3, A.z + 10], [A.x + 4, 2.4, A.z + 4], [A.x, 4.5, A.z - 13], 7); await say('', 'The waterfall is gone. Something huge is sitting where it used to be.'); G.boss.st = 'roar'; Snd.play('roar'); G.cam.shake = 1; await say('The Giant Murk', '...thgil eht evig su... ruo revir...'); await say('M', 'It swallowed the whole waterfall! There must be a way to make it spit it out.'); G.boss.st = 'wait'; }); },
   async victory() {
     const A = ARENA, B = G.boss; await G.cut(async () => {
       G.shot([A.x + 9, 4, A.z + 8], [A.x + 4, 5, A.z + 6], [A.x, 4, A.z - 13], 6); Snd.want = 'calm'; Snd.play('roar'); G.cam.shake = 1; await G.wait(1.6); Snd.play('burst'); Snd.play('slam'); for (let i = 0; i < 5; i++) Fx.burst(A.x + (i - 2) * 2, 2 + i, A.z - 12, { n: 40, c: ['#251032', '#6a3a90', '#7ff0ff', '#ffffff'], speed: 12, up: 9, size: 0.35, life: 1.4 }); B.m.root.visible = false; W.falls.visible = true; Snd.play('water'); G.player.hp = G.player.max; Coin.spill(G.player.p.x, 0, G.player.p.z, 25); await G.wait(1.6); await say('', 'Clean water rushes back over the cliff. The river is awake again.'); G.save.done.won = true; G.save.tailSpin = true; Snd.play('memory'); const P = G.player.p; G.shot([P.x + 3, 1.8, P.z + 3.4], [P.x + 2, 1.5, P.z + 2.8], [P.x, 0.9, P.z], 5); Fx.burst(P.x, 1, P.z, { n: 40, c: ['#ffd75e', '#fff3c2'], up: 5, g: 1, life: 1.5 }); await say('', 'Your tail glows brighter. You learned Tail Spin!'); await say('', `Jump, then hold ${key('jump')} in the air to spin your tail and glide.`);
-      const f = G.fox(0.25, A.x, 15, A.z - 24.4, 0.1); G.shot([A.x + 3.4, 16.8, A.z - 17.6], [A.x + 1.6, 16.7, A.z - 19.4], [A.x, 16.2, A.z - 24.4], 7); await G.wait(1); Snd.play('fox'); await say('', 'Someone is watching from the top of the falls. One bright blue eye. One dark eye, with a tiny star inside.'); await say('M', 'It’s her. The golden fox-rabbit. But she looks so sad.'); Snd.play('fox'); f.leave = true; await G.wait(1.3); f.remove(); G.openPortal(); G.shot([A.x + 6, 4, A.z + 14], [A.x + 4, 3, A.z + 12], [G.portalAt.x, 1.8, G.portalAt.z], 5); Snd.play('portal'); await say('M', 'She left a door open. Maybe she wants to be found.');
+      const f = G.fox(0.25, A.x, 15, A.z - 24.4, 0.1); G.shot([A.x + 3.4, 16.8, A.z - 17.6], [A.x + 1.6, 16.7, A.z - 19.4], [A.x, 16.2, A.z - 24.4], 7); await G.wait(1); Snd.play('fox'); await say('', 'Someone is watching from the top of the falls. One bright blue eye. One dark eye, with a tiny star inside.'); await say('M', 'It’s her. The golden fox-rabbit. But she looks so sad.'); Snd.play('fox'); f.leave = true; await G.wait(1.3); f.remove(); G.openPortal(); G.shot([A.x + 6, 4, A.z + 14], [A.x + 4, 3, A.z + 12], [G.R.exit.x, 1.8, G.R.exit.z], 5); Snd.play('portal'); await say('M', 'She left a door open. Maybe she wants to be found.');
     }); G.save.place = 'village'; G.store();
   },
-  async peek() {
-    await G.cut(async () => { Snd.play('portal'); await G.fade(() => { W.peek.visible = true; G.mood = 'wilds'; G.player.place(700, 0, 4, PI); G.cam.snap(0); G.shot([709, 3, 14], [703, 4.6, 9], [702, 6, -26], 11); }); await G.wait(1.2); await say('', 'Warm air. Giant ferns. Something with a very long neck looks down and blinks.'); await say('M', 'This isn’t the Woods any more. This is long, long ago.'); await G.wait(0.4); });
-    await new Promise((res) => { const m = Math.floor(G.save.secs / 60); Snd.play('memory'); G.ui.open(`<h2>To be continued</h2><p>Next: The Lost Wilds.</p><p>You freed the waterfall and finished The Whispering Woods in ${m} minutes. You have ${G.save.coins} coins, and there are ${Coin.fixed.length - G.save.gotSet.size} more hidden in the Woods.</p><div class="stack"><button id="back">Go back to the Woods</button></div>`, false); $('back').onclick = () => { G.ui.close(); res(); }; });
-    G.throughPortal = false; G.save.done.portal = true; await G.fade(() => { W.peek.visible = false; G.travel('village'); }); G.ui.pop('Look for the secret tree west of Mushroom Hollow');
-  },
-
   // ---------- chatting with anyone, any time ----------
   async chat(id) {
-    if (id === 'tansy') return Shop.open(); if (id === 'peek') return;
-    const d = G.save.done;
+    if (id === 'tansy' || id === 'grizzle') return Shop.open(id);
+    const d = G.save.done; if (WildStory.lines[id]) return void await G.cut(async () => { G.face(id); await say(id, WildStory.lines[id](d)); });
     if (id === 'burr' && d.charge) return void await G.cut(async () => { await say('burr', d.won ? 'The river is singing again! The whole village owes you a cake.' : `Practise on the dummies any time. Three quick taps of ${key('attack')}, or hold and let go.`); G.npc.burr.act('spin', 1); });
     if ((id === 'pip' || id === 'pom') && d.tag) { let a; await G.cut(async () => { a = await G.ui.ask(CAST[id].name, 'Want to play tag again?', ['Yes!', 'Not now']); }); if (a === 0) G.tag.begin(5, true); return; }
     const lines = { wren: d.won ? 'You beat it, Mallow! Can I come next time? Please?' : d.light1 ? 'Be careful out there! I’ll keep an eye on the duckling.' : 'Did you see that flash? My feathers are still tingling!', burr: 'Good morning, Mallow. Mind the straw dummies.', pip: 'Can’t talk! Playing tag!', pom: 'Pip cheats. I cheat better.', moss: d.bounce ? 'The Grandcap likes you. It’s a very good judge of feet.' : `Land on the red one first. Press ${key('jump')} as you land to go higher.`, hoo: d.bells ? 'Up you go! Wide vines, solid ledges, and mind the cracked steps.' : `Pick up a rock with ${key('use')}, face your target, and press ${key('use')} again.` };
@@ -100,13 +95,18 @@ const Shop = {
     { id: 'snack', name: 'Berry bun', text: () => 'Heals you. Carry up to two.', price: () => 30, can: () => G.save.snacks < 2, no: 'Full', buy() { G.save.snacks++; } },
     { id: 'atk', name: 'Brighter tail', text: () => ['Your tail hits harder.', 'Your tail hits much harder.', 'As bright as it gets.'][G.save.atk], price: () => [150, 300, 0][G.save.atk], can: () => G.save.atk < 2, no: 'Done', buy() { G.save.atk++; } },
     { id: 'hp', name: 'Longer health line', text: () => ['A longer health line.', 'An even longer health line.', 'As long as it gets.'][G.save.hp], price: () => [200, 400, 0][G.save.hp], can: () => G.save.hp < 2, no: 'Done', buy() { G.save.hp++; G.player.hp = G.player.max; } },
-    ...[['scarf', 'Red scarf', 50], ['hat', 'Acorn hat', 120], ['lilac', 'Lilac tail', 200]].map(([id, name, p]) => ({ id, name, look: true, text: () => 'Just for fun.', price: () => p })),
+    ...[['scarf', 'Red scarf', 50, 'tansy'], ['hat', 'Acorn hat', 120, 'tansy'], ['lilac', 'Lilac tail', 200, 'tansy'], ['cape', 'Leaf cape', 80, 'grizzle'], ['dino', 'Dino hat', 150, 'grizzle'], ['lava', 'Lava tail', 250, 'grizzle']].map(([id, name, p, at]) => ({ id, name, at, look: true, text: () => 'Just for fun.', price: () => p })),
   ],
-  open() { this.draw(); },
+  open(who = 'tansy') { this.who = who; this.draw(); },
   draw() {
     const s = G.save, row = (i) => { const own = i.look && s.looks.includes(i.id), can = i.look || i.can(), price = i.price(); const label = own ? (s.look === i.id ? 'Take off' : 'Wear') : can ? `${price} coins` : i.no; return `<div class="row"><span>${i.name}<small>${i.text()}</small></span><button class="${own ? 'quiet' : ''}" data-buy="${i.id}" ${!own && (!can || s.coins < price) ? 'disabled' : ''}>${label}</button></div>`; };
-    G.ui.open(`<h2>Tansy’s shop</h2><p>“Fresh buns, warm scarves! What would you like, dear?” You have <b>${s.coins} coins</b>.</p>${this.items.map(row).join('')}<div class="stack"><button class="quiet" data-close>Leave the shop</button></div>`);
+    G.ui.open(`<h2>${this.who === 'grizzle' ? 'Grizzle’s shop' : 'Tansy’s shop'}</h2><p>“${this.who === 'grizzle' ? G.save.done.won2 ? 'You fixed my volcano. Hmph. Thank you. That’s all you’re getting.' : 'No touching. No sniffing. Fine, one sniff.' : 'Fresh buns, warm scarves! What would you like, dear?'}” You have <b>${s.coins} coins</b>.</p>${this.items.filter((i) => !i.at || i.at === this.who || s.looks.includes(i.id)).map(row).join('')}<div class="stack"><button class="quiet" data-close>Leave the shop</button></div>`);
     $('panelbox').querySelector('[data-close]').onclick = () => G.ui.close(); $('panelbox').querySelectorAll('[data-buy]').forEach((b) => { b.onclick = () => this.buy(b.dataset.buy); });
   },
   buy(id) { const i = this.items.find((x) => x.id === id), s = G.save; if (i.look && s.looks.includes(id)) { s.look = s.look === id ? null : id; Snd.play('ui'); } else { const p = i.price(); if (s.coins < p || (i.can && !i.can())) return Snd.play('no'); s.coins -= p; if (i.look) { s.looks.push(id); s.look = id; } else i.buy(); Snd.play('buy'); } G.player.m.setLook(s.look); G.store(); const top = $('panelbox').scrollTop; this.draw(); $('panelbox').scrollTop = top; const b = $('panelbox').querySelector(`[data-buy="${id}"]`); b && !b.disabled && b.focus({ preventScroll: true }); },
 };
+
+// where things are in the Woods
+const RESTS = [['village', 4, 13], ['hollow', -10.5, -71], ['temple', 14.5, -147], ['terrace', TX + 6, TZ + 11, TY + 5], ['ledge', TX + 12.6, TZ - 11, TY + 8.2], ['high', TX - 12.4, TZ - 9.6, TY + 9.5]];
+const READY = [{ x: -1, z: -13 }], WORLD_FOES = [['puddle', -4, -46], ['spitter', -17, -57], ['puddle', -25, -84], ['spitter', -33, -95], ['puddle', -24, -110], ['spitter', -7, -128], ['puddle', 3, -139], ['shell', -12, -180], ['puddle', 34, -176], ['puddle', -54, -70], ['shell', 26, -190], ['spitter', TX + 4, TZ + 6.8, TY + 15]];
+const HOME = { wren: [3, 7.4, 0], burr: [-6.4, 0.6, 1.2], tansy: [10, -4.5, 0], pip: [3.4, -17.5, 0], pom: [6, -18.6, -0.4], moss: [-12.6, -77.5, 0.5], hoo: [8.6, -153.4, 0.4] };

@@ -13,13 +13,15 @@ const MUSH = [[-10, -82, 1.2, 1.8], [-6, -86, 4.0, 1.8], [-6, -91.5, 6.8, 1.8], 
 const GRAND = { x: -16, z: -98, top: 13, r: 6 };
 
 const edgeDist = (x, z) => {
+  if (x > PLAY_SPLIT) return wEdge(x - WX, z);
   let m = -1e9;
   for (const [a, b, r] of CIRCLES) m = Math.max(m, r - hyp(x - a, z - b));
   for (const [a, b, c, d, r] of CAPS) m = Math.max(m, r - segDist(x, z, a, b, c, d));
   return m + noise(x * 0.16, z * 0.16) * 1.6 - 1;
 };
-const pathDist = (x, z) => { let m = 1e9; for (const p of PATH) m = Math.min(m, segDist(x, z, ...p)); return m; };
+const pathDist = (x, z) => { if (x > PLAY_SPLIT) return wPath(x - WX, z); let m = 1e9; for (const p of PATH) m = Math.min(m, segDist(x, z, ...p)); return m; };
 function landHeight(x, z) {
+  if (x > PLAY_SPLIT) return wLand(x - WX, z);
   let s = 0, w = 0, near = 1e9;
   for (const [a, b, r, h] of CIRCLES) { const d = hyp(x - a, z - b), k = Math.max(0, r + 16 - d) ** 2; s += k * h; w += k; near = Math.min(near, d); }
   let y = w ? s / w : 0;
@@ -31,12 +33,14 @@ const ground = (x, z) => edgeDist(x, z) < -0.6 ? VOID : landHeight(x, z);
 
 class World {
   constructor(scene) {
-    this.scene = scene; this.solids = []; this.vines = []; this.cells = new Map(); this.movers = []; this.coins = []; this.rand = rng(77); this.lamps = [];
-    this.terrain(); this.village(); this.hollow(); this.temple(); this.tree(); this.arena(); this.scatter(); this.sky(); this.glimpse();
+    this.scene = scene; this.solids = []; this.vines = []; this.cells = new Map(); this.movers = []; this.coins = []; this.rand = rng(77); this.waters = []; this.airs = []; this.bubbles = []; this.bells = [];
+    this.build();
     for (const b of this.cells.values()) if (b.p.length) scene.add(b.mesh(MAT.cut));
     this.cells = null;
     if (this.glowB.p.length) scene.add(this.glowB.mesh(MAT.glow, false));
   }
+  build() { this.terrain(); this.village(); this.hollow(); this.temple(); this.tree(); this.arena(); this.scatter(); this.sky(); }
+  waterAt(x, z) { for (const w of this.waters) if (hyp(x - w.x, z - w.z) < w.r) return w; return null; }
   b(x, z) { const k = Math.floor(x / 45) + ',' + Math.floor(z / 45); let b = this.cells.get(k); if (!b) this.cells.set(k, b = new Builder(this.cells.size + 2)); b.sway = 0; return b; }
   get glow() { return this.glowB || (this.glowB = new Builder(1)); }
   box(x, z, hx, hz, y0, y1, o = {}) { const s = { t: 'box', x, z, hx, hz, y0, y1, ...o }; this.solids.push(s); return s; }
@@ -73,24 +77,28 @@ class World {
   }
 
   // ---------- terrain ----------
-  terrain() {
-    const cols = (a) => a.map((c) => new T.Color(c));
-    const [g1, g2, sand, sand2, cliff, cliff2, moss, moss2, stone, stone2, slate, slate2] = cols(['#7cbf4b', '#9fd45a', '#ecc98b', '#f6dca4', '#9a6b4a', '#7a5140', '#4fae86', '#7cc98a', '#a8bd6c', '#c3cf83', '#71829c', '#8796ad']);
-    const grid = (x0, x1, z0, z1, c) => {
+  grid(x0, x1, z0, z1, c, paint) {
       const b = new Builder(1), nx = Math.ceil((x1 - x0) / c), nz = Math.ceil((z1 - z0) / c), V = [];
       for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) { const x = x0 + i * c + (hash2(i, j) - 0.5) * c * 0.35, z = z0 + j * c + (hash2(j, i + 99) - 0.5) * c * 0.35, e = edgeDist(x, z); V.push([x, e < -9 ? VOID : landHeight(x, z) + (e < -0.4 ? (e + 0.4) * 4.2 : 0), z, e]); }
       const tri = (p, q, r) => {
         if (p[1] === VOID || q[1] === VOID || r[1] === VOID) return;
-        const x = (p[0] + q[0] + r[0]) / 3, z = (p[2] + q[2] + r[2]) / 3, e = (p[3] + q[3] + r[3]) / 3, k = hash2(Math.floor(x * 7), Math.floor(z * 7)), n = noise(x * 0.12, z * 0.12) * 0.5 + 0.5;
-        const wH = smooth((50 - hyp(x - HOLLOW.x, z - HOLLOW.z)) / 22), wT = smooth((52 - hyp(x - TEMPLE.x, z - TEMPLE.z)) / 22), C = _c;
-        C.copy(g1).lerp(g2, n * 0.7 + k * 0.3); if (wH) C.lerp(k > 0.5 ? moss : moss2, wH * 0.85); if (wT) C.lerp(k > 0.5 ? stone : stone2, wT * 0.8); if (x > 150) C.copy(slate).lerp(slate2, k);
-        const pd = x < 150 ? pathDist(x, z) : 99; if (pd < 2.7) C.copy(sand).lerp(sand2, k); if (hyp(x, z) < 7) C.copy(sand2).lerp(sand, k); if (hyp(x - POND.x, z - POND.z) < POND.r) C.copy(sand).lerp(cliff, 0.3);
-        if (e < -1) C.copy(cliff).lerp(cliff2, clamp(-e / 9, 0, 1) * 0.8 + k * 0.2);
+        const x = (p[0] + q[0] + r[0]) / 3, z = (p[2] + q[2] + r[2]) / 3, e = (p[3] + q[3] + r[3]) / 3, C = _c;
+        paint(x, (p[1] + q[1] + r[1]) / 3, z, e, C);
         b.tri(p, q, r, C);
       };
       for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const a = V[j * (nx + 1) + i], d = V[j * (nx + 1) + i + 1], e = V[(j + 1) * (nx + 1) + i], f = V[(j + 1) * (nx + 1) + i + 1]; if ((i + j) % 2) { tri(a, e, d); tri(d, e, f); } else { tri(a, e, f); tri(a, f, d); } }
       const m = b.mesh(); m.castShadow = false; this.scene.add(m);
-    };
+    }
+  terrain() {
+    const cols = (a) => a.map((c) => new T.Color(c));
+    const [g1, g2, sand, sand2, cliff, cliff2, moss, moss2, stone, stone2, slate, slate2] = cols(['#7cbf4b', '#9fd45a', '#ecc98b', '#f6dca4', '#9a6b4a', '#7a5140', '#4fae86', '#7cc98a', '#a8bd6c', '#c3cf83', '#71829c', '#8796ad']);
+    const paint = (x, y, z, e, C) => {
+        const k = hash2(Math.floor(x * 7), Math.floor(z * 7)), n = noise(x * 0.12, z * 0.12) * 0.5 + 0.5, wH = smooth((50 - hyp(x - HOLLOW.x, z - HOLLOW.z)) / 22), wT = smooth((52 - hyp(x - TEMPLE.x, z - TEMPLE.z)) / 22);
+        C.copy(g1).lerp(g2, n * 0.7 + k * 0.3); if (wH) C.lerp(k > 0.5 ? moss : moss2, wH * 0.85); if (wT) C.lerp(k > 0.5 ? stone : stone2, wT * 0.8); if (x > 150) C.copy(slate).lerp(slate2, k);
+        const pd = x < 150 ? pathDist(x, z) : 99; if (pd < 2.7) C.copy(sand).lerp(sand2, k); if (hyp(x, z) < 7) C.copy(sand2).lerp(sand, k); if (hyp(x - POND.x, z - POND.z) < POND.r) C.copy(sand).lerp(cliff, 0.3);
+        if (e < -1) C.copy(cliff).lerp(cliff2, clamp(-e / 9, 0, 1) * 0.8 + k * 0.2);
+        
+    }, grid = (...a) => this.grid(...a, paint);
     grid(-100, -8, -225, -110, 2.3); grid(-8, 60, -225, -110, 2.3); grid(-100, -20, -110, -20, 2.3); grid(-20, 50, -110, -20, 2.3); grid(-50, 50, -20, 52, 2.3); grid(200, 280, -40, 40, 2.3);
     this.water = new T.Mesh(new T.CircleGeometry(POND.r + 0.6, 24), new T.MeshLambertMaterial({ color: 0x4fc6de, transparent: true, opacity: 0.82, flatShading: true })); this.water.rotation.x = -PI / 2; this.water.position.set(POND.x, POND.y, POND.z); this.water.receiveShadow = true; this.scene.add(this.water);
   }
@@ -215,33 +223,24 @@ class World {
     const ok = (x, z, pd, e) => edgeDist(x, z) > e && pathDist(x, z) > pd && !keep.some((k) => hyp(x - k[0], z - k[1]) < k[2]);
     let n = 0; for (let i = 0; i < 2400 && n < 130; i++) { const x = -92 + r() * 140, z = -212 + r() * 254; if (!ok(x, z, 4, 1.6) || this.solids.some((s) => s.t === 'cyl' && hyp(s.x - x, s.z - z) < 3)) continue; const k = r(); this.treeAt(x, z, 0.9 + r() * 0.8, z < -135 ? (k < 0.6 ? 'gold' : 'round') : z < -55 ? (k < 0.7 ? 'pine' : 'pink') : k < 0.5 ? 'round' : k < 0.75 ? 'pine' : 'pink'); n++; }
     for (let i = 0; i < 260; i++) { const x = -92 + r() * 140, z = -212 + r() * 254; if (edgeDist(x, z) < 1 || pathDist(x, z) < 3 || hyp(x, z) < 8 || hyp(x - POND.x, z - POND.z) < POND.r + 1 || this.solids.some((s) => this.inside(s, x, z, 0.6))) continue; const y = landHeight(x, z), b = this.b(x, z); if (i % 5 === 0) b.add('rock', '#a59d98', x, y + 0.15, z, 0.4 + r() * 0.5, 0.35, 0.45, r(), r() * 6); else if (i % 3 === 0) { b.sway = 0.4; b.add('ball', '#5cae55', x, y + 0.35, z, 0.7, 0.55, 0.7, 0, r() * 6, 0, 0.13).add('ball', '#7fc75f', x + 0.5, y + 0.25, z + 0.2, 0.5, 0.4, 0.5, 0, 0, 0, 0.13); } else for (let k = 0; k < 4; k++) { const fx = x + (r() - 0.5) * 2, fz = z + (r() - 0.5) * 2, fy = landHeight(fx, fz); b.sway = 0.6; b.add('cyl', '#5cae55', fx, fy + 0.2, fz, 0.025, 0.42, 0.025).add('ico', ['#ff8fb4', '#ffd34f', '#ffffff', '#b79bff', '#ff8a5c'][i % 5], fx, fy + 0.46, fz, 0.14, 0.1, 0.14); } }
-    // grass, drawn as one instanced mesh
-    const g = new Builder(3); g.sway = 1; for (let i = 0; i < 3; i++) g.add('spike', '#ffffff', (i - 1) * 0.11, 0.2, (i % 2) * 0.1, 0.05, 0.42 + (i % 2) * 0.12, 0.03, 0.12, i * 2, (i - 1) * -0.25, 0.12);
-    const N = 3200, tuft = g.geo(), patches = new Map(); let c = 0; const col = new T.Color(); for (let i = 0; i < N * 3 && c < N; i++) { const x = -92 + r() * 140, z = -212 + r() * 254; if (edgeDist(x, z) < 0.6 || pathDist(x, z) < 2.8 || hyp(x, z) < 7.5 || hyp(x - POND.x, z - POND.z) < POND.r + 0.6 || (Math.abs(x - TEMPLE.x) < 10 && z - TEMPLE.z < 14 && z - TEMPLE.z > -10)) continue; const s = 0.8 + r() * 0.9; _m.compose(_p.set(x, landHeight(x, z) - 0.04, z), _q.setFromEuler(_e.set(0, r() * 6, 0)), _s.set(s, s, s)); const key = Math.floor(x / 32) + ',' + Math.floor(z / 32), at = patches.get(key) || { x: 0, y: 0, z: 0, list: [] }; patches.set(key, at); at.x += x; at.z += z; at.y += _p.y; c++; at.list.push([_m.clone(), col.set(hyp(x - HOLLOW.x, z - HOLLOW.z) < 38 ? '#58bd92' : z < -138 ? '#b4c66a' : ['#7cc64e', '#92d556', '#6ab548'][i % 3]).clone()]); }
-    // one patch per 32 m square, so grass behind the camera or far away is not drawn
-    this.grass = [...patches.values()].map((a) => { const n = a.list.length, geo = new T.BufferGeometry(); for (const k in tuft.attributes) geo.setAttribute(k, tuft.attributes[k]); geo.boundingSphere = new T.Sphere(new T.Vector3(a.x / n, a.y / n, a.z / n), 32); const m = new T.InstancedMesh(geo, MAT.solid, n); a.list.forEach(([mat, cl], i) => { m.setMatrixAt(i, mat); m.setColorAt(i, cl); }); m.receiveShadow = true; this.scene.add(m); return { m, n, at: geo.boundingSphere.center }; });
+    this.sowGrass(3200, () => [-92 + r() * 140, -212 + r() * 254], (x, z) => !(edgeDist(x, z) < 0.6 || pathDist(x, z) < 2.8 || hyp(x, z) < 7.5 || hyp(x - POND.x, z - POND.z) < POND.r + 0.6 || (Math.abs(x - TEMPLE.x) < 10 && z - TEMPLE.z < 14 && z - TEMPLE.z > -10)), 0, (x, z, i) => hyp(x - HOLLOW.x, z - HOLLOW.z) < 38 ? '#58bd92' : z < -138 ? '#b4c66a' : ['#7cc64e', '#92d556', '#6ab548'][i % 3]);
     // far floating islands: the other broken pieces of the valley
     for (const [x, y, z, s, a, c2] of [[-190, -18, -40, 26, '#4fae7a', '#f0703a'], [150, -8, -150, 24, '#f4f6fa', '#9ed8f0'], [120, -26, 60, 20, '#ebc48a', '#c9714a'], [-150, 14, -230, 22, '#8fd9b6', '#f28c8c'], [40, 30, -330, 26, '#c3d3c6', '#e04fa8']]) { const b = new Builder(x + 400); b.add('drum', a, x, y, z, s, 3, s, 0, 0, 0, 0.08).add('cone', '#86624f', x, y - s * 0.75, z, s * 0.98, s * 1.4, s * 0.98, PI, 0, 0, 0.12); for (let i = 0; i < 6; i++) b.add(i % 2 ? 'cone' : 'rock', i % 2 ? c2 : a, x + Math.cos(i) * s * 0.55, y + 4, z + Math.sin(i * 1.7) * s * 0.55, 4, 8 + i * 1.6, 4); const m2 = b.mesh(MAT.solid, false); this.scene.add(m2); }
   }
+  sowGrass(N, spot, ok, dx, tint) {
+    const g = new Builder(3); g.sway = 1; for (let i = 0; i < 3; i++) g.add('spike', '#ffffff', (i - 1) * 0.11, 0.2, (i % 2) * 0.1, 0.05, 0.42 + (i % 2) * 0.12, 0.03, 0.12, i * 2, (i - 1) * -0.25, 0.12);
+    const r = this.rand, tuft = g.geo(), patches = new Map(), col = new T.Color(); let c = 0; for (let i = 0; i < N * 3 && c < N; i++) { const [lx, z] = spot(), x = lx + dx; if (!ok(lx, z)) continue; const s = 0.8 + r() * 0.9; _m.compose(_p.set(x, landHeight(x, z) - 0.04, z), _q.setFromEuler(_e.set(0, r() * 6, 0)), _s.set(s, s, s)); const key = Math.floor(x / 32) + ',' + Math.floor(z / 32), at = patches.get(key) || { x: 0, y: 0, z: 0, list: [] }; patches.set(key, at); at.x += x; at.z += z; at.y += _p.y; c++; at.list.push([_m.clone(), col.set(tint(lx, z, i)).clone()]); }
+    // one patch per 32 m square, so grass behind the camera or far away is not drawn
+    this.grass = [...patches.values()].map((a) => { const n = a.list.length, geo = new T.BufferGeometry(); for (const k in tuft.attributes) geo.setAttribute(k, tuft.attributes[k]); geo.boundingSphere = new T.Sphere(new T.Vector3(a.x / n, a.y / n, a.z / n), 32); const m = new T.InstancedMesh(geo, MAT.solid, n); a.list.forEach(([mat, cl], i) => { m.setMatrixAt(i, mat); m.setColorAt(i, cl); }); m.receiveShadow = true; this.scene.add(m); return { m, n, at: geo.boundingSphere.center }; });
+  }
   sky() {
     this.skyU = { a: { value: new T.Color('#4aa8ee') }, b: { value: new T.Color('#fbe3c4') }, s: { value: new T.Vector3(0.5, 0.5, 0.4).normalize() }, g: { value: new T.Color('#fff0c0') } };
-    this.dome = new T.Mesh(new T.IcosahedronGeometry(520, 4), new T.ShaderMaterial({ uniforms: this.skyU, side: T.BackSide, depthWrite: false, fog: false, vertexShader: 'varying vec3 d; void main(){ d = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: 'uniform vec3 a, b, s, g; varying vec3 d; void main(){ vec3 n = normalize(d); vec3 c = mix(b, a, smoothstep(-.05, .55, n.y)); float k = max(dot(n, s), 0.); c += g * (pow(k, 8.) * .18 + smoothstep(.9975, .9985, k)); gl_FragColor = vec4(c, 1.);\n#include <encodings_fragment>\n }' })); this.dome.renderOrder = -10; this.scene.add(this.dome);
+    this.dome = new T.Mesh(new T.IcosahedronGeometry(520, 4), new T.ShaderMaterial({ uniforms: this.skyU, side: T.BackSide, depthWrite: false, fog: false, vertexShader: 'varying vec3 d; void main(){ d = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: 'uniform vec3 a, b, s, g; varying vec3 d; void main(){ vec3 n = normalize(d); vec3 c = mix(b, a, smoothstep(-.05, .55, n.y)); float k = max(dot(n, s), 0.); c += g * (pow(k, 8.) * .18 + smoothstep(.9975, .9985, k)); gl_FragColor = vec4(c, 1.);\n#include <encodings_fragment>\n }' })); this.dome.renderOrder = -10; G.sky = this; G.scene.add(this.dome);
     const b = new Builder(6); for (let i = 0; i < 5; i++) b.add('ball', '#ffffff', (i - 2) * 1.1, Math.sin(i * 2) * 0.3, Math.cos(i * 3) * 0.4, 1.2 + (i % 2) * 0.5, 0.8, 1, 0, i, 0, 0.03);
-    const N = 28; this.cloudMat = new T.MeshLambertMaterial({ vertexColors: true, flatShading: true, fog: false, emissive: 0x8892a8, transparent: true, opacity: 0.92 }); const m = this.clouds = new T.InstancedMesh(b.geo(), this.cloudMat, N), r = rng(9); for (let i = 0; i < N; i++) { const a = r() * TAU, d = 110 + r() * 260, low = i % 2, s = 7 + r() * 12; _m.compose(_p.set(Math.cos(a) * d, low ? -48 - r() * 16 : 50 + r() * 60, Math.sin(a) * d), _q.setFromEuler(_e.set(0, r() * 6, 0)), _s.set(s, s * 0.6, s * 0.8)); m.setMatrixAt(i, _m); } m.frustumCulled = false; this.scene.add(m);
+    const N = 28; this.cloudMat = new T.MeshLambertMaterial({ vertexColors: true, flatShading: true, fog: false, emissive: 0x8892a8, transparent: true, opacity: 0.92 }); const m = this.clouds = new T.InstancedMesh(b.geo(), this.cloudMat, N), r = rng(9); for (let i = 0; i < N; i++) { const a = r() * TAU, d = 110 + r() * 260, low = i % 2, s = 7 + r() * 12; _m.compose(_p.set(Math.cos(a) * d, low ? -48 - r() * 16 : 50 + r() * 60, Math.sin(a) * d), _q.setFromEuler(_e.set(0, r() * 6, 0)), _s.set(s, s * 0.6, s * 0.8)); m.setMatrixAt(i, _m); } m.frustumCulled = false; G.scene.add(m);
   }
-  // ---------- a peek at the next world, seen through the portal ----------
-  glimpse() {
-    const X = 700, g = this.peek = new T.Group(), b = new Builder(31), r = rng(4); g.position.set(X, 0, 0);
-    b.add('drum', '#4aa557', 0, -1, -20, 60, 2, 60, 0, 0, 0, 0.05).add('cone', '#6b4a3f', 6, 15, -58, 26, 34, 24, 0, 0.4, 0, 0.12).add('cone', '#ff7a38', 6, 29.5, -58, 5.4, 6, 5.2, 0, 0.4).add('drum', '#2fc4bb', -14, 0.08, -14, 9, 0.1, 7);
-    for (let i = 0; i < 46; i++) { const x = (r() - 0.5) * 70, z = -40 + r() * 46; if (Math.abs(x) < 5 && z > -26 || hyp(x + 14, z + 14) < 10) continue; const h = 2 + r() * 5; b.add('taper', '#7a5538', x, h / 2, z, 0.25, h, 0.25); for (let k = 0; k < 6; k++) { const a = k * 1.047 + i; b.add('leaf', k % 2 ? '#58b84f' : '#a6d64b', x + Math.cos(a) * 1.3, h + 0.1, z + Math.sin(a) * 1.3, 1.6, 0.12, 0.45, 0, -a, -0.35); } }
-    // Dottie, the long-neck
-    const D = '#6fbfae'; b.add('ball', D, 5, 5, -26, 3.2, 2.6, 4.2).add('ball', '#f3e6a0', 5, 4.4, -25.4, 2.6, 2, 3.6); for (const [x, z] of [[-1.7, -2.4], [1.7, -2.4], [-1.7, 2.2], [1.7, 2.2]]) b.add('cyl', D, 5 + x, 1.7, -26 + z, 0.8, 3.6, 0.8); for (let i = 0; i < 6; i++) b.add('ball', D, 5 - i * 0.55, 6.6 + i * 1.35, -22.6 + i * 0.35, 1.2 - i * 0.1, 1.1, 1.1 - i * 0.08); b.add('ball', D, 1.5, 14.4, -20.2, 1.1, 0.95, 1.5).add('ico', '#2a1626', 0.75, 14.8, -19.2, 0.2).add('ico', '#2a1626', 2.2, 14.8, -19.1, 0.2).add('cone', D, 7, 4.6, -31.5, 1.2, 6, 1.2, -2);
-    g.add(b.mesh()); const h = halo(0xff8a3a, 26, 0.6); h.position.set(6, 33, -57); g.add(h); g.visible = false; this.scene.add(g); this.box(X, -20, 60, 60, -2, 0);
-  }
-
-  update(dt, t, pl) {
+  common(dt, t, pl) {
     for (const g of this.grass) g.m.visible = hyp(g.at.x - pl.p.x, g.at.z - pl.p.z) < 95;
-    this.wheel.rotation.z -= dt * 0.7; this.clouds.rotation.y += dt * 0.004;
     for (const s of this.movers) {
       if (s.move) { const nx = s.baseX + Math.sin(t * s.speed + s.phase) * s.amp; s.vx = nx - s.x; s.x = nx; s.mesh.position.x = nx; }
       if (s.crumble) {
@@ -249,6 +248,9 @@ class World {
         if (s.crack) { s.crack += dt; const k = s.crack; s.mesh.position.x = s.baseX + (k < 1.1 ? Math.sin(k * 60) * 0.05 : 0); if (k > 1.1) { s.off = true; s.mesh.position.y = s.baseY - (k - 1.1) ** 2 * 14; s.mesh.visible = k < 2.2; } if (k > 3.2) { s.crack = 0; s.off = false; s.mesh.visible = true; s.mesh.position.y = s.baseY; } }
       }
     }
+  }
+  update(dt, t, pl) {
+    this.common(dt, t, pl); this.wheel.rotation.z -= dt * 0.7;
     for (const b of this.bells) { b.t = Math.max(0, b.t - dt); b.g.rotation.x = Math.sin(b.t * 14) * b.t * 0.3; }
   }
 }

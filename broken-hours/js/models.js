@@ -84,6 +84,8 @@ function makeMallow() {
     if (k === 'scarf') wear.add(new Builder(1).add('ring', '#e0455a', 0, 0.2, 0.0, 0.24, 0.23, 0.42, PI / 2).add('box', '#c93650', 0.12, 0.12, 0.23, 0.08, 0.17, 0.03, 0.1, 0, 0.2).mesh());
     if (k === 'cape') wear.add(new Builder(1).add('leaf', '#4fae4c', 0, 0.22, -0.21, 0.27, 0.26, 0.05, 0.25).add('leaf', '#93d84f', 0, 0.12, -0.25, 0.2, 0.2, 0.04, 0.3).add('ring', '#7a4d2c', 0, 0.36, 0, 0.21, 0.2, 0.2, PI / 2).mesh());
     if (k === 'dino') wear.add(new Builder(1).add('cap', DINO, 0, 0.47, -0.01, 0.2, 0.15, 0.2).add('box', DINO, 0, 0.49, 0.17, 0.2, 0.05, 0.14).add('spike', '#ffcf5a', 0, 0.66, 0.02, 0.05, 0.13, 0.07).add('spike', '#ffcf5a', 0, 0.6, -0.12, 0.05, 0.13, 0.07, -0.6).add('ico', '#2a1626', -0.09, 0.56, 0.13, 0.025).add('ico', '#2a1626', 0.09, 0.56, 0.13, 0.025).mesh());
+    if (k === 'beanie') { wear.add(new Builder(1).add('cap', '#5b8fd6', 0, 0.48, -0.01, 0.2, 0.2, 0.2).add('ring', '#ffffff', 0, 0.49, -0.01, 0.19, 0.19, 0.42, PI / 2).add('ball', '#ffffff', 0, 0.71, -0.01, 0.075).mesh()); }
+    if (k === 'pcape') wear.add(new Builder(1).add('leaf', '#2f3d66', 0, 0.24, -0.2, 0.27, 0.27, 0.06, 0.25).add('leaf', '#ffffff', 0, 0.17, -0.235, 0.15, 0.18, 0.04, 0.27).add('ring', '#ffa63d', 0, 0.36, 0, 0.21, 0.2, 0.24, PI / 2).mesh());
     if (k === 'hat') wear.add(new Builder(1).add('cap', '#8a5a34', 0, 0.5, 0, 0.19, 0.13, 0.19).add('drum', '#6f4527', 0, 0.51, 0, 0.2, 0.035, 0.2).add('cyl', '#5a3820', 0.01, 0.66, 0, 0.022, 0.09, 0.022, 0, 0, 0.25).mesh());
   };
   const shadow = blob(0.42); // not a child of the body: it marks exactly where Mallow will land

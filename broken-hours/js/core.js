@@ -23,7 +23,7 @@ function segDist(px, pz, x1, z1, x2, z2) {
 
 // ---------- save ----------
 const SAVE_KEY = 'broken-hours-2';
-const newState = () => ({ v: 1, done: {}, coins: 0, got: [], atk: 0, hp: 0, snacks: 0, looks: [], look: null, losses: 0, tailSpin: false, chests: [], place: 'village', secs: 0, world: 'woods', dive: false, deepDive: false, eggs: [], seenWilds: false });
+const newState = () => ({ v: 1, done: {}, coins: 0, got: [], atk: 0, hp: 0, snacks: 0, looks: [], look: null, losses: 0, tailSpin: false, chests: [], place: 'village', secs: 0, world: 'woods', dive: false, deepDive: false, eggs: [], seenWilds: false, lit: [], shells: [], seenFrozen: false, belly: false });
 const Save = {
   read() { try { const s = JSON.parse(localStorage.getItem(SAVE_KEY)); return s && s.v === 1 ? { ...newState(), ...s } : null; } catch { return null; } },
   write(s) { try { localStorage.setItem(SAVE_KEY, JSON.stringify(s)); return true; } catch { return false; } },
@@ -143,6 +143,10 @@ const SFX = {
 };
 SFX.whirr = (a) => a.noise(0.12, 1500, 0.06); SFX.stroke = (a) => a.noise(0.18, 500, 0.08);
 const SONGS = {
+  snow: { bpm: 84, chords: [[41, 53, 60], [38, 53, 57], [46, 53, 62], [48, 52, 60]], tune: [84, 0, 81, 0, 79, 0, 77, 0, 0, 0, 76, 77, 0, 0, 72, 0, 74, 0, 77, 0, 82, 0, 81, 0, 79, 0, 0, 0, 76, 0, 0, 0], wave: 'sine' },
+  race: { bpm: 152, chords: [[41, 53, 57], [46, 53, 58], [43, 50, 58], [48, 52, 60]], tune: [77, 0, 77, 79, 81, 0, 84, 0, 82, 0, 81, 79, 77, 0, 74, 0, 79, 0, 79, 81, 82, 0, 86, 0, 84, 0, 82, 81, 79, 0, 76, 0], wave: 'triangle', drums: true },
+  tick: { bpm: 96, chords: [[45, 52, 60], [45, 52, 60], [41, 53, 57], [44, 52, 59]], tune: [81, 0, 76, 0, 81, 0, 76, 0, 80, 0, 76, 0, 80, 0, 76, 0, 77, 0, 72, 0, 77, 0, 81, 0, 80, 0, 0, 0, 76, 0, 0, 0], wave: 'triangle' },
+  whale: { bpm: 132, chords: [[38, 50, 53], [38, 50, 53], [34, 50, 53], [33, 49, 52]], tune: [62, 0, 0, 65, 0, 69, 0, 0, 68, 0, 69, 0, 65, 0, 62, 0, 62, 0, 0, 65, 0, 70, 0, 0, 69, 0, 67, 0, 64, 0, 61, 0], wave: 'square', drums: true },
   wilds: { bpm: 100, chords: [[45, 52, 57], [48, 55, 60], [43, 50, 59], [45, 52, 57]], tune: [69, 0, 72, 74, 0, 76, 0, 74, 72, 0, 69, 0, 67, 0, 69, 0, 71, 0, 74, 76, 0, 79, 0, 76, 74, 0, 72, 0, 69, 0, 0, 0], wave: 'triangle' },
   lagoon: { bpm: 72, chords: [[50, 57, 66], [47, 54, 62], [43, 50, 59], [45, 52, 61]], tune: [78, 0, 0, 74, 0, 0, 81, 0, 0, 78, 0, 0, 76, 0, 74, 0, 71, 0, 0, 74, 0, 0, 79, 0, 78, 0, 0, 0, 73, 0, 0, 0], wave: 'sine' },
   grumble: { bpm: 150, chords: [[36, 48, 51], [36, 48, 51], [39, 51, 55], [35, 47, 50]], tune: [60, 0, 60, 63, 0, 67, 66, 0, 60, 0, 60, 63, 0, 70, 67, 0, 63, 0, 63, 67, 0, 70, 72, 0, 59, 62, 0, 65, 0, 67, 65, 62], wave: 'square', drums: true },

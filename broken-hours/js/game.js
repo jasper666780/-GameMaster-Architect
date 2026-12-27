@@ -14,6 +14,15 @@ ferns: { a: '#ff8f52', b: '#ffe2a6', fog: '#ffd6a0', sun: '#ffe2ae', si: 2.4, h1
   cave: { a: '#c4604a', b: '#ffbe7a', fog: '#e89a68', sun: '#ffc890', si: 2.1, h1: '#ffd0a8', h2: '#8a5a50', hi: 1.3, song: 'temple', far: 170 },
   lava: { a: '#5a2438', b: '#ff8a4a', fog: '#b85a48', sun: '#ffd0a0', si: 2.1, h1: '#ffb898', h2: '#7a3f44', hi: 1.35, song: 'grumble', far: 220 },
   cool: { a: '#ff9a68', b: '#ffeec4', fog: '#f4cfae', sun: '#fff0cc', si: 2.4, h1: '#ffeedd', h2: '#8a7a70', hi: 1.25, song: 'calm', far: 260 },
+  snowdrop: { a: '#5f86cf', b: '#f3d9ea', fog: '#dbe4f7', sun: '#ffe9d6', si: 1.9, h1: '#dfe9ff', h2: '#8a9cc8', hi: 1.3, song: 'snow', far: 210 },
+  f_hill: { a: '#5b90dc', b: '#e9f1ff', fog: '#dde9fb', sun: '#fff1dc', si: 2, h1: '#e4eeff', h2: '#8fa4cf', hi: 1.3, song: 'snow', far: 260 },
+  f_lake: { a: '#4a78c4', b: '#cfeaf8', fog: '#cfe3f5', sun: '#eef6ff', si: 1.9, h1: '#d9efff', h2: '#7f9cc4', hi: 1.3, song: 'lagoon', far: 220 },
+  clock: { a: '#3f5296', b: '#d6c6ee', fog: '#c3cbea', sun: '#ffe6c4', si: 1.8, h1: '#d9dcff', h2: '#7f86b8', hi: 1.35, song: 'tick', far: 200 },
+  whale: { a: '#1f2f66', b: '#8fb0dc', fog: '#8ea9d4', sun: '#dcecff', si: 1.7, h1: '#cfe0ff', h2: '#5f78ac', hi: 1.4, song: 'whale', far: 170 },
+  dawn: { a: '#7fa8ea', b: '#ffe3c8', fog: '#f0e4ea', sun: '#fff0d0', si: 2.1, h1: '#f0eeff', h2: '#93a4cc', hi: 1.3, song: 'snow', far: 230 },
+  sands: { a: '#4fb0e8', b: '#fff0c4', fog: '#fbe3ae', sun: '#fff2c4', si: 2.4, h1: '#fff3d4', h2: '#c99a5a', hi: 1.3, song: 'wilds', far: 220 },
+  icy: { a: '#3f8fd0', b: '#2a6fae', fog: '#3a86bd', sun: '#d8f4ff', si: 1.8, h1: '#c4ecff', h2: '#4a86b4', hi: 1.6, song: 'lagoon', far: 48, near: 5 },
+  deep: { a: '#0c1c3c', b: '#14305a', fog: '#122a50', sun: '#9fc4f0', si: 0.9, h1: '#6f96cf', h2: '#24406c', hi: 1.1, song: 'whale', far: 24, near: 3 },
   under: { a: '#2f9fb8', b: '#1f7f98', fog: '#2b93a8', sun: '#c8fff4', si: 1.7, h1: '#a8f4f0', h2: '#3f8f8a', hi: 1.5, song: 'lagoon', far: 42, near: 4 },
   frost: { a: '#7fb4e8', b: '#f2f8ff', fog: '#dcebfa', sun: '#f4f8ff', si: 2.0, h1: '#dceaff', h2: '#8fa4c4', hi: 1.3, song: 'calm', far: 170 },
 };
@@ -22,11 +31,13 @@ class Npc {
   constructor(id, home, g) { this.id = id; const big = CAST[id].big, c = big ? { root: new T.Group(), body: new T.Group(), wings: [] } : makeCritter(CAST[id]); this.m = c; const [x, z, yaw] = home; this.p = { x, y: landHeight(x, z), z }; this.yaw = this.base = yaw; this.t = Math.random() * 9; this.sh = blob(0.5); this.sh.visible = !big; g.add(c.root, this.sh); this.a = null; }
   act(k, d) { this.a = { k, d, t: 0 }; } go(x, z) { this.to = { x, z }; } put(x, z, y) { this.to = null; this.p = { x, z, y: y ?? landHeight(x, z) }; }
   update(dt) {
+    if (this.stuck && !this.shell) { const s = CAST[this.id].s || 1; this.shell = new T.Mesh(new T.IcosahedronGeometry(1, 1), ICE); this.shell.scale.set(0.75 * s, 1.05 * s, 0.75 * s); this.shell.renderOrder = 3; this.m.root.parent.add(this.shell); } if (this.shell) this.shell.visible = !!this.stuck && this.id !== 'tock';
+    if (this.stuck) { const p = this.p; this.yaw = this.base; this.m.root.position.set(p.x, p.y, p.z); this.m.root.rotation.set(0.1, this.base, 0.08); this.shell.position.set(p.x, p.y + 0.85, p.z); this.sh.position.set(p.x, p.y + 0.04, p.z); return; }
     this.t += dt; const p = this.p, P = G.player.p; let hop = 0, spin = 0, tip = 0;
     if (this.to) { const dx = this.to.x - p.x, dz = this.to.z - p.z, d = hyp(dx, dz); if (d < 0.2) this.to = null; else { const s = Math.min(d, 5.4 * dt); p.x += dx / d * s; p.z += dz / d * s; W.push(p, 0.4, 1); p.y = landHeight(p.x, p.z); this.yaw = turn(this.yaw, Math.atan2(dx, dz), dt * 9); hop = Math.abs(Math.sin(this.t * 11)) * 0.25; } }
     else if (!this.dash) { const near = hyp(P.x - p.x, P.z - p.z) < 6; this.yaw = turn(this.yaw, near ? Math.atan2(P.x - p.x, P.z - p.z) : this.base, dt * 4); }
     if (this.a) { const a = this.a; a.t += dt; const k = a.t / a.d; if (k >= 1) this.a = null; else if (a.k === 'hop') hop = Math.abs(Math.sin(k * PI * 2)) * 1.1; else if (a.k === 'spin') spin = smooth(k) * TAU * 3; else if (a.k === 'roll') { tip = k * TAU; hop = 0.2; } }
-    this.m.root.position.set(p.x, p.y + hop, p.z); this.m.root.rotation.set(tip, this.yaw + spin, 0); this.m.body.scale.y = 1 + Math.sin(this.t * 2.4) * 0.02; this.m.wings.forEach((w, i) => { w.rotation.z = (i ? 1 : -1) * (hop > 0.05 ? 0.9 + Math.sin(this.t * 30) * 0.6 : 0.08); }); this.sh.position.set(p.x, p.y + 0.04, p.z);
+    this.m.root.position.set(p.x, p.y + hop, p.z); if (this.id === 'zip' && !this.a && !this.belly && !G.scene_) this.act('hop', 1.1); this.m.root.rotation.set(this.belly ? -1.35 : tip, this.belly ? PI : this.yaw + spin, 0); this.m.body.scale.y = 1 + Math.sin(this.t * 2.4) * 0.02; this.m.wings.forEach((w, i) => { w.rotation.z = (i ? 1 : -1) * (hop > 0.05 ? 0.9 + Math.sin(this.t * 30) * 0.6 : 0.08); }); this.sh.position.set(p.x, p.y + 0.04, p.z);
   }
 }
 
@@ -44,17 +55,18 @@ const G = window.G = {
   near(p, r) { const q = this.player.p; return hyp(p.x - q.x, p.z - q.z) < r; },
 
   // ---------- targets and pickups ----------
-  targets() { const l = this.enemies.filter((e) => e.alive); for (const d of this.dummies) l.push(d); if (this.boss.active) l.push(this.boss); return l; },
+  targets() { const l = this.enemies.filter((e) => e.alive); for (const d of this.dummies) l.push(d); if (this.boss.active && !this.boss.hidden) l.push(this.boss); for (const g of W.gears || []) if (g.st === 'low' && hyp(g.p.x - this.player.p.x, g.p.z - this.player.p.z) < g.r + 1.5) l.push(g); for (const q of W.blocks || []) if (!q.off) l.push(q); return l; },
   aims() { const l = this.boss.aims(); for (const e of this.enemies) if (e.alive) l.push(e.aim); if (Story.i >= Steps.findIndex((s) => s.id === 'bells')) for (const b of W.bells) if (!b.rung) l.push({ x: b.x, y: b.y, z: b.z, size: 1.5, far: 16, on: () => { b.rung = true; b.t = 3; Snd.play('bell'); Fx.burst(b.x, b.y, b.z, { n: 20, c: ['#ffd75e', '#fff3c2'] }); } }); return l; },
   rockNear() { let b = null, m = 1e9; for (const o of this.items) if (o.kind === 'rock' && o.state === 'loose') { const d = hyp(o.p.x - this.player.p.x, o.p.z - this.player.p.z); if (d < m) { m = d; b = o; } } return b ? b.p : null; },
   usable() {
-    const P = this.player, p = P.p; if (P.held) return { label: P.held.kind === 'egg' ? 'Put down' : 'Throw', go: null }; if (P.wet || P.ride) return null; let best = null, m = 1e9; const c = (q, r, label, go) => { const d = hyp(q.x - p.x, q.z - p.z); if (d < r && Math.abs(q.y - p.y) < 1.8 && d < m) { m = d; best = { label, go }; } };
+    const P = this.player, p = P.p; if (P.held) return { label: P.held.light ? 'Put down' : 'Throw', go: null }; if (P.ride || P.sled) return null; let best = null, m = 1e9; const c = (q, r, label, go) => { const d = hyp(q.x - p.x, q.z - p.z); if (d < r && Math.abs(q.y - p.y) < 1.8 && d < m) { m = d; best = { label, go }; } };
+    if (P.wet) { for (const h of this.chests) if (!h.open) c(h.p, 2.4, 'Open the chest', () => h.go()); return best; }
     for (const o of this.items) if (o.state === 'loose') c(o.p, o.kind === 'gem' ? 2.4 : 1.7, 'Pick up', () => P.take(o)); if (this.boss.active) return best; if (this.R.uses) this.R.uses(c);
-    for (const n of Object.values(this.npc)) if (!this.tag.on) c(n.p, CAST[n.id].big ? 4.5 : 2.9, (n.id === 'tansy' || n.id === 'grizzle') && !Story.wantsTalk(n.id) ? 'Shop' : 'Talk to ' + CAST[n.id].name, () => Story.wantsTalk(n.id) ? Story.finish() : Story.running || Story.chat(n.id)); for (const h of this.chests) if (!h.open) c(h.p, 2, 'Open the chest', () => h.go()); return best;
+    for (const n of Object.values(this.npc)) if (!this.tag.on && !n.stuck) c(n.p, CAST[n.id].big ? 4.5 : 2.9, Shop.keepers[n.id] && !Story.wantsTalk(n.id) ? 'Shop' : 'Talk to ' + CAST[n.id].name, () => Story.wantsTalk(n.id) ? Story.finish() : Story.running || Story.chat(n.id)); for (const h of this.chests) if (!h.open) c(h.p, 2, 'Open the chest', () => h.go()); return best;
   },
   addCoins(n) { this.save.coins += n; Snd.play('coin'); },
   eat() { const P = this.player; if (this.save.snacks < 1) return; if (P.hp >= P.max) return this.ui.pop('You’re already full'); this.save.snacks--; P.hp = Math.min(P.max, P.hp + 45); Snd.play('eat'); Fx.burst(P.p.x, P.p.y + 0.8, P.p.z, { n: 14, c: ['#ffd75e', '#ff8a7a'], up: 3, g: 1 }); },
-  foe(k, x, z, o) { const e = new (['stomper', 'swooper', 'snapper'].includes(k) ? Beast : Enemy)(this.scene, k, x, z, o); this.enemies.push(e); return e; },
+  foe(k, x, z, o) { const e = new (['stomper', 'swooper', 'snapper'].includes(k) ? Beast : ['roller', 'faker', 'icebat'].includes(k) ? Frosty : Enemy)(this.scene, k, x, z, o); this.enemies.push(e); return e; },
 
   // ---------- Memory Lights ----------
   touchLight(i) { const l = this.lights[i], P = this.player.p; return l.open && hyp(l.p.x - P.x, l.p.y - P.y - 0.6, l.p.z - P.z) < 2.1; },
@@ -73,7 +85,7 @@ const G = window.G = {
   wakeVine(now) { const v = W.bellVine; v.off = false; v.g.visible = true; v.grow = now ? 1 : 0; v.g.scale.y = now ? 1 : 0.02; if (!now) Snd.play('memory'); },
   openPortal() { const d = this.save.done; for (const q of this.doors) q.g.visible = !!q.open(d); },
   putEgg(o, quiet) { const [x, z] = EGG_AT[o.i]; Object.assign(o.p, { x: NEST.x + x, y: nestY(), z: NEST.z + z }); o.state = 'placed'; o.m.position.set(o.p.x, o.p.y, o.p.z); if (!this.save.eggs.includes(o.i)) this.save.eggs.push(o.i); const n = this.save.eggs.length; if (!quiet) { Snd.play('free'); Fx.burst(o.p.x, o.p.y, o.p.z, { n: 22, c: ['#ffd75e', '#fff3c2'], up: 4 }); this.ui.pop(n > 2 ? 'All three eggs are home!' : `${n} of 3 eggs home`); } this.lights[1].open = n > 2; },
-  coinsLeft() { const n = (id) => { const c = this.realms[id].coin; return c.fixed.filter((q) => !this.save.gotSet.has(q.i)).length; }; return [n('woods'), this.realms.wilds ? n('wilds') : 0]; },
+  coinsLeft() { const n = (id) => { const c = this.realms[id].coin; return c.fixed.filter((q) => !this.save.gotSet.has(q.i)).length; }; return ['woods', 'wilds', 'frozen'].map((id) => this.realms[id] ? n(id) : 0); },
 
   // ---------- worlds ----------
   use(id) { // switch to a world, building it the first time
@@ -81,8 +93,8 @@ const G = window.G = {
   },
   populate() { const s = this.save, d = s.done, r = this.R; s.world = this.world; for (const e of this.enemies) e.gone(); this.enemies = []; for (const [k, x, z, o] of r.foes) this.foe(k, x, z, typeof o === 'number' ? { y: o } : { ...o }); this.clearShots(); this.boss.active = false; this.lights.forEach((l, i) => { l.got = !!d[r.got[i]]; l.open = false; }); r.setup(d); this.openPortal(); this.chests.forEach((c) => c.set(s.chests.includes(c.id))); this.homeAll(); },
   async cross(to) { // through a portal
-    if (this.crossing) return; this.crossing = true; const st = Story.step; if (to === 'frozen') { await WildStory.peek(); if (st && st.gate) { this.save.done[st.id] = true; await Story.begin(); } this.store(); this.crossing = false; return; }
-    if (st && st.gate && !Story.away) this.save.done[st.id] = true; const news = !this.save.seenWilds && to === 'wilds'; Snd.play('portal'); await this.cut(async () => { await this.fade(() => { const b = REALMS[to].back; this.use(to); this.populate(); this.player.hp = this.player.max; this.player.place(b.x, landHeight(b.x, b.z), b.z, b.yaw); this.save.place = this.R.hub; this.doorIn = true; this.cam.snap(b.yaw + PI); this.setPlace(true); }); }); if (!news) this.ui.place(this.R.name, 'You went through the portal'); this.store(); this.crossing = false; await Story.begin();
+    if (this.crossing) return; this.crossing = true; const st = Story.step; if (to === 'sands') { await FrozenStory.peek(); if (st && st.gate) { this.save.done[st.id] = true; await Story.begin(); } this.store(); this.crossing = false; return; }
+    if (st && st.gate && !Story.away) this.save.done[st.id] = true; const news = REALMS[to].seen && !this.save[REALMS[to].seen]; Snd.play('portal'); await this.cut(async () => { await this.fade(() => { const b = REALMS[to].back; this.use(to); this.populate(); this.player.hp = this.player.max; this.player.place(b.x, landHeight(b.x, b.z), b.z, b.yaw); this.save.place = this.R.hub; this.doorIn = true; this.cam.snap(b.yaw + PI); this.setPlace(true); }); }); if (!news) this.ui.place(this.R.name, 'You went through the portal'); this.store(); this.crossing = false; await Story.begin();
   },
   circle() { const P = this.player.p; Object.values(this.npc).filter((n) => n.id !== 'tansy' && n.id !== 'dottie').forEach((n, i) => { const a = PI * 0.6 + i * 0.72, x = P.x + Math.sin(a) * 2.7, z = P.z + Math.cos(a) * 2.7; n.put(x, z, W.floor(x, z, P.y + 0.4).y); n.act('hop', 0.7); }); },
   homeAll() { const d = this.save.done; for (const [id, n] of Object.entries(this.npc)) n.put(this.R.home[id][0], this.R.home[id][1]); this.R.settle(d); },
@@ -173,8 +185,8 @@ function resize() { G.camera.aspect = innerWidth / innerHeight; G.camera.fov = i
 
 const mood = {}; // the look of the sky and light, blended towards the current place
 function blendMood(dt) {
-  const cp = G.camera.position, wt = G.mode === 'title' ? null : W.waterAt(cp.x, cp.z), under = !!wt && cp.y < wt.y, m = under ? MOODS.under : MOODS[G.mood], k = mood.on ? 1 - Math.exp(-dt * (under || mood.under ? 9 : 1.8)) : 1; if (under) mood.under = 1; else if (mood.under) mood.under = Math.max(0, mood.under - dt); mood.on = true; const S = G.scene, c = (t, v) => t.lerp(_c.set(v), k); const Y = G.sky; c(Y.skyU.a.value, m.a); c(Y.skyU.b.value, m.b); S.fog.near = lerp(S.fog.near, m.near ?? 40, k); c(S.fog.color, m.fog); c(G.sun.color, m.sun); c(G.hemi.color, m.h1); c(G.hemi.groundColor, m.h2); G.sun.intensity = lerp(G.sun.intensity, m.si * 0.42, k); G.hemi.intensity = lerp(G.hemi.intensity, m.hi * 0.62, k); S.fog.far = lerp(S.fog.far, m.far, k);
-  const boss = G.boss.active; Snd.want = !under && G.R && G.mood === G.R.mad && !boss ? G.R.madSong : m.song; if (boss) Snd.want = MOODS[G.R.mad].song; const p = G.mode === 'title' ? { x: 0, y: 0, z: 0 } : G.player.p; G.sun.position.set(p.x + 34, p.y + 52, p.z + 28); G.sun.target.position.set(p.x, p.y, p.z); Y.dome.position.set(G.camera.position.x, 0, G.camera.position.z); Y.clouds.position.set(G.camera.position.x, 0, G.camera.position.z);
+  const cp = G.camera.position, wt = G.mode === 'title' ? null : W.waterAt(cp.x, cp.z), under = !!wt && cp.y < wt.y, m = under ? MOODS[G.R.mood ? G.R.mood() : 'under'] : MOODS[G.mood], k = mood.on ? 1 - Math.exp(-dt * (under || mood.under ? 9 : 1.8)) : 1; if (under) mood.under = 1; else if (mood.under) mood.under = Math.max(0, mood.under - dt); mood.on = true; const S = G.scene, c = (t, v) => t.lerp(_c.set(v), k); const Y = G.sky; c(Y.skyU.a.value, m.a); c(Y.skyU.b.value, m.b); S.fog.near = lerp(S.fog.near, m.near ?? 40, k); c(S.fog.color, m.fog); c(G.sun.color, m.sun); c(G.hemi.color, m.h1); c(G.hemi.groundColor, m.h2); G.sun.intensity = lerp(G.sun.intensity, m.si * 0.42, k); G.hemi.intensity = lerp(G.hemi.intensity, m.hi * 0.62, k); S.fog.far = lerp(S.fog.far, m.far, k);
+  const boss = G.boss.active; Snd.want = !under && G.R && G.mood === G.R.mad && !boss ? G.R.madSong : m.song; if (boss) Snd.want = MOODS[G.R.mad].song; if (Race.on) Snd.want = 'race'; const p = G.mode === 'title' ? { x: 0, y: 0, z: 0 } : G.player.p; G.sun.position.set(p.x + 34, p.y + 52, p.z + 28); G.sun.target.position.set(p.x, p.y, p.z); Y.dome.position.set(G.camera.position.x, 0, G.camera.position.z); Y.clouds.position.set(G.camera.position.x, 0, G.camera.position.z);
 }
 function step(dt) {
   const I = G.input, P = G.player; I.poll(dt);
@@ -192,7 +204,7 @@ function step(dt) {
   const d = G.save.done, R = G.R; G.readyG.visible = !!d[R.called]; if (d[R.called] && !G.busy() && G.place === R.hub) { if (G.near(R.ready, 1.5)) { if (!G.readyIn) { G.readyIn = true; if (d[R.won]) G.enterBoss(); else Story.calling(false); } } else G.readyIn = false; }
   if (!G.busy() && !G.crossing && !G.boss.active) { const q = G.doors.find((o) => o.g.visible && G.near(o.p, 1.3) && Math.abs(o.p.y - P.p.y) < 2.5); if (!q) G.doorIn = false; else if (!G.doorIn) { G.doorIn = true; G.cross(q.to); } }
   // a golden light that lifts you back up the temple after a fall
-  const hi = ['terrace', 'ledge', 'high'].includes(G.save.place), low = P.ground && P.p.y < TY + 3 && hyp(P.p.x - TX, P.p.z - TZ) < 28; if (hi && low && !G.lift.visible) { const a = Math.atan2(P.p.x - TX, P.p.z - TZ), k = 3.4; let x = P.p.x + Math.sin(a + PI / 2) * k, z = P.p.z + Math.cos(a + PI / 2) * k; const q = { x, y: P.p.y, z }; W.push(q, 1.2, 1); G.lift.position.set(q.x, landHeight(q.x, q.z), q.z); G.lift.visible = true; G.ui.pop('Step into the golden light to go back up'); } if (G.lift.visible) { if (!hi || G.place !== 'temple') G.lift.visible = false; else if (!G.busy() && low && G.near(G.lift.position, 1.3)) { G.lift.visible = false; Snd.play('portal'); G.fade(() => G.travel(G.save.place)); } }
+  const LF = R.lift, hi = !!LF && LF.ids.includes(G.save.place), low = hi && P.ground && P.p.y < LF.y && hyp(P.p.x - LF.x, P.p.z - LF.z) < LF.r; if (hi && low && !G.lift.visible) { const a = Math.atan2(P.p.x - LF.x, P.p.z - LF.z), k = 3.4; let x = P.p.x + Math.sin(a + PI / 2) * k, z = P.p.z + Math.cos(a + PI / 2) * k; const q = { x, y: P.p.y, z }; W.push(q, 1.2, 1); G.lift.position.set(q.x, landHeight(q.x, q.z), q.z); G.lift.visible = true; G.ui.pop('Step into the golden light to go back up'); } if (G.lift.visible) { if (!hi || G.place !== LF.place) G.lift.visible = false; else if (!G.busy() && low && G.near(G.lift.position, 1.3)) { G.lift.visible = false; Snd.play('portal'); G.fade(() => G.travel(G.save.place)); } }
   if (G.gateT > 0) { G.gateT -= dt * 0.7; W.gate.position.y = -(1 - G.gateT) * 5; if (G.gateT <= 0) W.gate.visible = false; } const bv = W.bellVine; if (bv && bv.grow < 1) { bv.grow += dt * 0.9; bv.g.scale.y = smooth(bv.grow) || 0.02; }
   if (!G.busy()) G.setPlace(); G.ui.tick(dt); Story.update(dt); G.cam.update(dt, I); if (G.later) { const f = G.later; G.later = null; f(); } if ((G.storeT = (G.storeT || 0) + dt) > 15 && !G.busy()) G.store(); I.pressed = {};
 }

@@ -4,9 +4,9 @@
 const INNER = [0, 1, 2].map((i) => ({ x: SX + 420, z: (i - 1) * 80, r: 8.8 })); // the three rooms inside: legs, tummy, head
 // Each climb goes up and round. cog: angle, distance from the middle, height, size, turning speed. piston: ..., how far, how fast. steam: a ledge with a puff that lifts a spinning tail.
 const CLIMBS = [
-  { time: 60, top: 9.2, sway: 0, parts: [0, 1, 2, 3, 4].map((i) => ['cog', i * 1.28, 5.1, 1.5 + i * 1.55, 2.7, i % 2 ? -0.42 : 0.42]) },
-  { time: 75, top: 18.6, sway: 1.25, parts: [['cog', 0, 5.2, 1.5, 2.5, 0.85], ['cog', 1.22, 5.2, 3.1, 2.4, -0.85], ['piston', 2.35, 5.3, 5.9, 1.75, 1.4, 1.5], ['cog', 3.5, 5.2, 8.1, 2.4, 0.95], ['steam', 4.65, 5.2, 9.6, 1.9, 16.8], ['cog', 5.95, 5.1, 14, 2.5, -0.95], ['piston', 7.1, 5.2, 15.9, 1.7, 0.9, 1.7], ['cog', 8.25, 5, 17.3, 2.3, 0.95]] },
-  { time: 90, top: 16.9, sway: 0.5, sand: 0.3, parts: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => i === 5 ? ['piston', i * 1.15, 5.2, 9.2, 1.75, 0.9, 1.6] : ['cog', i * 1.15, 5.2, 1.4 + i * 1.55, 2.2, i % 2 ? -1.15 : 1.15]) },
+  { time: 70, top: 9.2, sway: 0, parts: [0, 1, 2, 3, 4, 5, 6].map((i) => ['cog', i * 1.27, 5.1, 1.2 + i * 1.15, 2.75, i % 2 ? -0.4 : 0.4]) },
+  { time: 85, top: 17.4, sway: 1.1, parts: [['cog', 0, 5.2, 1.2, 2.6, 0.75], ['cog', 1.2, 5.2, 2.35, 2.5, -0.75], ['cog', 2.4, 5.2, 3.5, 2.5, 0.75], ['piston', 3.48, 5.3, 5.5, 1.9, 1.3, 1.4], ['cog', 4.58, 5.2, 7.2, 2.5, -0.85], ['steam', 5.68, 5.2, 8.3, 2, 15.6], ['cog', 6.95, 5.1, 12.8, 2.6, 0.85], ['piston', 8.05, 5.2, 14.4, 1.85, 0.9, 1.6], ['cog', 9.15, 5, 15.7, 2.5, -0.85], ['cog', 10.3, 4.9, 16.5, 2.5, 0.85]] },
+  { time: 100, top: 16.8, sway: 0.5, sand: 0.27, parts: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((i) => i === 6 ? ['piston', i * 1.12, 5.2, 8.5, 1.9, 0.9, 1.5] : ['cog', i * 1.12, 5.2, 1.2 + i * 1.2, 2.35, i % 2 ? -1 : 1]) },
 ];
 const LION = [
   { T: 1.05, leap: 1.15, n: 2, gap: 1.1, stuck: 9.5, sweep: 4.4, order: ['swipe', 'pounce', 'pounce'] },

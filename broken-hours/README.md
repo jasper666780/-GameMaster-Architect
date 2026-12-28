@@ -1,6 +1,6 @@
 # Broken Hours
 
-Worlds 1 to 4 (the Whispering Woods, the Lost Wilds, the Frozen Hours and the Forgotten Sands) of the rebuilt Broken Hours: a low-poly 3D adventure with no build step. Serve this folder with any web server and open `index.html`.
+Worlds 1 to 5 (the Whispering Woods, the Lost Wilds, the Frozen Hours, the Forgotten Sands and the Broken Future) of the rebuilt Broken Hours: a low-poly 3D adventure with no build step. Serve this folder with any web server and open `index.html`.
 
 - `js/core.js` helpers, saving, controls, sound and music
 - `js/models.js` every character and object
@@ -11,11 +11,14 @@ Worlds 1 to 4 (the Whispering Woods, the Lost Wilds, the Frozen Hours and the Fo
 - `js/whale.js` the Midnight Whale boss
 - `js/sands.js` the Forgotten Sands map: market, hourglass, pyramid, oasis, its characters and Murk animals
 - `js/cog.js` the Cog, the clockwork lion boss, and the three climbs inside it
+- `js/future.js` the Broken Future map: station, blinking city, train, ice hall, greenhouse, its robots and Murk robots
+- `js/shadow.js` the Shadow, the boss in the ring of mirrors
 - `js/actors.js` Mallow, enemies, the giant Murk
 - `js/story.js` story steps, talking, shop
 - `js/wildstory.js` the Lost Wilds story, and what each world is made of
 - `js/frozenstory.js` the Frozen Hours story and Zip's race
 - `js/sandstory.js` the Forgotten Sands story, the wind's tunes and the carpet ride
+- `js/futurestory.js` the Broken Future story and the first look at the Hidden Laboratory
 - `js/ui.js`, `js/game.js` screen, menus, main loop
 - `js/debug.js` **temporary** teleport menu for while the game is being made. When the game is finished, delete this file, its script tag in `index.html`, and the `jumps` and `again` parts of `test/debug.js`
 
@@ -30,10 +33,12 @@ The save lives in the browser, with a second copy of the save that got furthest.
 - `node test/frozenchecks.js [parts]` flames, race, ice, cogs, Belly Slide, skipping, coin loss (parts 1 to 10 can run side by side)
 - `node test/sands.js` a robot plays the Forgotten Sands from a finished Frozen Hours save
 - `node test/sandchecks.js [parts]` chimes, carpet, hourglass, mirrors, Burrow, the lion's insides, skipping, coin loss (parts 1 to 12 can run side by side)
+- `node test/future.js` a robot plays the Broken Future from a finished Forgotten Sands save
+- `node test/futurechecks.js [parts]` jump sizes, falls, the train, reflections, Glow Pulse, wrong mirrors, the hug, skipping, coin loss (parts 1 to 12 can run side by side)
 - `node test/checks.js` mushrooms, temple jumps, vine edges, skipping, coin loss
 - `node test/debug.js jumps` (or `again`, `saves`) the debug teleport, refighting bosses, and getting lost saves back
 - `node test/hands.js [folder]` real keyboard and touch input, with pictures
-- `node test/speed.js 40 auto tag` frame times and sound clean-up (tag, nests, lagoon, volcano, snowdrop, lake, whale, bazaar, glass, pyramid or cog)
+- `node test/speed.js 40 auto tag` frame times and sound clean-up (tag, nests, lagoon, volcano, snowdrop, lake, whale, bazaar, glass, pyramid, cog, lantern, u_train, u_hall or dusk)
 - `node test/boss.js 1 8 3 0 wilds 0` how often the robot beats a boss (skill, fights, seed, berry buns, world, upgrades)
 
 Three.js r149 is included under the MIT licence (`js/three.LICENSE.txt`).

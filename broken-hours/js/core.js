@@ -23,7 +23,7 @@ function segDist(px, pz, x1, z1, x2, z2) {
 
 // ---------- save ----------
 const SAVE_KEY = 'broken-hours-2';
-const newState = () => ({ v: 1, done: {}, coins: 0, got: [], atk: 0, hp: 0, snacks: 0, looks: [], look: null, losses: 0, tailSpin: false, chests: [], place: 'village', secs: 0, world: 'woods', dive: false, deepDive: false, eggs: [], seenWilds: false, lit: [], shells: [], seenFrozen: false, belly: false, seenSands: false, chimes: 0, flips: 0, suns: 0, charm: false, burrow: false });
+const newState = () => ({ v: 1, done: {}, coins: 0, got: [], atk: 0, hp: 0, snacks: 0, looks: [], look: null, losses: 0, tailSpin: false, chests: [], place: 'village', secs: 0, world: 'woods', dive: false, deepDive: false, eggs: [], seenWilds: false, lit: [], shells: [], seenFrozen: false, belly: false, seenSands: false, chimes: 0, flips: 0, suns: 0, charm: false, burrow: false, seenFuture: false, bulbs: 0, tracks: 0, panes: 0, pulse: false });
 const Save = {
   get(k) { try { const s = JSON.parse(localStorage.getItem(k)); return s && s.v === 1 ? { ...newState(), ...s } : null; } catch { return null; } },
   put(k, s) { try { localStorage.setItem(k, JSON.stringify(s)); return true; } catch { return false; } },
@@ -55,12 +55,12 @@ const Cloud = {
 };
 
 // ---------- input ----------
-const KEYS = { Space: 'jump', KeyJ: 'attack', KeyK: 'roll', ShiftLeft: 'roll', ShiftRight: 'roll', KeyL: 'dig', KeyQ: 'dig', KeyE: 'use', Enter: 'use', KeyH: 'snack', Escape: 'pause', KeyP: 'pause' };
-const PAD = [[0, 'jump'], [1, 'roll'], [2, 'attack'], [3, 'use'], [4, 'snack'], [5, 'dig'], [9, 'pause']];
+const KEYS = { Space: 'jump', KeyJ: 'attack', KeyK: 'roll', ShiftLeft: 'roll', ShiftRight: 'roll', KeyL: 'dig', KeyQ: 'dig', KeyG: 'glow', KeyE: 'use', Enter: 'use', KeyH: 'snack', Escape: 'pause', KeyP: 'pause' };
+const PAD = [[0, 'jump'], [1, 'roll'], [2, 'attack'], [3, 'use'], [4, 'snack'], [5, 'dig'], [7, 'glow'], [9, 'pause']];
 const LABELS = {
-  key: { jump: 'Space', attack: 'J', roll: 'Shift', dig: 'L', use: 'E', snack: 'H', move: 'WASD', cam: 'the mouse' },
-  pad: { jump: 'A', attack: 'X', roll: 'B', dig: 'RB', use: 'Y', snack: 'LB', move: 'the left stick', cam: 'the right stick' },
-  touch: { jump: 'Jump', attack: 'Hit', roll: 'Roll', dig: 'Dig', use: 'Use', snack: 'Snack', move: 'the left side', cam: 'a swipe on the right' },
+  key: { jump: 'Space', attack: 'J', roll: 'Shift', dig: 'L', glow: 'G', use: 'E', snack: 'H', move: 'WASD', cam: 'the mouse' },
+  pad: { jump: 'A', attack: 'X', roll: 'B', dig: 'RB', glow: 'RT', use: 'Y', snack: 'LB', move: 'the left stick', cam: 'the right stick' },
+  touch: { jump: 'Jump', attack: 'Hit', roll: 'Roll', dig: 'Dig', glow: 'Glow', use: 'Use', snack: 'Snack', move: 'the left side', cam: 'a swipe on the right' },
 };
 class Input {
   constructor(canvas) {
@@ -167,7 +167,14 @@ SFX.chime0 = (a) => { a.tone(392, 391, 1.5, 'sine', 0.22); a.tone(988, 985, 0.8,
 SFX.sand = (a) => a.noise(1.1, 2600, 0.2); SFX.tick = (a) => { a.tone(1900, 1500, 0.03, 'square', 0.12); a.noise(0.03, 3200, 0.2); }; SFX.hum = (a) => { a.tone(330, 330, 0.7, 'sine', 0.13); a.tone(495, 495, 0.7, 'sine', 0.08); }; SFX.steam = (a) => a.noise(0.7, 3800, 0.13);
 SFX.lion = (a) => { a.tone(120, 58, 0.9, 'sawtooth', 0.2); a.tone(64, 40, 1, 'square', 0.12); [0, 0.12, 0.24, 0.36].forEach((d) => a.noise(0.05, 2400, 0.16, d)); }; SFX.yawn = (a) => { a.tone(150, 330, 0.8, 'triangle', 0.2); a.tone(330, 90, 1.3, 'triangle', 0.2, 0.75); };
 SFX.whirr = (a) => a.noise(0.12, 1500, 0.06); SFX.stroke = (a) => a.noise(0.18, 500, 0.08);
+SFX.gone = (a) => { a.tone(700, 180, 0.12, 'triangle', 0.13); }; SFX.ding = (a) => { a.tone(1568, 1560, 0.3, 'sine', 0.16); a.tone(2093, 2085, 0.2, 'sine', 0.07); }; SFX.bzzt = (a) => [0, 0.09, 0.18].forEach((d) => a.tone(140, 110, 0.06, 'sawtooth', 0.12, d)); SFX.zap = (a) => { a.tone(1900, 240, 0.2, 'sawtooth', 0.1); a.noise(0.12, 4200, 0.14); };
+SFX.rev = (a) => { a.tone(70, 260, 0.85, 'sawtooth', 0.12); a.noise(0.8, 700, 0.1); }; SFX.horn = (a) => { a.tone(311, 311, 0.6, 'square', 0.08); a.tone(370, 370, 0.6, 'square', 0.08); }; SFX.freeze = (a) => [1760, 2217, 2637].forEach((f, i) => a.tone(f, f, 0.3, 'sine', 0.06, i * 0.06)); SFX.pulse = (a) => { a.tone(220, 1320, 0.45, 'sine', 0.22); a.noise(0.5, 3000, 0.12); [880, 1319, 1760].forEach((f, i) => a.tone(f, f, 0.6, 'sine', 0.08, 0.1 + i * 0.05)); };
 const SONGS = {
+  station: { bpm: 80, chords: [[45, 52, 60], [41, 53, 57], [48, 55, 64], [43, 55, 59]], tune: [76, 0, 0, 74, 72, 0, 0, 0, 69, 0, 72, 0, 0, 0, 0, 0, 76, 0, 0, 79, 76, 0, 0, 0, 74, 0, 71, 0, 0, 0, 0, 0], wave: 'triangle' },
+  city: { bpm: 112, chords: [[45, 52, 57], [41, 53, 60], [43, 50, 59], [40, 52, 56]], tune: [81, 0, 0, 76, 0, 0, 81, 0, 84, 0, 83, 0, 81, 0, 76, 0, 77, 0, 0, 72, 0, 0, 77, 0, 80, 0, 0, 83, 0, 0, 76, 0], wave: 'triangle' },
+  rails: { bpm: 160, chords: [[45, 52, 57], [43, 50, 59], [41, 53, 57], [40, 52, 56]], tune: [69, 0, 69, 72, 0, 76, 0, 72, 74, 0, 74, 71, 0, 67, 0, 71, 72, 0, 72, 69, 0, 65, 0, 69, 71, 0, 68, 0, 64, 0, 68, 71], wave: 'square', drums: true },
+  glasshall: { bpm: 66, chords: [[45, 57, 60], [44, 56, 59], [43, 55, 58], [40, 52, 56]], tune: [88, 0, 0, 84, 0, 0, 81, 0, 0, 0, 0, 0, 87, 0, 83, 0, 86, 0, 0, 82, 0, 0, 79, 0, 0, 0, 80, 0, 0, 0, 0, 0], wave: 'sine' },
+  shadow: { bpm: 140, chords: [[40, 52, 55], [41, 53, 56], [40, 52, 55], [39, 51, 54]], tune: [76, 0, 0, 79, 0, 77, 76, 0, 71, 0, 0, 72, 0, 0, 0, 0, 76, 0, 0, 79, 0, 82, 81, 0, 77, 0, 76, 0, 75, 0, 71, 0], wave: 'square', drums: true },
   bazaar: { bpm: 104, chords: [[50, 57, 62], [51, 58, 63], [50, 57, 62], [48, 55, 60]], tune: [74, 0, 75, 78, 0, 79, 78, 75, 74, 0, 0, 0, 81, 0, 79, 78, 75, 0, 78, 0, 79, 0, 82, 81, 79, 78, 75, 0, 74, 0, 0, 0], wave: 'triangle' },
   sifting: { bpm: 80, chords: [[50, 57, 65], [46, 53, 62], [51, 58, 67], [45, 52, 61]], tune: [86, 0, 81, 0, 77, 0, 74, 0, 82, 0, 77, 0, 74, 0, 0, 0, 87, 0, 82, 0, 79, 0, 75, 0, 85, 0, 81, 0, 76, 0, 73, 0], wave: 'sine' },
   tomb: { bpm: 60, chords: [[38, 50, 57], [39, 51, 58], [38, 50, 57], [36, 48, 55]], tune: [74, 0, 0, 0, 75, 0, 0, 0, 0, 0, 70, 0, 69, 0, 0, 0, 67, 0, 0, 0, 69, 0, 0, 70, 0, 0, 0, 0, 66, 0, 0, 0], wave: 'sine' },

@@ -62,7 +62,7 @@ class Player {
     const p = this.p, v = this.v, free = !G.busy() && this.stun <= 0, pr = free ? I.pressed : {}, hd = free ? I.held : {}; this.t += dt; this.inv -= dt; this.rollCd -= dt; this.atkT -= dt; this.since += dt; this.vineCd -= dt; this.stun -= dt; this.perfect -= dt;
     let mv = free ? I.move() : { x: 0, y: 0 }, cy = G.cam.yaw, wx = Math.cos(cy) * mv.x - Math.sin(cy) * mv.y, wz = -Math.sin(cy) * mv.x - Math.cos(cy) * mv.y; if (free && I.world) { wx = I.world.x; wz = I.world.z; } this.side = mv.x;
     const mag = Math.min(1, hyp(wx, wz)); this.buf = pr.jump ? 0 : this.buf + dt; this.coyote = this.ground ? 0 : this.coyote + dt;
-    if (this.sled) return this.sledding(dt, wx); if (this.carpet) return this.flying(dt, mv, I); if (this.dug) return this.burrowing(dt, pr, hd, wx, wz, mag); if (this.ride) return this.riding(dt); if (this.vine) return this.climb(dt, I, mv, pr, wx, wz);
+    this.pulse(dt, pr); if (this.sled) return this.sledding(dt, wx); if (this.carpet) return this.flying(dt, mv, I); if (this.dug) return this.burrowing(dt, pr, hd, wx, wz, mag); if (this.ride) return this.riding(dt); if (this.vine) return this.climb(dt, I, mv, pr, wx, wz);
     // water deep enough to swim in
     this.wetCd -= dt; const wt = this.wetCd <= 0 && W.waters.length ? W.waterAt(p.x, p.z) : null, was = this.wet; this.wet = wt && p.y < wt.y - 0.6 && W.floor(p.x, p.z, p.y).y < wt.y - 1 ? wt : null; if (this.wet && !was) { Snd.play('splash'); Fx.burst(p.x, wt.y, p.z, { n: 16, c: ['#d8fbff', '#8fe4f0'], up: 4, speed: 3 }); } if (!this.wet) this.breath = 16;
     // roll
@@ -105,13 +105,22 @@ class Player {
     } else { this.ground = false; this.on = null; }
     // vines
     if (this.vineCd <= 0 && !this.held && !rolling) { const w = W.vineAt(p.x, p.y + 0.3, p.z); if (w && (wx * w.nx + wz * w.nz) < -0.35 && p.y < w.y1 - 0.5) { this.vine = w; v.x = v.y = v.z = 0; this.ground = false; this.chg = 0; Snd.play('grab'); return; } }
-    if (p.y < (p.x > 150 && p.x < PLAY_SPLIT ? -9 : -16)) { this.fell++; G.oops(this.safe); }
+    if (p.y < (W.fallAt ? W.fallAt(this.safe) : p.x > 150 && p.x < PLAY_SPLIT ? -9 : -16)) { this.fell++; G.oops(this.safe); }
     this.speed = hyp(v.x, v.z); if (this.ground && this.speed > 2 && !rolling && (this.stepT -= dt * this.speed) < 0) { this.stepT = 2.1; Snd.play('step'); }
   }
   bellySlide(dt, r0, hd, pr) { // keep holding roll after a roll; ice and hills keep it going
     const p = this.p; if (r0 > 0 && this.rollT <= 0 && hd.roll && this.ground && !this.wet && !this.held) { this.belly = 1.1; this.bumped = new Set(); Snd.play('roll'); G.count.belly = (G.count.belly || 0) + 1; } if (!(this.belly > 0)) return;
     const down = landHeight(p.x, p.z) - landHeight(p.x + Math.sin(this.yaw), p.z + Math.cos(this.yaw)) > 0.06; if (this.ground) this.belly -= dt * ((this.on && this.on.ice) || down ? 0.15 : 1); if (!hd.roll || pr.jump || pr.attack || this.wet || this.vine) this.belly = 0; this.rollCd = 0.3; if (Math.random() < 0.6) Fx.burst(p.x, p.y + 0.1, p.z, { n: 2, c: ['#ffffff', '#bdeaff'], up: 1.5, speed: 2 });
     for (const e of G.enemies) if (e.alive && !this.bumped.has(e) && hyp(e.p.x - p.x, e.p.z - p.z) < e.r + 0.95 && Math.abs(e.p.y - p.y) < 1.8) { this.bumped.add(e); this.inv = Math.max(this.inv, 0.35); e.hit(45 * (1 + G.save.atk * 0.3), 3, this); G.cam.shake = 0.45; }
+  }
+  // Glow Pulse: a big burst of light. It pushes everything back, and shows what is hidden.
+  pulse(dt, pr) {
+    this.glowCd = Math.max(0, (this.glowCd || 0) - dt); if (pr.glow && G.save.pulse && this.glowCd <= 0 && !this.dug) {
+      this.glowCd = 5; this.glowR = 0.1; const p = this.p; G.count.pulse = (G.count.pulse || 0) + 1; G.glowT = 9; Snd.play('pulse'); G.cam.shake = 0.3; Fx.burst(p.x, p.y + 0.8, p.z, { n: 40, c: ['#ffd75e', '#fff3c2', '#ffffff'], speed: 11, up: 3, g: 1, life: 1 });
+      for (const e of G.enemies) { const dx = e.p.x - p.x, dz = e.p.z - p.z, d = hyp(dx, dz) || 1; if (!e.alive || d > 8 || Math.abs(e.p.y - p.y) > 5) continue; if (e.hide) e.hide(); e.hit(14 * (1 + G.save.atk * 0.3), 2, this); if (e.alive) { e.kx = dx / d * 17; e.kz = dz / d * 17; if (e.vis !== undefined) e.vis = 1; if (e.st === 'wind' || e.st === 'lunge') { e.st = 'rest'; e.t = 0; } } }
+      for (const s of [...G.shots]) if (hyp(s.m.position.x - p.x, s.m.position.z - p.z) < 8) { Fx.burst(s.m.position.x, s.m.position.y, s.m.position.z, { n: 8, c: '#ffd75e' }); s.remove(); } for (const c of Coin.fixed) if (!G.save.gotSet.has(c.i) && hyp(c.x - p.x, c.z - p.z) < 60) Fx.burst(c.x, c.y + 0.4, c.z, { n: 3, c: ['#ffd75e', '#ffffff'], up: 9, speed: 0.4, g: 3, life: 1.6, size: 0.3 });
+    }
+    if (!this.glowM) { this.glowM = new T.Mesh(new T.SphereGeometry(1, 18, 10), new T.MeshBasicMaterial({ color: 0xffe08a, transparent: true, opacity: 0, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide })); G.scene.add(this.glowM); } const on = this.glowR > 0; this.glowM.visible = on; if (on) { this.glowR += dt * 20; this.glowM.position.set(this.p.x, this.p.y + 0.8, this.p.z); this.glowM.scale.setScalar(this.glowR); this.glowM.material.opacity = 0.4 * (1 - this.glowR / 9); if (this.glowR > 9) this.glowR = 0; }
   }
   // Burrow: hold the Dig button. Nothing can touch you down there, and you come out with a big hop.
   canDig() { return !!this.dug || !!(G.save.burrow && !this.on && !this.held && !this.wet && !this.ride && !this.vine && !this.carpet && !this.sled && !G.boss.active); }

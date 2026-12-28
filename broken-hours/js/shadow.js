@@ -2,8 +2,8 @@
 // The Shadow of the fox-rabbit. It hides in a ring of ice mirrors with a lot of fakes; only the real one has the bright blue eye.
 // Hit the right mirror and it tumbles out. Hit a wrong one and that mirror cracks. At the very end you don't hit it at all.
 const DUSK = [
-  { mirrors: 8, look: 9.5, out: 6, beam: 3.1, beams: 1, turn: 0, moves: ['slide'], cap: 200 },
-  { mirrors: 8, look: 8.5, out: 5.6, beam: 2.7, beams: 2, turn: 0.17, moves: ['spin', 'slide', 'slide'], cap: 200 },
+  { mirrors: 8, look: 9.5, out: 6, beam: 3.1, beams: 1, turn: 0, moves: ['slide'], cap: 190 },
+  { mirrors: 8, look: 8.5, out: 5.6, beam: 2.7, beams: 2, turn: 0.17, moves: ['spin', 'slide', 'slide'], cap: 190 },
   { mirrors: 8, look: 7.5, out: 5.6, beam: 3, beams: 1, turn: -0.2, moves: ['slide', 'spin', 'slide'], cap: 210 },
 ];
 const RIM = 16.2;
@@ -23,7 +23,7 @@ class IcePane { // one mirror of the ring
 }
 class Shadow {
   constructor(scene) {
-    this.scene = scene; this.name = 'The Shadow'; this.max = 1080; this.p = { x: VOIDER.x, y: 0, z: VOIDER.z - 9 }; this.r = 1.3; this.tall = 3; this.m = makeShadow(); scene.add(this.m.root); this.panes = Array.from({ length: 8 }, (_, i) => new IcePane(this, scene, i));
+    this.scene = scene; this.name = 'The Shadow'; this.max = 990; this.p = { x: VOIDER.x, y: 0, z: VOIDER.z - 9 }; this.r = 1.3; this.tall = 3; this.m = makeShadow(); scene.add(this.m.root); this.panes = Array.from({ length: 8 }, (_, i) => new IcePane(this, scene, i)); Neon.blocks.push(...this.panes);
     this.line = flatMark(scene, new T.PlaneGeometry(1, 1), 0xff3d6a, 0.4); this.ring = flatMark(scene, new T.RingGeometry(0.92, 1, 36), 0xff3d6a, 0.95); this.fill = flatMark(scene, new T.CircleGeometry(1, 30), 0xff3d6a, 0.25); this.wave = new T.Mesh(new T.TorusGeometry(1, 0.07, 4, 44), new T.MeshLambertMaterial({ color: 0x3a1d5c, emissive: 0x7a3fd0, flatShading: true })); this.wave.rotation.x = PI / 2; this.wave.visible = false; scene.add(this.wave); this.beams = [0, 1].map(() => ({ on: false, l: flatMark(scene, new T.PlaneGeometry(1, 1), 0xff3d6a, 0.4), b: new T.Mesh(new T.CylinderGeometry(0.42, 0.42, 1, 7), MAT.goo) })); for (const q of this.beams) { q.b.visible = false; q.b.rotation.order = 'YXZ'; scene.add(q.b); } this.reset();
   }
   reset() { Object.assign(this.p, { x: VOIDER.x, y: 0, z: VOIDER.z - 9 }); this.hp = this.max; this.trail = 1; this.phase = 0; this.st = 'wait'; this.t = 0; this.yaw = 0; this.real = 0; this.ringA = 0; this.active = false; this.dead = this.sad = this.over = false; this.taken = 0; this.hurtT = 0; this.k = 0; this.wrong = 0; this.dark = false; this.mood = null; this.light = 0; this.clear(); this.panes.forEach((q) => { q.crack(false); q.off = true; q.g.visible = true; q.who.visible = false; }); this.m.root.visible = true; this.m.body.scale.setScalar(1.5); this.placePanes(); }

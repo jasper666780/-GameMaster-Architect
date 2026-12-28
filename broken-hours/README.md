@@ -1,6 +1,6 @@
 # Broken Hours
 
-Worlds 1 to 6 (the Whispering Woods, the Lost Wilds, the Frozen Hours, the Forgotten Sands, the Broken Future and the Hidden Laboratory, with the ending and the credits) of the rebuilt Broken Hours: a low-poly 3D adventure with no build step. Serve this folder with any web server and open `index.html`.
+All seven worlds (the Whispering Woods, the Lost Wilds, the Frozen Hours, the Forgotten Sands, the Broken Future, the Hidden Laboratory with the ending and the credits, and the Hour Before Dawn with the second credits) of the rebuilt Broken Hours: a low-poly 3D adventure with no build step. Serve this folder with any web server and open `index.html`.
 
 - `js/core.js` helpers, saving, controls, sound and music
 - `js/models.js` every character and object
@@ -23,6 +23,11 @@ Worlds 1 to 6 (the Whispering Woods, the Lost Wilds, the Frozen Hours, the Forgo
 - `js/foxboss.js` the fox-rabbit in her coat of goo, the last boss of the first story
 - `js/labstory.js` the Hidden Laboratory story, potions and mice
 - `js/ending.js` the ending, the credits, Little Murk, and the five hidden drawings
+- `js/dawn.js` Dawn’s six powers: Moon Jump, Star Dash, Time Stop, Light Shot, Morph and Split
+- `js/stars.js` the Hour Before Dawn map: floating islands, Star Steps, Falling Castle, Frozen Storm, the secret place, the boss’s floor and the credits run
+- `js/longnight.js` the Long Night, the hardest boss
+- `js/skystory.js` the Hour Before Dawn story and the practice lessons
+- `js/encore.js` the first morning and the second credits
 - `js/ui.js`, `js/game.js` screen, menus, main loop
 - `js/debug.js` **temporary** teleport menu for while the game is being made. When the game is finished, delete this file, its script tag in `index.html`, and the `jumps` and `again` parts of `test/debug.js`
 
@@ -41,10 +46,13 @@ The save lives in the browser, with a second copy of the save that got furthest.
 - `node test/futurechecks.js [parts]` jump sizes, falls, the train, reflections, Glow Pulse, wrong mirrors, the hug, skipping, coin loss (parts 1 to 12 can run side by side)
 - `node test/lab.js` a robot plays the Hidden Laboratory, the last boss, the ending and the credits from a finished Broken Future save
 - `node test/labchecks.js [parts]` potions, falls, pipes, levers, enemies, mice, the garden, the last boss, skipping the ending, Dawn and Little Murk (parts 1 to 12 can run side by side)
+- `node test/powers.js [parts]` the six powers, in old worlds too (parts 1 to 6 can run side by side)
+- `node test/sky.js lessons` (or `again`, `light1`, `light2`, `light3`, `secret`, `boss`, `end`, `again2`) a robot plays one part of the Hour Before Dawn; add a number like `0.4` to make it clumsy
+- `node test/skychecks.js [parts]` jump sizes, falls, skipping, shop, doors, time stop, losing, the boss’s rules, debug jumps (parts 1 to 7 can run side by side)
 - `node test/checks.js` mushrooms, temple jumps, vine edges, skipping, coin loss
 - `node test/debug.js jumps` (or `again`, `saves`) the debug teleport, refighting bosses, and getting lost saves back
 - `node test/hands.js [folder]` real keyboard and touch input, with pictures
-- `node test/speed.js 40 auto tag` frame times and sound clean-up (tag, nests, lagoon, volcano, snowdrop, lake, whale, bazaar, glass, pyramid, cog, lantern, u_train, u_hall, dusk, l_hall, l_potion, l_pipes, fox or party)
+- `node test/speed.js 40 auto tag` frame times and sound clean-up (tag, nests, lagoon, volcano, snowdrop, lake, whale, bazaar, glass, pyramid, cog, lantern, u_train, u_hall, dusk, l_hall, l_potion, l_pipes, fox, party, skyhub, castle, storm, night or encore)
 - `node test/boss.js 1 8 3 0 wilds 0` how often the robot beats a boss (skill, fights, seed, berry buns, world, upgrades)
 
 Three.js r149 is included under the MIT licence (`js/three.LICENSE.txt`).

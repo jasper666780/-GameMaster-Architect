@@ -56,3 +56,4 @@ body.encore #vitals, body.encore #goal, body.encore #boss, body.encore #marker, 
 @media (max-height: 460px) { #credits.run figure { width: 74px; } #credits.run canvas { width: 58px; height: 58px; } #credits.run figcaption { font-size: 13px; } }
 body.encore #pops { top: 76%; }
 @media (max-width: 480px) { #credits.run figure { width: 72px; } #credits.run canvas { width: 62px; height: 62px; } #credits.run figcaption { font-size: 13px; } }
+@media (max-height: 480px) { .touching #boss { width: min(360px, 38vw); } }

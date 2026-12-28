@@ -1,5 +1,5 @@
 // Uses real keyboard and touch events, and takes pictures. Usage: node hands.js <folder for pictures>
-const { open } = require('./lib.js'); const dir = process.argv[2]; const bad = []; const ok = (n, v, x = '') => { console.log(`${v ? 'ok  ' : 'FAIL'} ${n} ${x}`); if (!v) bad.push(n); };
+const { open } = require('./lib.js'); const dir = (process.argv[2] || require('os').tmpdir()); const bad = []; const ok = (n, v, x = '') => { console.log(`${v ? 'ok  ' : 'FAIL'} ${n} ${x}`); if (!v) bad.push(n); };
 const w = (ms) => new Promise((r) => setTimeout(r, ms)), pos = (p) => p.evaluate(() => ({ ...G.player.p, g: G.player.ground }));
 (async () => {
   { const { p, errors, close } = await open({ viewport: { width: 960, height: 540 } }); await p.keyboard.press('Enter'); await w(1500); await p.click('#titlebtns button').catch(() => {}); await p.waitForSelector('#say:not([hidden])', { timeout: 15000 }); await w(700); await p.screenshot({ path: dir + '/k-say.png' }); await p.click('#skipscene'); await p.waitForFunction(() => !G.busy() && G.mode === 'play', null, { timeout: 15000 });

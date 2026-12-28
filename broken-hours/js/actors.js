@@ -40,12 +40,12 @@ class Cam {
       else if (P.vine) { this.yaw = turn(this.yaw, Math.atan2(P.vine.nx, P.vine.nz) + 0.35, dt * 3); this.pitch = damp(this.pitch, 0.22, 2, dt); }
       else if (P.speed > 1) { this.yaw -= P.side * dt * 1.15; this.pitch = damp(this.pitch, 0.36, 0.8, dt); }
     }
-    const fr = W.frame && !boss ? W.frame(P.p) : null; if (fr && this.manual > 0.9) this.yaw = turn(this.yaw, fr.yaw, dt * 1.6); this.dist = damp(this.dist, fr ? fr.dist : boss || P.sled || P.carpet ? 10.5 : P.small < 1 ? 5 : 8.5, 2, dt);
+    const fr = W.frame && !boss ? W.frame(P.p) : null; if (fr && this.manual > 0.9) { this.yaw = turn(this.yaw, fr.yaw, dt * 1.6); if (fr.pitch) this.pitch = damp(this.pitch, fr.pitch, 2, dt); } this.dist = damp(this.dist, fr ? fr.dist : boss || P.sled || P.carpet ? 10.5 : P.small < 1 ? 5 : 8.5, 2, dt);
     this.t.x = damp(this.t.x, fr ? fr.x : P.p.x, fr ? 6 : 14, dt); this.t.z = damp(this.t.z, P.p.z, 14, dt); this.t.y = damp(this.t.y, P.p.y + (boss ? 2 : P.small < 1 ? 0.6 : 1.3), P.ground || P.p.y < this.t.y - 2.4 ? 9 : 3.5, dt);
     const cp = Math.cos(this.pitch), dx = Math.sin(this.yaw) * cp, dy = Math.sin(this.pitch), dz = Math.cos(this.yaw) * cp; let want = this.dist;
     for (let d = 1.2; d <= this.dist; d += 0.4) if (W.blocked(this.t.x + dx * d, this.t.y + dy * d, this.t.z + dz * d)) { want = Math.max(1.8, d - 0.5); break; }
     this.d = damp(this.d, want, want < this.d ? 22 : 3, dt);
-    uCut.value = this.d - 1.4; uFeet.value = P.p.y + 0.7; uAt.value.set(0, 0, 0); const s = Prefs.calm ? 0 : this.shake * this.shake * 0.7; c.position.set(this.t.x + dx * this.d + (Math.random() - 0.5) * s, this.t.y + dy * this.d + (Math.random() - 0.5) * s, this.t.z + dz * this.d); c.lookAt(this.t.x, this.t.y, this.t.z); if (this.roll && !Prefs.calm) c.rotateZ(this.roll);
+    uCut.value = this.d - 1.4; uFeet.value = P.p.y + (P.small < 1 ? 0.25 : 0.7); uAt.value.set(0, 0, 0); const s = Prefs.calm ? 0 : this.shake * this.shake * 0.7; c.position.set(this.t.x + dx * this.d + (Math.random() - 0.5) * s, this.t.y + dy * this.d + (Math.random() - 0.5) * s, this.t.z + dz * this.d); c.lookAt(this.t.x, this.t.y, this.t.z); if (this.roll && !Prefs.calm) c.rotateZ(this.roll);
   }
 }
 

@@ -49,7 +49,7 @@ function wobble(m, amt, freq) {
 const MAT = {
   solid: withSway(new T.MeshLambertMaterial({ vertexColors: true, flatShading: true })),
   cut: withSway(new T.MeshLambertMaterial({ vertexColors: true, flatShading: true }), true), // only for scenery that can hide Mallow; it costs more to draw
-  glow: new T.MeshBasicMaterial({ vertexColors: true }),
+  glow: new T.MeshBasicMaterial({ vertexColors: true }), glowCut: withSway(new T.MeshBasicMaterial({ vertexColors: true }), true),
   goo: wobble(new T.MeshPhongMaterial({ color: 0x24102f, specular: 0xb77cff, shininess: 60, flatShading: true, emissive: 0x12061c }), 0.05, 5),
   bossGoo: wobble(new T.MeshPhongMaterial({ color: 0x2a1238, specular: 0xb98cff, shininess: 45, flatShading: true, emissive: 0x16081f }), 0.022, 6),
   eye: new T.MeshBasicMaterial({ color: 0xffffff }), pupil: new T.MeshBasicMaterial({ color: 0x2a1626 }),

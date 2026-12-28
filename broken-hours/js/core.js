@@ -55,12 +55,12 @@ const Cloud = {
 };
 
 // ---------- input ----------
-const KEYS = { Space: 'jump', KeyJ: 'attack', KeyK: 'roll', ShiftLeft: 'roll', ShiftRight: 'roll', KeyE: 'use', Enter: 'use', KeyH: 'snack', Escape: 'pause', KeyP: 'pause' };
-const PAD = [[0, 'jump'], [1, 'roll'], [2, 'attack'], [3, 'use'], [4, 'snack'], [9, 'pause']];
+const KEYS = { Space: 'jump', KeyJ: 'attack', KeyK: 'roll', ShiftLeft: 'roll', ShiftRight: 'roll', KeyL: 'dig', KeyQ: 'dig', KeyE: 'use', Enter: 'use', KeyH: 'snack', Escape: 'pause', KeyP: 'pause' };
+const PAD = [[0, 'jump'], [1, 'roll'], [2, 'attack'], [3, 'use'], [4, 'snack'], [5, 'dig'], [9, 'pause']];
 const LABELS = {
-  key: { jump: 'Space', attack: 'J', roll: 'Shift', use: 'E', snack: 'H', move: 'WASD', cam: 'the mouse' },
-  pad: { jump: 'A', attack: 'X', roll: 'B', use: 'Y', snack: 'LB', move: 'the left stick', cam: 'the right stick' },
-  touch: { jump: 'Jump', attack: 'Hit', roll: 'Roll', use: 'Use', snack: 'Snack', move: 'the left side', cam: 'a swipe on the right' },
+  key: { jump: 'Space', attack: 'J', roll: 'Shift', dig: 'L', use: 'E', snack: 'H', move: 'WASD', cam: 'the mouse' },
+  pad: { jump: 'A', attack: 'X', roll: 'B', dig: 'RB', use: 'Y', snack: 'LB', move: 'the left stick', cam: 'the right stick' },
+  touch: { jump: 'Jump', attack: 'Hit', roll: 'Roll', dig: 'Dig', use: 'Use', snack: 'Snack', move: 'the left side', cam: 'a swipe on the right' },
 };
 class Input {
   constructor(canvas) {

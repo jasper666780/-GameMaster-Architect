@@ -66,8 +66,9 @@ class Player {
     // water deep enough to swim in
     this.wetCd -= dt; const wt = this.wetCd <= 0 && W.waters.length ? W.waterAt(p.x, p.z) : null, was = this.wet; this.wet = wt && p.y < wt.y - 0.6 && W.floor(p.x, p.z, p.y).y < wt.y - 1 ? wt : null; if (this.wet && !was) { Snd.play('splash'); Fx.burst(p.x, wt.y, p.z, { n: 16, c: ['#d8fbff', '#8fe4f0'], up: 4, speed: 3 }); } if (!this.wet) this.breath = 16;
     // roll
-    if (pr.roll && this.rollCd <= 0 && !this.held && !this.wet) { this.rollT = 0.42; this.rollCd = 0.62; this.still = mag < 0.1; this.rollUsed = false; this.chg = 0; if (mag > 0.1) this.yaw = Math.atan2(wx, wz); Snd.play('roll'); Fx.burst(p.x, p.y + 0.2, p.z, { n: 6, c: '#fff1d6', up: 1, speed: 2 }); G.count.roll++; }
-    const r0 = this.rollT; this.rollT -= dt; const rolling = this.rollT > 0; if (G.save.burrow && this.still && r0 > 0 && this.rollT < 0.28 && hd.roll && this.ground && !this.on && !this.held && !G.boss.active) return this.dig(); if (G.save.belly) this.bellySlide(dt, r0, hd, pr);
+    if (pr.roll && this.rollCd <= 0 && !this.held && !this.wet) { this.rollT = 0.42; this.rollCd = 0.62; this.rollUsed = false; this.chg = 0; if (mag > 0.1) this.yaw = Math.atan2(wx, wz); Snd.play('roll'); Fx.burst(p.x, p.y + 0.2, p.z, { n: 6, c: '#fff1d6', up: 1, speed: 2 }); G.count.roll++; }
+    const r0 = this.rollT; this.rollT -= dt; const rolling = this.rollT > 0; if (G.save.belly) this.bellySlide(dt, r0, hd, pr);
+    if (pr.dig && G.save.burrow && this.ground && !this.canDig()) G.ui.pop(G.boss.active ? 'You can’t dig in a boss fight' : this.held ? 'Your paws are full' : 'You can only dig in the ground'); this.digWant = pr.dig || (hd.dig && this.digWant); if (this.digWant && this.ground && this.rollCd <= 0.3 && this.canDig()) return this.dig();
     // attack: a tap swipes, holding charges
     if (this.held) { if (pr.use || pr.attack) this.toss(); }
     else if (!rolling) {
@@ -112,11 +113,12 @@ class Player {
     const down = landHeight(p.x, p.z) - landHeight(p.x + Math.sin(this.yaw), p.z + Math.cos(this.yaw)) > 0.06; if (this.ground) this.belly -= dt * ((this.on && this.on.ice) || down ? 0.15 : 1); if (!hd.roll || pr.jump || pr.attack || this.wet || this.vine) this.belly = 0; this.rollCd = 0.3; if (Math.random() < 0.6) Fx.burst(p.x, p.y + 0.1, p.z, { n: 2, c: ['#ffffff', '#bdeaff'], up: 1.5, speed: 2 });
     for (const e of G.enemies) if (e.alive && !this.bumped.has(e) && hyp(e.p.x - p.x, e.p.z - p.z) < e.r + 0.95 && Math.abs(e.p.y - p.y) < 1.8) { this.bumped.add(e); this.inv = Math.max(this.inv, 0.35); e.hit(45 * (1 + G.save.atk * 0.3), 3, this); G.cam.shake = 0.45; }
   }
-  // Burrow: stand still, roll and keep holding. Nothing can touch you down there, and you come out with a big hop.
-  dig() { this.dug = { t: 0 }; this.rollT = 0; this.v = { x: 0, y: 0, z: 0 }; this.belly = 0; Snd.play('sand'); Fx.burst(this.p.x, this.p.y + 0.2, this.p.z, { n: 24, c: ['#e8c584', '#d9a860'], up: 5, speed: 3 }); G.count.dig = (G.count.dig || 0) + 1; }
+  // Burrow: hold the Dig button. Nothing can touch you down there, and you come out with a big hop.
+  canDig() { return !!this.dug || !!(G.save.burrow && !this.on && !this.held && !this.wet && !this.ride && !this.vine && !this.carpet && !this.sled && !G.boss.active); }
+  dig() { this.dug = { t: 0 }; this.digWant = false; this.chg = 0; this.rollT = 0; this.v = { x: 0, y: 0, z: 0 }; this.belly = 0; Snd.play('sand'); Fx.burst(this.p.x, this.p.y + 0.2, this.p.z, { n: 24, c: ['#e8c584', '#d9a860'], up: 5, speed: 3 }); G.count.dig = (G.count.dig || 0) + 1; }
   burrowing(dt, pr, hd, wx, wz, mag) {
     const p = this.p, v = this.v, q = this.dug; q.t += dt; this.inv = Math.max(this.inv, 0.15); this.ground = true; this.on = null; if (mag > 0.1) this.yaw = turn(this.yaw, Math.atan2(wx, wz), dt * 9); v.x = damp(v.x, wx * 8.5, 7, dt); v.z = damp(v.z, wz * 8.5, 7, dt); const nx = p.x + v.x * dt, nz = p.z + v.z * dt; if (edgeDist(nx, nz) > 1.4 && !W.waterAt(nx, nz)) { p.x = nx; p.z = nz; } W.push(p, this.r, this.h); p.y = landHeight(p.x, p.z); this.speed = hyp(v.x, v.z); if (Math.random() < 0.5) Fx.burst(p.x, p.y + 0.3, p.z, { n: 1, c: '#e8c584', up: 2.5, speed: 1.5 });
-    if ((q.t < 0.25 || hd.roll) && !pr.jump && q.t < 7) return; if (W.solids.some((s) => s.dig && W.inside(s, p.x, p.z, 0.3)) && q.t < 9) return; // never come up inside a wall
+    if ((q.t < 0.25 || hd.dig) && !pr.jump && q.t < 7) return; if (W.solids.some((s) => s.dig && W.inside(s, p.x, p.z, 0.3)) && q.t < 9) return; // never come up inside a wall
     this.dug = null; this.rollCd = 0.4; v.y = 12.5; this.ground = false; this.jumping = false; this.coyote = 9; this.inv = 0.3; Snd.play('sand'); Snd.play('jump'); Fx.burst(p.x, p.y + 0.3, p.z, { n: 30, c: ['#e8c584', '#d9a860', '#fff1d6'], up: 7, speed: 4 }); for (const e of G.enemies) if (e.alive && hyp(e.p.x - p.x, e.p.z - p.z) < e.r + 1.8 && Math.abs(e.p.y - p.y) < 2) e.hit(34 * (1 + G.save.atk * 0.3), 3, this);
   }
   flying(dt, mv, I) { // the magic carpet follows a path in the sky; you lean left, right, up and down

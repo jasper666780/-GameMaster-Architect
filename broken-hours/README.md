@@ -32,7 +32,7 @@ The save lives in the browser, with a second copy of the save that got furthest.
 - `node test/sandchecks.js [parts]` chimes, carpet, hourglass, mirrors, Burrow, the lion's insides, skipping, coin loss (parts 1 to 12 can run side by side)
 - `node test/checks.js` mushrooms, temple jumps, vine edges, skipping, coin loss
 - `node test/debug.js jumps` (or `again`, `saves`) the debug teleport, refighting bosses, and getting lost saves back
-- `node test/hands.js <folder>` real keyboard and touch input, with pictures
+- `node test/hands.js [folder]` real keyboard and touch input, with pictures
 - `node test/speed.js 40 auto tag` frame times and sound clean-up (tag, nests, lagoon, volcano, snowdrop, lake, whale, bazaar, glass, pyramid or cog)
 - `node test/boss.js 1 8 3 0 wilds 0` how often the robot beats a boss (skill, fights, seed, berry buns, world, upgrades)
 

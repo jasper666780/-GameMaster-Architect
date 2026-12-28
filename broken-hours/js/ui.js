@@ -3,7 +3,7 @@
 const $ = (id) => document.getElementById(id);
 class UI {
   constructor() {
-    this.lagHp = 1; this.pool = []; this.v = new T.Vector3(); this.sayT = null; this.sel = 0; this.closeFn = null;
+    this.lagHp = 1; this.pool = []; this.v = new T.Vector3(); this.sayT = null; this.pwb = {}; this.sel = 0; this.closeFn = null;
     for (let i = 0; i < 8; i++) { const d = document.createElement('div'); d.innerHTML = '<i></i><i></i>'; d.hidden = true; $('bars').append(d); this.pool.push(d); }
     $('say').addEventListener('pointerdown', (e) => { if (!e.target.closest('button')) this.advance(); });
     $('view').addEventListener('pointerdown', () => this.advance()); $('touch').addEventListener('pointerdown', () => this.advance());
@@ -44,6 +44,8 @@ class UI {
     const wet = !!P.wet, low = wet && P.breath < 15.9; this.set('_air', low, (v) => { $('air').hidden = !v; }); if (low) $('air').firstElementChild.style.transform = `scaleX(${clamp(P.breath / 16, 0, 1)})`; this.set('_wet', wet, (v) => { document.querySelector('[data-act=roll]').textContent = v ? 'Dive' : 'Roll'; document.querySelector('[data-act=jump]').textContent = v ? 'Up' : 'Jump'; });
     const dig = P.canDig() && (P.ground || !!this._dig), show = dig && !G.busy(); this.set('_dig', dig, (v) => { document.querySelector('[data-act=dig]').hidden = !v; }); if (show && !G.save.digTip) { G.save.digTip = true; this.pop(`New! Hold ${G.input.label('dig')} to go under the ground. Let go to pop out`); }
     this.set('_glow', !!G.save.pulse, (v) => { document.querySelector('[data-act=glow]').hidden = !v; }); if (G.save.pulse) this.set('_gcd', P.glowCd > 0, (v) => { document.querySelector('[data-act=glow]').style.opacity = v ? 0.45 : 1; });
+    const mine = Powers.on, S = Powers.shape, Q = Powers.split; for (const [k, n] of POWERS) { const show = mine || (k === 'morph' && !!S) || (k === 'split' && !!Q), b = this.pwb[k] ||= document.querySelector(`[data-act=${k}]`); this.set('_p' + k, show, (v) => { b.hidden = !v; }); if (!show) continue; this.set('_q' + k, Powers.cd[k] > 0, (v) => { b.style.opacity = v ? 0.42 : 1; }); if (k === 'morph') this.set('_mt', !!S, (v) => { b.textContent = v ? 'Back' : 'Morph'; }); if (k === 'split') this.set('_st', !!Q, (v) => { b.textContent = v ? 'Join' : 'Split'; }); void n; }
+    const left = S ? S.t / 10 : Q ? Q.t / 20 : -1; this.set('_pl', S ? SHAPES[S.kind][0].replace(/^an? /, '') : Q ? 'Split' : '', (v) => { $('power').hidden = !v; $('power').firstElementChild.textContent = v; }); if (left >= 0) $('power').querySelector('.fill').style.transform = `scaleX(${clamp(left, 0, 1)})`;
     const cut = G.scene_ > 0; this.set('_cut', cut, (v) => { $('skipscene').hidden = !v; $('pausebtn').hidden = v; $('goal').hidden = v; $('touch').classList.toggle('live', !v && G.mode === 'play'); });
     this.set('_goal', Story.goalText(), (v) => { $('goaltext').textContent = v; }); this.set('_hint', Story.hintText(), (v) => { $('hint').hidden = !v; $('hint').textContent = v; }); this.set('_skip', Story.canSkip(), (v) => { $('skipstep').hidden = !v; });
     const u = !G.busy() && G.usable(); this.set('_use', u ? u.label : '', (v) => { $('prompt').hidden = !v; if (v) $('prompt').lastElementChild.textContent = v; const b = document.querySelector('[data-act=use]'); b.hidden = !v; b.textContent = v ? (v === 'Put down' ? 'Drop' : v.split(' ')[0]) : 'Use'; }); this.set('_key', G.input.label('use'), (v) => { $('prompt').firstElementChild.textContent = v; });

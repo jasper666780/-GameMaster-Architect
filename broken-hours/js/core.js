@@ -55,12 +55,12 @@ const Cloud = {
 };
 
 // ---------- input ----------
-const KEYS = { Space: 'jump', KeyJ: 'attack', KeyK: 'roll', ShiftLeft: 'roll', ShiftRight: 'roll', KeyL: 'dig', KeyQ: 'dig', KeyG: 'glow', KeyE: 'use', Enter: 'use', KeyH: 'snack', Escape: 'pause', KeyP: 'pause' };
-const PAD = [[0, 'jump'], [1, 'roll'], [2, 'attack'], [3, 'use'], [4, 'snack'], [5, 'dig'], [7, 'glow'], [9, 'pause']];
+const KEYS = { Space: 'jump', KeyJ: 'attack', KeyK: 'roll', ShiftLeft: 'roll', ShiftRight: 'roll', KeyL: 'dig', KeyQ: 'dig', KeyG: 'glow', KeyE: 'use', Enter: 'use', KeyH: 'snack', KeyF: 'dash', KeyT: 'stop', KeyR: 'light', KeyV: 'morph', KeyC: 'split', Escape: 'pause', KeyP: 'pause' };
+const PAD = [[0, 'jump'], [1, 'roll'], [2, 'attack'], [3, 'use'], [4, 'snack'], [5, 'dig'], [7, 'glow'], [9, 'pause'], [6, 'light'], [11, 'dash'], [12, 'stop'], [14, 'morph'], [15, 'split']];
 const LABELS = {
-  key: { jump: 'Space', attack: 'J', roll: 'Shift', dig: 'L', glow: 'G', use: 'E', snack: 'H', move: 'WASD', cam: 'the mouse' },
-  pad: { jump: 'A', attack: 'X', roll: 'B', dig: 'RB', glow: 'RT', use: 'Y', snack: 'LB', move: 'the left stick', cam: 'the right stick' },
-  touch: { jump: 'Jump', attack: 'Hit', roll: 'Roll', dig: 'Dig', glow: 'Glow', use: 'Use', snack: 'Snack', move: 'the left side', cam: 'a swipe on the right' },
+  key: { jump: 'Space', attack: 'J', roll: 'Shift', dig: 'L', glow: 'G', use: 'E', snack: 'H', dash: 'F', stop: 'T', light: 'R', morph: 'V', split: 'C', move: 'WASD', cam: 'the mouse' },
+  pad: { jump: 'A', attack: 'X', roll: 'B', dig: 'RB', glow: 'RT', use: 'Y', snack: 'LB', dash: 'press the right stick', stop: 'up on the D-pad', light: 'LT', morph: 'left on the D-pad', split: 'right on the D-pad', move: 'the left stick', cam: 'the right stick' },
+  touch: { jump: 'Jump', attack: 'Hit', roll: 'Roll', dig: 'Dig', glow: 'Glow', use: 'Use', snack: 'Snack', dash: 'Dash', stop: 'Stop', light: 'Light', morph: 'Morph', split: 'Split', move: 'the left side', cam: 'a swipe on the right' },
 };
 class Input {
   constructor(canvas) {

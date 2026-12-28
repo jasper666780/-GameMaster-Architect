@@ -98,7 +98,7 @@ const G = window.G = {
   usable() {
     const P = this.player, p = P.p; if (P.held) return { label: P.held.light ? 'Put down' : 'Throw', go: null }; if (P.ride || P.sled || P.carpet || P.dug) return null; let best = null, m = 1e9; const c = (q, r, label, go) => { const d = hyp(q.x - p.x, q.z - p.z); if (d < r && Math.abs(q.y - p.y) < 1.8 && d < m) { m = d; best = { label, go }; } };
     if (P.wet) { for (const h of this.chests) if (!h.open) c(h.p, 2.4, 'Open the chest', () => h.go()); return best; }
-    for (const o of this.items) if (o.state === 'loose') c(o.p, o.kind === 'gem' ? 2.4 : 1.7, 'Pick up', () => P.take(o)); if (this.boss.active) { if (this.boss.sad) c(this.boss.p, 3, 'Hug it', () => this.boss.hug()); return best; } if (this.R.uses) this.R.uses(c);
+    for (const o of this.items) if (o.state === 'loose') c(o.p, o.kind === 'gem' ? 2.4 : 1.7, 'Pick up', () => P.take(o)); if (this.boss.active) { if (this.boss.sad) c(this.boss.p, 3, this.boss.hugLabel || 'Hug it', () => this.boss.hug()); return best; } if (this.R.uses) this.R.uses(c);
     for (const n of Object.values(this.npc)) if (!this.tag.on && !n.stuck && !n.buried) c(n.p, CAST[n.id].big ? 4.5 : 2.9, Shop.keepers[n.id] && !Story.wantsTalk(n.id) ? 'Shop' : 'Talk to ' + CAST[n.id].name, () => Story.wantsTalk(n.id) ? Story.finish() : Story.running || Story.chat(n.id)); for (const h of this.chests) if (!h.open) c(h.p, 2, 'Open the chest', () => h.go()); return best;
   },
   addCoins(n) { this.save.coins += n; Snd.play('coin'); },

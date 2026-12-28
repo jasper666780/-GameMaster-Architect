@@ -25,12 +25,34 @@ function segDist(px, pz, x1, z1, x2, z2) {
 const SAVE_KEY = 'broken-hours-2';
 const newState = () => ({ v: 1, done: {}, coins: 0, got: [], atk: 0, hp: 0, snacks: 0, looks: [], look: null, losses: 0, tailSpin: false, chests: [], place: 'village', secs: 0, world: 'woods', dive: false, deepDive: false, eggs: [], seenWilds: false, lit: [], shells: [], seenFrozen: false, belly: false });
 const Save = {
-  read() { try { const s = JSON.parse(localStorage.getItem(SAVE_KEY)); return s && s.v === 1 ? { ...newState(), ...s } : null; } catch { return null; } },
-  write(s) { try { localStorage.setItem(SAVE_KEY, JSON.stringify(s)); return true; } catch { return false; } },
+  get(k) { try { const s = JSON.parse(localStorage.getItem(k)); return s && s.v === 1 ? { ...newState(), ...s } : null; } catch { return null; } },
+  put(k, s) { try { localStorage.setItem(k, JSON.stringify(s)); return true; } catch { return false; } },
+  far(s) { return s ? Object.values(s.done).filter(Boolean).length : -1; }, // how far through the story a save is
+  read() { return this.get(SAVE_KEY); },
+  best() { const a = this.get(SAVE_KEY + '-best'), b = Cloud.best; return this.far(b) > this.far(a) ? { ...newState(), ...b } : a; }, // the save that got furthest, kept even if the other one is lost or started again
+  write(s) { s.at = Date.now(); const ok = this.put(SAVE_KEY, s); if (this.far(s) >= this.far(this.best())) this.put(SAVE_KEY + '-best', s); Cloud.push(s); return ok; },
   prefs() { try { return JSON.parse(localStorage.getItem(SAVE_KEY + '-prefs')) || {}; } catch { return {}; } },
   writePrefs(p) { try { localStorage.setItem(SAVE_KEY + '-prefs', JSON.stringify(p)); } catch { /* private browsing */ } },
 };
 const Prefs = Object.assign({ music: 0.6, sfx: 0.8, look: 1, invert: false, quality: 'auto', calm: matchMedia('(prefers-reduced-motion: reduce)').matches }, Save.prefs());
+
+// A second copy of the save, stored with the game's own page on claude.ai, in case the browser forgets. Without it the game plays just the same.
+const Cloud = {
+  doc: null, save: null, best: null, next: null, busy: false, last: 0,
+  copy: (s) => JSON.parse(JSON.stringify(s)),
+  async init(found) {
+    try {
+      const c = window.claude; if (!c || !c.use) return; const user = await c.use('user'), db = await c.use('db'), id = user && await user.id(); if (!db || !id) return;
+      const doc = db.doc(`data/users/${id}/save`); let snap = await doc.get(); for (let i = 0; i < 5 && snap.metadata && snap.metadata.fromCache; i++) { await new Promise((r) => setTimeout(r, 2000)); snap = await doc.get(); } if (snap.metadata && snap.metadata.fromCache) return; // never write before knowing what is there
+      const d = snap.exists ? this.copy(snap.data()) : {}; this.save = d.save || null; this.best = d.best || null; this.doc = doc; const mine = Save.read(); found(); if (this.next) this.flush(); else if (mine) this.push(mine);
+    } catch (e) { console.warn('No backup save here', e && e.code); }
+  },
+  push(s) { this.next = this.copy(s); if (Date.now() - this.last > 20000) this.flush(); },
+  async flush() { // one at a time, and only when something changed
+    if (!this.doc || !this.next || this.busy) return; const s = this.next; this.next = null; this.busy = true; this.last = Date.now(); const b = Save.get(SAVE_KEY + '-best'), best = [this.best, b, s].reduce((x, y) => Save.far(y) >= Save.far(x) ? y : x, null);
+    try { await this.doc.set({ save: s, best }); this.save = s; this.best = best; } catch (e) { this.next = this.next || s; console.warn('Backup save failed', e && e.code); } this.busy = false;
+  },
+};
 
 // ---------- input ----------
 const KEYS = { Space: 'jump', KeyJ: 'attack', KeyK: 'roll', ShiftLeft: 'roll', ShiftRight: 'roll', KeyE: 'use', Enter: 'use', KeyH: 'snack', Escape: 'pause', KeyP: 'pause' };

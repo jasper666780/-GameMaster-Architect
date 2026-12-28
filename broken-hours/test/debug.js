@@ -1,0 +1,34 @@
+// Checks the debug teleport and lost saves. When js/debug.js goes, keep only the saves part. Usage: node debug.js [jumps|again|saves]
+const { open } = require('./lib.js'); const which = process.argv[2] || 'jumps';
+(async () => { const { p, errors, close } = await open(); let out = [];
+  if (which !== 'saves') out = await p.evaluate(async (which) => {
+    const L = [], ok = (n, v, x = '') => L.push(`${v ? 'ok  ' : 'FAIL'} ${n} ${x}`); G.manual = true;
+    const tick = (n) => { for (let i = 0; i < n; i++) { if (G.scene_ && !G.ui.talk?.choice) G.skipScene(); step(1 / 60); } }, run = async (f, n = 900) => { for (let i = 0; i < n && !f(); i += 5) { tick(5); await new Promise((r) => setTimeout(r, 0)); } return f(); };
+    const click = (w, name) => { Debug.open(); const b = [...document.querySelectorAll('#panelbox [data-w]')].find((q) => q.dataset.w === w && q.textContent === name); b.click(); };
+    let first = true, far = 0;
+    for (const w of Object.keys(Debug.list)) for (const [name, id, place] of Debug.list[w]) {
+      if (which === 'jumps') { G.mode = 'title'; localStorage.clear(); if (!first) G.save = newState(); }
+      click(w, name); first = false; const good = await run(() => G.world === w && !G.busy() && !Story.running && G.mode === 'play' && (place || G.boss.active)); tick(20);
+      ok(`${name} (${id})`, good && G.world === w && Story.step.id === id && (place ? !G.boss.active : G.boss.active && G.boss.hp === G.boss.max) && G.player.p.y > -5, `at ${Story.step && Story.step.id}: ${Story.goalText()} | y ${G.player.p.y.toFixed(1)} tailspin ${G.save.tailSpin} dive ${G.save.dive} ${G.save.deepDive} belly ${G.save.belly}`);
+      if (which === 'again' && Save.far(G.save) < far) ok('nothing lost', false); far = Save.far(G.save);
+    }
+    if (which === 'again') { // now go back to old places with everything done, and fight old bosses again
+      const n = Save.far(G.save); let wins = 0; const bw = G.bossWon; G.bossWon = function () { wins++; return bw.call(this); }; for (const w of Object.keys(Debug.list)) for (const [name, , place] of Debug.list[w]) { click(w, name); const good = await run(() => G.world === w && !G.busy() && !Story.running && (place || G.boss.active)); tick(20); ok('back to ' + name, good && Save.far(G.save) === n && (place ? true : G.boss.active && !G.boss.happy)); if (!place) { G.boss.hp = 1; G.boss.phase = 2; G.boss.st = { woods: 'stun', wilds: 'dizzy', frozen: 'stun' }[w]; G.boss.slump = 9; G.boss.open = 9; G.player.p.x = G.boss.p.x; const w0 = wins; G.boss.hit(50); const won = await run(() => wins > w0 && !G.busy() && !G.boss.active, 4000); ok('beat it again', won && Save.far(G.save) === n && G.doors.some((q) => q.g.visible), `dead ${G.boss.dead} st ${G.boss.st}`); } }
+      const c = G.save.coins; Debug.open(); document.querySelector('#panelbox [data-c]').click(); ok('500 coins', G.save.coins === c + 500); G.ui.close(); G.pause(); await new Promise((r) => setTimeout(r, 50)); ok('button in the pause menu', !!document.querySelector('#panelbox [data-debug]')); }
+    return L;
+  }, which);
+  else try { // a pretend claude.ai backup store
+    const ok = (n, v, x = '') => out.push(`${v ? 'ok  ' : 'FAIL'} ${n} ${x}`), wait = () => p.waitForTimeout(1200), names = () => p.evaluate(() => [...document.querySelectorAll('#titlebtns button')].map((b) => b.textContent)), reload = async () => { await p.reload(); await p.waitForSelector('#titlebtns button', { timeout: 20000 }); await wait(); };
+    let store = null, slow = 0; await p.exposeFunction('dbGet', async () => { await new Promise((r) => setTimeout(r, slow)); return store; }); await p.exposeFunction('dbSet', (v) => { store = v; });
+    await p.addInitScript(() => { if (sessionStorage.wipe) { const w = sessionStorage.wipe; sessionStorage.clear(); localStorage.clear(); if (w !== '1') localStorage.setItem('broken-hours-2', w); } const doc = { get: async () => { const d = await dbGet(); return { exists: !!d, data: () => Object.freeze(d), metadata: { fromCache: false } }; }, set: (d) => dbSet(d) }; window.claude = { use: async (n) => n === 'user' ? { id: async () => 'u_1' } : n === 'db' ? { doc: (q) => { if (q !== 'data/users/u_1/save') throw new TypeError(q); return doc; } } : null }; });
+    await reload(); ok('new player sees Play', (await names())[0] === 'Play', (await names()).join(', ')); ok('nothing written for an empty save', store === null);
+    await p.evaluate(() => { const s = newState(); Debug.fill(s, 'f_portal'); s.coins = 777; s.world = 'frozen'; s.place = 'snowdrop'; Save.write(s); }); await reload(); ok('backup made', store && store.save.coins === 777 && store.best.done.won3);
+    await p.evaluate(() => { sessionStorage.wipe = 1; }); await reload(); ok('browser forgot, backup offered', (await names())[0] === 'Continue', (await names()).join(', '));
+    await p.evaluate(() => { document.querySelector('#titlebtns button').click(); }); await wait(); ok('and it is the right one', await p.evaluate(() => G.save.coins === 777 && G.world === 'frozen' && G.save.belly), await p.evaluate(() => JSON.stringify([G.save.coins, G.world, G.save.belly, G.mode, Save.far(G.save), Save.far(Cloud.best)])));
+    await p.evaluate(() => { sessionStorage.wipe = JSON.stringify({ ...newState(), done: { hello: true } }); }); await reload(); const n = await names(); ok('starting again keeps the furthest save', n[0] === 'Continue' && n.includes('Bring back my furthest save'), n.join(', ')); ok('backup still has it', store.best.coins === 777 && !store.save.done.won);
+    await p.evaluate(() => [...document.querySelectorAll('#titlebtns button')].find((b) => b.textContent.startsWith('Bring')).click()); await wait(); ok('brought back', await p.evaluate(() => G.save.coins === 777 && G.world === 'frozen'));
+    await p.evaluate(() => { sessionStorage.wipe = 1; }); slow = 4000; await reload(); ok('no answer yet', true, (await names()).join(', ')); await p.evaluate(() => [...document.querySelectorAll('#titlebtns button')].find((b) => b.textContent === 'Play').click()); await p.waitForTimeout(6000); ok('a slow answer never loses it', store.best.coins === 777, `best ${Object.keys(store.best.done).length} steps`);
+    slow = 0; await p.addInitScript(() => { window.claude.use = async () => { throw { code: 'unavailable' }; }; }); await reload(); ok('no store: still starts', (await names()).length > 1); await p.addInitScript(() => { window.claude.hot = { snapshot() {}, ready() {} }; }); await p.reload(); await p.waitForSelector('#titlebtns button', { timeout: 20000 }).then(() => ok('page never says ready: still starts', true), () => ok('page never says ready', false));
+  } catch (e) { out.push('FAIL stopped: ' + e.message.split('\n')[0]); }
+  console.log(out.join('\n')); console.log('errors:', errors.slice(0, 3)); await close(); process.exit(errors.length || out.some((l) => l.startsWith('FAIL')) ? 1 : 0);
+})().catch((e) => { console.error(e); process.exit(1); });

@@ -28,11 +28,11 @@ class Builder {
   mesh(mat = MAT.solid, shadow = true) { const m = new T.Mesh(this.geo(), mat); m.castShadow = shadow; m.receiveShadow = shadow; return m; }
 }
 // Scenery between the camera and Mallow turns into a see-through pattern, so a tree can never hide the action.
-const uCut = { value: 0 }, uFeet = { value: 0 }, uAt = { value: new T.Vector3() };
+const uGrey = { value: 0 }, uCut = { value: 0 }, uFeet = { value: 0 }, uAt = { value: new T.Vector3() };
 function withSway(m, cut) {
   m.customProgramCacheKey = () => 'sway' + !!cut;
   m.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, { uCut, uFeet, uAt });
+    Object.assign(s.uniforms, { uCut, uFeet, uAt, uGrey }); s.fragmentShader = 'uniform float uGrey;\n' + s.fragmentShader.replace('#include <dithering_fragment>', '#include <dithering_fragment>\n gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(dot(gl_FragColor.rgb, vec3(.3, .55, .15))), uGrey);'); // the Long Night takes the colours
     if (cut) s.fragmentShader = 'uniform float uCut, uFeet; uniform vec3 uAt; varying vec4 vCut;\n' + s.fragmentShader.replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
       if (vCut.z < uCut && vCut.w > uFeet) { float cd = length((vCut.xy / vCut.z - uAt.xy)); float pat = mod(floor(gl_FragCoord.x) + 2. * floor(gl_FragCoord.y), 4.) / 4. + .1; if (cd < .3 || (vCut.z < 3.4) || (cd < .42 && pat > (cd - .3) / .12)) discard; }`);
     s.uniforms.uT = uTime; s.vertexShader = 'varying vec4 vCut; uniform float uT; attribute float sway;\n' + s.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
@@ -94,6 +94,8 @@ function makeMallow(o = {}) {
     if (k === 'astro') { wear.add(new Builder(1).add('ring', '#e6ecff', 0, 0.27, 0, 0.27, 0.27, 0.5, PI / 2).add('cyl', '#8f9ccc', 0.2, 0.72, -0.08, 0.015, 0.2, 0.015).add('ico', '#ff5f7a', 0.2, 0.83, -0.08, 0.035).mesh()); const s = new T.Mesh(new T.IcosahedronGeometry(0.37, 2), new T.MeshPhongMaterial({ color: 0xbfeaff, specular: 0xffffff, shininess: 90, transparent: true, opacity: 0.22, depthWrite: false })); s.position.set(0, 0.46, 0); s.renderOrder = 3; wear.add(s); }
     if (k === 'labcoat') wear.add(new Builder(1).add('taper', '#ffffff', 0, 0.13, -0.02, 0.27, 0.26, 0.26).add('ring', '#e4e8f0', 0, 0.27, 0, 0.225, 0.215, 0.5, PI / 2).add('ico', '#7a8aa0', 0, 0.2, 0.25, 0.02).add('ico', '#7a8aa0', 0, 0.1, 0.265, 0.02).add('cyl', '#59c8ff', 0.14, 0.22, 0.22, 0.012, 0.09, 0.012).add('cyl', '#ff6d63', 0.17, 0.22, 0.21, 0.012, 0.09, 0.012).mesh());
     if (k === 'goggles') { wear.add(new Builder(1).add('ring', '#7a4d2c', 0, 0.535, 0, 0.205, 0.2, 0.3, PI / 2 - 0.12).add('ring', '#c79a4b', -0.075, 0.565, 0.175, 0.06, 0.06, 0.5, -0.4).add('ring', '#c79a4b', 0.075, 0.565, 0.175, 0.06, 0.06, 0.5, -0.4).mesh(), new Builder(1).add('disc', '#7affc0', -0.075, 0.565, 0.178, 0.052, 0.02, 0.052, PI / 2 - 0.4).add('disc', '#7affc0', 0.075, 0.565, 0.178, 0.052, 0.02, 0.052, PI / 2 - 0.4).mesh(MAT.glow, false)); }
+    if (k === 'nightcap') wear.add(new Builder(1).add('ring', '#ffffff', 0, 0.5, -0.01, 0.19, 0.19, 0.45, PI / 2).add('cone', '#5a68d8', 0.02, 0.66, -0.03, 0.19, 0.3, 0.19, -0.15, 0, -0.2).add('cone', '#4a56c0', 0.13, 0.76, -0.08, 0.09, 0.22, 0.09, 0, 0, -1.5).mesh(), new Builder(1).add('ball', '#ffe9a8', 0.25, 0.74, -0.08, 0.05).add('octa', '#ffe9a8', -0.08, 0.62, 0.14, 0.025).add('octa', '#ffe9a8', 0.07, 0.68, 0.11, 0.025).mesh(MAT.glow, false));
+    if (k === 'wings') { const b = new Builder(1); for (const s of [-1, 1]) b.add('leaf', '#ffe9a0', s * 0.22, 0.34, -0.24, 0.2, 0.09, 0.03, 0, s * 0.4, s * 0.5).add('leaf', '#8fe9ff', s * 0.18, 0.2, -0.24, 0.14, 0.07, 0.03, 0, s * 0.4, s * -0.2).add('octa', '#ffd75e', s * 0.36, 0.45, -0.28, 0.035); wear.add(b.mesh(MAT.glow, false)); }
     if (k === 'cheese') wear.add(new Builder(1).add('drum', '#ffd34f', 0, 0.56, 0, 0.2, 0.13, 0.2).add('ico', '#e8a92e', 0.08, 0.56, 0.17, 0.04).add('ico', '#e8a92e', -0.1, 0.59, 0.15, 0.03).add('ico', '#e8a92e', -0.03, 0.53, 0.185, 0.03).add('ico', '#e8a92e', 0.05, 0.63, 0.03, 0.045).add('ico', '#e8a92e', 0.17, 0.57, -0.06, 0.035).mesh());
     if (k === 'hat') wear.add(new Builder(1).add('cap', '#8a5a34', 0, 0.5, 0, 0.19, 0.13, 0.19).add('drum', '#6f4527', 0, 0.51, 0, 0.2, 0.035, 0.2).add('cyl', '#5a3820', 0.01, 0.66, 0, 0.022, 0.09, 0.022, 0, 0, 0.25).mesh());
   };

@@ -45,7 +45,7 @@ class Ally { // the fox-rabbit while you are split, or your copy while you are a
 
 const Powers = {
   cd: { dash: 0, stop: 0, light: 0, morph: 0, split: 0 }, shape: null, split: null, aim: null, stopT: 0, things: [], look: null, lookT: 0, mooned: false, dashed: false, hist: [],
-  get awake() { const s = G.save; return !!(s && s.dawn && s.done.won6) && !Ending.on; },
+  get awake() { const s = G.save; return !!(s && s.dawn && s.done.won6) && !Ending.on && (!Encore.on || Encore.run); },
   get on() { return this.awake && G.player.form && !this.shape && !this.split; }, // Dawn, as herself
   get still() { return this.stopT > 0 && !(G.scene_ > 0); },
   get fight6() { return G.boss.active && G.world === 'lab'; },
@@ -84,8 +84,8 @@ const Powers = {
     if (r.t <= 0 || P.wet || P.vine) { P.rush = null; P.v.x *= 0.45; P.v.z *= 0.45; if (r.end) r.end(); }
   },
   // ---------- Time Stop ----------
-  stop(P) { if (this.cd.stop > 0 || this.stopT > 0) return; this.stopT = 3; this.tk = 6; this.ready('stop'); this.count('stop'); $('stopveil').classList.add('on'); Snd.play('tock'); Snd.play('freeze'); Fx.burst(P.p.x, P.p.y + 0.8, P.p.z, { n: 50, c: ['#8fe9ff', '#ffffff', '#ffd75e'], speed: 12, up: 2, g: 0, life: 0.8 }); },
-  go(quiet) { this.stopT = 0; $('stopveil').classList.remove('on'); if (!quiet) Snd.play('tock'); },
+  stop(P) { if (this.cd.stop > 0 || this.stopT > 0) return; this.stopT = 3; this.tk = 6; this.ready('stop'); this.count('stop'); $('stopveil').classList.add('on'); if (W.held) W.held(true); Snd.play('tock'); Snd.play('freeze'); Fx.burst(P.p.x, P.p.y + 0.8, P.p.z, { n: 50, c: ['#8fe9ff', '#ffffff', '#ffd75e'], speed: 12, up: 2, g: 0, life: 0.8 }); },
+  go(quiet) { this.stopT = 0; $('stopveil').classList.remove('on'); if (W.held) W.held(false); if (!quiet) Snd.play('tock'); },
   // ---------- Light Shot ----------
   lights() { // everything a red circle can go round
     const P = G.player.p, l = []; for (const e of G.enemies) if (e.alive && !e.under && !e.hidden && !(e.vis < 0.5) && e.m.root.visible) l.push({ o: e, size: e.r + 0.35, at: () => ({ x: e.p.x, y: e.m.root.position.y + (e.m.body.position.y > 0 && e.m.body.position.y < 9 ? e.m.body.position.y : 0) + (e.tall > 3 ? 2 : 0.75), z: e.p.z }), on: (d) => e.alive && e.hit(d, 3, G.player) });

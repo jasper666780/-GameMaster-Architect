@@ -44,11 +44,25 @@ ferns: { a: '#ff8f52', b: '#ffe2a6', fog: '#ffd6a0', sun: '#ffe2ae', si: 2.4, h1
   dusk4: { a: '#04030c', b: '#0c0a1e', fog: '#080716', sun: '#8a90e0', si: 0.75, h1: '#6a70c0', h2: '#2a2850', hi: 0.8, song: 'shadow', far: 70, near: 12 },
   homegold: { a: '#5a4aa8', b: '#ffc98a', fog: '#c49ab8', sun: '#fff0c8', si: 2.4, h1: '#fff0dc', h2: '#9a7a90', hi: 1.4, song: 'calm', far: 230 },
   lab: { a: '#0c1414', b: '#2a5a4a', fog: '#1c3a34', sun: '#b0ffd8', si: 1.5, h1: '#a0e8c8', h2: '#3a4a50', hi: 1.3, song: 'tomb', far: 90, near: 14 },
+  l_hall: { a: '#0e2020', b: '#2f6a5c', fog: '#1f4640', sun: '#d4ffe8', si: 1.7, h1: '#a8e8d0', h2: '#3f5558', hi: 1.45, song: 'lab', far: 100, near: 16 },
+  l_potion: { a: '#1c1838', b: '#6a4a8c', fog: '#443468', sun: '#ffe4ff', si: 1.8, h1: '#ccc0ff', h2: '#4f4a6c', hi: 1.45, song: 'potion', far: 110, near: 20 },
+  l_pipes: { a: '#0c1f34', b: '#2f7a98', fog: '#235670', sun: '#dcf6ff', si: 1.8, h1: '#b0e4ff', h2: '#3c5a6c', hi: 1.45, song: 'pipes', far: 120, near: 20 },
+  l_back: { a: '#241a18', b: '#a8744a', fog: '#6a4c3c', sun: '#fff0d0', si: 1.9, h1: '#ffe4c0', h2: '#6a5548', hi: 1.4, song: 'backwards', far: 130, near: 22 },
+  l_secret: { a: '#0c2018', b: '#3f8a68', fog: '#2a5a48', sun: '#e4ffe0', si: 1.6, h1: '#c0f4d8', h2: '#4a6a54', hi: 1.4, song: 'hollow', far: 80, near: 12 },
+  clockroom: { a: '#140c24', b: '#4a2f6c', fog: '#33244c', sun: '#ffe0c8', si: 1.8, h1: '#d4c0ff', h2: '#4f4460', hi: 1.45, song: 'final', far: 130, near: 24 },
+  clock2: { a: '#24102c', b: '#8a3f6c', fog: '#58305a', sun: '#ffdcc0', si: 1.9, h1: '#f0c4ff', h2: '#5f4660', hi: 1.45, song: 'final2', far: 130, near: 24 },
+  clock3: { a: '#2c1a14', b: '#d98a3f', fog: '#8a5a34', sun: '#fff0c0', si: 2, h1: '#ffe4b0', h2: '#7a5a50', hi: 1.45, song: 'final2', far: 140, near: 26 },
+  goldroom: { a: '#5a3a1c', b: '#ffd58a', fog: '#d9a45c', sun: '#fff4d0', si: 2.3, h1: '#fff0cc', h2: '#a8845a', hi: 1.45, song: 'reunion', far: 170, near: 30 },
+  pipewater: { a: '#1f8fc0', b: '#1c6f98', fog: '#2583ac', sun: '#d8f8ff', si: 1.8, h1: '#b8f0ff', h2: '#3f8aa8', hi: 1.55, song: 'pipes', far: 62, near: 6 },
+  sunrise: { a: '#5f8fe0', b: '#ffcf8a', fog: '#ffdcb0', sun: '#ffe8b8', si: 2.4, h1: '#fff0dc', h2: '#a89a70', hi: 1.25, song: 'reunion', far: 260 },
+  party: { a: '#2a2f78', b: '#ff9f7a', fog: '#c88a98', sun: '#ffe4c0', si: 2, h1: '#ffe0e8', h2: '#8a7a70', hi: 1.4, song: 'party', far: 230 },
   icy: { a: '#3f8fd0', b: '#2a6fae', fog: '#3a86bd', sun: '#d8f4ff', si: 1.8, h1: '#c4ecff', h2: '#4a86b4', hi: 1.6, song: 'lagoon', far: 48, near: 5 },
   deep: { a: '#0c1c3c', b: '#14305a', fog: '#122a50', sun: '#9fc4f0', si: 0.9, h1: '#6f96cf', h2: '#24406c', hi: 1.1, song: 'whale', far: 24, near: 3 },
   under: { a: '#2f9fb8', b: '#1f7f98', fog: '#2b93a8', sun: '#c8fff4', si: 1.7, h1: '#a8f4f0', h2: '#3f8f8a', hi: 1.5, song: 'lagoon', far: 42, near: 4 },
   frost: { a: '#7fb4e8', b: '#f2f8ff', fog: '#dcebfa', sun: '#f4f8ff', si: 2.0, h1: '#dceaff', h2: '#8fa4c4', hi: 1.3, song: 'calm', far: 170 },
 };
+
+for (const k of ['l_hall', 'l_potion', 'l_pipes', 'l_back']) for (const n of [1, 2]) { const m = MOODS[k], up = (c, f) => '#' + new T.Color(c).lerp(new T.Color('#fff2d0'), f * n).getHexString(); MOODS[k + '_' + n] = { ...m, a: up(m.a, 0.08), b: up(m.b, 0.12), fog: up(m.fog, 0.1), h2: up(m.h2, 0.1), si: m.si + n * 0.25, hi: m.hi + n * 0.05, far: m.far + n * 15 }; } // every tube you free makes the lab a little brighter
 
 class Npc {
   constructor(id, home, g) { this.id = id; const big = CAST[id].big, c = big ? { root: new T.Group(), body: new T.Group(), wings: [] } : makeCritter(CAST[id]); this.m = c; const [x, z, yaw] = home; this.p = { x, y: landHeight(x, z), z }; this.yaw = this.base = yaw; this.t = Math.random() * 9; this.sh = blob(0.5); this.sh.visible = !big; g.add(c.root, this.sh); this.a = null; }
@@ -89,14 +103,14 @@ const G = window.G = {
   },
   addCoins(n) { this.save.coins += n; Snd.play('coin'); },
   eat() { const P = this.player; if (this.save.snacks < 1) return; if (P.hp >= P.max) return this.ui.pop('You’re already full'); this.save.snacks--; P.hp = Math.min(P.max, P.hp + 45); Snd.play('eat'); Fx.burst(P.p.x, P.p.y + 0.8, P.p.z, { n: 14, c: ['#ffd75e', '#ff8a7a'], up: 3, g: 1 }); },
-  foe(k, x, z, o) { const e = new (['stomper', 'swooper', 'snapper'].includes(k) ? Beast : ['roller', 'faker', 'icebat'].includes(k) ? Frosty : SANDY.includes(k) ? Sandy : ROBOTS.includes(k) ? Botty : Enemy)(this.scene, k, x, z, o); this.enemies.push(e); return e; },
+  foe(k, x, z, o) { const e = new (['stomper', 'swooper', 'snapper'].includes(k) ? Beast : ['roller', 'faker', 'icebat'].includes(k) ? Frosty : SANDY.includes(k) ? Sandy : ROBOTS.includes(k) ? Botty : LABBIES.includes(k) ? Labby : Enemy)(this.scene, k, x, z, o); this.enemies.push(e); return e; },
 
   // ---------- Memory Lights ----------
   touchLight(i) { const l = this.lights[i], P = this.player.p; return l.open && hyp(l.p.x - P.x, l.p.y - P.y - 0.6, l.p.z - P.z) < 2.1; },
   async memory(i, title, lines) {
     const l = this.lights[i].p, was = this.mood, M = this.R.mem[i]; await this.cut(async () => {
       Snd.play('memory'); Fx.burst(l.x, l.y, l.z, { n: 40, c: ['#ffd75e', '#fff3c2', '#ffb8dc'], speed: 5, up: 4, g: 1, life: 1.4 }); await this.wait(0.7); this.lights[i].got = true; const at = M.at, P = this.player, keep = { ...P.p }, F = [];
-      await this.fade(() => { $('glowveil').style.opacity = 1; this.mood = 'memory'; P.m.root.visible = false; P.hidden = true; const f = this.fox(1, at[0], at[1], at[2], M.yaw); F.push(f); f.play = M.play; const r = 6; if (M.shot) this.shot(...M.shot, 12); else this.shot([at[0] + r, at[1] + r * 0.45, at[2] + r], [at[0] + r * 0.4, at[1] + r * 0.32, at[2] + r * 1.05], [at[0], at[1] + 1, at[2]], 12); });
+      await this.fade(() => { $('glowveil').style.opacity = 1; this.mood = 'memory'; P.m.root.visible = false; P.hidden = true; const f = M.show ? M.show() : this.fox(1, at[0], at[1], at[2], M.yaw); F.push(f); f.play = M.play; const r = 6; if (M.shot) this.shot(...M.shot, 12); else this.shot([at[0] + r, at[1] + r * 0.45, at[2] + r], [at[0] + r * 0.4, at[1] + r * 0.32, at[2] + r * 1.05], [at[0], at[1] + 1, at[2]], 12); });
       this.ui.place(title, 'A golden memory'); await this.wait(1.6); for (const t of lines) await say('', t); await this.fade(() => { F.forEach((f) => f.remove()); $('glowveil').style.opacity = 0; this.mood = was; P.hidden = false; this.cam.shot = null; P.hp = P.max; P.place(keep.x, keep.y, keep.z); this.cam.snap(); });
     });
   },
@@ -112,7 +126,7 @@ const G = window.G = {
 
   // ---------- worlds ----------
   use(id) { // switch to a world, building it the first time
-    if (!this.realms[id]) this.realms[id] = buildRealm(REALMS[id]); this.enemies.forEach((e) => e.gone()); this.enemies = []; this.clearShots(); if (this.boss && this.boss.active) this.boss.stop(); this.player.held = null; const r = this.realms[id]; for (const q of Object.values(this.realms)) { q.g.visible = q === r; } W = r.W; Coin = r.coin; if (this.R) this.realms[this.world].items = this.items; this.R = r; this.world = id; for (const k of ['npc', 'lights', 'chests', 'rests', 'items', 'dummies', 'boss', 'doors', 'readyG']) this[k] = r[k]; this.place = ''; this.tag.on = false; Coin.loose = [];
+    if (!this.realms[id]) this.realms[id] = buildRealm(REALMS[id]); this.enemies.forEach((e) => e.gone()); this.enemies = []; this.clearShots(); if (this.boss && this.boss.active) this.boss.stop(); this.player.held = null; const r = this.realms[id]; for (const q of Object.values(this.realms)) { q.g.visible = q === r; } W = r.W; Coin = r.coin; if (this.sky) this.sky.clouds.visible = id !== 'lab'; if (this.player.brew || this.player.small < 1) this.player.setBrew(null); if (this.R) this.realms[this.world].items = this.items; this.R = r; this.world = id; for (const k of ['npc', 'lights', 'chests', 'rests', 'items', 'dummies', 'boss', 'doors', 'readyG']) this[k] = r[k]; this.place = ''; this.tag.on = false; Coin.loose = [];
   },
   populate() { const s = this.save, d = s.done, r = this.R; s.world = this.world; for (const e of this.enemies) e.gone(); this.enemies = []; for (const [k, x, z, o] of r.foes) this.foe(k, x, z, typeof o === 'number' ? { y: o } : { ...o }); this.clearShots(); this.boss.active = false; this.lights.forEach((l, i) => { l.got = !!d[r.got[i]]; l.open = false; }); r.setup(d); this.openPortal(); this.chests.forEach((c) => c.set(s.chests.includes(c.id))); this.homeAll(); },
   async cross(to) { // through a portal

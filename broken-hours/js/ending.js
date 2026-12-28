@@ -1,0 +1,1 @@
+const Ending={}; const Clues={};

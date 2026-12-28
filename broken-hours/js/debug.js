@@ -9,16 +9,17 @@ const Debug = {
     frozen: [['Snowdrop Village', 'f_zip', 'snowdrop'], ['Zip’s Hill', 'f_race', 'f_top'], ['The Frozen Lake', 'f_shells', 'f_lake'], ['The Clock Tower', 'f_climb', 'clock'], ['Fight the Midnight Whale', 'f_boss'], ['After the Midnight Whale', 'f_portal', 'snowdrop']],
     sands: [['The Buried Market', 's_humphrey', 'bazaar'], ['The Magic Carpet', 's_carpet', 'bazaar'], ['The Giant Hourglass', 's_glass', 's_glass'], ['The Mirror Pyramid', 's_mirrors', 's_pyramid'], ['Fight the Cog', 's_boss'], ['After the Cog', 's_portal', 'bazaar']],
     future: [['Lantern Station', 'u_bolt', 'lantern'], ['The Blinking City', 'u_light1', 'lantern'], ['The Runaway Train', 'u_train', 'u_stop'], ['The Hall of Ice Mirrors', 'u_hall', 'u_hall'], ['Fight the Shadow', 'u_boss'], ['After the Shadow', 'u_portal', 'lantern']],
+    lab: [['The Front Hall', 'l_quill', 'l_hall'], ['The Potion Room', 'l_shrink', 'l_potA'], ['The Pipe Maze', 'l_dive', 'l_pipeA'], ['The Backwards Room', 'l_bridge', 'l_backA'], ['Fight for the fox-rabbit', 'l_boss'], ['Watch the ending', 'end']],
   },
   // Fill in everything you would have done by this step. It only ever adds, so going back to an old place loses nothing.
   fill(s, step) {
-    const d = s.done, n = Steps.findIndex((q) => q.id === step); for (const q of Steps.slice(0, n)) d[q.id] = true; if (d.flash) d.glow = true;
+    const d = s.done, n = step === 'end' ? Steps.length : Steps.findIndex((q) => q.id === step); for (const q of Steps.slice(0, n)) d[q.id] = true; if (d.flash) d.glow = true;
     if (d.boss) { d.won = s.tailSpin = s.metBoss = true; } if (d.portal && step !== 'w_dottie') s.seenWilds = true; if (d.w_eggs) s.eggs = [0, 1, 2]; if (d.w_lagoon) s.dive = true;
-    if (d.w_boss) { d.won2 = s.deepDive = s.metBoss2 = true; } if (d.w_portal && step !== 'f_zip') s.seenFrozen = true; if (d.f_flame) s.lit = [0, 1, 2, 3]; if (d.f_shells) s.shells = [0, 1, 2]; if (d.f_boss) { d.won3 = s.belly = s.metBoss3 = true; } if (d.f_portal && step !== 's_humphrey') s.seenSands = true; if (d.s_chimes) s.chimes = 3; if (d.s_glass) { s.flips = 2; s.charm = true; } if (d.s_mirrors) s.suns = 3; if (d.s_boss) { d.won4 = s.burrow = s.metBoss4 = true; } if (d.s_portal && step !== 'u_bolt') s.seenFuture = true; if (d.u_lamps) s.bulbs = 7; if (d.u_train) s.tracks = 2; if (d.u_hall) s.panes = 3; if (d.u_boss) { d.won5 = s.pulse = s.metBoss5 = true; }
+    if (d.w_boss) { d.won2 = s.deepDive = s.metBoss2 = true; } if (d.w_portal && step !== 'f_zip') s.seenFrozen = true; if (d.f_flame) s.lit = [0, 1, 2, 3]; if (d.f_shells) s.shells = [0, 1, 2]; if (d.f_boss) { d.won3 = s.belly = s.metBoss3 = true; } if (d.f_portal && step !== 's_humphrey') s.seenSands = true; if (d.s_chimes) s.chimes = 3; if (d.s_glass) { s.flips = 2; s.charm = true; } if (d.s_mirrors) s.suns = 3; if (d.s_boss) { d.won4 = s.burrow = s.metBoss4 = true; } if (d.s_portal && step !== 'u_bolt') s.seenFuture = true; if (d.u_lamps) s.bulbs = 7; if (d.u_train) s.tracks = 2; if (d.u_hall) s.panes = 3; if (d.u_boss) { d.won5 = s.pulse = s.metBoss5 = true; } if (d.u_portal && step !== 'l_quill') s.seenLab = true; if (d.l_mice) s.mice |= 7; if (d.l_water) s.rewinds = 2; if (d.l_boss) d.won6 = s.metBoss6 = s.dawn = true;
   },
   async go(world, step, place) {
     let s; if (G.mode === 'title') s = Save.read() || Save.best() || newState(); else { G.store(); s = G.save; } this.fill(s, step); s.world = world; s.place = place || REALMS[world].hub; $('title').hidden = true;
-    if (G.tag) G.tag.on = false; await G.start(s); G.store(); if (!place) await this.fight();
+    if (G.tag) G.tag.on = false; await G.start(s); G.store(); if (step === 'end') return Ending.play(true); if (!place) await this.fight();
   },
   async fight() { // a boss you already beat can be fought again
     const R = G.R, d = G.save.done; if (!d[R.won]) return G.enterBoss(); await G.fade(() => { G.player.hp = G.player.max; delete d[R.won]; R.setup(d); d[R.won] = true; G.boss.reset(); G.toArena(); }); G.boss.begin();

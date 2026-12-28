@@ -113,7 +113,7 @@ let Frost = null; // the built Frozen Hours land
 
 // ---------- the land ----------
 class Frozen extends World {
-  build() { this.grass = []; this.waters = [LAKE, ABYSS]; this.airs = []; this.bubbles = []; this.bouncers = []; this.chestAt = {}; this.gears = []; this.blocks = []; this.terrain(); this.village(); this.hill(); this.lake(); this.palace(); this.clock(); this.pool(); this.scatter(); this.flakes(); this.sandPeek(); }
+  build() { this.grass = []; this.waters = [LAKE, ABYSS]; this.airs = []; this.bubbles = []; this.bouncers = []; this.chestAt = {}; this.gears = []; this.blocks = []; this.terrain(); this.village(); this.hill(); this.lake(); this.palace(); this.clock(); this.pool(); this.scatter(); this.flakes(); }
   // ---------- ice you can stand on, fall through and swim under ----------
   iceAt(x, z) { if (x > FX + 150) { const t = this.tileAt(x, z); return !!t && t.up; } const X = x - FX; if (hyp(X, z + 286) > 30.4) return false; for (const [a, b, r] of HOLES) if (hyp(X - a, z - b) < r) return false; return true; }
   tileAt(x, z) { let b = null, m = 7.5; for (const t of this.tiles) { const d = (t.x - x) ** 2 + (t.z - z) ** 2; if (d < m) { m = d; b = t; } } return b; }
@@ -196,9 +196,6 @@ class Frozen extends World {
     const f = new Builder(41); for (const [i, q] of [[-230, -60], [210, -190], [190, 120], [-160, 130], [-210, -330], [130, -420]].entries()) f.add('drum', '#eef6ff', FX + q[0], -14, q[1], 26, 4, 26, 0, 0, 0, 0.05).add('cone', '#6d82ad', FX + q[0], -36, q[1], 25, 40, 25, PI).add('cone', '#8ea6cf', FX + q[0], 4, q[1], 15 + i * 2, 34, 15 + i * 2).add('cone', '#ffffff', FX + q[0], 13, q[1], 8 + i, 17, 8 + i, 0, 0, 0, 0.03); this.scene.add(f.mesh(MAT.solid, false));
   }
   flakes() { const N = this.nf = 420, a = new Float32Array(N * 3), r = this.rand; this.fb = Array.from({ length: N }, () => [r() * 46, r() * 26, r() * 46]); this.fg = new T.BufferGeometry(); this.fg.setAttribute('position', new T.BufferAttribute(a, 3)); this.snow = new T.Points(this.fg, new T.PointsMaterial({ color: 0xffffff, size: 0.2, transparent: true, opacity: 0.95 })); this.snow.frustumCulled = false; this.scene.add(this.snow); this.drop = 0; }
-  sandPeek() {
-    const g = this.peek = new T.Group(), b = new Builder(31), r = rng(4); g.position.set(700, 0, 0); b.add('drum', '#f2cf8a', 0, -1, -20, 60, 2, 60, 0, 0, 0, 0.05); for (let i = 0; i < 14; i++) { const x = (r() - 0.5) * 90, z = -56 + r() * 44; if (Math.abs(x) < 7) continue; b.add('ball', '#f6dba2', x, -0.4, z, 9 + r() * 6, 2.4 + r() * 2, 6, 0, r(), 0, 0.03); } b.add('spike', '#d9a55f', 14, 9, -48, 17, 19, 17, 0, PI / 4, 0, 0.1).add('spike', '#c9924f', -20, 6, -54, 11, 13, 11, 0, PI / 4, 0, 0.1).add('box', '#b98a55', 5, 5, -34, 3, 10, 2.4).add('box', '#c9995f', 5, 11.5, -33.6, 4, 3.4, 3.4).add('drum', '#c79a4b', 5, 6, -32.6, 1.2, 0.3, 1.2, PI / 2).add('ring', '#ffc531', 5, 6, -32.4, 1.2, 1.2, 0.8); for (const s of [-1, 1]) b.add('box', '#b98a55', 5 + s * 2.6, 6, -34, 1, 6, 1.4, 0, 0, s * 0.1); g.add(b.mesh()); const e = new Builder(1); for (const s of [-1, 1]) e.add('drum', '#c58cff', 5 + s * 0.9, 11.7, -31.8, 0.42, 0.2, 0.42, PI / 2); g.add(e.mesh(MAT.glow, false)); g.visible = false; this.scene.add(g); this.box(700, -20, 60, 60, -2, 0);
-  }
   update(dt, t, pl) {
     this.common(dt, t, pl); for (const g of this.gears) g.update(dt); for (const q of this.blocks) q.update(dt); this.fire.scale.set(1 + Math.sin(t * 11) * 0.06, 1 + Math.sin(t * 8.3) * 0.12, 1 + Math.sin(t * 9.7) * 0.06); if (Math.random() < 0.2 && hyp(pl.p.x - FIRE.x, pl.p.z - FIRE.z) < 40) Fx.burst(FIRE.x, TOP + 1, FIRE.z, { n: 1, c: '#ffb347', up: 3, g: -1, speed: 0.6 });
     // snowflakes hang still until the bell rings again

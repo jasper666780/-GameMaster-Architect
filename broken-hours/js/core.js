@@ -23,7 +23,7 @@ function segDist(px, pz, x1, z1, x2, z2) {
 
 // ---------- save ----------
 const SAVE_KEY = 'broken-hours-2';
-const newState = () => ({ v: 1, done: {}, coins: 0, got: [], atk: 0, hp: 0, snacks: 0, looks: [], look: null, losses: 0, tailSpin: false, chests: [], place: 'village', secs: 0, world: 'woods', dive: false, deepDive: false, eggs: [], seenWilds: false, lit: [], shells: [], seenFrozen: false, belly: false });
+const newState = () => ({ v: 1, done: {}, coins: 0, got: [], atk: 0, hp: 0, snacks: 0, looks: [], look: null, losses: 0, tailSpin: false, chests: [], place: 'village', secs: 0, world: 'woods', dive: false, deepDive: false, eggs: [], seenWilds: false, lit: [], shells: [], seenFrozen: false, belly: false, seenSands: false, chimes: 0, flips: 0, suns: 0, charm: false, burrow: false });
 const Save = {
   get(k) { try { const s = JSON.parse(localStorage.getItem(k)); return s && s.v === 1 ? { ...newState(), ...s } : null; } catch { return null; } },
   put(k, s) { try { localStorage.setItem(k, JSON.stringify(s)); return true; } catch { return false; } },
@@ -163,8 +163,15 @@ const SFX = {
   talk: (a) => a.tone(420 + Math.random() * 260, 420 + Math.random() * 260, 0.045, 'triangle', 0.06), ui: (a) => a.tone(640, 820, 0.06, 'triangle', 0.09), buy: (a) => { SFX.coin(a); a.tone(784, 1568, 0.25, 'triangle', 0.1, 0.1); }, no: (a) => a.tone(220, 170, 0.16, 'square', 0.07),
   fox: (a) => { a.tone(740, 980, 0.28, 'sine', 0.14); a.tone(980, 610, 0.5, 'sine', 0.13, 0.26); }, water: (a) => a.noise(1.8, 1100, 0.3), crumble: (a) => a.noise(0.4, 420, 0.24), eat: (a) => { a.noise(0.06, 1900, 0.15); a.noise(0.06, 1700, 0.15, 0.12); a.tone(500, 900, 0.2, 'sine', 0.12, 0.2); },
 };
+SFX.chime0 = (a) => { a.tone(392, 391, 1.5, 'sine', 0.22); a.tone(988, 985, 0.8, 'sine', 0.07); }; SFX.chime1 = (a) => { a.tone(523, 522, 1.5, 'sine', 0.22); a.tone(1319, 1315, 0.8, 'sine', 0.07); }; SFX.chime2 = (a) => { a.tone(784, 782, 1.5, 'sine', 0.2); a.tone(1976, 1970, 0.8, 'sine', 0.06); };
+SFX.sand = (a) => a.noise(1.1, 2600, 0.2); SFX.tick = (a) => { a.tone(1900, 1500, 0.03, 'square', 0.12); a.noise(0.03, 3200, 0.2); }; SFX.hum = (a) => { a.tone(330, 330, 0.7, 'sine', 0.13); a.tone(495, 495, 0.7, 'sine', 0.08); }; SFX.steam = (a) => a.noise(0.7, 3800, 0.13);
+SFX.lion = (a) => { a.tone(120, 58, 0.9, 'sawtooth', 0.2); a.tone(64, 40, 1, 'square', 0.12); [0, 0.12, 0.24, 0.36].forEach((d) => a.noise(0.05, 2400, 0.16, d)); }; SFX.yawn = (a) => { a.tone(150, 330, 0.8, 'triangle', 0.2); a.tone(330, 90, 1.3, 'triangle', 0.2, 0.75); };
 SFX.whirr = (a) => a.noise(0.12, 1500, 0.06); SFX.stroke = (a) => a.noise(0.18, 500, 0.08);
 const SONGS = {
+  bazaar: { bpm: 104, chords: [[50, 57, 62], [51, 58, 63], [50, 57, 62], [48, 55, 60]], tune: [74, 0, 75, 78, 0, 79, 78, 75, 74, 0, 0, 0, 81, 0, 79, 78, 75, 0, 78, 0, 79, 0, 82, 81, 79, 78, 75, 0, 74, 0, 0, 0], wave: 'triangle' },
+  sifting: { bpm: 80, chords: [[50, 57, 65], [46, 53, 62], [51, 58, 67], [45, 52, 61]], tune: [86, 0, 81, 0, 77, 0, 74, 0, 82, 0, 77, 0, 74, 0, 0, 0, 87, 0, 82, 0, 79, 0, 75, 0, 85, 0, 81, 0, 76, 0, 73, 0], wave: 'sine' },
+  tomb: { bpm: 60, chords: [[38, 50, 57], [39, 51, 58], [38, 50, 57], [36, 48, 55]], tune: [74, 0, 0, 0, 75, 0, 0, 0, 0, 0, 70, 0, 69, 0, 0, 0, 67, 0, 0, 0, 69, 0, 0, 70, 0, 0, 0, 0, 66, 0, 0, 0], wave: 'sine' },
+  cog: { bpm: 144, chords: [[38, 50, 54], [39, 51, 55], [38, 50, 54], [36, 48, 51]], tune: [62, 0, 63, 66, 0, 67, 66, 63, 62, 0, 62, 0, 69, 0, 67, 66, 63, 0, 66, 67, 0, 70, 69, 67, 66, 63, 62, 0, 60, 62, 63, 66], wave: 'square', drums: true },
   snow: { bpm: 84, chords: [[41, 53, 60], [38, 53, 57], [46, 53, 62], [48, 52, 60]], tune: [84, 0, 81, 0, 79, 0, 77, 0, 0, 0, 76, 77, 0, 0, 72, 0, 74, 0, 77, 0, 82, 0, 81, 0, 79, 0, 0, 0, 76, 0, 0, 0], wave: 'sine' },
   race: { bpm: 152, chords: [[41, 53, 57], [46, 53, 58], [43, 50, 58], [48, 52, 60]], tune: [77, 0, 77, 79, 81, 0, 84, 0, 82, 0, 81, 79, 77, 0, 74, 0, 79, 0, 79, 81, 82, 0, 86, 0, 84, 0, 82, 81, 79, 0, 76, 0], wave: 'triangle', drums: true },
   tick: { bpm: 96, chords: [[45, 52, 60], [45, 52, 60], [41, 53, 57], [44, 52, 59]], tune: [81, 0, 76, 0, 81, 0, 76, 0, 80, 0, 76, 0, 80, 0, 76, 0, 77, 0, 72, 0, 77, 0, 81, 0, 80, 0, 0, 0, 76, 0, 0, 0], wave: 'triangle' },

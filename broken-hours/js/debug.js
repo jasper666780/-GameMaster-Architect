@@ -13,6 +13,7 @@ const Debug = {
     sky: [['The piece of night in the village', 'n_portal', 'woods'], ['Practise with Nova', 'n_nova', 'skyhub'], ['Star Steps', 'n_light1', 'skyhub'], ['The Falling Castle', 'n_light2', 'skyhub'], ['The Frozen Storm', 'n_light3', 'skyhub'], ['Fight the Long Night', 'n_boss'], ['Watch the last ending', 'end2'], ['The midnight clock', 'mid', 'clock']],
     mwoods: [['The start', 'mid', 'mwoods'], ['The Swinging Bridge', 'mid', 'm1_bridge'], ['The Dead Tree', 'mid', 'm1_tree'], ['The Stone Teeth', 'mid', 'm1_teeth'], ['The Ring of Thorns', 'mid', 'm1_ring'], ['Over the Waterfall', 'mid', 'm1_last'], ['Fight the Midnight Murk', 'mid', 'boss']],
     mwilds: [['The start', 'mid', 'mwilds'], ['The Throat of the Volcano', 'mid', 'm2_throat'], ['Down from the Rim', 'mid', 'm2_rim'], ['The Long Hot Road', 'mid', 'm2_run'], ['The Ring of Hot Teeth', 'mid', 'm2_ring'], ['Above the Smoke', 'mid', 'm2_last'], ['Fight Midnight Grumble', 'mid', 'boss']],
+    mfrozen: [['The start', 'mid', 'mfrozen'], ['Under the Ice', 'mid', 'm3_shore'], ['The Frozen Clock Tower', 'mid', 'm3_tower'], ['The top half of the tower', 'mid', 'm3_gears'], ['The Avalanche', 'mid', 'm3_slope'], ['The Ring of Icicles', 'mid', 'm3_ring'], ['The Top of the Iceberg', 'mid', 'm3_last'], ['Fight the Whale of Midnight', 'mid', 'boss']],
   },
   // Fill in everything you would have done by this step. It only ever adds, so going back to an old place loses nothing.
   fill(s, step) {

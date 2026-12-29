@@ -111,6 +111,11 @@ const SHEET = { ice: true };
 MAT.snow = new T.MeshLambertMaterial({ color: 0xf4fbff, flatShading: true });
 let Frost = null; // the built Frozen Hours land
 
+function hangIcicles(w, { x, z }) { // four of them, high over a pool. The whale can be lured under them
+  const b = w.b(x, z); return [0, 1, 2, 3].map((i) => { const a = i * PI / 2 + PI / 4, q = { x: x + Math.sin(a) * 9.6, z: z + Math.cos(a) * 9.6, up: true, t: 0, y: 7.6 }, m = q.m = new Builder(5 + i).add('spike', '#d9f4ff', 0, 0, 0, 1.1, 4.4, 1.1, PI, 0, 0, 0.12).add('spike', '#9fdcff', 0.8, 0.8, 0.2, 0.5, 2.4, 0.5, PI).add('spike', '#9fdcff', -0.7, 1, -0.3, 0.45, 2, 0.45, PI).mesh(SNOWY); w.scene.add(m); for (let k = 0; k < 9; k++) { const f = k / 8, d = lerp(21, 9.6, f); b.add('ico', k % 2 ? '#b9dcf5' : '#d9f0ff', x + Math.sin(a) * d, 2 + Math.sin(f * PI / 2) * 8, z + Math.cos(a) * d, 1.3 - f * 0.4, 1.4, 1.3 - f * 0.4, 0, k, 0, 0.08); } const ring = q.ring = new T.Mesh(new T.RingGeometry(2.1, 2.45, 26), new T.MeshBasicMaterial({ color: 0x2fc4ff, transparent: true, opacity: 0.85, depthWrite: false, side: T.DoubleSide })); ring.rotation.x = -PI / 2; ring.position.set(q.x, 0.05, q.z); ring.renderOrder = 4; w.scene.add(ring); return q; });
+}
+function stepIcicles(w, dt, t) { for (const q of w.icicles) { if (!q.up) { q.t -= dt; if (q.t <= 0) { q.up = true; q.y = 7.6; q.k = 0; } } q.k = Math.min(1, (q.k ?? 1) + dt); q.m.visible = q.up || q.y > 0.4; q.m.scale.setScalar(q.k); q.m.position.set(q.x, q.y, q.z); q.ring.visible = q.up && G.boss.active && G.boss.phase < 2; q.ring.material.opacity = 0.55 + Math.sin(t * 4) * 0.3; } }
+
 // ---------- the land ----------
 class Frozen extends World {
   build() { this.grass = []; this.waters = [LAKE, ABYSS]; this.airs = []; this.bubbles = []; this.bouncers = []; this.chestAt = {}; this.gears = []; this.blocks = []; this.terrain(); this.village(); this.hill(); this.lake(); this.palace(); this.clock(); this.pool(); this.scatter(); this.flakes(); }
@@ -184,7 +189,7 @@ class Frozen extends World {
     const g = new T.CylinderGeometry(s * 0.985, s * 0.985, 0.45, 6); this.hex = new T.InstancedMesh(g, new T.MeshPhongMaterial({ color: 0xffffff, emissive: 0x143c58, specular: 0xffffff, shininess: 80, flatShading: true, transparent: true, opacity: 0.8 }), this.tiles.length); this.hex.frustumCulled = false; this.hex.renderOrder = 3; this.scene.add(this.hex); this.hexDraw();
     const w = new T.Mesh(new T.CircleGeometry(19, 30), new T.MeshLambertMaterial({ color: 0x2f86c0, emissive: 0x0c3a60, transparent: true, opacity: 0.6, side: T.DoubleSide, depthWrite: false })); w.rotation.x = -PI / 2; w.position.set(x, ABYSS.y, z); w.renderOrder = 2; this.scene.add(w); const b = this.b(x, z), r = this.rand;
     for (let i = 0; i < 34; i++) { const a = i / 34 * TAU, d = 22 + r(), h = 3 + r() * 4; b.add('octa', ['#8fbfe6', '#b9dcf5', '#d9f0ff'][i % 3], x + Math.sin(a) * d, h * 0.4, z + Math.cos(a) * d, 1.8, h, 1.6, r() * 0.3, r() * 6, 0, 0.1); }
-    this.icicles = [0, 1, 2, 3].map((i) => { const a = i * PI / 2 + PI / 4, q = { x: x + Math.sin(a) * 9.6, z: z + Math.cos(a) * 9.6, up: true, t: 0, y: 7.6 }, m = q.m = new Builder(5 + i).add('spike', '#d9f4ff', 0, 0, 0, 1.1, 4.4, 1.1, PI, 0, 0, 0.12).add('spike', '#9fdcff', 0.8, 0.8, 0.2, 0.5, 2.4, 0.5, PI).add('spike', '#9fdcff', -0.7, 1, -0.3, 0.45, 2, 0.45, PI).mesh(SNOWY); this.scene.add(m); for (let k = 0; k < 9; k++) { const f = k / 8, d = lerp(21, 9.6, f); b.add('ico', k % 2 ? '#b9dcf5' : '#d9f0ff', x + Math.sin(a) * d, 2 + Math.sin(f * PI / 2) * 8, z + Math.cos(a) * d, 1.3 - f * 0.4, 1.4, 1.3 - f * 0.4, 0, k, 0, 0.08); } const ring = q.ring = new T.Mesh(new T.RingGeometry(2.1, 2.45, 26), new T.MeshBasicMaterial({ color: 0x2fc4ff, transparent: true, opacity: 0.85, depthWrite: false, side: T.DoubleSide })); ring.rotation.x = -PI / 2; ring.position.set(q.x, 0.05, q.z); ring.renderOrder = 4; this.scene.add(ring); return q; });
+    this.icicles = hangIcicles(this, ABYSS);
   }
   hexDraw() { const c = _c; this.tiles.forEach((t, i) => { _m.compose(_p.set(t.x, -0.22 - (1 - t.k) * 0.8, t.z), _q.identity(), _s.setScalar(Math.max(0.001, t.k))); this.hex.setMatrixAt(i, _m); c.set(t.crack > 0 ? '#ff9ab8' : i % 3 ? '#b8e6fb' : '#d2f1ff'); this.hex.setColorAt(i, c); }); this.hex.instanceMatrix.needsUpdate = this.hex.instanceColor.needsUpdate = true; }
   breakIce(x, z, r, secs) { for (const t of this.tiles) if (!t.hole && hyp(t.x - x, t.z - z) < r) { t.up = false; t.t = secs; } }
@@ -204,7 +209,7 @@ class Frozen extends World {
     // the whale's shadow glides under the lake
     const a = t * 0.13; this.shade.visible = !won && pl.p.x < FX + 150; this.shade.position.set(LAKE.x + Math.cos(a) * 13, -2.4 + Math.sin(t * 0.6) * 0.3 - 5 * (pl.p.y < -1 ? 1 : 0), LAKE.z + Math.sin(a) * 11); this.shade.rotation.y = -a;
     if (this.grow > 0) { this.grow -= dt * 0.7; this.gate.position.y = -(1 - this.grow) * 9; if (this.grow <= 0) this.gate.visible = false; }
-    if (pl.p.x > FX + 150) { for (const q of this.tiles) { if (!q.up && !q.hole) { q.t -= dt; if (q.t <= 0 && hyp(q.x - pl.p.x, q.z - pl.p.z) > 3) q.up = true; } q.k = damp(q.k, q.up ? 1 : 0, 10, dt); } this.hexDraw(); for (const q of this.icicles) { if (!q.up) { q.t -= dt; if (q.t <= 0) { q.up = true; q.y = 7.6; q.k = 0; } } q.k = Math.min(1, (q.k ?? 1) + dt); q.m.visible = q.up || q.y > 0.4; q.m.scale.setScalar(q.k); q.m.position.set(q.x, q.y, q.z); q.ring.visible = q.up && G.boss.active && G.boss.phase < 2; q.ring.material.opacity = 0.55 + Math.sin(t * 4) * 0.3; } }
+    if (pl.p.x > FX + 150) { for (const q of this.tiles) { if (!q.up && !q.hole) { q.t -= dt; if (q.t <= 0 && hyp(q.x - pl.p.x, q.z - pl.p.z) > 3) q.up = true; } q.k = damp(q.k, q.up ? 1 : 0, 10, dt); } this.hexDraw(); stepIcicles(this, dt, t); }
   }
 }
 

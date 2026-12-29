@@ -16,6 +16,7 @@ const Debug = {
     mfrozen: [['The start', 'mid', 'mfrozen'], ['Under the Ice', 'mid', 'm3_shore'], ['The Frozen Clock Tower', 'mid', 'm3_tower'], ['The top half of the tower', 'mid', 'm3_gears'], ['The Avalanche', 'mid', 'm3_slope'], ['The Ring of Icicles', 'mid', 'm3_ring'], ['The Top of the Iceberg', 'mid', 'm3_last'], ['Fight the Whale of Midnight', 'mid', 'boss']],
     msands: [['The start', 'mid', 'msands'], ['The Rolling Road', 'mid', 'm4_road'], ['The Hourglass That Flips', 'mid', 'm4_glass'], ['The top half of the hourglass', 'mid', 'm4_neck'], ['The Sandstorm', 'mid', 'm4_fly'], ['The Ring of Cactuses', 'mid', 'm4_ring'], ['The Edge of the Desert', 'mid', 'm4_last'], ['Fight the Cog of Midnight', 'mid', 'boss']],
     mfuture: [['The start', 'mid', 'mfuture'], ['Laser Avenue', 'mid', 'm5_ave'], ['The Night Train', 'mid', 'm5_train'], ['The Midnight Mirrors', 'mid', 'm5_hall'], ['The second room of mirrors', 'mid', 'm5_room'], ['The Ring of Neon', 'mid', 'm5_ring'], ['The Highest Roof', 'mid', 'm5_last'], ['Fight the Shadow of Midnight', 'mid', 'boss']],
+    mlab: [['The start', 'mid', 'mlab'], ['The Falls That Fall Up', 'mid', 'm6_falls'], ['The Room of Two Seconds Ago', 'mid', 'm6_echo'], ['Up the Pipe', 'mid', 'm6_pipe'], ['The Ring of Test Tubes', 'mid', 'm6_ring'], ['The Top Shelf', 'mid', 'm6_last'], ['Fight the Empty Coat', 'mid', 'boss']],
   },
   // Fill in everything you would have done by this step. It only ever adds, so going back to an old place loses nothing.
   fill(s, step) {

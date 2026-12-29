@@ -35,7 +35,7 @@ After the Long Night (`won7`) a **midnight clock** stands in the village. Every 
 | Frozen Hours (built) | The ice cracks behind you | The Midnight Whale breaks the floor into pieces |
 | Forgotten Sands (built) | The hourglass flips while you climb | The Cog's insides spin faster, and backwards |
 | Broken Future (built) | The whole city blinks to a beat | The Shadow copies *your* powers |
-| Hidden Laboratory | The rooms play backwards | The fox-rabbit's goo comes back to life |
+| Hidden Laboratory (built) | The rooms play backwards | The fox-rabbit's goo comes back to life |
 | The Midnight Hour (built last) | All the bosses at once | The Long Night summons bosses |
 
 **Prizes:** a bronze, silver or gold **star medal** for how fast you finish each world; beating a midnight boss gives a special look (midnight cape, glowing ears...); winning everything gives the **midnight crown** and a village clock that glows for ever.

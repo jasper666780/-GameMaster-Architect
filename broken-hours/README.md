@@ -2,7 +2,7 @@
 
 All seven worlds (the Whispering Woods, the Lost Wilds, the Frozen Hours, the Forgotten Sands, the Broken Future, the Hidden Laboratory with the ending and the credits, and the Hour Before Dawn with the second credits) of the rebuilt Broken Hours: a low-poly 3D adventure with no build step. Serve this folder with any web server and open `index.html`.
 
-Midnight Mode (super hard versions of the worlds, opened by the midnight clock in the village after the Long Night) is being built one world at a time. Ready so far: the Midnight Woods.
+Midnight Mode (super hard versions of the worlds, opened by the midnight clock in the village after the Long Night) is being built one world at a time. Ready so far: numbers 1 to 6. Only The Midnight Hour is left.
 
 - `js/core.js` helpers, saving, controls, sound and music
 - `js/models.js` every character and object
@@ -35,11 +35,13 @@ Midnight Mode (super hard versions of the worlds, opened by the midnight clock i
 - `js/midfrozen.js` the Midnight Frozen Hours map, the breaking ice, the freezing water, the avalanche, its enemies and the Whale of Midnight
 - `js/midsands.js` the Midnight Forgotten Sands map, the sinking roofs, the rollers, the hourglass that flips, the sandstorm, its enemies and the Cog of Midnight
 - `js/midfuture.js` the Midnight Broken Future map, the pads that swap on the beat, Laser Avenue, the night train, the mirror hall, its robots and the Shadow of Midnight
+- `js/midlab.js` the Midnight Hidden Laboratory map, the floor that un-falls, the waterfalls that fall up, the echo room, the pipe you slide up, its enemies and the Empty Coat
 - `js/midnight.js` the midnight clock, run times, medals, checkpoints and the Midnight Woods course
 - `js/midwildrun.js` the Midnight Wilds course, scenes and prize
 - `js/midfrozenrun.js` the Midnight Frozen Hours course, scenes and prize
 - `js/midsandrun.js` the Midnight Forgotten Sands course, scenes and prize
 - `js/midfuturerun.js` the Midnight Broken Future course, scenes and prize
+- `js/midlabrun.js` the Midnight Hidden Laboratory course, scenes and prize
 - `js/ui.js`, `js/game.js` screen, menus, main loop
 - `js/debug.js` **temporary** teleport menu for while the game is being made. When the game is finished, delete this file, its script tag in `index.html`, and the `jumps` and `again` parts of `test/debug.js`
 
@@ -61,7 +63,7 @@ The save lives in the browser, with a second copy of the save that got furthest.
 - `node test/powers.js [parts]` the six powers, in old worlds too (parts 1 to 6 can run side by side)
 - `node test/sky.js lessons` (or `again`, `light1`, `light2`, `light3`, `secret`, `boss`, `end`, `again2`) a robot plays one part of the Hour Before Dawn; add a number like `0.4` to make it clumsy
 - `node test/skychecks.js [parts]` jump sizes, falls, skipping, shop, doors, time stop, losing, the boss’s rules, debug jumps (parts 1 to 7 can run side by side)
-- `node test/midnight.js run` (or `meet`, `course`, `boss`, `leave`, `skip`, `lose`, `falls`, `ring`) the midnight clock and the midnight worlds; add a number like `0.4` to make the robot clumsy, a seed, and the world (1 Woods, 2 Wilds, 3 Frozen, 4 Sands, 5 Future)
+- `node test/midnight.js run` (or `meet`, `course`, `boss`, `leave`, `skip`, `lose`, `falls`, `ring`) the midnight clock and the midnight worlds; add a number like `0.4` to make the robot clumsy, a seed, and the world (1 Woods, 2 Wilds, 3 Frozen, 4 Sands, 5 Future, 6 Laboratory)
 - `node test/checks.js` mushrooms, temple jumps, vine edges, skipping, coin loss
 - `node test/debug.js jumps` (or `again`, `saves`) the debug teleport, refighting bosses, and getting lost saves back
 - `node test/hands.js [folder]` real keyboard and touch input, with pictures

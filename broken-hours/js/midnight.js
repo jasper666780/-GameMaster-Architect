@@ -40,7 +40,7 @@ const Mid = {
 
   // ---------- going there and back ----------
   async go(n, fresh) {
-    const m = MIDS[n - 1], r = this.of(n), first = !r.won && !r.t; if (fresh || !r.on) Object.assign(r, { on: true, t: 0, cp: null, skip: false, open: false, tb: null }); Snd.play('portal'); Snd.play('bell');
+    const m = MIDS[n - 1], r = this.of(n), first = !r.won && !r.t && (fresh || !r.cp); if (fresh || !r.on) Object.assign(r, { on: true, t: 0, cp: null, skip: false, open: false, tb: null }); Snd.play('portal'); Snd.play('bell');
     await G.cut(async () => { await G.fade(() => { G.use(m.id); G.populate(); G.player.hp = G.player.max; G.travel(r.cp || G.R.hub); this.moved = false; this.time = 0; }); }); G.ui.place(m.name, r.cp ? 'Carry on from your checkpoint' : 'Get to the end as fast as you can'); G.store(); if (first && G.R.hello) await G.R.hello();
   },
   async leave() { // your place in the run is kept

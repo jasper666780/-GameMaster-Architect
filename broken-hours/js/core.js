@@ -23,7 +23,7 @@ function segDist(px, pz, x1, z1, x2, z2) {
 
 // ---------- save ----------
 const SAVE_KEY = 'broken-hours-2';
-const newState = () => ({ v: 1, done: {}, coins: 0, got: [], atk: 0, hp: 0, snacks: 0, looks: [], look: null, losses: 0, tailSpin: false, chests: [], place: 'village', secs: 0, world: 'woods', dive: false, deepDive: false, eggs: [], seenWilds: false, lit: [], shells: [], seenFrozen: false, belly: false, seenSands: false, chimes: 0, flips: 0, suns: 0, charm: false, burrow: false, seenFuture: false, bulbs: 0, tracks: 0, panes: 0, pulse: false, seenLab: false, mice: 0, rewinds: 0, dawn: false, asMallow: false, clues: 0, kind: null, seenSky: false, skyFell: false, stars: 0, boulder: false, plates: false });
+const newState = () => ({ v: 1, done: {}, coins: 0, got: [], atk: 0, hp: 0, snacks: 0, looks: [], look: null, losses: 0, tailSpin: false, chests: [], place: 'village', secs: 0, world: 'woods', dive: false, deepDive: false, eggs: [], seenWilds: false, lit: [], shells: [], seenFrozen: false, belly: false, seenSands: false, chimes: 0, flips: 0, suns: 0, charm: false, burrow: false, seenFuture: false, bulbs: 0, tracks: 0, panes: 0, pulse: false, seenLab: false, mice: 0, rewinds: 0, dawn: false, asMallow: false, clues: 0, kind: null, seenSky: false, skyFell: false, stars: 0, boulder: false, plates: false, mid: {} });
 const Save = {
   get(k) { try { const s = JSON.parse(localStorage.getItem(k)); return s && s.v === 1 ? { ...newState(), ...s } : null; } catch { return null; } },
   put(k, s) { try { localStorage.setItem(k, JSON.stringify(s)); return true; } catch { return false; } },

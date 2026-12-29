@@ -57,3 +57,11 @@ body.encore #vitals, body.encore #goal, body.encore #boss, body.encore #marker, 
 body.encore #pops { top: 76%; }
 @media (max-width: 480px) { #credits.run figure { width: 72px; } #credits.run canvas { width: 62px; height: 62px; } #credits.run figcaption { font-size: 13px; } }
 @media (max-height: 480px) { .touching #boss { width: min(360px, 38vw); } }
+/* Midnight Mode */
+#runtime { margin-left: 6px; color: #e4d4ff; font-size: 20px; font-variant-numeric: tabular-nums; }
+.medal { display: inline-block; width: 20px; height: 20px; vertical-align: -3px; background: #c9863f; clip-path: polygon(50% 0, 62% 34%, 98% 35%, 69% 57%, 79% 91%, 50% 71%, 21% 91%, 31% 57%, 2% 35%, 38% 34%); } .medal.silver { background: #b9c4d6; } .medal.gold { background: #ffc531; } .medal.big { width: 96px; height: 96px; }
+.mclock { display: flex; gap: 22px; align-items: center; } .mclock .about { flex: 1; min-width: 0; } .mclock .times { font-size: 15px; } .mclock .face { position: relative; flex: none; width: 210px; height: 210px; border-radius: 50%; background: #2c2060; box-shadow: inset 0 0 0 8px #ffc531, inset 0 0 0 12px #4a3a94; }
+.panel button.num { position: absolute; width: 48px; height: 48px; min-height: 0; margin: -24px; padding: 0; font-size: 22px; background: #e8dcff; color: #2c1a5c; clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); } .panel button.num.shut { background: #6a5ca8; color: #cfc4f0; } .panel button.num.bronze { background: #e0a066; } .panel button.num.silver { background: #cdd6e6; } .panel button.num.gold { background: #ffd34f; } .panel button.num.on { width: 58px; height: 58px; margin: -29px; }
+.mclock .hand { position: absolute; left: 50%; top: 50%; width: 6px; height: 46px; margin: -46px 0 0 -3px; background: #ffc531; transform-origin: 50% 100%; } .win { text-align: center; }
+@media (max-width: 560px) { .mclock { flex-direction: column; } .mclock .about { width: 100%; } }
+@media (max-height: 480px) { .mclock .face { width: 180px; height: 180px; } .panel:has(.mclock), .panel:has(.win) { padding-top: 14px; padding-bottom: 14px; width: min(640px, 100%); } .mclock h3, .mclock p, .win p { margin: 4px 0; } .medal.big { width: 60px; height: 60px; } .panel:has(.mclock) button:not(.num), .win button { min-height: 42px; } }

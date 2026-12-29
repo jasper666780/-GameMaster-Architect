@@ -24,3 +24,22 @@ Bits of all six worlds floating among the stars. Dawn has Mallow's skills and th
 - **Boss: the Long Night**, hardest in the game, always telegraphed. Part 1: falling stars to dash through. Part 2: steals your colours; mark the three stars that hold them. Part 3: swallows the sun; climb it, stop time, light it from inside.
 - **Second credits**: sunny, "Made by Jasper", you can run along the bottom and grab coins; ends with "The End. Really."
 - Then the debug teleport (`js/debug.js`) is erased.
+
+# Midnight Mode (agreed with Jasper)
+After the Long Night (`won7`) a **midnight clock** stands in the village. Every number on it is a door to a super hard version of a world. It is always night there, with purple light and faster music. You play as Dawn with all six powers: one long course, then a tougher boss. No lessons and not much talking. Stronger enemies, and new kinds that team up. **Checkpoints, so a fall never sends you far back.** The normal game stays exactly as it is. Every attack has a warning, every jump can be made, and you can leave whenever you want. Built **one world at a time**, so Jasper can say whether it is too hard or too easy before the next.
+
+| World | The course | The boss's new trick |
+|---|---|---|
+| Whispering Woods (built first) | The mushrooms pop after one bounce | The Giant Murk spits out fake gems too |
+| Lost Wilds | Run from the lava as it rises | Mount Grumble erupts in patterns |
+| Frozen Hours | The ice cracks behind you | The Midnight Whale breaks the floor into pieces |
+| Forgotten Sands | The hourglass flips while you climb | The Cog's insides spin faster, and backwards |
+| Broken Future | The whole city blinks to a beat | The Shadow copies *your* powers |
+| Hidden Laboratory | The rooms play backwards | The fox-rabbit's goo comes back to life |
+| The Midnight Hour (built last) | All the bosses at once | The Long Night summons bosses |
+
+**Prizes:** a bronze, silver or gold **star medal** for how fast you finish each world; beating a midnight boss gives a special look (midnight cape, glowing ears...); winning everything gives the **midnight crown** and a village clock that glows for ever.
+
+**The Midnight Hour**, in two halves with a checkpoint between them (losing in half 2 starts half 2 again, still minus 100 coins):
+1. **The Clock**: a giant clock floor in the stars with six slices. All six bosses fight at once, each in its own slice, but their attacks fly into the other slices (Murk: blobs of black water; Grumble: lava rocks; Whale: a sliding freezing wave; Cog: rolling cogs; Shadow: shadow copies that chase; fox-rabbit in goo: goo puddles). Beat them in any order, each the way you did before but quicker. A beaten slice lights up and stops. Each attack has its boss's colour and red marks, only two bosses attack across at a time, short health bars plus one long bar for all of them, and a bit of health back per boss.
+2. **The Cloak**: the Long Night. When he gets super angry his cloak opens and a shadowy boss climbs out. He can't be hurt while it is there, and he keeps attacking. Beat it and his cloak rips and he is dizzy: hit him! Then he summons another, until all six have been out, in a different order each time and faster after each rip. Last trick: with his cloak in rags he throws one attack from every boss in a row. Then finish him. Summoned bosses have less health, their eyes glow in their colour before they come, and each drops a bit of health.

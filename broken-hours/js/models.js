@@ -82,7 +82,7 @@ function makeMallow(o = {}) {
   const arms = [-1, 1].map((s) => { const a = new T.Group(); a.position.set(s * 0.245, 0.3, 0.05); a.add(new Builder(9).add('ico', DEEP, 0, -0.06, 0, 0.05, 0.095, 0.05).mesh()); body.add(a); return a; });
   const wear = new T.Group(); body.add(wear);
   const setLook = (k) => {
-    wear.clear(); setTail(TAILS[k] ? k : 'base');
+    wear.clear(); setTail(TAILS[k] ? k : 'base'); if (k === 'mears' && !ears[0].userData.fire) for (const e of ears) { const y = o.long ? 0.47 : 0.24, f = e.userData.fire = new T.Group(), h = halo(0xff7a2a, 0.75, 0.75); h.position.set(0, y, 0); f.add(new Builder(7).add('ico', '#ff7a2a', 0, y - 0.07, -0.03, 0.075, 0.13, 0.065).add('octa', '#ffb347', 0, y + 0.05, -0.04, 0.06, 0.14, 0.05).add('octa', '#fff0a0', 0, y + 0.04, 0, 0.03, 0.09, 0.03).mesh(MAT.glow, false), h); e.add(f); } for (const e of ears) if (e.userData.fire) e.userData.fire.visible = k === 'mears';
     if (k === 'scarf') wear.add(new Builder(1).add('ring', '#e0455a', 0, 0.2, 0.0, 0.24, 0.23, 0.42, PI / 2).add('box', '#c93650', 0.12, 0.12, 0.23, 0.08, 0.17, 0.03, 0.1, 0, 0.2).mesh());
     if (k === 'cape') wear.add(new Builder(1).add('leaf', '#4fae4c', 0, 0.22, -0.21, 0.27, 0.26, 0.05, 0.25).add('leaf', '#93d84f', 0, 0.12, -0.25, 0.2, 0.2, 0.04, 0.3).add('ring', '#7a4d2c', 0, 0.36, 0, 0.21, 0.2, 0.2, PI / 2).mesh());
     if (k === 'dino') wear.add(new Builder(1).add('cap', DINO, 0, 0.47, -0.01, 0.2, 0.15, 0.2).add('box', DINO, 0, 0.49, 0.17, 0.2, 0.05, 0.14).add('spike', '#ffcf5a', 0, 0.66, 0.02, 0.05, 0.13, 0.07).add('spike', '#ffcf5a', 0, 0.6, -0.12, 0.05, 0.13, 0.07, -0.6).add('ico', '#2a1626', -0.09, 0.56, 0.13, 0.025).add('ico', '#2a1626', 0.09, 0.56, 0.13, 0.025).mesh());

@@ -75,6 +75,14 @@ ferns: { a: '#ff8f52', b: '#ffe2a6', fog: '#ffd6a0', sun: '#ffe2ae', si: 2.4, h1
   m1_teeth: { a: '#1c0e34', b: '#a04a7c', fog: '#643468', sun: '#ffe4e4', si: 2.1, h1: '#d0c4ff', h2: '#5f5494', hi: 1.5, song: 'mwoods', far: 240, near: 50 },
   m1_ring: { a: '#140a34', b: '#7a3fae', fog: '#4a2c80', sun: '#f0dcff', si: 2.1, h1: '#d0c4ff', h2: '#5f5494', hi: 1.5, song: 'mwoods', far: 240, near: 50 },
   m1_last: { a: '#0e1040', b: '#4f5cc4', fog: '#38408c', sun: '#e4e8ff', si: 2.1, h1: '#d0c4ff', h2: '#5f5494', hi: 1.5, song: 'mwoods', far: 240, near: 50 },
+  mwilds: { a: '#180c34', b: '#a8468c', fog: '#58285c', sun: '#ffe0d0', si: 2.1, h1: '#e8c4f0', h2: '#8a4a5c', hi: 1.55, song: 'mwilds', far: 230, near: 50 },
+  m2_isle: { a: '#180c34', b: '#b04a74', fog: '#5e2a54', sun: '#ffe0d0', si: 2.1, h1: '#e8c4f0', h2: '#8a4a5c', hi: 1.55, song: 'mwilds', far: 230, near: 50 },
+  m2_throat: { a: '#240a28', b: '#d8543c', fog: '#742c3c', sun: '#ffd8b8', si: 2.1, h1: '#f0c4d0', h2: '#a8503c', hi: 1.55, song: 'mwilds', far: 200, near: 40 },
+  m2_rim: { a: '#160c3c', b: '#8a48b4', fog: '#4c2c74', sun: '#ffe4e0', si: 2.1, h1: '#dcc8f8', h2: '#7a4a6c', hi: 1.55, song: 'mwilds', far: 230, near: 50 },
+  m2_run: { a: '#260a24', b: '#e0603c', fog: '#7c303c', sun: '#ffd8b8', si: 2.1, h1: '#f0c4d0', h2: '#a8503c', hi: 1.55, song: 'mwilds', far: 210, near: 45 },
+  m2_ring: { a: '#160c34', b: '#a04490', fog: '#522a64', sun: '#ffe4e0', si: 2.1, h1: '#dcc8f8', h2: '#7a4a6c', hi: 1.55, song: 'mwilds', far: 230, near: 50 },
+  m2_last: { a: '#120e40', b: '#6c54c8', fog: '#40368c', sun: '#ece4ff', si: 2.1, h1: '#dcc8f8', h2: '#6a4a7c', hi: 1.55, song: 'mwilds', far: 240, near: 50 },
+  m2_arena: { a: '#1a0828', b: '#b04458', fog: '#5a2648', sun: '#ffe0cc', si: 2.05, h1: '#f0c8dc', h2: '#8a4854', hi: 1.55, song: 'mgrumble', far: 190, near: 40 },
   m1_arena: { a: '#0c0828', b: '#5a3aa0', fog: '#33266c', sun: '#ece0ff', si: 2, h1: '#ccc0ff', h2: '#574c8c', hi: 1.5, song: 'mboss', far: 190, near: 40 },
   icy: { a: '#3f8fd0', b: '#2a6fae', fog: '#3a86bd', sun: '#d8f4ff', si: 1.8, h1: '#c4ecff', h2: '#4a86b4', hi: 1.6, song: 'lagoon', far: 48, near: 5 },
   deep: { a: '#0c1c3c', b: '#14305a', fog: '#122a50', sun: '#9fc4f0', si: 0.9, h1: '#6f96cf', h2: '#24406c', hi: 1.1, song: 'whale', far: 24, near: 3 },
@@ -123,7 +131,7 @@ const G = window.G = {
   },
   addCoins(n) { this.save.coins += n; Snd.play('coin'); },
   eat() { const P = this.player; if (this.save.snacks < 1) return; if (P.hp >= P.max) return this.ui.pop('You’re already full'); this.save.snacks--; P.hp = Math.min(P.max, P.hp + 45); Snd.play('eat'); Fx.burst(P.p.x, P.p.y + 0.8, P.p.z, { n: 14, c: ['#ffd75e', '#ff8a7a'], up: 3, g: 1 }); },
-  foe(k, x, z, o) { const e = new (['stomper', 'swooper', 'snapper'].includes(k) ? Beast : ['roller', 'faker', 'icebat'].includes(k) ? Frosty : SANDY.includes(k) ? Sandy : ROBOTS.includes(k) ? Botty : LABBIES.includes(k) ? Labby : NIGHTIES.includes(k) ? Nighty : Enemy)(this.scene, k, x, z, o); this.enemies.push(e); return e; },
+  foe(k, x, z, o) { const e = new (['stomper', 'swooper', 'snapper'].includes(k) ? Beast : ['roller', 'faker', 'icebat'].includes(k) ? Frosty : SANDY.includes(k) ? Sandy : ROBOTS.includes(k) ? Botty : LABBIES.includes(k) ? Labby : NIGHTIES.includes(k) ? Nighty : WILDIES.includes(k) ? Wildy : Enemy)(this.scene, k, x, z, o); this.enemies.push(e); return e; },
 
   // ---------- Memory Lights ----------
   touchLight(i) { const l = this.lights[i], P = this.player.p; return l.open && hyp(l.p.x - P.x, l.p.y - P.y - 0.6, l.p.z - P.z) < 2.1; },

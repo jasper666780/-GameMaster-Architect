@@ -31,7 +31,9 @@ Midnight Mode (super hard versions of the worlds, opened by the midnight clock i
 - `js/skystory.js` the Hour Before Dawn story and the practice lessons
 - `js/encore.js` the first morning and the second credits
 - `js/midwoods.js` the Midnight Woods map, its team-up enemies and the Midnight Murk
+- `js/midwilds.js` the Midnight Wilds map, the rising lava, its paired-up enemies and Midnight Grumble
 - `js/midnight.js` the midnight clock, run times, medals, checkpoints and the Midnight Woods course
+- `js/midwildrun.js` the Midnight Wilds course, scenes and prize
 - `js/ui.js`, `js/game.js` screen, menus, main loop
 - `js/debug.js` **temporary** teleport menu for while the game is being made. When the game is finished, delete this file, its script tag in `index.html`, and the `jumps` and `again` parts of `test/debug.js`
 
@@ -53,7 +55,7 @@ The save lives in the browser, with a second copy of the save that got furthest.
 - `node test/powers.js [parts]` the six powers, in old worlds too (parts 1 to 6 can run side by side)
 - `node test/sky.js lessons` (or `again`, `light1`, `light2`, `light3`, `secret`, `boss`, `end`, `again2`) a robot plays one part of the Hour Before Dawn; add a number like `0.4` to make it clumsy
 - `node test/skychecks.js [parts]` jump sizes, falls, skipping, shop, doors, time stop, losing, the boss’s rules, debug jumps (parts 1 to 7 can run side by side)
-- `node test/midnight.js run` (or `meet`, `course`, `boss`, `leave`, `skip`, `lose`, `falls`, `ring`) the midnight clock and the Midnight Woods; add a number like `0.4` to make the robot clumsy, and a seed
+- `node test/midnight.js run` (or `meet`, `course`, `boss`, `leave`, `skip`, `lose`, `falls`, `ring`) the midnight clock and the midnight worlds; add a number like `0.4` to make the robot clumsy, a seed, and the world (1 Woods, 2 Wilds)
 - `node test/checks.js` mushrooms, temple jumps, vine edges, skipping, coin loss
 - `node test/debug.js jumps` (or `again`, `saves`) the debug teleport, refighting bosses, and getting lost saves back
 - `node test/hands.js [folder]` real keyboard and touch input, with pictures

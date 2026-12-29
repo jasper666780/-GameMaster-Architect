@@ -12,6 +12,7 @@ const Debug = {
     lab: [['The Front Hall', 'l_quill', 'l_hall'], ['The Potion Room', 'l_shrink', 'l_potA'], ['The Pipe Maze', 'l_dive', 'l_pipeA'], ['The Backwards Room', 'l_bridge', 'l_backA'], ['Fight for the fox-rabbit', 'l_boss'], ['Watch the ending', 'end']],
     sky: [['The piece of night in the village', 'n_portal', 'woods'], ['Practise with Nova', 'n_nova', 'skyhub'], ['Star Steps', 'n_light1', 'skyhub'], ['The Falling Castle', 'n_light2', 'skyhub'], ['The Frozen Storm', 'n_light3', 'skyhub'], ['Fight the Long Night', 'n_boss'], ['Watch the last ending', 'end2'], ['The midnight clock', 'mid', 'clock']],
     mwoods: [['The start', 'mid', 'mwoods'], ['The Swinging Bridge', 'mid', 'm1_bridge'], ['The Dead Tree', 'mid', 'm1_tree'], ['The Stone Teeth', 'mid', 'm1_teeth'], ['The Ring of Thorns', 'mid', 'm1_ring'], ['Over the Waterfall', 'mid', 'm1_last'], ['Fight the Midnight Murk', 'mid', 'boss']],
+    mwilds: [['The start', 'mid', 'mwilds'], ['The Throat of the Volcano', 'mid', 'm2_throat'], ['Down from the Rim', 'mid', 'm2_rim'], ['The Long Hot Road', 'mid', 'm2_run'], ['The Ring of Hot Teeth', 'mid', 'm2_ring'], ['Above the Smoke', 'mid', 'm2_last'], ['Fight Midnight Grumble', 'mid', 'boss']],
   },
   // Fill in everything you would have done by this step. It only ever adds, so going back to an old place loses nothing.
   fill(s, step) {
@@ -20,12 +21,12 @@ const Debug = {
     if (d.w_boss) { d.won2 = s.deepDive = s.metBoss2 = true; } if (d.w_portal && step !== 'f_zip') s.seenFrozen = true; if (d.f_flame) s.lit = [0, 1, 2, 3]; if (d.f_shells) s.shells = [0, 1, 2]; if (d.f_boss) { d.won3 = s.belly = s.metBoss3 = true; } if (d.f_portal && step !== 's_humphrey') s.seenSands = true; if (d.s_chimes) s.chimes = 3; if (d.s_glass) { s.flips = 2; s.charm = true; } if (d.s_mirrors) s.suns = 3; if (d.s_boss) { d.won4 = s.burrow = s.metBoss4 = true; } if (d.s_portal && step !== 'u_bolt') s.seenFuture = true; if (d.u_lamps) s.bulbs = 7; if (d.u_train) s.tracks = 2; if (d.u_hall) s.panes = 3; if (d.u_boss) { d.won5 = s.pulse = s.metBoss5 = true; } if (d.u_portal && step !== 'l_quill') s.seenLab = true; if (d.l_mice) s.mice |= 7; if (d.l_water) s.rewinds = 2; if (d.l_boss) d.won6 = s.metBoss6 = s.dawn = true; if (d.n_portal) { s.skyFell = s.powerCard = true; if (step !== 'n_nova') s.seenSky = true; } if (d.n_light1) s.stars |= 31; if (d.n_boss) d.won7 = s.metBoss7 = true;
   },
   async go(world, step, place) {
-    if (step === 'mid') return this.midnight(place);
+    if (step === 'mid') return this.midnight(place, REALMS[world].mid);
     let s; if (G.mode === 'title') s = Save.read() || Save.best() || newState(); else { G.store(); s = G.save; } this.fill(s, step); if (place === 'woods') { world = 'woods'; place = 'village'; } s.world = world; s.place = place || REALMS[world].hub; $('title').hidden = true;
     if (G.tag) G.tag.on = false; await G.start(s); G.store(); if (step === 'end') return Ending.play(true); if (step === 'end2') return Encore.play(true); if (!place) await this.fight();
   },
-  async midnight(place) { // the clock, a checkpoint in a midnight world, or its boss
-    let s; if (G.mode === 'title') s = Save.read() || Save.best() || newState(); else { G.store(); s = G.save; } this.fill(s, 'mid'); s.world = 'woods'; s.place = 'village'; s.mid ||= {}; if (place !== 'clock') s.mid.met = true; $('title').hidden = true; if (G.tag) G.tag.on = false; await G.start(s); if (place === 'clock') return Mid.back(); const r = Mid.of(1); Object.assign(r, { on: true, t: r.on ? r.t : 0, cp: place === 'boss' ? 'm1_last' : place, tb: null, skip: true, open: place === 'boss' }); await Mid.go(1, false); if (place === 'boss') await G.enterBoss();
+  async midnight(place, n = 1) { // the clock, a checkpoint in a midnight world, or its boss
+    let s; if (G.mode === 'title') s = Save.read() || Save.best() || newState(); else { G.store(); s = G.save; } this.fill(s, 'mid'); s.world = 'woods'; s.place = 'village'; s.mid ||= {}; if (place !== 'clock') s.mid.met = true; $('title').hidden = true; if (G.tag) G.tag.on = false; await G.start(s); if (place === 'clock') return Mid.back(); const r = Mid.of(n); Object.assign(r, { on: true, t: r.on ? r.t : 0, cp: place === 'boss' ? `m${n}_last` : place, tb: null, skip: true, open: place === 'boss' }); await Mid.go(n, false); if (place === 'boss') await G.enterBoss();
   },
   async fight() { // a boss you already beat can be fought again
     const R = G.R, d = G.save.done; if (!d[R.won]) return G.enterBoss(); await G.fade(() => { G.player.hp = G.player.max; delete d[R.won]; R.setup(d); d[R.won] = true; G.boss.reset(); G.toArena(); }); G.boss.begin();

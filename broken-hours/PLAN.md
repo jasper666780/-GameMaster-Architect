@@ -31,7 +31,7 @@ After the Long Night (`won7`) a **midnight clock** stands in the village. Every 
 | World | The course | The boss's new trick |
 |---|---|---|
 | Whispering Woods (built first) | The mushrooms pop after one bounce | The Giant Murk spits out fake gems too |
-| Lost Wilds | Run from the lava as it rises | Mount Grumble erupts in patterns |
+| Lost Wilds (built) | Run from the lava as it rises | Mount Grumble erupts in patterns |
 | Frozen Hours | The ice cracks behind you | The Midnight Whale breaks the floor into pieces |
 | Forgotten Sands | The hourglass flips while you climb | The Cog's insides spin faster, and backwards |
 | Broken Future | The whole city blinks to a beat | The Shadow copies *your* powers |

@@ -13,7 +13,7 @@ const MUSH = [[-10, -82, 1.2, 1.8], [-6, -86, 4.0, 1.8], [-6, -91.5, 6.8, 1.8], 
 const GRAND = { x: -16, z: -98, top: 13, r: 6 };
 
 const edgeDist = (x, z) => {
-  if (x > PLAY_SPLIT) return x > SPLIT11 ? qEdge(x - QX, z) : x > SPLIT10 ? zEdge(x - ZX, z) : x > SPLIT9 ? vEdge(x - VX, z) : x > SPLIT8 ? mEdge(x - MX, z) : x > SPLIT7 ? nEdge(x - NX, z) : x > SPLIT6 ? lEdge(x - LX, z) : x > SPLIT5 ? uEdge(x - UX, z) : x > SPLIT4 ? sEdge(x - SX, z) : x > SPLIT3 ? fEdge(x - FX, z) : wEdge(x - WX, z);
+  if (x > PLAY_SPLIT) return x > SPLIT12 ? bEdge(x - BX, z) : x > SPLIT11 ? qEdge(x - QX, z) : x > SPLIT10 ? zEdge(x - ZX, z) : x > SPLIT9 ? vEdge(x - VX, z) : x > SPLIT8 ? mEdge(x - MX, z) : x > SPLIT7 ? nEdge(x - NX, z) : x > SPLIT6 ? lEdge(x - LX, z) : x > SPLIT5 ? uEdge(x - UX, z) : x > SPLIT4 ? sEdge(x - SX, z) : x > SPLIT3 ? fEdge(x - FX, z) : wEdge(x - WX, z);
   let m = -1e9;
   for (const [a, b, r] of CIRCLES) m = Math.max(m, r - hyp(x - a, z - b));
   for (const [a, b, c, d, r] of CAPS) m = Math.max(m, r - segDist(x, z, a, b, c, d));
@@ -21,7 +21,7 @@ const edgeDist = (x, z) => {
 };
 const pathDist = (x, z) => { if (x > PLAY_SPLIT) return x > SPLIT8 ? 99 : x > SPLIT7 ? nPath(x - NX, z) : x > SPLIT6 ? lPath(x - LX, z) : x > SPLIT5 ? uPath(x - UX, z) : x > SPLIT4 ? sPath(x - SX, z) : x > SPLIT3 ? fPath(x - FX, z) : wPath(x - WX, z); let m = 1e9; for (const p of PATH) m = Math.min(m, segDist(x, z, ...p)); return m; };
 function landHeight(x, z) {
-  if (x > PLAY_SPLIT) return x > SPLIT11 ? qLand(x - QX, z) : x > SPLIT10 ? zLand(x - ZX, z) : x > SPLIT9 ? vLand(x - VX, z) : x > SPLIT8 ? mLand(x - MX, z) : x > SPLIT7 ? nLand(x - NX, z) : x > SPLIT6 ? lLand(x - LX, z) : x > SPLIT5 ? uLand(x - UX, z) : x > SPLIT4 ? sLand(x - SX, z) : x > SPLIT3 ? fLand(x - FX, z) : wLand(x - WX, z);
+  if (x > PLAY_SPLIT) return x > SPLIT12 ? bLand(x - BX, z) : x > SPLIT11 ? qLand(x - QX, z) : x > SPLIT10 ? zLand(x - ZX, z) : x > SPLIT9 ? vLand(x - VX, z) : x > SPLIT8 ? mLand(x - MX, z) : x > SPLIT7 ? nLand(x - NX, z) : x > SPLIT6 ? lLand(x - LX, z) : x > SPLIT5 ? uLand(x - UX, z) : x > SPLIT4 ? sLand(x - SX, z) : x > SPLIT3 ? fLand(x - FX, z) : wLand(x - WX, z);
   let s = 0, w = 0, near = 1e9;
   for (const [a, b, r, h] of CIRCLES) { const d = hyp(x - a, z - b), k = Math.max(0, r + 16 - d) ** 2; s += k * h; w += k; near = Math.min(near, d); }
   let y = w ? s / w : 0;

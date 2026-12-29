@@ -34,7 +34,7 @@ After the Long Night (`won7`) a **midnight clock** stands in the village. Every 
 | Lost Wilds (built) | Run from the lava as it rises | Mount Grumble erupts in patterns |
 | Frozen Hours (built) | The ice cracks behind you | The Midnight Whale breaks the floor into pieces |
 | Forgotten Sands (built) | The hourglass flips while you climb | The Cog's insides spin faster, and backwards |
-| Broken Future | The whole city blinks to a beat | The Shadow copies *your* powers |
+| Broken Future (built) | The whole city blinks to a beat | The Shadow copies *your* powers |
 | Hidden Laboratory | The rooms play backwards | The fox-rabbit's goo comes back to life |
 | The Midnight Hour (built last) | All the bosses at once | The Long Night summons bosses |
 

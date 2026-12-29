@@ -17,6 +17,7 @@ const Debug = {
     msands: [['The start', 'mid', 'msands'], ['The Rolling Road', 'mid', 'm4_road'], ['The Hourglass That Flips', 'mid', 'm4_glass'], ['The top half of the hourglass', 'mid', 'm4_neck'], ['The Sandstorm', 'mid', 'm4_fly'], ['The Ring of Cactuses', 'mid', 'm4_ring'], ['The Edge of the Desert', 'mid', 'm4_last'], ['Fight the Cog of Midnight', 'mid', 'boss']],
     mfuture: [['The start', 'mid', 'mfuture'], ['Laser Avenue', 'mid', 'm5_ave'], ['The Night Train', 'mid', 'm5_train'], ['The Midnight Mirrors', 'mid', 'm5_hall'], ['The second room of mirrors', 'mid', 'm5_room'], ['The Ring of Neon', 'mid', 'm5_ring'], ['The Highest Roof', 'mid', 'm5_last'], ['Fight the Shadow of Midnight', 'mid', 'boss']],
     mlab: [['The start', 'mid', 'mlab'], ['The Falls That Fall Up', 'mid', 'm6_falls'], ['The Room of Two Seconds Ago', 'mid', 'm6_echo'], ['Up the Pipe', 'mid', 'm6_pipe'], ['The Ring of Test Tubes', 'mid', 'm6_ring'], ['The Top Shelf', 'mid', 'm6_last'], ['Fight the Empty Coat', 'mid', 'boss']],
+    mhour: [['The first half', 'mid', 'mhour'], ['The second half', 'mid', 'm7_mid'], ['Fight all six bosses', 'mid', 'boss'], ['Fight the Long Night’s Dream', 'mid', 'boss2'], ['Win the whole of Midnight Mode', 'mid', 'crown']],
   },
   // Fill in everything you would have done by this step. It only ever adds, so going back to an old place loses nothing.
   fill(s, step) {
@@ -30,7 +31,7 @@ const Debug = {
     if (G.tag) G.tag.on = false; await G.start(s); G.store(); if (step === 'end') return Ending.play(true); if (step === 'end2') return Encore.play(true); if (!place) await this.fight();
   },
   async midnight(place, n = 1) { // the clock, a checkpoint in a midnight world, or its boss
-    let s; if (G.mode === 'title') s = Save.read() || Save.best() || newState(); else { G.store(); s = G.save; } this.fill(s, 'mid'); s.world = 'woods'; s.place = 'village'; s.mid ||= {}; if (place !== 'clock') s.mid.met = true; $('title').hidden = true; if (G.tag) G.tag.on = false; await G.start(s); if (place === 'clock') return Mid.back(); const r = Mid.of(n); Object.assign(r, { on: true, t: r.on ? r.t : 0, cp: place === 'boss' ? `m${n}_last` : place, tb: null, skip: true, open: place === 'boss' }); await Mid.go(n, false); if (place === 'boss') await G.enterBoss();
+    let s; if (G.mode === 'title') s = Save.read() || Save.best() || newState(); else { G.store(); s = G.save; } this.fill(s, 'mid'); s.world = 'woods'; s.place = 'village'; s.mid ||= {}; if (place !== 'clock') s.mid.met = true; $('title').hidden = true; if (G.tag) G.tag.on = false; await G.start(s); if (place === 'clock') return Mid.back(); if (place === 'crown') { for (const m of MIDS) Mid.of(m.n).won = true; Mid.back(); return Mid.crown(); } const r = Mid.of(n); Object.assign(r, { on: true, t: r.on ? r.t : 0, cp: n === 7 ? (place === 'boss2' ? 'm7_mid' : place === 'boss' ? 'mhour' : place) : place === 'boss' ? `m${n}_last` : place, tb: null, skip: true, open: place === 'boss' }); await Mid.go(n, false); if (place === 'boss' || place === 'boss2') await G.enterBoss();
   },
   async fight() { // a boss you already beat can be fought again
     const R = G.R, d = G.save.done; if (!d[R.won]) return G.enterBoss(); await G.fade(() => { G.player.hp = G.player.max; delete d[R.won]; R.setup(d); d[R.won] = true; G.boss.reset(); G.toArena(); }); G.boss.begin();

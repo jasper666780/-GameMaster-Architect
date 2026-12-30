@@ -45,7 +45,6 @@ Midnight Mode (super hard versions of the worlds, opened by the midnight clock i
 - `js/midlabrun.js` the Midnight Hidden Laboratory course, scenes and prize
 - `js/midhourrun.js` the two halves of The Midnight Hour, scenes and prize
 - `js/ui.js`, `js/game.js` screen, menus, main loop
-- `js/debug.js` **temporary** teleport menu for while the game is being made. When the game is finished, delete this file, its script tag in `index.html`, and the `jumps` and `again` parts of `test/debug.js`
 
 The save lives in the browser, with a second copy of the save that got furthest. On claude.ai a backup is also kept with the game's page (`Cloud` in `js/core.js`), private to each player.
 
@@ -64,11 +63,11 @@ The save lives in the browser, with a second copy of the save that got furthest.
 - `node test/labchecks.js [parts]` potions, falls, pipes, levers, enemies, mice, the garden, the last boss, skipping the ending, Dawn and Little Murk (parts 1 to 12 can run side by side)
 - `node test/powers.js [parts]` the six powers, in old worlds too (parts 1 to 6 can run side by side)
 - `node test/sky.js lessons` (or `again`, `light1`, `light2`, `light3`, `secret`, `boss`, `end`, `again2`) a robot plays one part of the Hour Before Dawn; add a number like `0.4` to make it clumsy
-- `node test/skychecks.js [parts]` jump sizes, falls, skipping, shop, doors, time stop, losing, the boss’s rules, debug jumps (parts 1 to 7 can run side by side)
+- `node test/skychecks.js [parts]` jump sizes, falls, skipping, shop, doors, time stop, losing, the boss’s rules (parts 1 to 6 can run side by side)
 - `node test/midnight.js run` (or `meet`, `course`, `boss`, `leave`, `skip`, `lose`, `falls`, `ring`) the midnight clock and the midnight worlds; add a number like `0.4` to make the robot clumsy, a seed, and the world (1 Woods, 2 Wilds, 3 Frozen, 4 Sands, 5 Future, 6 Laboratory)
 - `node test/midhour.js run` (or `leave`, `lose`, `medals`, `crown`, `hands`) number 7, The Midnight Hour; add a seed and a skill from 0 to 1
 - `node test/checks.js` mushrooms, temple jumps, vine edges, skipping, coin loss
-- `node test/debug.js jumps` (or `again`, `saves`) the debug teleport, refighting bosses, and getting lost saves back
+- `node test/saves.js` getting lost saves back. `test/filled.js` lets the tests start from any part of the story
 - `node test/hands.js [folder]` real keyboard and touch input, with pictures
 - `node test/speed.js 40 auto tag` frame times and sound clean-up (tag, nests, lagoon, volcano, snowdrop, lake, whale, bazaar, glass, pyramid, cog, lantern, u_train, u_hall, dusk, l_hall, l_potion, l_pipes, fox, party, skyhub, castle, storm, night, encore, village7, mwoods, m1_tree, m1_ring or mmurk)
 - `node test/boss.js 1 8 3 0 wilds 0` how often the robot beats a boss (skill, fights, seed, berry buns, world, upgrades)

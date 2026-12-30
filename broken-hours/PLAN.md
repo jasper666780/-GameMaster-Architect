@@ -23,7 +23,7 @@ Bits of all six worlds floating among the stars. Dawn has Mallow's skills and th
 - **Star Steps** (Moon Jump; Light Shot wakes sleeping stars that become steps), **Falling Castle** (Star Dash), **Frozen Storm** (Time Stop), a secret place that needs every skill.
 - **Boss: the Long Night**, hardest in the game, always telegraphed. Part 1: falling stars to dash through. Part 2: steals your colours; mark the three stars that hold them. Part 3: swallows the sun; climb it, stop time, light it from inside.
 - **Second credits**: sunny, "Made by Jasper", you can run along the bottom and grab coins; ends with "The End. Really."
-- Then the debug teleport (`js/debug.js`) is erased.
+- Then the debug teleport is erased (done).
 
 # Midnight Mode (agreed with Jasper)
 After the Long Night (`won7`) a **midnight clock** stands in the village. Every number on it is a door to a super hard version of a world. It is always night there, with purple light and faster music. You play as Dawn with all six powers: one long course, then a tougher boss. No lessons and not much talking. Stronger enemies, and new kinds that team up. **Checkpoints, so a fall never sends you far back.** The normal game stays exactly as it is. Every attack has a warning, every jump can be made, and you can leave whenever you want. Built **one world at a time**, so Jasper can say whether it is too hard or too easy before the next.

@@ -1,0 +1,40 @@
+:root { --ink: #2c1a3f; --cream: #fff5e1; --gold: #ffc531; --gold2: #ff9d2e; --pink: #ff9fa8; --oct: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
+* { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html, body { height: 100%; overflow: hidden; background: #8fc7ea; color: var(--ink); color-scheme: light; font: 700 17px/1.35 Nunito, 'Trebuchet MS', sans-serif; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: none; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+h1, h2, button, .tag { font-family: Fredoka, 'Trebuchet MS', sans-serif; font-weight: 600; }
+button { border: 0; background: var(--gold); color: var(--ink); font-size: 19px; min-height: 52px; padding: 8px 22px; cursor: pointer; clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px); }
+button:focus-visible { outline: 3px solid var(--ink); outline-offset: -6px; }
+
+/* each player's half; everything inside it is laid out for that player, even when the half is turned round */
+.half { position: fixed; container-type: size; touch-action: none; overflow: hidden; --c: var(--pink); } #h1 { --c: var(--gold); }
+.side #h0 { inset: 0 50% 0 0; } .side #h1 { inset: 0 0 0 50%; }
+.face #h0 { inset: 50% 0 0 0; } .face #h1 { inset: 0 0 50% 0; transform: rotate(180deg); }
+.half::after { content: ''; position: absolute; inset: 0; border: 5px solid var(--c); opacity: var(--apart, 1); pointer-events: none; }
+#line { position: fixed; background: var(--ink); opacity: var(--apart, 1); pointer-events: none; } .side #line { left: calc(50% - 2px); width: 4px; top: 0; bottom: 0; } .face #line { top: calc(50% - 2px); height: 4px; left: 0; right: 0; }
+.top { position: absolute; left: 14px; right: 14px; top: 14px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; pointer-events: none; } .side .top { padding-right: 34px; } .side #h1 .top { padding: 0 0 0 34px; } .face #h0 .top { padding-left: 128px; }
+.tag { background: var(--c); padding: 5px 14px; font-size: 20px; display: flex; align-items: center; gap: 7px; clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); }
+.coin { width: 18px; height: 18px; background: #fff0a8; box-shadow: inset 0 0 0 4px var(--gold2); clip-path: var(--oct); }
+.goal { background: #2c1a3fd9; color: var(--cream); padding: 6px 14px; font-size: 16px; } .goal.hot { background: #7b2fc4; }
+.half button { position: absolute; padding: 0; background: #fff5e1d9; touch-action: none; clip-path: var(--oct); width: var(--s); height: var(--s); --s: 72px; }
+.half button.on { background: var(--gold2); } .half button.rest { opacity: .45; }
+.half [data-act=jump] { --s: 94px; right: 18px; bottom: 20px; background: var(--c); font-size: 21px; }
+.half [data-act=hit] { right: 122px; bottom: 22px; } .half [data-act=roll] { right: 102px; bottom: 104px; } .half [data-act=power] { right: 18px; bottom: 126px; }
+.half [data-act=team] { width: 62px; height: 124px; background: var(--c); font-size: 26px; font-weight: 700; animation: beat .7s infinite alternate; } .half [data-act=team].on { background: #fff; }
+.side #h0 [data-act=team] { right: 0; bottom: 204px; clip-path: polygon(100% 0, 45% 0, 0 27%, 0 73%, 45% 100%, 100% 100%); text-align: right; padding-right: 3px; } .side #h1 [data-act=team] { left: 0; bottom: 204px; clip-path: polygon(0 0, 55% 0, 100% 27%, 100% 73%, 55% 100%, 0 100%); text-align: left; padding-left: 3px; }
+.face [data-act=team] { width: 156px; height: 74px; left: calc(50% - 78px); top: 58px; clip-path: polygon(12% 0, 88% 0, 100% 30%, 100% 70%, 88% 100%, 12% 100%, 0 70%, 0 30%); } .face [data-act=team] span { font-size: 0; } .face [data-act=team] span::after { content: 'TEAM'; font-size: 28px; }
+@keyframes beat { to { filter: brightness(1.18); } }
+.stick { position: absolute; left: 26px; bottom: 26px; width: 124px; height: 124px; background: #fff5e14d; clip-path: var(--oct); pointer-events: none; } .stick.on { background: #fff5e180; } .stick i { position: absolute; left: 34px; top: 34px; width: 56px; height: 56px; background: var(--c); clip-path: var(--oct); }
+.keys { display: none; position: absolute; left: 14px; right: 14px; bottom: 14px; text-align: center; font-size: 15px; color: #fff; text-shadow: 0 1px 0 var(--ink), 0 0 6px var(--ink); pointer-events: none; }
+.half[data-dev=key] .stick, .half[data-dev=key] button:not([data-act=team]), .half[data-dev=pad] .stick, .half[data-dev=pad] button:not([data-act=team]) { display: none; } .half[data-dev=key] .keys { display: block; }
+@container (max-width: 400px) { .half button { --s: 58px; font-size: 16px; } .half [data-act=jump] { --s: 76px; right: 10px; bottom: 14px; font-size: 18px; } .half [data-act=hit] { right: 92px; bottom: 14px; } .half [data-act=roll] { right: 76px; bottom: 80px; } .half [data-act=power] { right: 10px; bottom: 98px; } .stick { left: 10px; bottom: 14px; transform: scale(.8); transform-origin: 0 100%; } }
+@container (max-height: 230px) { .half [data-act=team][data-act] { left: 60%; top: 8px; width: 120px; height: 60px; } .stick { transform: scale(.8); transform-origin: 0 100%; } .half [data-act=power] { right: 204px; bottom: 22px; } .half [data-act=roll] { bottom: 98px; } }
+.mk { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; } .mk i { position: absolute; width: 24px; height: 24px; margin: -12px; clip-path: polygon(50% 0, 100% 100%, 50% 74%, 0 100%); } .mk span { position: absolute; top: 14px; width: 90px; margin-left: -45px; text-align: center; color: #fff; font-size: 14px; text-shadow: 0 1px 0 var(--ink), 0 0 5px var(--ink); }
+#h0 .pal i { background: var(--gold); } #h1 .pal i { background: var(--pink); } .aim i { background: #c98bff; }
+#mid { position: fixed; display: flex; align-items: center; gap: 4px; z-index: 3; } .side #mid { left: 50%; top: 10px; transform: translateX(-50%); flex-direction: column; } .face #mid { left: 12px; top: 50%; transform: translateY(-50%); }
+#pausebtn { width: 50px; min-height: 50px; padding: 0; display: flex; gap: 6px; align-items: center; justify-content: center; } #pausebtn i { width: 6px; height: 18px; background: var(--ink); } #speed { background: #2c1a3fd9; color: var(--cream); font-size: 14px; padding: 1px 8px; } #speed:empty { display: none; }
+#panel { position: fixed; inset: 0; background: #2c1a3f8c; display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 7; } .panel { background: var(--cream); width: min(460px, 100%); max-height: 100%; overflow-y: auto; padding: 24px 26px; touch-action: pan-y; clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 18px, 100% calc(100% - 18px), calc(100% - 18px) 100%, 18px 100%, 0 calc(100% - 18px), 0 18px); display: grid; gap: 10px; } .panel h2 { font-size: 34px; line-height: 1.05; } .panel button.quiet { background: #f3dcb4; }
+#title { position: fixed; inset: 0; z-index: 6; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 12px; padding: 16px 16px 6vh; text-align: center; color: #fff; text-shadow: 0 2px 0 var(--ink), 0 0 10px #2c1a3f99; } #title h1 { font-size: clamp(44px, 9vw, 104px); font-weight: 700; line-height: .95; text-shadow: 0 5px 0 var(--ink); } #title p { font-size: 21px; } #title small { font-size: 16px; } .row { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; } .row button { width: 190px; padding: 12px; display: grid; justify-items: center; gap: 6px; font-size: 21px; } .row button + button { background: var(--pink); } .row svg { width: 78px; }
+@media (max-height: 480px) { #title { justify-content: center; gap: 8px; padding: 8px; } .row svg { width: 44px; } .row button { padding: 6px; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }

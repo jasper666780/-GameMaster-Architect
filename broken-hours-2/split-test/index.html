@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Marsh and Mallow: two-player test</title>
+<meta name="claude:search" content="A small low-poly 3D game for two players on one screen. One player is Mallow, a round peach creature, and the other is Marsh, a golden fox-rabbit. The picture splits in half when they are apart and joins when they are close. They collect coins and press a TEAM button together to break dark lumps. Works with touch, keyboard and game controllers.">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="side">
+<canvas id="view" aria-label="A field with Marsh and Mallow"></canvas>
+<div id="halves" hidden>
+  <section class="half" id="h0" data-hero="0"><div class="top"><span class="tag">Mallow <i class="coin"></i><b class="n">0</b></span><p class="goal"></p></div>
+    <div class="mk pal"><i></i><span>Marsh</span></div><div class="mk aim"><i></i><span>Lump</span></div><div class="stick"><i></i></div>
+    <button data-act="jump">Jump</button><button data-act="hit">Hit</button><button data-act="roll">Roll</button><button data-act="power">Glow</button><button data-act="team" hidden><span>TE</span></button><p class="keys">WASD to run, Space to jump, F hit, G roll, E glow, Q team</p></section>
+  <section class="half" id="h1" data-hero="1"><div class="top"><span class="tag">Marsh <i class="coin"></i><b class="n">0</b></span><p class="goal"></p></div>
+    <div class="mk pal"><i></i><span>Mallow</span></div><div class="mk aim"><i></i><span>Lump</span></div><div class="stick"><i></i></div>
+    <button data-act="jump">Jump</button><button data-act="hit">Hit</button><button data-act="roll">Roll</button><button data-act="power">Dash</button><button data-act="team" hidden><span>AM</span></button><p class="keys">Arrows to run, Enter to jump, K hit, L roll, P dash, O team</p></section>
+  <div id="line"></div>
+  <div id="mid"><button id="pausebtn" aria-label="Pause"><i></i><i></i></button><span id="speed"></span></div>
+</div>
+<div id="panel" hidden><div class="panel" role="dialog" aria-modal="true" id="box"></div></div>
+<main id="title"><h1>Marsh &amp; Mallow</h1><p>The two-player test. How do you want to sit?</p>
+  <div class="row"><button data-sit="side"><svg viewBox="0 0 60 44" aria-hidden="true"><rect x="8" y="3" width="44" height="27" fill="#2c1a3f"/><path d="M11 6h18v21H11z" fill="#ff9fa8"/><path d="M31 6h18v21H31z" fill="#ffc531"/><circle cx="20" cy="38" r="5" fill="#e0607a"/><circle cx="40" cy="38" r="5" fill="#c97a10"/></svg>Side by side</button>
+  <button data-sit="face"><svg viewBox="0 0 60 44" aria-hidden="true"><rect x="8" y="11" width="44" height="22" fill="#2c1a3f"/><path d="M11 23h38v7H11z" fill="#ff9fa8"/><path d="M11 14h38v7H11z" fill="#ffc531"/><circle cx="30" cy="39" r="5" fill="#e0607a"/><circle cx="30" cy="5" r="5" fill="#c97a10"/></svg>Face to face</button></div>
+  <small>Break three dark lumps together. Nobody can lose!</small></main>
+<script src="js/three.min.js"></script>
+<script src="js/kit.js"></script>
+<script src="js/models.js"></script>
+<script src="js/field.js"></script>
+<script src="js/heroes.js"></script>
+<script src="js/split.js"></script>
+</body>
+</html>

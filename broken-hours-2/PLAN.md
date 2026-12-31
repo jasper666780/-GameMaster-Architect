@@ -11,7 +11,7 @@ Only a plan. Nothing is built yet. Parts marked "idea" were suggested and not ch
 - **Two players (Jasper's idea):** a split screen. One player is Marsh and the other is Mallow. One player can still play it alone. The other player is not signed in to Claude, so two iPads can't connect. So: **one iPad with a split screen** first. Two iPads could be an extra later, for two people who are both signed in.
   - How two iPads could work: the `room` capability of claude.ai artifacts. Everyone with the page open can send their own state about 30 times a second (4 KiB at most), and `join(name)` gives two players their own room. Messages can be lost, so always send the whole state ("I am here"), never changes. One iPad is in charge of enemies and bosses. Saves stay in `db`.
   - Both players must be signed in to Claude, and the game must be shared with the other player if they use another account. Only the owner can share it.
-  - Not tested yet. The split screen isn't tested either: make a tiny test first (two bunnies in one field, one iPad, is it smooth and do the buttons fit?).
+  - Not tested yet. The tiny split-screen test is built (`split-test/`): side by side or face to face, with a TEAM button. Waiting to hear how it feels on the real iPad.
 
 ## The worlds (ideas)
 Each is two old places squashed together. When its boss is beaten, the pieces go home, the village grows back a bit and Hermit's shell gets smaller.

@@ -8,10 +8,10 @@ Only a plan. Nothing is built yet. Parts marked "idea" were suggested and not ch
 - **The heroes:** Hermit takes away the power that joins them, so Mallow and the fox-rabbit stay in two parts until Hermit is beaten. The fox-rabbit's name is Marsh (Marsh + Mallow = Marshmallow).
 - **The bosses:** the list below.
 - **The ending:** Hermit is beaten, Marsh and Mallow join back into Dawn, Hermit runs away, but he gets caught. (Everybody he stole from catches him, in a big circle. Jasper's answer was misheard, so check this.) The end.
-- **Two players (Jasper's idea):** a split screen. One player is Marsh and the other is Mallow. One player can still play it alone. Best: **two iPads**, one each. If that doesn't work well, one iPad with a split screen.
+- **Two players (Jasper's idea):** a split screen. One player is Marsh and the other is Mallow. One player can still play it alone. The other player is not signed in to Claude, so two iPads can't connect. So: **one iPad with a split screen** first. Two iPads could be an extra later, for two people who are both signed in.
   - How two iPads could work: the `room` capability of claude.ai artifacts. Everyone with the page open can send their own state about 30 times a second (4 KiB at most), and `join(name)` gives two players their own room. Messages can be lost, so always send the whole state ("I am here"), never changes. One iPad is in charge of enemies and bosses. Saves stay in `db`.
   - Both players must be signed in to Claude, and the game must be shared with the other player if they use another account. Only the owner can share it.
-  - Not tested yet. Make a tiny test first: two bunnies in one field on two iPads.
+  - Not tested yet. The split screen isn't tested either: make a tiny test first (two bunnies in one field, one iPad, is it smooth and do the buttons fit?).
 
 ## The worlds (ideas)
 Each is two old places squashed together. When its boss is beaten, the pieces go home, the village grows back a bit and Hermit's shell gets smaller.

@@ -15,7 +15,7 @@ Only a plan. Nothing is built yet. Parts marked "idea" were suggested and not ch
 
 ## The worlds (ideas)
 Each is two old places squashed together. When its boss is beaten, the pieces go home, the village grows back a bit and Hermit's shell gets smaller.
-1. Frostfire Mountain: volcano + snow. Lava freezes into paths, then melts again.
+1. Frostfire Mountain: volcano + snow. Lava freezes into paths, then melts again. (Built!)
 2. The Sand Sea: desert + lagoon. A boat that sails on sand, ruins underneath.
 3. The Neon Forest: city + woods. Giant trees through the towers, glowing mushrooms.
 4. The Bottled Sky: laboratory + stars. Giant floating potions, each with its own rules inside.

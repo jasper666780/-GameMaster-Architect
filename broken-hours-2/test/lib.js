@@ -1,0 +1,11 @@
+// Opens the test page in a headless browser. Needs Playwright.
+const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), root = path.join(__dirname, '..'), mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
+exports.open = async (o = {}) => {
+  const srv = http.createServer((q, r) => { const f = path.join(root, q.url === '/' ? 'index.html' : q.url); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': mime[path.extname(f)] }); r.end(fs.readFileSync(f)); }).listen(0);
+  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), c = await b.newContext({ viewport: { width: 1180, height: 820 }, hasTouch: true, ...o }), p = await c.newPage(); p.errs = []; p.bad = 0;
+  p.on('pageerror', (e) => p.errs.push(e.stack)); p.on('console', (m) => { if (m.type() === 'error' && !/ERR_|Failed to load/.test(m.text())) p.errs.push(m.text().slice(0, 900)); }); await p.route(/googleapis|gstatic/, (r) => r.abort()); await p.goto(`http://localhost:${srv.address().port}/`); await p.waitForFunction(() => window.G && G.mode === 'title'); await p.evaluate(() => { G.manual = true; });
+  p.go = (n) => p.evaluate((k) => { const d = View.draw; View.draw = () => {}; for (let i = 0; i < k; i++) { if (i === k - 2 || k === 1) View.draw = d; step(1 / 60); } }, n); p.check = (n, ok, x = '') => { console.log(ok ? 'ok  ' : 'FAIL', n, x); if (!ok) p.bad++; }; p.done = async () => { p.check('no errors', !p.errs.length, p.errs.join('\n')); await b.close(); srv.close(); process.exit(p.bad ? 1 : 0); };
+  const cdp = await c.newCDPSession(p), on = new Map(); const send = (type) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: [...on.values()] });
+  p.down = async (id, x, y) => { on.set(id, { x, y, id }); await send('touchStart'); }; p.move = async (id, x, y) => { on.set(id, { x, y, id }); await send('touchMove'); }; p.up = async (id) => { on.delete(id); await send(on.size ? 'touchMove' : 'touchEnd'); /* a finger missing from the list is lifted */ };
+  p.btn = (h, a) => p.evaluate(([i, k]) => { const r = document.querySelector(`#h${i} [data-act=${k}]`).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }, [h, a]); return p;
+};

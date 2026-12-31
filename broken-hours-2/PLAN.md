@@ -7,7 +7,8 @@ Only a plan. Nothing is built yet. Parts marked "idea" were suggested and not ch
 - **The baddie:** Hermit, a giant hermit crab. He collects pieces of every world to make his own world bigger.
 - **The heroes:** Hermit takes away the power that joins them, so Mallow and the fox-rabbit stay in two parts until Hermit is beaten. The fox-rabbit's name is Marsh (Marsh + Mallow = Marshmallow).
 - **The bosses:** the list below.
-- **The ending:** Hermit is beaten, Marsh and Mallow join back into Dawn, Hermit runs away, but he gets caught. The end.
+- **The ending:** Hermit is beaten, Marsh and Mallow join back into Dawn, Hermit runs away, but he gets caught. (Everybody he stole from catches him, in a big circle. Jasper's answer was misheard, so check this.) The end.
+- **Two players (Jasper's idea):** a split screen. One player is Marsh and the other is Mallow. One player can still play it alone.
 
 ## The worlds (ideas)
 Each is two old places squashed together. When its boss is beaten, the pieces go home, the village grows back a bit and Hermit's shell gets smaller.
@@ -33,8 +34,11 @@ One long health bar each, hard, every attack has a warning, and each one needs b
 - Team moves, such as Marsh throwing Mallow up to a ledge.
 - Pink for Mallow, gold for Marsh.
 
+## Powers (ideas, not answered yet)
+One each and a team move after every boss: Whale: Bubble, Fire Paws, Big Throw. Kraken: Tail Hook, Spin Drill, Wheel. Twins: Shadow Hop, Wall Run, Switch. Fizz: Tiny, Giant, Slingshot. Claws: Shell Shield, Claw Grab, Marshmallow Smash.
+
 ## Still to talk about
-New powers and team moves, enemies, friends, secrets and prizes, how each level goes, who catches Hermit and how, and what carries over from the first game.
+New powers and team moves, enemies, friends, secrets and prizes, how each level goes, and what carries over from the first game.
 
 ## Rules from the first game that still count
 Low poly and smooth on an iPad. Health bars are one long line. Never stuck, easy jumps, saves after every step. Bosses are properly hard. Losing starts the fight again and costs 100 coins.

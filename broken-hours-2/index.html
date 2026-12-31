@@ -3,33 +3,36 @@
 <head>
 <meta charset="utf-8">
 <title>Broken Hours 2</title>
-<meta name="claude:search" content="Broken Hours 2 is a low-poly 3D adventure game for one or two players on one screen. Mallow, a round peach creature, and Marsh, a golden fox-rabbit, climb a mountain that is half volcano and half snow, cross lava when it freezes, solve puzzles together, fight crabs with stolen shells and face a giant whale with a volcano on its back. Works with touch, keyboard and game controllers.">
-<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="claude:search" content="Broken Hours 2 is a low-poly 3D adventure game for one or two players on one screen. Mallow, a small round creature with a glowing tail, and Marsh, a golden fox-rabbit, leave Little Acorn Village to climb a mountain that is half volcano and half snow, free crabs from heavy shells, find three Memory Lights and face a giant whale with a volcano on its back. Works with touch, keyboard and gamepad.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="solo">
 <canvas id="view" aria-label="Broken Hours 2, a 3D game world"></canvas>
-<div id="halves" hidden></div>
-<div id="mid" hidden><button id="pausebtn" aria-label="Pause"><i></i><i></i></button></div>
-<div id="bossbar" class="bossbar" hidden><b></b><div class="bar foe"><i class="lag"></i><i class="fill"></i></div></div>
-<div id="pops" aria-live="polite"></div>
-<div id="say" class="say" hidden><b></b><p></p><span>Next</span></div>
-<button id="skipscene" hidden>Skip scene</button>
+<div id="glowveil"></div>
+<div id="play" hidden><section class="half" id="h0"></section><section class="half" id="h1"></section><div id="line"></div><div id="over"></div><button id="pausebtn" aria-label="Pause"><i></i><i></i></button></div>
 <div id="veil"></div>
-<div id="panel" hidden><div class="panel" role="dialog" aria-modal="true" id="box"></div></div>
-<main id="title"><h1>Broken Hours 2</h1><p>The worlds got mixed up</p><div class="row" id="titlebtns"><b id="loading">Building the mountain</b></div><small id="titlenote"></small></main>
+<button id="skipscene" hidden>Skip scene</button>
+
+<div id="panel" hidden><div class="panel" id="panelbox" role="dialog" aria-modal="true"></div></div>
+
+<main id="title"><div class="housing"><h1>Broken Hours 2</h1><p class="sub">The worlds got mixed up</p><p id="loadtext">Growing the woods</p><div id="loadbar"><i></i></div><div id="titlebtns" hidden></div></div></main>
+
 <script src="js/three.min.js"></script>
-<script src="js/kit.js"></script>
+<script src="js/core.js"></script>
 <script src="js/models.js"></script>
 <script src="js/world.js"></script>
+<script src="js/actors.js"></script>
 <script src="js/heroes.js"></script>
-<script src="js/foes.js"></script>
-<script src="js/boss.js"></script>
+<script src="js/crabs.js"></script>
+<script src="js/frostfire.js"></script>
+<script src="js/volcano.js"></script>
 <script src="js/view.js"></script>
-<script src="js/input.js"></script>
+<script src="js/ui.js"></script>
 <script src="js/story.js"></script>
+<script src="js/firestory.js"></script>
 <script src="js/game.js"></script>
 </body>
 </html>

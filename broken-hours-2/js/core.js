@@ -1,5 +1,5 @@
 'use strict';
-// Shared helpers from the first game: maths, saving, sound and sparkles.
+// Shared helpers: maths, save file, input for one or two players (keyboard, mouse, gamepad, touch) and sound.
 const T = window.THREE;
 T.ColorManagement.legacyMode = false;
 const PI = Math.PI, TAU = PI * 2;
@@ -22,34 +22,108 @@ function segDist(px, pz, x1, z1, x2, z2) {
 }
 
 // ---------- save ----------
-const SAVE_KEY = 'bh2-save';
-const newState = () => ({ v: 1, f: {}, coins: 0, got: [], globes: [], hats: [], worn: [null, null], place: 'camp', secs: 0, losses: 0, easy: false });
+const SAVE_KEY = 'bh2-save2', OLD_KEY = 'bh2-save'; // the first try at this game kept its save under the old key
+const newState = () => ({ v: 2, done: {}, coins: 0, got: [], atk: 0, hp: 0, snacks: 0, looks: [], wear: [null, null], losses: 0, chests: [], globes: [], place: 'village', secs: 0, world: 'woods', met: {}, easy: false });
 const Save = {
-  get(k) { try { const s = JSON.parse(localStorage.getItem(k)); return s && s.v === 1 ? { ...newState(), ...s } : null; } catch { return null; } },
+  ok: (s) => (s && s.v === 2 ? { ...newState(), ...s } : null),
+  get(k) { try { return this.ok(JSON.parse(localStorage.getItem(k))); } catch { return null; } },
   put(k, s) { try { localStorage.setItem(k, JSON.stringify(s)); return true; } catch { return false; } },
-  far: (s) => (s ? Object.keys(s.f).length : -1), // how far through the story a save is
-  best() { const a = this.get(SAVE_KEY + '-best'), b = Cloud.best; return this.far(b) > this.far(a) ? { ...newState(), ...b } : a; }, // the furthest save is kept even if you start again
-  write(s) { s.at = Date.now(); this.put(SAVE_KEY, s); if (this.far(s) >= this.far(this.best())) this.put(SAVE_KEY + '-best', s); Cloud.push(s); },
+  far(s) { return s ? Object.values(s.done).filter(Boolean).length : -1; }, // how far through the story a save is
+  read() { return this.get(SAVE_KEY); },
+  best() { const a = this.get(SAVE_KEY + '-best'), b = Cloud.best; return this.far(b) > this.far(a) ? { ...newState(), ...b } : a; }, // the save that got furthest, kept even if the other one is lost or started again
+  write(s) { s.at = Date.now(); const ok = this.put(SAVE_KEY, s); if (this.far(s) >= this.far(this.best())) this.put(SAVE_KEY + '-best', s); Cloud.push(s); return ok; },
   prefs() { try { return JSON.parse(localStorage.getItem(SAVE_KEY + '-prefs')) || {}; } catch { return {}; } },
   writePrefs(p) { try { localStorage.setItem(SAVE_KEY + '-prefs', JSON.stringify(p)); } catch { /* private browsing */ } },
+  // somebody who played the first try can go on from the same spot, with the same coins
+  old() { let o = null; try { o = JSON.parse(localStorage.getItem(OLD_KEY)); } catch { /* none */ } if (!o || o.v !== 1) o = Cloud.old; const f = o && o.v === 1 && o.f; if (!f || !f.met) return null; const s = newState(), V = ['film', 'wren', 'swap', 'crabs', 'burr', 'smash', 'go', 'floe'], N = [['f_river1', f.river1], ['f_cinder', f.hub], ['f_ice', f.ice], ['f_plates', f.plates], ['f_light1', f.p1], ['f_snow', f.snow], ['f_lump', f.lump], ['f_light2', f.p2], ['f_river2', f.river2], ['f_snip', f.snip], ['f_light3', f.p3], ['f_boss', f.whale]]; for (const k of V) s.done[k] = true; for (const [k, on] of N) { if (!on) break; s.done[k] = true; } s.done.called1 = !!s.done.f_light3; if (s.done.f_boss) s.done.won1 = s.done.gifts = true; s.coins = o.coins || 0; s.globes = o.globes || []; s.world = 'frostfire'; s.place = s.done.f_cinder ? 'f_hub' : 'f_land'; return s; },
 };
-const Prefs = Object.assign({ sound: true, music: 0.6, sfx: 0.8, calm: matchMedia('(prefers-reduced-motion: reduce)').matches }, Save.prefs());
+const Prefs = Object.assign({ music: 0.6, sfx: 0.8, look: 1, invert: false, quality: 'auto', sit: 'solo', calm: matchMedia('(prefers-reduced-motion: reduce)').matches }, Save.prefs());
 
 // A second copy of the save, stored with the game's own page on claude.ai, in case the browser forgets. Without it the game plays just the same.
 const Cloud = {
-  doc: null, save: null, best: null, next: null, busy: false, last: 0,
+  doc: null, save: null, best: null, old: null, next: null, busy: false, last: 0,
   copy: (s) => JSON.parse(JSON.stringify(s)),
   async init(found) {
     try {
       const c = window.claude; if (!c || !c.use) return; const user = await c.use('user'), db = await c.use('db'), id = user && await user.id(); if (!db || !id) return;
       const doc = db.doc(`data/users/${id}/save`); let snap = await doc.get(); for (let i = 0; i < 5 && snap.metadata && snap.metadata.fromCache; i++) { await new Promise((r) => setTimeout(r, 2000)); snap = await doc.get(); } if (snap.metadata && snap.metadata.fromCache) return; // never write before knowing what is there
-      const d = snap.exists ? this.copy(snap.data()) : {}; this.save = d.save || null; this.best = d.best || null; this.doc = doc; const mine = Save.get(SAVE_KEY); found(); if (this.next) this.flush(); else if (mine) this.push(mine);
+      const d = snap.exists ? this.copy(snap.data()) : {}; this.save = Save.ok(d.save); this.best = Save.ok(d.best); this.old = d.old || (d.save && d.save.v === 1 ? d.save : null); this.doc = doc; const mine = Save.read(); found(); if (this.next) this.flush(); else if (mine) this.push(mine);
     } catch (e) { console.warn('No backup save here', e && e.code); }
   },
   push(s) { this.next = this.copy(s); if (Date.now() - this.last > 20000) this.flush(); },
   async flush() { // one at a time, and only when something changed
     if (!this.doc || !this.next || this.busy) return; const s = this.next; this.next = null; this.busy = true; this.last = Date.now(); const b = Save.get(SAVE_KEY + '-best'), best = [this.best, b, s].reduce((x, y) => Save.far(y) >= Save.far(x) ? y : x, null);
-    try { await this.doc.set({ save: s, best }); this.save = s; this.best = best; } catch (e) { this.next = this.next || s; console.warn('Backup save failed', e && e.code); } this.busy = false;
+    try { await this.doc.set({ save: s, best, ...(this.old ? { old: this.old } : {}) }); this.save = s; this.best = best; } catch (e) { this.next = this.next || s; console.warn('Backup save failed', e && e.code); } this.busy = false;
+  },
+};
+
+// ---------- input: every player has a pair of hands ----------
+const MOVE = { KeyW: 'u', KeyS: 'd', KeyA: 'l', KeyD: 'r' }, ARROWS = { ArrowUp: 'u', ArrowDown: 'd', ArrowLeft: 'l', ArrowRight: 'r' };
+const KEYS = { ...MOVE, ...ARROWS, Space: 'jump', KeyJ: 'attack', KeyK: 'roll', ShiftLeft: 'roll', ShiftRight: 'roll', KeyE: 'use', Enter: 'use', KeyH: 'snack', KeyG: 'glow', KeyF: 'gift', KeyQ: 'team', KeyR: 'swap', KeyT: 'wait', Escape: 'pause', KeyP: 'pause' };
+const TWO = [{ ...MOVE, Space: 'jump', KeyF: 'attack', KeyG: 'roll', KeyE: 'use', KeyR: 'glow', KeyC: 'gift', KeyQ: 'team', KeyX: 'snack', Escape: 'pause' }, { ...ARROWS, Enter: 'jump', KeyK: 'attack', KeyL: 'roll', KeyU: 'use', KeyP: 'glow', KeyI: 'gift', KeyO: 'team', KeyN: 'snack' }];
+const PAD = [[0, 'jump'], [1, 'roll'], [2, 'attack'], [3, 'use'], [4, 'swap'], [5, 'glow'], [6, 'wait'], [7, 'gift'], [8, 'team'], [9, 'pause'], [10, 'team'], [12, 'snack']];
+const LABELS = {
+  key: { jump: 'Space', attack: 'J', roll: 'Shift', use: 'E', snack: 'H', glow: 'G', gift: 'F', team: 'Q', swap: 'R', wait: 'T', move: 'WASD', cam: 'the mouse' },
+  key0: { jump: 'Space', attack: 'F', roll: 'G', use: 'E', snack: 'X', glow: 'R', gift: 'C', team: 'Q', move: 'WASD', cam: 'the mouse' }, key1: { jump: 'Enter', attack: 'K', roll: 'L', use: 'U', snack: 'N', glow: 'P', gift: 'I', team: 'O', move: 'the arrows', cam: 'the mouse' },
+  pad: { jump: 'A', attack: 'X', roll: 'B', use: 'Y', snack: 'up on the D-pad', glow: 'RB', gift: 'RT', team: 'Back', swap: 'LB', wait: 'LT', move: 'the left stick', cam: 'the right stick' },
+  touch: { jump: 'Jump', attack: 'Hit', roll: 'Roll', use: 'Use', snack: 'Snack', glow: 'Glow', gift: 'Bubble', team: 'TEAM', swap: 'Swap', wait: 'Wait', move: 'the left side', cam: 'a swipe on the right' },
+};
+class Hand {
+  constructor(i) { this.i = i; this.device = matchMedia('(pointer: coarse)').matches ? 'touch' : 'key'; this.clear(); this.cam = { x: 0, y: 0 }; this.pad = { x: 0, y: 0 }; this.world = null; } // the friend and the tests steer in world space through "world"
+  clear() { this.held = {}; this.pressed = {}; this.dir = {}; this.stick = { x: 0, y: 0 }; if (this.lift) this.lift(); }
+  setDevice(d) { if (this.device !== d) { this.device = d; if (this.changed) this.changed(d); } }
+  label(a) { if (this.device === 'touch' && G.player && G.player.i && (a === 'glow' || a === 'gift')) return a === 'glow' ? 'Dash' : 'Paws'; return LABELS[this.device === 'key' && G.sit !== 'solo' ? 'key' + this.i : this.device][a]; }
+  press(a) { this.held[a] = true; this.pressed[a] = true; }
+  move() { const k = this.dir; let x = (k.r ? 1 : 0) - (k.l ? 1 : 0) + this.stick.x + this.pad.x, y = (k.u ? 1 : 0) - (k.d ? 1 : 0) + this.stick.y + this.pad.y; const l = hyp(x, y); if (l > 1) { x /= l; y /= l; } return { x, y }; }
+}
+const Ctl = {
+  locked: false, padHeld: {}, padOf: {}, lifts: [],
+  init(canvas) {
+    this.canvas = canvas; this.hands = [new Hand(0), new Hand(1)];
+    addEventListener('keydown', (e) => {
+      if (e.target.closest && e.target.closest('input,select')) return; if (e.repeat) { if (e.code === 'Space') e.preventDefault(); return; }
+      const maps = G.sit === 'solo' ? [KEYS] : TWO; maps.forEach((M, i) => { const a = M[e.code], h = this.hands[i]; if (!a) return; h.setDevice('key'); if (a.length === 1) { h.dir[a] = true; return; } if (!(e.target.tagName === 'BUTTON' && G.mode !== 'play' && (e.code === 'Enter' || e.code === 'Space' || a === 'use'))) { h.press(a); e.preventDefault(); } });
+      if (e.code.startsWith('Arrow') && !(e.target.closest && e.target.closest('.panel,.choices'))) e.preventDefault();
+    });
+    addEventListener('keyup', (e) => { (G.sit === 'solo' ? [KEYS] : TWO).forEach((M, i) => { const a = M[e.code], h = this.hands[i]; if (!a) return; if (a.length === 1) h.dir[a] = false; else h.held[a] = false; }); });
+    addEventListener('blur', () => this.clear()); this.mouse(canvas); for (const i of [0, 1]) this.touch(i);
+    for (const n of ['touchstart', 'touchmove']) document.addEventListener(n, (e) => { if (e.cancelable && !e.target.closest('#panel, #title, .over, button')) e.preventDefault(); }, { passive: false }); // no zooming or scrolling while playing
+    for (const n of ['gesturestart', 'dblclick']) document.addEventListener(n, (e) => e.preventDefault());
+  },
+  clear() { for (const h of this.hands) h.clear(); },
+  side(e) { return G.sit === 'solo' ? 0 : G.sit === 'side' ? +(e.clientX > innerWidth / 2) : +(e.clientY < innerHeight / 2); }, // whose half of the screen this is
+  mouse(c) {
+    // Click to look with the mouse. If the browser refuses to capture it, dragging still turns the camera.
+    let drag = null; c.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'touch') return; const i = this.side(e), h = this.hands[i]; h.setDevice('key'); if (this.locked) { this.hands[0].press(e.button === 2 ? 'roll' : 'attack'); return; } drag = { x: e.clientX, y: e.clientY, h };
+      if (window.G && G.mode === 'play' && G.sit === 'solo' && c.requestPointerLock) { try { const p = c.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch { /* dragging works instead */ } }
+    });
+    addEventListener('pointerup', (e) => { if (e.pointerType === 'touch') return; if (this.locked) { this.hands[0].held.attack = false; this.hands[0].held.roll = false; } drag = null; });
+    addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; if (this.locked) { this.hands[0].cam.x += e.movementX * 0.0026; this.hands[0].cam.y += e.movementY * 0.002; } else if (drag) { drag.h.cam.x += (e.clientX - drag.x) * 0.006; drag.h.cam.y += (e.clientY - drag.y) * 0.004; drag.x = e.clientX; drag.y = e.clientY; } });
+    c.addEventListener('contextmenu', (e) => e.preventDefault()); document.addEventListener('pointerlockchange', () => { const was = this.locked; this.locked = document.pointerLockElement === c; if (was && !this.locked && window.G && G.mode === 'play' && !G.busy()) G.pause(); });
+  },
+  release() { if (this.locked) { this.locked = false; document.exitPointerLock(); } },
+  touch(i) {
+    const el = document.getElementById('h' + i), root = el.querySelector('.touch'), base = root.querySelector('.stick'), knob = root.querySelector('.knob'), H = this.hands[i]; let sid = null, cid = null, o = null, last = null, btn = {};
+    const at = (e) => { const r = el.getBoundingClientRect(), f = G.sit === 'face' && i; return { x: f ? r.right - e.clientX : e.clientX - r.left, y: f ? r.bottom - e.clientY : e.clientY - r.top, w: r.width }; }; // in this player's own directions
+    H.changed = (d) => el.classList.toggle('touching', d === 'touch'); H.changed(H.device); H.lift = () => { for (const k in btn) btn[k].classList.remove('on'); btn = {}; sid = cid = null; knob.style.transform = ''; base.classList.remove('on'); base.style.cssText = ''; };
+    root.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'touch') return; e.preventDefault(); const b = e.target.closest('[data-act]'), q = at(e); try { root.setPointerCapture(e.pointerId); } catch { /* capture is optional */ }
+      if (b) { btn[e.pointerId] = b; b.classList.add('on'); H.press(b.dataset.act); return; }
+      if (q.x < q.w * 0.45 && sid === null) { sid = e.pointerId; o = q; base.style.left = o.x - 60 + 'px'; base.style.top = o.y - 60 + 'px'; base.classList.add('on'); } else if (cid === null) { cid = e.pointerId; last = q; }
+    });
+    root.addEventListener('pointermove', (e) => {
+      if (e.pointerId !== sid && e.pointerId !== cid) return; const q = at(e); if (e.pointerId === sid) { let x = (q.x - o.x) / 50, y = (q.y - o.y) / 50; const l = hyp(x, y); if (l > 1) { x /= l; y /= l; } H.stick = { x, y: -y }; knob.style.transform = `translate(${x * 36}px,${y * 36}px)`; } else { H.cam.x += (q.x - last.x) * 0.008; H.cam.y += (q.y - last.y) * 0.005; last = q; }
+    });
+    const end = (e) => { const b = btn[e.pointerId]; if (b) { b.classList.remove('on'); H.held[b.dataset.act] = false; delete btn[e.pointerId]; } if (e.pointerId === sid) { sid = null; H.stick = { x: 0, y: 0 }; knob.style.transform = ''; base.classList.remove('on'); base.style.cssText = ''; } if (e.pointerId === cid) cid = null; };
+    root.addEventListener('pointerup', end); root.addEventListener('pointercancel', end); addEventListener('touchstart', (e) => { const t = e.changedTouches[0]; if (t && G.sit && this.side(t) === i) H.setDevice('touch'); }, { passive: true });
+  },
+  poll(dt) { // alone, any controller plays; with two players the first one pressed is Marsh and the second is Mallow
+    const pads = navigator.getGamepads ? [...navigator.getGamepads()].filter((p) => p && p.connected) : [], dz = (v) => Math.abs(v || 0) < 0.18 ? 0 : v, now = {}; for (const h of this.hands) h.pad = { x: 0, y: 0 };
+    for (const p of pads) {
+      if (G.sit !== 'solo' && !(p.index in this.padOf) && p.buttons.some((b) => b.pressed)) this.padOf[p.index] = Object.values(this.padOf).includes(1) ? 0 : 1; const i = G.sit === 'solo' ? 0 : this.padOf[p.index]; if (i === undefined) continue; const h = this.hands[i]; h.pad.x += dz(p.axes[0]); h.pad.y -= dz(p.axes[1]); h.cam.x += dz(p.axes[2]) * dt * 2.8; h.cam.y += dz(p.axes[3]) * dt * 1.8; if (h.pad.x || h.pad.y) h.setDevice('pad');
+      for (const [b, a] of PAD) { const k = p.index + ':' + b, d = !!(p.buttons[b] && p.buttons[b].pressed); now[k] = d; if (d && !this.padHeld[k]) { h.setDevice('pad'); h.press(a); } if (!d && this.padHeld[k]) h.held[a] = false; }
+    } this.padHeld = now;
   },
 };
 
@@ -111,7 +185,7 @@ const SONGS = {
   calm: { bpm: 66, chords: [[48, 55, 64], [43, 55, 59], [45, 52, 60], [41, 53, 57]], tune: [79, 0, 0, 0, 76, 0, 0, 0, 74, 0, 0, 71, 0, 0, 0, 0, 72, 0, 0, 0, 76, 0, 79, 0, 77, 0, 0, 0, 72, 0, 0, 0], wave: 'sine' },
 };
 class Sound {
-  constructor() { this.song = null; this.want = 'frostfire'; this.pos = 0; }
+  constructor() { this.song = null; this.want = 'woods'; this.pos = 0; }
   start() {
     if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {}); return; }
     const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
@@ -154,16 +228,3 @@ SONGS.frostfire = { bpm: 98, chords: [[45, 52, 60], [41, 53, 57], [48, 55, 64], 
 SONGS.snips = { bpm: 144, chords: [[45, 52, 57], [44, 52, 56], [43, 50, 58], [40, 52, 56]], tune: [69, 0, 72, 0, 76, 75, 76, 0, 72, 0, 69, 0, 68, 0, 71, 0, 74, 0, 74, 73, 74, 0, 70, 0, 68, 0, 71, 0, 76, 0, 80, 0], wave: 'square', drums: true };
 SONGS.volcano = { bpm: 150, chords: [[40, 52, 55], [36, 48, 55], [38, 50, 57], [35, 51, 54]], tune: [64, 0, 67, 0, 71, 0, 0, 72, 71, 0, 67, 0, 64, 0, 0, 0, 74, 0, 72, 0, 69, 0, 0, 66, 71, 0, 0, 75, 78, 0, 71, 0], wave: 'square', drums: true };
 SONGS.home = { bpm: 76, chords: [[48, 55, 64], [43, 55, 59], [45, 52, 60], [41, 53, 60]], tune: [76, 0, 79, 0, 84, 0, 0, 0, 83, 0, 79, 0, 74, 0, 0, 0, 72, 0, 76, 0, 81, 0, 0, 79, 77, 0, 0, 0, 79, 0, 0, 0], wave: 'sine' };
-
-// ---------- sparkles ----------
-class Particles {
-  constructor(scene) { this.n = 420; this.a = []; const g = new Builder(1).add('octa', '#ffffff', 0, 0, 0, 1, 1, 1, 0, 0, 0, 0.1).geo(); this.m = new T.InstancedMesh(g, new T.MeshBasicMaterial({ vertexColors: true }), this.n); this.m.frustumCulled = false; this.i = 0; for (let i = 0; i < this.n; i++) { this.a.push({ l: 0 }); this.m.setMatrixAt(i, _m.makeScale(0, 0, 0)); this.m.setColorAt(i, _c.set('#fff')); } scene.add(this.m); }
-  burst(x, y, z, o = {}) {
-    const n = Math.ceil((o.n || 10) * (Prefs.calm ? 0.5 : 1)), cols = [].concat(o.c || '#ffffff');
-    for (let k = 0; k < n; k++) { const p = this.a[this.i], a = Math.random() * TAU, s = (o.speed || 3) * (0.4 + Math.random() * 0.8); Object.assign(p, { x: x + (Math.random() - 0.5) * (o.area || 0.3), y, z: z + (Math.random() - 0.5) * (o.area || 0.3), vx: Math.cos(a) * s + (o.vx || 0), vy: (o.up ?? 3) * (0.5 + Math.random()), vz: Math.sin(a) * s + (o.vz || 0), l: 1, d: 1 / ((o.life || 0.7) * (0.7 + Math.random() * 0.6)), s: (o.size || 0.13) * (0.6 + Math.random() * 0.8), g: o.g ?? 9 }); _c.set(cols[k % cols.length]); p.r = _c.r; p.gr = _c.g; p.b = _c.b; this.i = (this.i + 1) % this.n; }
-  }
-  update(dt) { // only sparkles that are alive are drawn
-    let k = 0; for (let i = 0; i < this.n; i++) { const p = this.a[i]; if (p.l <= 0) continue; p.l -= p.d * dt; if (p.l <= 0) continue; p.vy -= p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; const s = p.l * p.s; _m.compose(_p.set(p.x, p.y, p.z), _q.setFromEuler(_e.set(p.l * 6, p.l * 5, 0)), _s.set(s, s, s)); this.m.setMatrixAt(k, _m); this.m.setColorAt(k++, _c.setRGB(p.r, p.gr, p.b)); }
-    this.m.count = k; this.m.visible = k > 0; if (k) { this.m.instanceMatrix.needsUpdate = true; this.m.instanceColor.needsUpdate = true; }
-  }
-}
